@@ -1,0 +1,341 @@
+[
+  {
+    "id": "tape_counter",
+    "type": "story",
+    "phase": "slice",
+    "trigger": "visit",
+    "all": [
+      "day=1",
+      "npc=lu_ning",
+      "side=offers",
+      "item=memory_tape"
+    ],
+    "exclude": [
+      "accepted:tape_counter",
+      "declined:tape_counter"
+    ],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "npc": "lu_ning",
+    "line": "lu_ning.offers",
+    "choices": [
+      {
+        "id": "take",
+        "label": "买下母带，保留原票",
+        "en": "Buy the master and keep the receipt",
+        "source": "trade:buy",
+        "requires": [
+          "transaction.ok"
+        ],
+        "effects": [
+          "observe_receipt:buy",
+          "track:memory_uid"
+        ],
+        "next": [
+          "tape_buyer"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "不收这卷",
+        "en": "Pass on this reel",
+        "source": "decline",
+        "requires": [],
+        "effects": [
+          "no_transfer"
+        ],
+        "next": [
+          "tape_buyer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tape_buyer",
+    "type": "story",
+    "phase": "slice",
+    "trigger": "visit",
+    "all": [
+      "day=1",
+      "npc=wen_zhou",
+      "side=seeks",
+      "want=memory_tape"
+    ],
+    "exclude": [
+      "resolved:tape_buyer"
+    ],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "npc": "wen_zhou",
+    "line": "wen_zhou.seeks",
+    "choices": [
+      {
+        "id": "sell_original",
+        "label": "交出陆宁的那卷",
+        "en": "Hand over Lu Ning’s reel",
+        "source": "trade:sell",
+        "requires": [
+          "transaction.ok",
+          "uid=memory_uid"
+        ],
+        "effects": [
+          "observe_receipt:sell",
+          "memory_status=fulfilled"
+        ],
+        "next": [
+          "tape_return"
+        ]
+      },
+      {
+        "id": "not_matched",
+        "label": "留存母带或未能交付原件",
+        "en": "Keep the reel or leave the original undelivered",
+        "source": "decline|other_uid|early_close",
+        "requires": [],
+        "effects": [
+          "no_story_reward"
+        ],
+        "next": [
+          "tape_wait"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tape_return",
+    "type": "story",
+    "phase": "slice",
+    "trigger": "next",
+    "all": [
+      "day=2",
+      "callback=route_received"
+    ],
+    "exclude": [
+      "callback=route_open"
+    ],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "npc": "wen_zhou",
+    "line": "route_received",
+    "choices": [
+      {
+        "id": "read",
+        "label": "查看回执",
+        "en": "Read receipt",
+        "source": "automatic",
+        "requires": [],
+        "effects": [
+          "display:route_received"
+        ],
+        "next": [
+          "tape_credit"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tape_wait",
+    "type": "story",
+    "phase": "slice",
+    "trigger": "next",
+    "all": [
+      "day=2",
+      "callback=route_open"
+    ],
+    "exclude": [
+      "callback=route_received"
+    ],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "npc": "wen_zhou",
+    "line": "route_open",
+    "choices": [
+      {
+        "id": "file",
+        "label": "收下留言",
+        "en": "File the note",
+        "source": "automatic",
+        "requires": [],
+        "effects": [
+          "display:route_open"
+        ],
+        "next": []
+      }
+    ]
+  },
+  {
+    "id": "tape_credit",
+    "type": "story",
+    "phase": "design",
+    "trigger": "return_visit",
+    "all": [
+      "history:tape_return",
+      "day>=3",
+      "has:receipt_pair"
+    ],
+    "exclude": [
+      "credit_mode=private",
+      "credit_mode=stop_only"
+    ],
+    "weight": 10,
+    "cooldown": 0,
+    "once": true,
+    "npc": "lu_ning",
+    "line": "lu_ning.release",
+    "choices": [
+      {
+        "id": "stop_only",
+        "label": "只发出站名，不发原声",
+        "en": "Release the stop name, not the voice",
+        "source": "receipt_stamp",
+        "requires": [
+          "consent:stop_name"
+        ],
+        "effects": [
+          "credit_mode=stop_only",
+          "add:public_stops:1",
+          "trust:lu_ning:1",
+          "rep:drift:1"
+        ],
+        "next": [
+          "first_supper"
+        ]
+      },
+      {
+        "id": "private",
+        "label": "把录音封存，退还背签",
+        "en": "Seal the audio and return the signed slip",
+        "source": "receipt_stamp",
+        "requires": [],
+        "effects": [
+          "credit_mode=private",
+          "add:private_deposits:1",
+          "trust:wen_zhou:1",
+          "rep:echo:1"
+        ],
+        "next": []
+      }
+    ]
+  },
+  {
+    "id": "first_supper",
+    "type": "operating",
+    "phase": "design",
+    "trigger": "preopen",
+    "all": [
+      "credit_mode=stop_only",
+      "day>=4",
+      "has:late_manifest"
+    ],
+    "exclude": [
+      "station_closed",
+      "resolved:first_supper"
+    ],
+    "weight": 8,
+    "cooldown": 0,
+    "once": true,
+    "npc": "mi_su",
+    "line": "mi_su.delay",
+    "choices": [
+      {
+        "id": "reserve",
+        "label": "为末班留一份，时限到打烊",
+        "en": "Reserve one supper until close",
+        "source": "reserve_order",
+        "requires": [
+          "stock:ration_pack:1",
+          "slot:delivery:1"
+        ],
+        "effects": [
+          "reserve:ration_pack:1",
+          "reserve:delivery:1",
+          "add:night_orders:1"
+        ],
+        "next": []
+      },
+      {
+        "id": "open_market",
+        "label": "不留货，照常接待散客",
+        "en": "Keep stock available for walk-ins",
+        "source": "decline",
+        "requires": [],
+        "effects": [
+          "trust:mi_su:-1",
+          "market:daily:demand_up:1d"
+        ],
+        "next": []
+      }
+    ]
+  },
+  {
+    "id": "one_lift",
+    "type": "operating",
+    "phase": "design",
+    "trigger": "preopen",
+    "all": [
+      "owned=true",
+      "district_count>=2",
+      "slot:delivery:1"
+    ],
+    "exclude": [
+      "freezer_outage",
+      "active:first_supper"
+    ],
+    "weight": 3,
+    "cooldown": 9,
+    "once": false,
+    "npc": "zhu_li",
+    "line": "zhu_li.margin",
+    "choices": [
+      {
+        "id": "local",
+        "label": "把窗口让给夜班补给车",
+        "en": "Yield the slot to the night cart",
+        "source": "dispatch",
+        "requires": [
+          "slot:delivery:1"
+        ],
+        "effects": [
+          "reserve:delivery:1",
+          "add:local_shifts:1",
+          "rep:hearth:1",
+          "market:daily:supply_up:2d"
+        ],
+        "next": []
+      },
+      {
+        "id": "express",
+        "label": "接快线单，压后本地送餐",
+        "en": "Take express cargo and delay supper",
+        "source": "dispatch",
+        "requires": [
+          "slot:delivery:1",
+          "permit:manifest"
+        ],
+        "effects": [
+          "reserve:delivery:1",
+          "add:express_shifts:1",
+          "rep:ferry:1",
+          "rep:hearth:-1",
+          "market:cargo:demand_up:1d"
+        ],
+        "next": []
+      },
+      {
+        "id": "abstain",
+        "label": "本班不派车",
+        "en": "Sit out this run",
+        "source": "decline",
+        "requires": [],
+        "effects": [
+          "no_transfer"
+        ],
+        "next": []
+      }
+    ]
+  }
+]

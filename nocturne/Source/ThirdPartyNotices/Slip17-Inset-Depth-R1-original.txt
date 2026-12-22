@@ -1,0 +1,16 @@
+PROJECT NOCTURNE – Slip 17 exterior-depth inset R1
+Filename: assets/environments/slip17_inset_depth.png
+SHA-256 073128454216a07606b51ed29405a33ad43e0ed3089e4bd33895f3cc5e004142
+Artist and source: NOCTURNE Art, original procedurally illustrated image.
+353×86 RGBA first-party derivative of original NOCTURNE artwork,
+assets/environments/slip17.png (SHA-256
+46e4e9409b105a03ffed1cb4244d10d7dbde212dbb0bfd91c08680fae6a0d8af).
+New script source: detached artwork, source/build_window_depth.py.
+Authorized source record: Slip17-addendum.csv and Slip17-source.txt. Those
+older notices still apply to their original named assets and are unmodified.
+Original project output for use in PROJECT NOCTURNE, including commercial
+project use. No third-party artwork, copied graphics, photographs, fonts,
+meshes, weapons artwork, or personal data in this inset.
+No new engine binary or dependency distributed.
+Original-art archive: Slip17 Exterior Depth R1, ZIP SHA-256
+448b98f3659786c4acaa888b7850df0a9547f20afe89a3e36bfbee7755880c22.

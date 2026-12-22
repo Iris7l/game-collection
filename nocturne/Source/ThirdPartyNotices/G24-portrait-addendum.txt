@@ -1,0 +1,5 @@
+G24 ORIGINAL FICTION PORTRAIT ART
+Original Project Nocturne assets restored by the Art & Audio Director as FolioR:
+record_chenlu.svg, record_linyu.svg, record_shenlan.svg, tabletop_folio.svg, waypoint_slip.svg.
+The SVG sources and the FolioR art-key file have been copied without changes.
+Only invented characters, abstract garments and waypoint symbols. No source-game art or real person or evidence. See independently archived FolioR source with original generator, license and per-file hashes.

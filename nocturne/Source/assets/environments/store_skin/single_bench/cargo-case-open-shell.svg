@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="256" viewBox="0 0 272 256">
+<title>Fold-flat cargo case at the bench, lid open</title>
+<desc>Open shell only. The rectangular inner opening at 40,76 to 232,220 has no artwork. Mount the original live grid separately.</desc>
+<g id="dry-contact-shadow">
+<path fill="#0b141c" fill-opacity=".54" d="M37 216h197l31 15v11l-28 7H33L7 239v-12z"/>
+</g>
+<g id="rear-lid">
+<path fill="#101923" d="M26 61 42 18l15-11h153l15 10 22 44-17 15H42z"/>
+<path fill="#66787a" d="M30 60 45 21l14-10h148l14 9 20 40-13 12H45z"/>
+<path fill="#344b51" d="M43 58 55 25l9-8h138l9 8 15 33-7 9H53z"/>
+<path fill="#192b33" d="M51 55 62 26h143l13 30-6 6H58z"/>
+<path fill="#415960" d="m63 29 15 2h115l12-2 5 17h-19l-11-4H92l-11 4H58z"/>
+<path fill="#78908a" d="M58 25h146l3 2H57zM41 60l13 6h164l12-6-3 5-8 4H53l-11-5z"/>
+<path fill="#243a3e" d="m64 49 8-4h12l-3 4zm124 0-3-4h13l8 4z"/>
+<path fill="#0e1c24" d="M102 9h68v10h-68z"/>
+<path fill="#a0885d" d="M110 12h52v4h-52z"/>
+<path fill="#2b4148" d="M89 51h94v4H89zM96 57h80v2H96z"/>
+<path fill="#14222b" d="M51 62h31v13H51zm140 0h31v13h-31z"/>
+<path fill="#aa8a59" d="M55 65h23v7H55zm140 0h23v7h-23z"/>
+<path fill="#d2b781" d="M61 66h12v2H61zm137 0h12v2h-12z"/>
+<path fill="#0f1a23" d="M58 69h4v3h-4zm14 0h4v3h-4zm126 0h4v3h-4zm13 0h4v3h-4z"/>
+</g>
+<g id="outside-outer-rim">
+<path fill="#11212b" d="M24 76l10-6h204l10 6 11 137-5 17-15 12H34l-16-10-5-19z M40 76v144h192V76z" fill-rule="evenodd"/>
+<path fill="#4e686b" d="M27 78l13-2v144l-8 13-13-7-4-13zm205-2 13 2 12 135-4 14-13 6-8-13z"/>
+<path fill="#739083" d="M35 71h202l5 4H31zM29 83h5v130l-5 5-6-5zm210 0h5l8 130-5 5-6-5z"/>
+<path fill="#263a40" d="M19 215l12 10 9-5h192l10 6 14-10-4 16-13 8H34l-15-9z"/>
+<path fill="#759086" d="M40 220h192l4 4H36z"/>
+<path fill="#0f1922" d="M42 233h188v5H42z"/>
+<path fill="#1b3035" d="M99 227h74v13H99z"/>
+<path fill="#aa8a59" d="M114 225h44v8h-44z"/>
+<path fill="#d7b982" d="M120 226h32v2h-32z"/>
+<path fill="#111c23" d="M126 229h20v2h-20z"/>
+<path fill="#111b25" d="M24 96h8v14h-8zm217 0h8v14h-8zM20 196h10v12H20zm223 0h9v12h-9z"/>
+<path fill="#b1aa81" d="M26 98h3v3h-3zm217 0h3v3h-3zM23 199h3v3h-3zm223 0h3v3h-3z"/>
+<path fill="#75958d" d="M19 221l10 8 6 2v3l-7-2-8-7zm234 0-10 8-6 2v3l7-2 8-7z"/>
+</g>
+</svg>

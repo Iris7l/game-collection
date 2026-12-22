@@ -1,0 +1,12 @@
+PROJECT NOCTURNE / OR1
+src/commission_tape_shell.gd is derived solely from the first-party OriginalTapeShell
+geometry and shared helpers of preview/src/pair_props.gd in PairStudyR1-source.zip.
+Archive SHA256: 067bc45eb3e734e9d3904b14614e0b7a15b538d5c9dbb52476997ddc05b3589b
+Original script SHA256: ce74b908a26374337eb2577f389cccdd709002272080a227bad5fc3577231b31
+SourceProvenance.csv SHA256: dcbf0a20beb957c65f6759bde3cc5b4a9938cb7f021de76b4c4f6416c91e269b
+Recorded as NOCTURNE Project original / project output; source references pinned.
+This adaptation removes the relay, demo scene, thumbnails, fixtures, unrelated
+geometry and fallback models; it preserves the tape shell and physical marks.
+No online, original-reference game, third-party artwork, texture, font,
+or new license is used in this model.
+New script SHA256: d8c10f2f0979bec160685ff87ee5eddb3f43eb9e40ce7fd0ab05f6f2a7aaf89e

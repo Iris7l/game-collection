@@ -1,0 +1,141 @@
+{
+  "content_version": 1,
+  "currency": "credit",
+  "stock_limit": 32,
+  "restock_default": 4,
+  "resource_cost": {
+    "feed": 2,
+    "water": 1
+  },
+  "starter": {
+    "feed": 6,
+    "water": 6,
+    "age": 5,
+    "health": 92,
+    "stress": 6,
+    "gene": 56
+  },
+  "enclosures": [
+    {
+      "id": "h1",
+      "name": "潮舱",
+      "en": "Tide Nest",
+      "capacity": 4,
+      "price": 0
+    },
+    {
+      "id": "h2",
+      "name": "昼舱",
+      "en": "Dawn Nest",
+      "capacity": 5,
+      "price": 95
+    },
+    {
+      "id": "h3",
+      "name": "苔舱",
+      "en": "Moss Nest",
+      "capacity": 5,
+      "price": 124
+    },
+    {
+      "id": "h4",
+      "name": "环舱",
+      "en": "Halo Nest",
+      "capacity": 6,
+      "price": 145
+    }
+  ],
+  "care": {
+    "feed": 1,
+    "water": 1,
+    "base_relief": 9,
+    "health_recover": 5,
+    "health_short": 12,
+    "stress_short": 19,
+    "clean_base": 4,
+    "clean_per_resident": 2,
+    "dirty_threshold": 56,
+    "dirty_penalty": 8,
+    "crowded_threshold": 90,
+    "crowd_penalty": 10,
+    "group_penalty": 3,
+    "voluntary_clean_cost": 4,
+    "rest_min": 24,
+    "stress_release": 95
+  },
+  "growth": {
+    "maturity": 6,
+    "retire": 26,
+    "pair_days": 2,
+    "birth_max": 2,
+    "pair_health": 73,
+    "pair_stress": 36,
+    "pair_cleanliness": 68,
+    "founder_gene_min": 42,
+    "founder_gene_span": 31,
+    "lineage_max": 16,
+    "rehoming_min_age": 1
+  },
+  "adopt": {
+    "cost": 71,
+    "age": 5,
+    "health": 85,
+    "stress": 16
+  },
+  "sale": {
+    "min_age": 6,
+    "min_residence": 3,
+    "health_min": 70,
+    "stress_max": 46,
+    "peak_age": 8,
+    "base": 37,
+    "age_bonus": 18,
+    "age_decay": 2,
+    "founder_multiplier_bp": 7000,
+    "daily_limit": 2
+  },
+  "strings": {
+    "amber": "琥珀纹",
+    "ivory": "乳白纹",
+    "juvenile": "幼年",
+    "adult": "成年",
+    "retiring": "休养",
+    "pause": {
+      "disabled": "玩家已暂停",
+      "ready": "条件良好",
+      "changed": "住户变动，重新评估",
+      "supplies": "补给不足",
+      "space": "没有空位",
+      "maintenance": "需要整理",
+      "no_pair": "没有符合条件的合适组合"
+    }
+  },
+  "messages": {
+    "NO_CASH": "当前余额不够。",
+    "H_UNKNOWN": "不支持此操作。",
+    "H_NOT_READY": "饲养区尚未开启。",
+    "H_WALLET": "现金数据无效。",
+    "H_PARAMETER": "操作参数无效。",
+    "H_AMOUNT": "请填写有效的补给数量。",
+    "H_STOCK_CAP": "仓筒容量不足，请减少采购数量。",
+    "H_MAX_HOUSING": "已经装满所有可用舱位。",
+    "H_NO_ENCLOSURE": "没有这间鼠舍。",
+    "H_HOUSING_FULL": "这里没有空位。",
+    "H_STRAIN": "找不到这个纹型。",
+    "H_NO_RAT": "没有这个可交付对象。",
+    "H_ALREADY_HERE": "住户已经在这里。",
+    "H_NO_CHANGE": "设置没有变化。",
+    "H_ALREADY_CLEAN": "目前不需要整理。",
+    "H_SALE_CAP": "互助站今天的接收名额已满。",
+    "H_NOT_SALEABLE": "该住户仍在适应或未满足状态要求。",
+    "H_TOO_YOUNG": "尚未结束幼年观察期。",
+    "H_RESTOCKED": "补给已放入专用仓筒。",
+    "H_EXPANDED": "新的舱位已开放。",
+    "H_ADOPTED": "新住户已安置。",
+    "H_HOUSED": "住户已转入选定舱位。",
+    "H_PAIRING": "已调整繁育开关。",
+    "H_CLEANED": "已整理舱位。",
+    "H_SOLD": "互助站已接收，款项计入今日账单。",
+    "H_REHOMED": "已交给邻站的照护团队，本次没有收款。"
+  }
+}

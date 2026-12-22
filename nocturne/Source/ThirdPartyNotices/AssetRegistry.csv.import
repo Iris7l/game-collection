@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b2s1pw0ju5i0y"
+
+[deps]
+
+files=["res://ThirdPartyNotices/AssetRegistry.source.translation", "res://ThirdPartyNotices/AssetRegistry.author.translation", "res://ThirdPartyNotices/AssetRegistry.license.translation", "res://ThirdPartyNotices/AssetRegistry.commercial.translation", "res://ThirdPartyNotices/AssetRegistry.modification.translation", "res://ThirdPartyNotices/AssetRegistry.ai.translation", "res://ThirdPartyNotices/AssetRegistry.evidence.translation", "res://ThirdPartyNotices/AssetRegistry.specs.translation", "res://ThirdPartyNotices/AssetRegistry.sha256.translation"]
+
+source_file="res://ThirdPartyNotices/AssetRegistry.csv"
+dest_files=["res://ThirdPartyNotices/AssetRegistry.source.translation", "res://ThirdPartyNotices/AssetRegistry.author.translation", "res://ThirdPartyNotices/AssetRegistry.license.translation", "res://ThirdPartyNotices/AssetRegistry.commercial.translation", "res://ThirdPartyNotices/AssetRegistry.modification.translation", "res://ThirdPartyNotices/AssetRegistry.ai.translation", "res://ThirdPartyNotices/AssetRegistry.evidence.translation", "res://ThirdPartyNotices/AssetRegistry.specs.translation", "res://ThirdPartyNotices/AssetRegistry.sha256.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

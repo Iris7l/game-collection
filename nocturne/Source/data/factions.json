@@ -1,0 +1,10 @@
+[
+ {"id":"tide","name":"潮务公所","en":"Tidal Works","category":"water","needs":["water","repair"],"supplies":["water","voucher"],"license":"well"},
+ {"id":"loom","name":"缆织联社","en":"Cable Union","category":"repair","needs":["repair","electronics"],"supplies":["repair","cargo"],"license":"bench"},
+ {"id":"orchard","name":"穹顶果园","en":"Dome Orchard","category":"produce","needs":["produce","water"],"supplies":["produce","daily"],"license":"garden"},
+ {"id":"echo","name":"余音馆","en":"Aftertone Archive","category":"archive","needs":["archive","electronics"],"supplies":["archive","voucher"],"license":"reprint"},
+ {"id":"ferry","name":"渡光航运","en":"Lightwake Transit","category":"cargo","needs":["cargo","daily"],"supplies":["cargo","repair"],"license":"manifest"},
+ {"id":"hearth","name":"共灶会","en":"Hearth Cooperative","category":"daily","needs":["daily","produce"],"supplies":["daily","water"],"license":"kitchen"},
+ {"id":"seal","name":"白印清算所","en":"White Seal Clearing","category":"voucher","needs":["voucher","archive"],"supplies":["voucher","cargo"],"license":"registry"},
+ {"id":"drift","name":"漂泊电台","en":"Drift Radio","category":"electronics","needs":["electronics","repair"],"supplies":["electronics","archive"],"license":"airwave"}
+]

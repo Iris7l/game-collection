@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bsq6h2nxfpo8y"
+
+[deps]
+
+files=["res://ThirdPartyNotices/EX5C-addendum.source.translation", "res://ThirdPartyNotices/EX5C-addendum.author.translation", "res://ThirdPartyNotices/EX5C-addendum.license.translation", "res://ThirdPartyNotices/EX5C-addendum.commercial.translation", "res://ThirdPartyNotices/EX5C-addendum.modification.translation", "res://ThirdPartyNotices/EX5C-addendum.ai.translation", "res://ThirdPartyNotices/EX5C-addendum.evidence.translation", "res://ThirdPartyNotices/EX5C-addendum.specs.translation", "res://ThirdPartyNotices/EX5C-addendum.sha256.translation"]
+
+source_file="res://ThirdPartyNotices/EX5C-addendum.csv"
+dest_files=["res://ThirdPartyNotices/EX5C-addendum.source.translation", "res://ThirdPartyNotices/EX5C-addendum.author.translation", "res://ThirdPartyNotices/EX5C-addendum.license.translation", "res://ThirdPartyNotices/EX5C-addendum.commercial.translation", "res://ThirdPartyNotices/EX5C-addendum.modification.translation", "res://ThirdPartyNotices/EX5C-addendum.ai.translation", "res://ThirdPartyNotices/EX5C-addendum.evidence.translation", "res://ThirdPartyNotices/EX5C-addendum.specs.translation", "res://ThirdPartyNotices/EX5C-addendum.sha256.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

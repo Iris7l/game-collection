@@ -1,0 +1,72 @@
+extends Control
+const Core=preload("res://src/core.gd")
+const Content=preload("res://src/content.gd")
+const H=preload("res://src/harbor.gd")
+func go(c,cmd,extra={}):
+ var a=extra.duplicate(true)
+ a.rev=c.state.rev
+ a.visit=c.state.visit.get("id","")
+ return c.apply(cmd,a)
+func act(c,op,k=0,who=0,uid=""):
+ return go(c,"harbor",{"op":op,"index":k,"who":who,"uid":uid})
+const Street=preload("res://src/borough.gd")
+func _ready():
+ var c=Core.new(Content.load_all())
+ var frames={}
+ for id in c.customers:
+  var pf=preload("res://src/cutout.gd").new()
+  pf.portrait(id)
+  frames[pf.source_name+str(pf.index)]=true
+  pf.free()
+ print("PORTRAITS ",c.customers.size()," UNIQUE ",frames.size())
+ for seed in range(1,51):
+  c.start(seed,"broker","normal",[],{},true,true,false,true,"free")
+  for d in range(1,4):
+   print("OPEN ",go(c,"life_open").code," day ",c.state.day) if seed==1 else go(c,"life_open")
+   if d==3:break
+   for cmd in ["close","life_sleep","life_dawn"]:
+    var r=go(c,cmd)
+    if not r.ok:print("FAIL ",cmd,r.code);get_tree().quit();return
+  var id=c.state.street.poster
+  var before=c.snapshot()
+  for i in range(12):
+   if c.state.visit.get("npc","")==id:break
+   if seed==1:print("seen ",c.state.visit.get("npc","")," ",c.state.visit.get("side",""))
+   if not go(c,"decline").ok:break
+  print(seed," poster ",id," guest ",c.state.visit.get("npc",""))
+  if id!="" and c.state.visit.get("npc","")==id:
+   var base=c.snapshot()
+   for op in ["report","spare","fire"]:
+    c.restore(base)
+    var a=go(c,"street",{"op":op,"confirm":true})
+    print(op," ",a.code," reload ",c.restore(c.snapshot()).code)
+  if seed!=1:continue
+  c.restore(before)
+  Street.change(c.state,"码头工会",10)
+  print("CLAIM ",go(c,"street",{"op":"claim","group":"码头工会"}).code," twice ",go(c,"street",{"op":"claim","group":"码头工会"}).code)
+  print(go(c,"close").code)
+  var s=c.snapshot()
+  for place in c.view().exp.life.locations:
+   for bag in ["","canvas","freight_bag"]:
+    c.restore(s)
+    var money=c.state.cash
+    var tickets=c.state.exp.life.vouchers
+    var r=go(c,"life_depart",{"location":place.id,"bag_uid":bag})
+    if not r.ok:print("FAIL ",place.id,r.code);continue
+    var out=c.state.exp.life.outing
+    var cells=out.w*out.h
+    for site in place.sites:go(c,"life_search",{"site":site.id})
+    var picks=0
+    for row in c.state.exp.life.outing.offers:
+     var a={"offer_uid":row.uid}
+     if go(c,"life_pack",a).ok:
+      picks+=1
+      if not go(c,"life_unpack",a).ok or not go(c,"life_pack",a).ok:print("FAIL unpack")
+    var old=c.snapshot()
+    if picks:
+     old.exp.life.outing.spent=88
+     old.exp.life.outing.offers[0].cost=88
+    var reload=c.restore(JSON.parse_string(JSON.stringify(old)))
+    var home=go(c,"life_return")
+    print(place.id," ",cells," ITEMS ",picks," ",reload.code," ",home.code," CASH ",c.state.cash-money," VOUCHER ",c.state.exp.life.vouchers-tickets)
+ get_tree().quit()

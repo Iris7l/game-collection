@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="256" viewBox="0 0 272 256">
+<title>Fold-flat cargo case at the bench, lid closed</title>
+<desc>Closed bench-facing case facade. Brass and iron details are decorative only and do not indicate access or ownership.</desc>
+<g id="dry-contact-shadow">
+<path fill="#0b141c" fill-opacity=".54" d="M37 216h197l31 15v11l-28 7H33L7 239v-12z"/>
+</g>
+<g id="folded-case-body">
+<path fill="#101923" d="m22 118 37-49h147l41 49 12 94-6 18-15 12H34l-16-11-5-19z"/>
+<path fill="#2d474e" d="M24 121h224l9 89-7 18-13 9H35l-14-9-6-18z"/>
+<path fill="#1b3038" d="M32 145h208l8 64-5 11-12 8H40l-12-8-5-10z"/>
+<path fill="#415b5c" d="M31 152h210l5 15h-18l-21-4H59l-17 4H29zm11 65h187l8-7-5 13H40l-6-13z"/>
+<path fill="#4f6968" d="m25 126 11 6-9 75 8 13-9 4-8-15zm221 0-11 6 9 75-8 13 9 4 8-15z"/>
+<path fill="#7b988b" d="M20 204l5-1 7 16-4 4-7-8zm231 0-5-1-7 16 4 4 7-8z"/>
+<path fill="#101f27" d="M48 183h10v29H48zm23 0h10v29H71zm120 0h10v29h-10zm23 0h10v29h-10z"/>
+<path fill="#3e5858" d="M49 185h3v24h-3zm23 0h3v24h-3zm120 0h3v24h-3zm23 0h3v24h-3z"/>
+<path fill="#101923" d="M38 230h18v9H38zm178 0h18v9h-18z"/>
+</g>
+<g id="folded-lid">
+<path fill="#647b78" d="m23 119 38-47h144l41 47-10 16H35z"/>
+<path fill="#83a094" d="m25 118 12 7h199l9-7-9 11H35zM62 74h142l3 4H60z"/>
+<path fill="#304b51" d="m47 113 25-30h123l27 30-7 8H57z"/>
+<path fill="#506f70" d="m53 112 23-26h115l25 25-4 5H59z"/>
+<path fill="#395658" d="m68 104 11-12h111l12 12-6 3H74z"/>
+<path fill="#7d9285" d="M79 89h110l2 2H77zm-16 22h147l2 3-5 1H61z"/>
+<path fill="#3b5352" d="M38 128h198v11H37z"/>
+<path fill="#102028" d="M31 139h211v4H31z"/>
+<path fill="#587475" d="M36 143h201v3H36z"/>
+<path fill="#ac946e" d="m48 118 14-5 12 3-9 5zm177 0-14-5-12 3 9 5z"/>
+<path fill="#16242c" d="M84 104h10v4H84zm94 0h10v4h-10z"/>
+<path fill="#c1af80" d="M87 104h4v2h-4zm94 0h4v2h-4z"/>
+</g>
+<g id="closed-recessed-keeper">
+<path fill="#111e26" d="M116 137h40l8 7v37l-8 9h-40l-8-9v-37z"/>
+<path fill="#927348" d="M120 141h32l7 6v30l-7 8h-32l-7-8v-30z"/>
+<path fill="#c4a76c" d="M120 141h32l5 6v6h-42v-6z"/>
+<path fill="#24383d" d="M121 155h30v16h-30z"/>
+<path fill="#b79a64" d="M126 158h20v7h-20z"/>
+<path fill="#ddc184" d="M128 158h16v2h-16z"/>
+<path fill="#473c31" d="M124 178h24v3h-24z"/>
+<path fill="#ddc184" d="M116 149h3v3h-3zm37 0h3v3h-3z"/>
+</g>
+</svg>

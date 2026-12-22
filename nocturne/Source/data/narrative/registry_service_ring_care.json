@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "pack_id": "service_ring_d05_26",
+  "content_id": "service_ring.clean_lamp",
+  "evidence_case": "sr_clean_lamp",
+  "author": {
+    "status": "canonical_dev9_candidate",
+    "authoring_source": "hidden staging, validated separately",
+    "bounds": "one private note, no new visitor or declared reward",
+    "presentation": {
+      "actor_id": "he_lu",
+      "surface": "private_dawn_note",
+      "uses_visit_slot": false,
+      "explicit_watch": true
+    },
+    "scope": {
+      "bind": [
+        "paid_feed_proof_id",
+        "resident_uid",
+        "enclosure_id",
+        "home_continuity_epoch"
+      ],
+      "intent_locks_title": false,
+      "purchases_are_pooled": true,
+      "valid_live_identity_both_at_choice_and_cleanup": true
+    },
+    "actions": {
+      "watch": "registry_care_watch",
+      "withdraw": "registry_care_withdraw",
+      "archive_or_forget": "registry_care_resolve",
+      "care_link": "existing_rat_panel"
+    },
+    "outcome": {
+      "expect_cleanup": {
+        "action": "rat_clean",
+        "code": "H_CLEANED",
+        "same_enclosure": true,
+        "after_actual_choice_rev": true,
+        "actual_paid": true
+      },
+      "expect_dawn": {
+        "first_actual_after_cleanup": true,
+        "same_home_and_epoch": true,
+        "shared_feed_positive": true,
+        "shared_water_positive": true,
+        "shortage": false
+      },
+      "verdicts": [
+        "watching",
+        "cleaned",
+        "proof_ready",
+        "archived",
+        "forgotten",
+        "withdrawn",
+        "moved",
+        "departed",
+        "shortage",
+        "expired"
+      ],
+      "new_cash_items_relationship_or_award": false,
+      "archive_retains_verified_source_readonly": true,
+      "forget_hides_private_result_and_keeps_bounded_replay_tombstone": true,
+      "private_causal_pin_bounded_and_read_only": true,
+      "does_not_certify_global_ending": true
+    },
+    "reuse_actor": "he_lu",
+    "not_a_new_npc": true,
+    "story_reward": 0
+  },
+  "runtime": {
+    "schema": 1,
+    "content_id": "service_ring.clean_lamp",
+    "alias": "sr_clean_lamp",
+    "trigger": {
+      "domain": "husbandry",
+      "action": "rat_feed",
+      "code": "H_RESTOCKED",
+      "resource": "feed"
+    },
+    "timing": {
+      "min_day": 5,
+      "max_day": 26,
+      "watch_from": 1,
+      "watch_days": 2,
+      "clean_days": 2,
+      "cooldown": 7
+    },
+    "effects": [
+      "watch_exact_resident",
+      "open_existing_enclosure",
+      "archive_observation",
+      "forget_observation"
+    ],
+    "locale": {
+      "zh_CN": {
+        "title": "夜笼的半格灯",
+        "signer": "何芦 · 私人便笺",
+        "empty": "目前没有能核对的饲料实付凭据。",
+        "offer": "共享仓刚补过饲料。想观察的话，就挑一只还在舱里的。看便笺不花钱，也不会替你整理。",
+        "offer_window": "可登记至第 {last_day} 天结束。",
+        "resident": "观察对象：{resident} · {enclosure}",
+        "choose_resident": "从当前有住户的舱里选",
+        "watch": "记为私人观察",
+        "ignore": "本次不跟踪",
+        "care_open": "打开原养护台",
+        "no_change": "没有登记新的实付、移走住户或改动供应。",
+        "started": "观察开始了。这步不花钱，住户照常，不会替你买料。",
+        "cleanup_window": "想留这份记录，就在第 {last_day} 天结束前整理 {enclosure}。",
+        "cleanup_pending": "要留这份记录，还得去养护台付费整理。只看看或问价都不算。",
+        "cleanup_paid": "已付 {paid} C，整理了 {enclosure}。等紧接的那份晨报。",
+        "withdraw": "提前结束观察",
+        "verified_ready": "结果可核对：原舱已整理。紧接的一夜用去粮 {feed_used}、水 {water_used}，都没有短缺。{resident} 一直在 {enclosure}。",
+        "outcome_not_stored": "这份还没存档。可以私下记下来，也可以不留；两种都没补贴。",
+        "archive": "私下归档这次真实记录",
+        "forget": "不把这次结果写进档案",
+        "archived": "私人档已保存。后来正常搬舱或转交，不会改写这个夜晚。",
+        "forgotten": "这份不存进私人档。原来的花费和养护照旧，这张便笺也不会再来。",
+        "moved": "这只中途离开过原舱。就算后来搬回，这个夜晚也不能算全程。",
+        "departed": "该住户已不在原舱。本次观察结束；之前的普通交付或转交仍有效。",
+        "shortage": "整理后的第一夜，粮或水不够。只能按那一夜记，不能换晨报。",
+        "expired": "整理时限过了，没留下可归档的结果。没有再扣钱，也没发东西。",
+        "withdrawn": "你结束了这次观察。原舱、住户与已付费用照常。",
+        "wrong_home": "这个住户当前不在所选舱，或该舱已无人。没有登记。",
+        "duplicate": "这张实付记录已用过，不能重新触发观察。",
+        "late": "这张实付记录的登记窗口已关。",
+        "phase": "先完成真正的晨报，再查看新的观察候选。"
+      },
+      "en": {
+        "title": "The Half-Lit Nest",
+        "signer": "He Lu · Private note",
+        "empty": "There is no paid feed receipt to check right now.",
+        "offer": "The shared bin has had a paid refill. If you choose to keep a watch, pick a resident actually in a nest. Reading this note costs nothing and does not clean it.",
+        "offer_window": "You can start a watch through the end of day {last_day}.",
+        "resident": "Resident on this watch: {resident} · {enclosure}",
+        "choose_resident": "Choose a nest with a current resident",
+        "watch": "Start a private watch",
+        "ignore": "Not this time",
+        "care_open": "Open ordinary care",
+        "no_change": "No new charge, move, or supply change was recorded.",
+        "started": "The watch is open. No fee, no custody lock, and no supplies bought for you.",
+        "cleanup_window": "To finish the record, use ordinary care to clean {enclosure} through the end of day {last_day}.",
+        "cleanup_pending": "The cleanup fee must actually be paid through care. Reading a quote does not count.",
+        "cleanup_paid": "You paid {paid} C to clean {enclosure}. The watch now waits for the very next completed dawn.",
+        "withdraw": "End this watch",
+        "verified_ready": "Ready to file: the nest was cleaned, then the shared pool used {feed_used} feed and {water_used} water without shortage. {resident} remained in {enclosure} throughout the watch.",
+        "outcome_not_stored": "This result is awaiting your decision. File it privately or leave it unfiled. Neither option pays an allowance.",
+        "archive": "File this actual record privately",
+        "forget": "Leave this result unfiled",
+        "archived": "Filed privately. A later move or transfer will not rewrite what happened that night.",
+        "forgotten": "The result will not enter your private file. Ordinary charges and care stand; the same request will not come back.",
+        "moved": "The resident left the nest during this watch. Moving back does not make the stay continuous.",
+        "departed": "The resident is no longer in that nest. The watch ends; any ordinary transfer already made still stands.",
+        "shortage": "The first night after cleanup ran short of shared supplies. A later good night cannot replace it.",
+        "expired": "The cleanup deadline passed without a result to file. No extra charges or supplies were added.",
+        "withdrawn": "You ended the watch. The nest, resident and real charges stay as they were.",
+        "wrong_home": "That resident is not in the chosen nest, or the nest is empty. Nothing was registered.",
+        "duplicate": "This paid receipt has already been used; it cannot start another watch.",
+        "late": "The watch window for that paid receipt has closed.",
+        "phase": "Complete the actual dawn before reading a new watch offer."
+      }
+    }
+  }
+}

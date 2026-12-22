@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://534vm2fl5id6"
+
+[deps]
+
+files=["res://ThirdPartyNotices/CanonicalCustPortraitsR1.loaded.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.name.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.name.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.canonical.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.runtime.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.source.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.source.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.frame.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.frame.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.editable.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.editable.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.dimensions.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.license.translation"]
+
+source_file="res://ThirdPartyNotices/CanonicalCustPortraitsR1.csv"
+dest_files=["res://ThirdPartyNotices/CanonicalCustPortraitsR1.loaded.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.name.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.name.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.canonical.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.runtime.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.source.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.source.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.frame.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.frame.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.editable.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.editable.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.dimensions.translation", "res://ThirdPartyNotices/CanonicalCustPortraitsR1.license.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

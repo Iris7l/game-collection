@@ -1,0 +1,200 @@
+[
+  {
+    "id": "lu_ning.offers",
+    "npc": "lu_ning",
+    "zh": "尾带别剪。最后两秒，有人报了一站。",
+    "en": "Don’t trim the tail. In the last two seconds, someone calls a stop."
+  },
+  {
+    "id": "wen_zhou.seeks",
+    "npc": "wen_zhou",
+    "zh": "我找旧环的靠泊录音，盒壳上有半圈白印。",
+    "en": "I’m looking for a recording of the last docking at the old ring. White crescent on the case."
+  },
+  {
+    "id": "mi_su.seeks",
+    "npc": "mi_su",
+    "zh": "夜班临时多了个人。还有热食包吗？",
+    "en": "One extra on nights. Got a supper pack ready?"
+  },
+  {
+    "id": "zhu_li.offers",
+    "npc": "zhu_li",
+    "zh": "货梯快到了。这一件，来得及收吗？",
+    "en": "The lift’s nearly here. Time to take this one off my hands?"
+  },
+  {
+    "id": "zhu_li.seeks",
+    "npc": "zhu_li",
+    "zh": "下一趟不停这层。能赶上这趟交货吗？",
+    "en": "The next lift skips this deck. Can you fill the order before this one goes?"
+  },
+  {
+    "id": "tide_tech.offers",
+    "npc": "tide_tech",
+    "zh": "交班多出这一件，先拿来给你过目。",
+    "en": "This turned up at handover. Thought you’d want a look."
+  },
+  {
+    "id": "tide_tech.seeks",
+    "npc": "tide_tech",
+    "zh": "我替下一班来补货。要开票。",
+    "en": "Restocking for the next shift. I’ll need a receipt."
+  },
+  {
+    "id": "loom_runner.offers",
+    "npc": "loom_runner",
+    "zh": "工棚腾地方。这件工单还在，看看？",
+    "en": "Clearing the shop floor. This one still has its work ticket. Interested?"
+  },
+  {
+    "id": "loom_runner.seeks",
+    "npc": "loom_runner",
+    "zh": "赶得及封箱，今天就能送走。",
+    "en": "If I make the packing deadline, it ships today."
+  },
+  {
+    "id": "quay_broker.offers",
+    "npc": "quay_broker",
+    "zh": "过磅单在这儿。要验就在柜台验。",
+    "en": "Here’s the weigh slip. Check it right here if you like."
+  },
+  {
+    "id": "quay_broker.seeks",
+    "npc": "quay_broker",
+    "zh": "这一单得上船，外包装也得给我。",
+    "en": "This order’s going aboard. I’ll need the wrapping too."
+  },
+  {
+    "id": "route_received",
+    "npc": "wen_zhou",
+    "zh": "温舟带回了回执：『最后那两秒，报的是渡口零站。』",
+    "en": "Wen Zhou brought the receipt back. “Those last two seconds? The call was for Landing Zero.”"
+  },
+  {
+    "id": "route_open",
+    "npc": "wen_zhou",
+    "zh": "余音馆留话：『母带还没到。收到了，记得留好回执。』",
+    "en": "A note from Aftertone: “The master hasn’t turned up. If it does, please keep the receipt.”"
+  },
+  {
+    "id": "lu_ning.release",
+    "npc": "lu_ning",
+    "zh": "那声音我认得。给你们写个站名，别写她名字，成吗？",
+    "en": "I know that voice. I’ll write the stop down for you. Leave her name off, all right?"
+  },
+  {
+    "id": "wen_zhou.closed",
+    "npc": "wen_zhou",
+    "zh": "我把那两秒的长度也记进目录。旁边给她空一格。",
+    "en": "I’ll list all two seconds in the catalogue and leave the credit line blank."
+  },
+  {
+    "id": "mi_su.delay",
+    "npc": "mi_su",
+    "zh": "等班的还在。你那一包算今天，别记到明天。",
+    "en": "They’re still waiting for the lift. Put this pack on today’s tab, not tomorrow’s."
+  },
+  {
+    "id": "zhu_li.margin",
+    "npc": "zhu_li",
+    "zh": "加急的单子多了一栏：给谁让路。你写什么？",
+    "en": "There’s a new line on express orders. Whose slot do you take? What shall I put?"
+  },
+  {
+    "id": "cistern_keeper.offers",
+    "npc": "cistern_keeper",
+    "zh": "昨天多记了一格。多出来的这份，有人要吗？",
+    "en": "Yesterday’s count was one notch high. Can you use the extra?"
+  },
+  {
+    "id": "cistern_keeper.seeks",
+    "npc": "cistern_keeper",
+    "zh": "白班用完了自己的份。我来补一件。",
+    "en": "The day crew went through its share. I’m here for a spare."
+  },
+  {
+    "id": "rigging_runner.offers",
+    "npc": "rigging_runner",
+    "zh": "收拾更衣柜翻出来的。别照新品开价。",
+    "en": "Found it while clearing a locker. Don’t price it as new."
+  },
+  {
+    "id": "rigging_runner.seeks",
+    "npc": "rigging_runner",
+    "zh": "缆车等不了下一批。你手边还有吗？",
+    "en": "The cable car can’t wait for another shipment. Got one handy?"
+  },
+  {
+    "id": "greenhouse_runner.offers",
+    "npc": "greenhouse_runner",
+    "zh": "腾个格子好放新梨，这件你收不收？",
+    "en": "I need room for fresh pears. Will you take this one?"
+  },
+  {
+    "id": "greenhouse_runner.seeks",
+    "npc": "greenhouse_runner",
+    "zh": "进了穹顶就不能再折回来了。帮我看准。",
+    "en": "Once I go through the dome gate I can’t turn back. Check it for me."
+  },
+  {
+    "id": "archive_listener.offers",
+    "npc": "archive_listener",
+    "zh": "别人送来的谢礼。馆里不收，能换多少？",
+    "en": "A thank-you gift. The archive can’t keep it. What’s it worth?"
+  },
+  {
+    "id": "archive_listener.seeks",
+    "npc": "archive_listener",
+    "zh": "写个价，我看得见。别隔着玻璃喊。",
+    "en": "Write the price down. I can read it. No need to shout through the glass."
+  },
+  {
+    "id": "pier_porter.offers",
+    "npc": "pier_porter",
+    "zh": "这一件单放着就要多算一箱。你接吗？",
+    "en": "They’ll charge me for a whole extra crate for this. Want it?"
+  },
+  {
+    "id": "pier_porter.seeks",
+    "npc": "pier_porter",
+    "zh": "货单里少填一行，得补上一件再走。",
+    "en": "One line short on the manifest. I need another before I leave."
+  },
+  {
+    "id": "mess_runner.offers",
+    "npc": "mess_runner",
+    "zh": "这件是替人捎的。汤快凉了，咱们快定。",
+    "en": "Dropping this off for someone. The soup’s getting cold. Let’s be quick."
+  },
+  {
+    "id": "mess_runner.seeks",
+    "npc": "mess_runner",
+    "zh": "临时又添一桌，给我拣件能用的就行。",
+    "en": "We’ve added another table at short notice. Just pick something serviceable."
+  },
+  {
+    "id": "registry_auditor.offers",
+    "npc": "registry_auditor",
+    "zh": "我下班了。这笔用我自己的名字。",
+    "en": "I’m off duty. Put this one in my own name."
+  },
+  {
+    "id": "registry_auditor.seeks",
+    "npc": "registry_auditor",
+    "zh": "上次拿错了票。这回把价也写清楚。",
+    "en": "I took the wrong slip last time. Write the price clearly this time."
+  },
+  {
+    "id": "radio_refitter.offers",
+    "npc": "radio_refitter",
+    "zh": "小屋里全是旧东西，只好先从这件卖起。",
+    "en": "The booth is full of old stock. I’m starting with this one."
+  },
+  {
+    "id": "radio_refitter.seeks",
+    "npc": "radio_refitter",
+    "zh": "到报时还有一首歌。来得及吗？",
+    "en": "One song before the hour chime. Have we got time?"
+  }
+]

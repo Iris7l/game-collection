@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "equipment_depot",
+  "vendor": "equipment_depot",
+  "npc": "song_ce",
+  "name": {
+    "zh": "宋策",
+    "en": "Song Ce"
+  },
+  "catalog_label": {
+    "zh": "联社设备交接",
+    "en": "Cable Union equipment handover"
+  },
+  "role": {
+    "zh": "退相分拣记号师",
+    "en": "Reclaim tagger"
+  },
+  "item": "filter_mesh",
+  "variant": {
+    "zh": "校签滤纹盒",
+    "en": "Verified-pattern cartridge"
+  },
+  "first_day": 4,
+  "period": 7,
+  "slot_limit": 1,
+  "price": 35,
+  "deposit": 12,
+  "balance": 23,
+  "lead_days": 2,
+  "grace_days": 1,
+  "quality": 93,
+  "durability": 95,
+  "early_refund": 10,
+  "late_refund": 8,
+  "reschedule_fee": 3,
+  "reschedule_limit": 1,
+  "portal": "additive_after_regular_counter",
+  "description": {
+    "zh": "宋策：别把意向票订在收货票上。付了订金只是留一格，真正提到手，才换第二枚印。",
+    "en": "Song Ce: Keep the booking slip off the collection receipt. A deposit holds one space. The second stamp comes when you take the unit."
+  },
+  "reservation_copy": {
+    "zh": "一格交接位 · 订金 12 C · 领取付 23 C；预计两天后到。",
+    "en": "One handover slot · 12 C deposit · 23 C at collection; expected in two days."
+  },
+  "arrival_copy": {
+    "zh": "尚未入店铺仓库，领取后才按具体器材的实例编号追踪。",
+    "en": "Not in shop stock yet. Only a collected unit has an inventory identity."
+  },
+  "handover_copy": {
+    "zh": "过窗时核对余款和真实仓格；满仓不扣余款，也不改原预约。",
+    "en": "Handover checks the balance and actual warehouse room; a full bay leaves both the balance and booking unchanged."
+  },
+  "callback": {
+    "profile": "lowline_water_check",
+    "buyer": "lowline_water_buyer",
+    "read_day_offset": 1,
+    "second_day_offset": 2,
+    "window_days": 2,
+    "once": "first_precisely_bound_output_in_run",
+    "requires": {
+      "vendor": "equipment_depot",
+      "rig": "separator",
+      "collected_def": "cleansed_water",
+      "filter_def": "filter_mesh",
+      "recipes": [
+        "cold_filter",
+        "clean_refinish"
+      ],
+      "receipt_binding": [
+        "order_id",
+        "source_uid",
+        "job",
+        "uid",
+        "provenance"
+      ]
+    },
+    "choices": [
+      {
+        "id": "forward",
+        "text": {
+          "zh": "为这瓶净水约夜灶签收",
+          "en": "Book a meal-counter handover for this bottle"
+        },
+        "result": "future independent buyer for matching genuine scanned UID"
+      },
+      {
+        "id": "retain",
+        "text": {
+          "zh": "仅留生产记录，不预约签收",
+          "en": "File the production record only"
+        },
+        "result": "archive the matching production record without claiming custody; no appointment or payment"
+      }
+    ]
+  }
+}

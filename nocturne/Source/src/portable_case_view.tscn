@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://src/portable_case_view.gd" id="1_view"]
+[ext_resource type="Texture2D" path="res://assets/portable-case-open.png" id="2_shell"]
+[node name="PortableCaseView" type="Control"]
+visible = false
+offset_right = 248.0
+offset_bottom = 224.0
+mouse_filter = 2
+script = ExtResource("1_view")
+shell = ExtResource("2_shell")

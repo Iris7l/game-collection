@@ -1,0 +1,78 @@
+extends Control
+const Core=preload("res://src/core.gd")
+const Content=preload("res://src/content.gd")
+const O=preload("res://src/operations.gd")
+const T=preload("res://src/tickets.gd")
+const H=preload("res://src/harbor.gd")
+func _ready():
+ var data=Content.load_all()
+ var c=Core.new(data)
+ for k in ["dock","relay"]:
+  var store=O.init(data)
+  var a={"kind":k,"cash":1000,"key":k}
+  if not O.action(store,"ops_source_crate",a).ok:print("FAIL box");return
+  a.crate=store.crates.keys()[0]
+  if O.action(store,"ops_open_crate",a).ok:print("FAIL lock");return
+  if not O.action(store,"ops_source_key",a).ok:print("FAIL key");return
+  if not O.action(store,"ops_open_crate",a).ok or O.action(store,"ops_open_crate",a).ok:print("FAIL repeat");return
+  var stock=store.crates[a.crate].contents.duplicate(true)
+  for sku in stock:
+   a.item=sku
+   a.qty=stock[sku]
+   a.capacity=0
+   if O.action(store,"ops_take_crate",a).ok:print("FAIL overflow");return
+   a.capacity=20
+   if not O.action(store,"ops_take_crate",a).ok:print("FAIL pickup");return
+  print("BOX ",k,stock," empty ",store.crates.is_empty())
+ for kind in ["cargo_case","insulated_case"]:
+  c.start(11,"broker","normal",[],{},true,true,false,true,"free")
+  var box=c._make(c.state,kind,84,false)
+  var ok=c._make(c.state,"pear_jelly" if kind=="insulated_case" else "wire_spool",80,false)
+  var no=c._make(c.state,"wire_spool" if kind=="insulated_case" else "pear_jelly",80,false)
+  for it in [box,ok,no]:
+   if not c._allocate(c.state,it):print("FAIL fit");return
+   c.state.items.append(it)
+  var loc={"x":ok.x,"y":ok.y,"bay":0,"turn":0}
+  var a={"box_uid":box.uid,"rev":c.state.rev}
+  var opened=c.apply("portable_open",a)
+  if not opened.ok:print("FAIL open ",opened.code);return
+  a.token=c.public_portable_case().active.token
+  a.uid=no.uid
+  a.slot={"x":0,"y":0,"turn":0}
+  if c.apply("portable_put",a).ok:print("FAIL type");return
+  a.uid=ok.uid
+  var inserted=c.apply("portable_put",a)
+  if not inserted.ok:print("FAIL put ",inserted);return
+  var restored=c.restore(JSON.parse_string(JSON.stringify(c.snapshot())))
+  if not restored.ok:print("FAIL box restore ",restored.code);return
+  a.rev=c.state.rev
+  if not c.apply("portable_open",a).ok:print("FAIL reopen");return
+  a.token=c.public_portable_case().active.token
+  a.slot=loc
+  print("CASE ",kind," ",c.apply("portable_take",a).code)
+ var won=0
+ for seed0 in range(1,51):
+  var t=T.init(15,seed0)
+  var a={"day":15,"wallet":100}
+  if not T.action(t,"ticket_buy_instant",a).ok:print("FAIL ticket");return
+  a.id=t.rows[0].id
+  if not T.action(t,"ticket_reveal",a).ok or T.action(t,"ticket_reveal",a).ok:print("FAIL reveal");return
+  if T.action(t,"ticket_claim",a).ok:won+=1
+  if T.action(t,"ticket_claim",a).ok:print("FAIL redeem");return
+ print("DRAWS 50 rewarded ",won)
+ c.start(11,"broker","normal",[],{},true,true,false,true,"free")
+ c.apply("life_open",{"rev":c.state.rev})
+ var orig=c.snapshot()
+ for sku in c.item_defs:H.trade(c,c.state,"sale",{"def":sku},35)
+ var b=c.state.harbor
+ b.xp=5
+ for j in range(12):b.log.append("case")
+ for j in range(3):
+  if not c.apply("harbor",{"rev":c.state.rev,"op":"frame","index":j}).ok or c.apply("harbor",{"rev":c.state.rev,"op":"frame","index":j}).ok:print("FAIL frame");return
+ print("GALLERY ",c.state.harbor.prints," ",c.state.harbor.framed," restore ",c.restore(JSON.parse_string(JSON.stringify(c.snapshot()))).code)
+ var corrupt=c.snapshot()
+ corrupt.harbor.prints=4096
+ print("INVALID ",c.restore(corrupt).code)
+ orig.erase("harbor")
+ print("OLD ",c.restore(orig).code)
+ get_tree().quit()

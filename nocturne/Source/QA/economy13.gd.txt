@@ -1,0 +1,37 @@
+extends Control
+const Core=preload("res://src/core.gd")
+const Content=preload("res://src/content.gd")
+const H=preload("res://src/harbor.gd")
+func go(c,cmd,extra={}):
+ var a=extra.duplicate(true)
+ a.rev=c.state.rev
+ a.visit=c.state.visit.get("id","")
+ return c.apply(cmd,a)
+func act(c,op,k=0,who=0,uid=""):
+ return go(c,"harbor",{"op":op,"index":k,"who":who,"uid":uid})
+func _ready():
+ var data=Content.load_all()
+ for difficulty in ["calm","normal","hard"]:
+  var c=Core.new(data)
+  var buyers=0
+  var below=0
+  var exact=0
+  var ratios=[]
+  var goods={}
+  for seed0 in range(1,41):
+   c.start(seed0,"broker",difficulty,[],{},true,true,false,true,"free")
+   for day in range(1,11):
+    c.state.day=day
+    for seq in range(1,11):
+     if not c._spawn_walkin(c.state,seq):continue
+     var v=c.state.visit
+     if v.side!="seeks":continue
+     var normal=c._bp(c._bp(c.item_defs[v.want].base,c.state.market[v.want]),c.params.get("sell_bp",11600))
+     buyers+=1
+     goods[v.want]=true
+     if v.budget<normal:below+=1
+     if v.budget==normal:exact+=1
+     ratios.append(float(v.budget)/normal)
+  ratios.sort()
+  if buyers:print("BUDGET ",difficulty," buyers ",buyers," short ",below," exact ",exact," sku ",goods.size()," ratios ",ratios[0]," ",ratios[buyers/2]," ",ratios[-1])
+ get_tree().quit()

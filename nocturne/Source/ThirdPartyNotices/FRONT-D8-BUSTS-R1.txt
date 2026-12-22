@@ -1,0 +1,4 @@
+PROJECT NOCTURNE — original AI-assisted vector illustrations authored for this project.
+The SVG and corresponding PNG may be edited, integrated, and distributed as project artwork. No external reference game sprite, real person likeness, stock image, asset license dependency, emblem, or third-party font file is included. Source names/roles are the project's private canonical writing, checked but not duplicated beyond these four asset records. The artwork supplies no identity, legal or game-state authority.
+
+This runtime serves only two exact recurring legacy-front story identities: lai_ru, gui_man.

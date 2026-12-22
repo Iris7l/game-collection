@@ -1,0 +1,9 @@
+NOCTURNE / CLOSED SHIFT
+Project-specific art rendered by original AI-authored pixel geometry.
+Inputs: no game assets, photos, scanned textures or embedded letters.
+Source: tools/art/nightworks.py. Rebuild in an empty directory by executing
+the script using CPython 3.12.16 and Pillow 13.0.0 (build only, not bundled).
+Outputs: 6 images in assets/environments/; see NightQuay-addendum.csv.
+Godot 4.7.2 asset imports are lossless, no mipmaps, nearest pixel sampling.
+Phase data, existing interface font and previous Slip17 items/booth are
+loaded separately by the native scene. Keep their original notices.

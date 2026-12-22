@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="112" viewBox="0 0 222 112">
+<title>Back-bench habitat, service-free protective top shroud</title>
+<desc>Purely decorative cap and shoulder rails; artwork entirely above y33. Lower bay, resident, bedding, feed and water controls are intentionally transparent here.</desc>
+<g id="overhead-shroud">
+<path fill="#0e1a23" d="M0 25 16 8 36 1h150l20 7 16 17v8H0z"/>
+<path fill="#607572" d="m3 25 16-15 19-6h145l19 6 17 15-5 4H7z"/>
+<path fill="#344d51" d="m16 23 12-11 15-4h136l15 4 12 11-8 4H24z"/>
+<path fill="#718e85" d="M36 6h150l4 2H32zm-11 18h172l2 2H23z"/>
+<path fill="#24383e" d="M12 25h198v7H12z"/>
+<path fill="#87a297" d="M14 27h194v1H14z"/>
+<path fill="#0c1922" d="M6 29h210v4H6z"/>
+</g>
+<g id="return-air-grooves">
+<path fill="#162830" d="M60 13h102v6H60z"/>
+<path fill="#708a7f" d="M62 13h98v1H62z"/>
+<path fill="#425f60" d="M63 16h9v2h-9zm13 0h9v2h-9zm13 0h9v2h-9zm13 0h9v2h-9zm13 0h9v2h-9zm13 0h9v2h-9zm13 0h9v2h-9zm13 0h6v2h-6z"/>
+<path fill="#161f25" d="m21 20 18-8h11l-2 3h-9l-14 6zm180 0-18-8h-11l2 3h9l14 6z"/>
+</g>
+<g id="corner-protectors">
+<path fill="#132129" d="m0 23 11-7 9 4 2 6-4 7H0zm222 0-11-7-9 4-2 6 4 7h18z"/>
+<path fill="#6a817c" d="m2 24 9-6 7 3 2 5-3 5H2zm218 0-9-6-7 3-2 5 3 5h15z"/>
+<path fill="#343f40" d="M3 29h13v2H3zm203 0h13v2h-13z"/>
+<path fill="#bc9e68" d="M9 23h5v3H9zm199 0h5v3h-5z"/>
+<path fill="#e0c487" d="M10 23h3v1h-3zm199 0h3v1h-3z"/>
+</g>
+</svg>

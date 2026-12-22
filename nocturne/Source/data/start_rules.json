@@ -1,0 +1,46 @@
+{
+ "schema":1,
+ "career_aliases":{"apprentice":"broker","old_technician":"engineer","junker":"engineer","salvage":"engineer","water":"water_merchant","grey_broker":"fence","grower":"garden_keeper","restricted_artisan":"equipment_artisan","chemist":"sealed_mixer","rat_breeder":"breeder","fish_farmer":"tank_farmer","record_keeper":"archivist"},
+ "preset_aliases":{"standard":"normal","easy":"calm","expert":"harsh"},
+ "merchant_tiers":[{"id":0,"label":"未分级","en":"Unrated"},{"id":1,"label":"初级小商","en":"Junior Merchant"},{"id":2,"label":"登记商户","en":"Registered Merchant"},{"id":3,"label":"认证专营","en":"Certified Specialist"}],
+ "trait_points":4,
+ "trait_cap":4,
+ "presets":[
+  {"id":"calm","label":"顺潮","en":"Fair Tide","summary":"高现金、宽限两晚、轻租金压力。","values":{"start_bp":12200,"rent":100,"rent_bp":10200,"grace":2,"budget_bp":11500,"lease_days":8,"visits_per_day":5,"supplier_bp":9400,"risk_bp":8000,"energy_bp":9000,"fatigue_bp":8800,"hints":true}},
+  {"id":"normal","label":"平潮","en":"Slack Tide","summary":"基准资金、正常租期和顾客需求。","values":{"start_bp":10000,"rent":150,"rent_bp":10400,"grace":1,"budget_bp":10000,"lease_days":7,"visits_per_day":5,"supplier_bp":10000,"risk_bp":10000,"energy_bp":10000,"fatigue_bp":10000,"hints":true}},
+  {"id":"hard","label":"逆潮","en":"Head Tide","summary":"较少流动金、首租更靠前，没有拖欠宽限。","values":{"start_bp":9100,"rent":200,"rent_bp":10600,"grace":0,"budget_bp":9000,"lease_days":6,"visits_per_day":5,"supplier_bp":10800,"risk_bp":11400,"energy_bp":11000,"fatigue_bp":11200,"hints":true}},
+  {"id":"harsh","label":"断潮","en":"Black Tide","summary":"供应紧、来客少、首租更近；起步不展示教学提示。","values":{"start_bp":7700,"rent":230,"rent_bp":10950,"grace":0,"budget_bp":8250,"lease_days":5,"visits_per_day":4,"supplier_bp":11400,"risk_bp":12800,"energy_bp":12000,"fatigue_bp":12500,"hints":false}}
+ ],
+ "custom":[
+  {"id":"start_bp","label":"启动资金比例（基点）","kind":"int","min":5500,"max":16000,"step":50},
+  {"id":"rent","label":"基础租金","kind":"int","min":65,"max":350,"step":1},
+  {"id":"rent_bp","label":"租金增长（基点）","kind":"int","min":10000,"max":12500,"step":25},
+  {"id":"grace","label":"宽限晚数","kind":"int","min":0,"max":3,"step":1},
+  {"id":"budget_bp","label":"客预算比例（基点）","kind":"int","min":7000,"max":13000,"step":50},
+  {"id":"lease_days","label":"首租日","kind":"int","min":3,"max":12,"step":1},
+  {"id":"visits_per_day","label":"每日接客量","kind":"int","min":4,"max":8,"step":1},
+  {"id":"supplier_bp","label":"供货价比例（基点）","kind":"int","min":8000,"max":14000,"step":50},
+  {"id":"risk_bp","label":"虚构合规压力（基点）","kind":"int","min":6500,"max":16000,"step":50},
+  {"id":"energy_bp","label":"游戏设备能耗比例（基点）","kind":"int","min":7000,"max":15000,"step":50},
+  {"id":"fatigue_bp","label":"游戏夜班疲劳比例（基点）","kind":"int","min":7000,"max":15000,"step":50},
+  {"id":"hints","label":"显示营业提示","kind":"bool"}
+ ],
+ "traits":[
+  {"id":"cash_float","label":"厚钱袋","en":"Till Float","points":2,"group":"float","summary":"开局额外 35 信用点。","effects":{"cash":35}},
+  {"id":"cash_short","label":"薄钱袋","en":"Thin Till","points":-1,"group":"float","summary":"少 35 信用点，换 1 点特性预算。","effects":{"cash":-35}},
+  {"id":"wide_bins","label":"外接仓架","en":"Spread Shelves","points":2,"group":"shelving","summary":"多一页仓格；每期店租上调 19。","effects":{"bays":1,"rent":19}},
+  {"id":"lease_buffer","label":"远期首账","en":"Deferred First Bill","points":2,"group":"lease","summary":"首次应缴租金延后 2 日。","effects":{"lease_days":2}},
+  {"id":"short_lease","label":"短首约","en":"Short First Lease","points":-1,"group":"lease","summary":"首租提前 1 日，换 1 点特性预算。","effects":{"lease_days":-1}},
+  {"id":"frontage","label":"临街柜面","en":"Busy Frontage","points":1,"group":"location","summary":"每天多一位来客，租金上调 23。","effects":{"visits_per_day":1,"rent":23}},
+  {"id":"side_alley","label":"支巷柜面","en":"Alley Counter","points":0,"group":"location","summary":"每天少一位来客，租金降低 18。","effects":{"visits_per_day":-1,"rent":-18}},
+  {"id":"certified_meter","label":"校表余量","en":"Meter Allowance","points":1,"group":"calibration","summary":"每次鉴定少收 1 信用点。","effects":{"scan_fee_delta":-1}},
+  {"id":"toll_meter","label":"旧表附费","en":"Meter Surcharge","points":-1,"group":"calibration","summary":"每次鉴定多收 2 点，换 1 点特性预算。","effects":{"scan_fee_delta":2}},
+  {"id":"quiet_log","label":"熟稔公文","en":"Familiar Paperwork","points":1,"group":"paper","summary":"减少本局虚构合规压力。","effects":{"risk_bp":-650}},
+  {"id":"extra_filings","label":"积压台账","en":"Backlog Ledger","points":-1,"group":"paper","summary":"提高本局虚构合规压力，换 1 点特性预算。","effects":{"risk_bp":950}},
+  {"id":"night_stride","label":"从容轮班","en":"Steady Shift","points":1,"group":"shift","summary":"夜间行动疲劳负担降低。","effects":{"fatigue_bp":-850}},
+  {"id":"stiff_shift","label":"额外轮班","en":"Extra Shift","points":-1,"group":"shift","summary":"夜间行动疲劳负担提高，换 1 点特性预算。","effects":{"fatigue_bp":1050}},
+  {"id":"low_draw","label":"低耗登记","en":"Low Draw","points":1,"group":"energy","summary":"游戏设备用能较低。","effects":{"energy_bp":-600}},
+  {"id":"supplier_credit","label":"熟供货柜","en":"Regular Supplier","points":2,"group":"supply","summary":"少量降低游戏供货价。","effects":{"supplier_bp":-550}},
+  {"id":"narrow_budget","label":"紧手商圈","en":"Tight Spend","points":-1,"group":"demand","summary":"顾客预算较少，换 1 点特性预算。","effects":{"budget_bp":-600}}
+ ]
+}

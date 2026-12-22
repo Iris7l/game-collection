@@ -1,0 +1,223 @@
+{
+ "schema": "nocturne.trade_groups.v1",
+ "pantry_policy": {
+  "version": "pantry-food-v1",
+  "buyer": "nc051",
+  "labels": {
+   "label_zh": "食品",
+   "label_en": "Food"
+  },
+  "definitions": [
+   "ration_pack",
+   "sun_pear",
+   "pear_jelly",
+   "dawn_bento"
+  ]
+ },
+ "workshop_policy": {
+  "version": "workshop-fittings-v1",
+  "buyer": "radio_refitter",
+  "labels": {
+   "label_zh": "装配材料",
+   "label_en": "Workshop fittings"
+  },
+  "definitions": [
+   "brass_dial",
+   "line_harness"
+  ]
+ },
+ "cargo_shells_policy": {
+  "version": "cargo-shells-v1",
+  "buyer": "pier_porter",
+  "labels": {
+   "label_zh": "护运箱",
+   "label_en": "Protective cargo cases"
+  },
+  "definitions": [
+   "cargo_case",
+   "insulated_case"
+  ]
+ },
+ "groups": {
+  "crew_food": {
+   "label_zh": "伙食补给",
+   "label_en": "Crew food"
+  },
+  "line_spares": {
+   "label_zh": "线路备件",
+   "label_en": "Line spares"
+  },
+  "grower_inputs": {
+   "label_zh": "棚栽材料",
+   "label_en": "Growing supplies"
+  },
+  "shelf_0": {
+   "label_zh": "食品",
+   "label_en": "Food"
+  },
+  "shelf_1": {
+   "label_zh": "水品",
+   "label_en": "Water"
+  },
+  "shelf_2": {
+   "label_zh": "基础材料",
+   "label_en": "Materials"
+  },
+  "shelf_3": {
+   "label_zh": "种养材料",
+   "label_en": "Grow supplies"
+  },
+  "shelf_4": {
+   "label_zh": "维修配件",
+   "label_en": "Parts"
+  },
+  "shelf_5": {
+   "label_zh": "运输工具",
+   "label_en": "Freight"
+  },
+  "shelf_6": {
+   "label_zh": "生活用品",
+   "label_en": "Housewares"
+  },
+  "shelf_7": {
+   "label_zh": "票证档案",
+   "label_en": "Records"
+  },
+  "shelf_8": {
+   "label_zh": "养殖熟成品",
+   "label_en": "Specialties"
+  },
+  "shelf_9": {
+   "label_zh": "特种物资",
+   "label_en": "Controlled goods"
+  }
+ },
+ "definition_tags": {
+  "ration_pack": [
+   "crew_food",
+   "shelf_0"
+  ],
+  "sun_pear": [
+   "crew_food",
+   "shelf_0"
+  ],
+  "wire_spool": [
+   "line_spares",
+   "shelf_2"
+  ],
+  "relay_chip": [
+   "line_spares",
+   "shelf_2"
+  ],
+  "substrate_pod": [
+   "grower_inputs",
+   "shelf_3"
+  ],
+  "bud_kernel": [
+   "grower_inputs",
+   "shelf_3"
+  ],
+  "pear_jelly": [
+   "shelf_0"
+  ],
+  "dawn_bento": [
+   "shelf_0"
+  ],
+  "bottled_water": [
+   "shelf_1"
+  ],
+  "raw_water": [
+   "shelf_1"
+  ],
+  "cleansed_water": [
+   "shelf_1"
+  ],
+  "sealed_casing": [
+   "shelf_2"
+  ],
+  "luminescent_filament": [
+   "shelf_2"
+  ],
+  "moon_seed": [
+   "shelf_3"
+  ],
+  "braid_bloom": [
+   "shelf_3"
+  ],
+  "nutrient_feed": [
+   "shelf_3"
+  ],
+  "tidal_egg": [
+   "shelf_3"
+  ],
+  "mist_lens": [
+   "shelf_4"
+  ],
+  "line_harness": [
+   "shelf_4"
+  ],
+  "brass_dial": [
+   "shelf_4"
+  ],
+  "filter_mesh": [
+   "shelf_4"
+  ],
+  "spent_filter": [
+   "shelf_4"
+  ],
+  "cargo_case": [
+   "shelf_5"
+  ],
+  "insulated_case": [
+   "shelf_5"
+  ],
+  "freight_scale": [
+   "shelf_5"
+  ],
+  "rain_bell": [
+   "shelf_6"
+  ],
+  "warm_shawl": [
+   "shelf_6"
+  ],
+  "signal_lamp": [
+   "shelf_6"
+  ],
+  "choir_radio": [
+   "shelf_6"
+  ],
+  "memory_tape": [
+   "shelf_7"
+  ],
+  "restored_reel": [
+   "shelf_7"
+  ],
+  "dock_pass": [
+   "shelf_7"
+  ],
+  "harbor_stamp": [
+   "shelf_7"
+  ],
+  "star_chart": [
+   "shelf_7"
+  ],
+  "last_ticket": [
+   "shelf_7"
+  ],
+  "lumen_fish": [
+   "shelf_8"
+  ],
+  "glimmer_draught": [
+   "shelf_8"
+  ],
+  "resonator": [
+   "shelf_9"
+  ],
+  "sealed_reagent": [
+   "shelf_9"
+  ],
+  "controlled_module": [
+   "shelf_9"
+  ]
+ }
+}

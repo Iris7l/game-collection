@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ck8pa0t2usqje"
+
+[deps]
+
+files=["res://ThirdPartyNotices/NightQuay-addendum.source.translation", "res://ThirdPartyNotices/NightQuay-addendum.author.translation", "res://ThirdPartyNotices/NightQuay-addendum.license.translation", "res://ThirdPartyNotices/NightQuay-addendum.commercial.translation", "res://ThirdPartyNotices/NightQuay-addendum.modification.translation", "res://ThirdPartyNotices/NightQuay-addendum.ai.translation", "res://ThirdPartyNotices/NightQuay-addendum.evidence.translation", "res://ThirdPartyNotices/NightQuay-addendum.specs.translation", "res://ThirdPartyNotices/NightQuay-addendum.sha256.translation"]
+
+source_file="res://ThirdPartyNotices/NightQuay-addendum.csv"
+dest_files=["res://ThirdPartyNotices/NightQuay-addendum.source.translation", "res://ThirdPartyNotices/NightQuay-addendum.author.translation", "res://ThirdPartyNotices/NightQuay-addendum.license.translation", "res://ThirdPartyNotices/NightQuay-addendum.commercial.translation", "res://ThirdPartyNotices/NightQuay-addendum.modification.translation", "res://ThirdPartyNotices/NightQuay-addendum.ai.translation", "res://ThirdPartyNotices/NightQuay-addendum.evidence.translation", "res://ThirdPartyNotices/NightQuay-addendum.specs.translation", "res://ThirdPartyNotices/NightQuay-addendum.sha256.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

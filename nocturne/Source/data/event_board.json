@@ -1,0 +1,809 @@
+{
+  "schema": 1,
+  "categories": [
+    "water",
+    "daily",
+    "produce",
+    "archive",
+    "repair",
+    "cargo",
+    "electronics",
+    "voucher"
+  ],
+  "cards": [
+    {
+      "id": "supper_line",
+      "source": "共灶会调度",
+      "title": "接驳班延迟，夜灶加餐",
+      "text": "渡光迟班会挤进本周夜灶。热餐、汤料更有人问；早班供货也会补上一批。",
+      "duration": 2,
+      "lead": 1,
+      "fixed": {
+        "first": 3,
+        "period": 9
+      },
+      "factors": {
+        "daily": {
+          "price_bp": 10500,
+          "budget_bp": 10400,
+          "stock_bp": 10900
+        }
+      }
+    },
+    {
+      "id": "tide_cut",
+      "source": "潮务公所通告",
+      "title": "检修日暂停部分冷凝",
+      "text": "西岸冷凝环缩短供水时段。水品报价暂高，普通来货会减少；已订的柜台交易不改价。",
+      "duration": 2,
+      "lead": 1,
+      "fixed": {
+        "first": 5,
+        "period": 11
+      },
+      "factors": {
+        "water": {
+          "price_bp": 10900,
+          "budget_bp": 10400,
+          "stock_bp": 9100
+        }
+      }
+    },
+    {
+      "id": "canopy_crates",
+      "source": "穹顶果园物流",
+      "title": "果架提前到港",
+      "text": "果园批次比预测提前。短期内常见果蔬增多，平均挂牌价下降。",
+      "duration": 3,
+      "lead": 1,
+      "fixed": {
+        "first": 4,
+        "period": 8
+      },
+      "factors": {
+        "produce": {
+          "price_bp": 9400,
+          "stock_bp": 11300
+        }
+      }
+    },
+    {
+      "id": "strip_refit",
+      "source": "缆织联社领班",
+      "title": "旧轨检修抢工",
+      "text": "设备厂这班在收维修零件和线卷。这几天，维修件和电子件的买家愿意多出一点。",
+      "duration": 3,
+      "lead": 1,
+      "fixed": {
+        "first": 7,
+        "period": 12
+      },
+      "factors": {
+        "repair": {
+          "price_bp": 10800,
+          "budget_bp": 10600
+        },
+        "electronics": {
+          "price_bp": 10400,
+          "budget_bp": 10500
+        }
+      }
+    },
+    {
+      "id": "archive_fair",
+      "source": "余音馆便笺",
+      "title": "候梯档案公开周",
+      "text": "最近来问老录音和航图的人多了。东西是真是假，还是得自己鉴定。",
+      "duration": 3,
+      "lead": 1,
+      "fixed": {
+        "first": 8,
+        "period": 13
+      },
+      "factors": {
+        "archive": {
+          "price_bp": 10700,
+          "budget_bp": 10900,
+          "stock_bp": 10400
+        }
+      }
+    },
+    {
+      "id": "receipt_review",
+      "source": "白印清算窗口",
+      "title": "账签例行复核",
+      "text": "白印窗口核对公开货单和租档。对高审查品类按程序处理；通知不是处罚，也不撤销已有许可。",
+      "duration": 2,
+      "lead": 1,
+      "fixed": {
+        "first": 9,
+        "period": 13
+      },
+      "factors": {
+        "voucher": {
+          "risk_bp": 11500,
+          "budget_bp": 9600
+        },
+        "cargo": {
+          "risk_bp": 11100
+        }
+      }
+    },
+    {
+      "id": "delay_lot",
+      "source": "渡光航运广播",
+      "title": "到货延后",
+      "text": "船舱临时改了安排，一小批货材要等下一站。包装和修造用料暂时少些。",
+      "duration": 2,
+      "lead": 1,
+      "weight": 4,
+      "factors": {
+        "cargo": {
+          "stock_bp": 9000,
+          "price_bp": 10600
+        },
+        "repair": {
+          "stock_bp": 9400
+        }
+      }
+    },
+    {
+      "id": "warehouse_swap",
+      "source": "梯潮港商户会",
+      "title": "联营仓架换货",
+      "text": "注册商户给联营柜位的日用品降了点价。肯大批买走的人还是少。",
+      "duration": 2,
+      "lead": 1,
+      "weight": 3,
+      "gate": {
+        "min_tier": 2
+      },
+      "factors": {
+        "daily": {
+          "price_bp": 9600,
+          "stock_bp": 10800
+        },
+        "cargo": {
+          "stock_bp": 10800
+        }
+      }
+    },
+    {
+      "id": "water_coupon",
+      "source": "潮务公所通告",
+      "title": "配给台改用储箱",
+      "text": "公所事先调入合规瓶装水。短时供货上浮，但补给并非免费仓储。",
+      "duration": 2,
+      "lead": 0,
+      "weight": 4,
+      "factors": {
+        "water": {
+          "price_bp": 9700,
+          "stock_bp": 10800,
+          "budget_bp": 9800
+        }
+      }
+    },
+    {
+      "id": "radio_drive",
+      "source": "漂泊电台采购",
+      "title": "临时寻购备用设备",
+      "text": "电台开放常用备件接收；普通板件和档案介质有可见的需求变化。",
+      "duration": 2,
+      "lead": 1,
+      "weight": 3,
+      "factors": {
+        "electronics": {
+          "price_bp": 10900,
+          "budget_bp": 10600
+        },
+        "archive": {
+          "budget_bp": 10300
+        }
+      }
+    },
+    {
+      "id": "empty_signs",
+      "source": "梯潮港商户会",
+      "title": "轮换商摊压低日用品价",
+      "text": "本班摊位轮换，柜台与走廊都多了些常用货。通知只覆盖未来普通来货。",
+      "duration": 2,
+      "lead": 0,
+      "weight": 3,
+      "factors": {
+        "daily": {
+          "price_bp": 9500,
+          "stock_bp": 11000
+        }
+      }
+    },
+    {
+      "id": "owner_network",
+      "source": "作坊产权互助团",
+      "title": "持契合作日",
+      "text": "已买断店铺的互助柜公开整合短程订单，留下明白的归属及库存限制。",
+      "duration": 3,
+      "lead": 1,
+      "weight": 2,
+      "gate": {
+        "owned": true
+      },
+      "factors": {
+        "cargo": {
+          "budget_bp": 10800,
+          "price_bp": 10500
+        },
+        "repair": {
+          "budget_bp": 10600
+        }
+      }
+    },
+    {
+      "id": "local_care",
+      "source": "共灶会调度",
+      "title": "后场补给提示",
+      "text": "下一轮照料用的常规货陆续补齐。本公告只说明后续供给，不会自动赠送食水。",
+      "duration": 2,
+      "lead": 1,
+      "weight": 2,
+      "factors": {
+        "daily": {
+          "stock_bp": 11200
+        },
+        "water": {
+          "stock_bp": 10500
+        }
+      }
+    },
+    {
+      "id": "blue_fog",
+      "source": "东岸观测塔",
+      "title": "蓝雾封港",
+      "text": "渡船靠不了岸。港口急收寻船灯，等船的人开始退票。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "electronics": {
+          "price_bp": 10900,
+          "budget_bp": 11200,
+          "stock_bp": 9600
+        },
+        "voucher": {
+          "price_bp": 9300,
+          "budget_bp": 9400,
+          "stock_bp": 10900
+        }
+      },
+      "fixed": {
+        "first": 6,
+        "period": 19
+      }
+    },
+    {
+      "id": "pump_fault",
+      "source": "十七号泵站",
+      "title": "泵房漏水",
+      "text": "值班员把最后一桶水送去了医务室。街面缺水，修泵的师傅也在找备件。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "water": {
+          "price_bp": 11400,
+          "budget_bp": 11100,
+          "stock_bp": 8500
+        },
+        "repair": {
+          "price_bp": 10500,
+          "budget_bp": 10800,
+          "stock_bp": 9400
+        }
+      },
+      "fixed": {
+        "first": 12,
+        "period": 23
+      }
+    },
+    {
+      "id": "bell_return",
+      "source": "旧梯工友会",
+      "title": "最后一次报时",
+      "text": "旧钟楼拆除前，工友们在收旧录音。拆下来的线缆会送往夜市。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "archive": {
+          "price_bp": 11000,
+          "budget_bp": 11400,
+          "stock_bp": 9700
+        },
+        "repair": {
+          "price_bp": 9400,
+          "budget_bp": 9900,
+          "stock_bp": 11200
+        }
+      },
+      "fixed": {
+        "first": 18,
+        "period": 29
+      }
+    },
+    {
+      "id": "ice_breach",
+      "source": "冷库三班",
+      "title": "封条结霜",
+      "text": "冷柜停了半宿。梨要趁早卖，保温箱有人上门找。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "produce": {
+          "price_bp": 9000,
+          "budget_bp": 9300,
+          "stock_bp": 11500
+        },
+        "cargo": {
+          "price_bp": 11000,
+          "budget_bp": 11200,
+          "stock_bp": 9100
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "lift_stop",
+      "source": "南井调度",
+      "title": "货梯停运",
+      "text": "人能走楼梯，整箱物资上不来。搬运队加价收线束。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "cargo": {
+          "price_bp": 10800,
+          "budget_bp": 10600,
+          "stock_bp": 8500
+        },
+        "repair": {
+          "price_bp": 10900,
+          "budget_bp": 11200,
+          "stock_bp": 9300
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "dorm_move",
+      "source": "四区宿管",
+      "title": "工棚搬家",
+      "text": "搬走的人留下了旧家当。搬来的人第一件事就是买热饭。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "daily": {
+          "price_bp": 10600,
+          "budget_bp": 10900,
+          "stock_bp": 9900
+        },
+        "electronics": {
+          "price_bp": 9400,
+          "budget_bp": 9600,
+          "stock_bp": 11700
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "signal_loss",
+      "source": "电台机务",
+      "title": "短波失联",
+      "text": "东台收不到回音，先拿便携机顶上。录音征集暂停。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "electronics": {
+          "price_bp": 11200,
+          "budget_bp": 11400,
+          "stock_bp": 8600
+        },
+        "archive": {
+          "price_bp": 9500,
+          "budget_bp": 9100,
+          "stock_bp": 10200
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "rain_run",
+      "source": "集雨班",
+      "title": "接满了",
+      "text": "储水罐连夜开闸，水价下行。果园赶着添一轮苗。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "water": {
+          "price_bp": 9100,
+          "budget_bp": 9500,
+          "stock_bp": 11900
+        },
+        "produce": {
+          "price_bp": 10500,
+          "budget_bp": 10600,
+          "stock_bp": 9500
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "tow_line",
+      "source": "拖船队",
+      "title": "浮桥解缆",
+      "text": "散货分装成小箱。船队拿现钱来找货箱和吊秤。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "cargo": {
+          "price_bp": 11100,
+          "budget_bp": 11600,
+          "stock_bp": 9000
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "stamp_jam",
+      "source": "清算所",
+      "title": "压印机卡纸",
+      "text": "人工验票慢了半班，柜上票据积压。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "voucher": {
+          "price_bp": 9100,
+          "budget_bp": 9200,
+          "stock_bp": 11400
+        },
+        "repair": {
+          "price_bp": 10400,
+          "budget_bp": 10700,
+          "stock_bp": 9800
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "orchard_dark",
+      "source": "穹顶果园",
+      "title": "补光灯熄了",
+      "text": "晚熟的梨还挂在枝上，果摊先收库存。灯匠也来找零件。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "produce": {
+          "price_bp": 11100,
+          "budget_bp": 11300,
+          "stock_bp": 8500
+        },
+        "electronics": {
+          "price_bp": 10600,
+          "budget_bp": 11000,
+          "stock_bp": 9800
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "lunch_shift",
+      "source": "换班厨房",
+      "title": "夜灶改早班",
+      "text": "厨房不留夜饭了。赶末班车的工人要买能带走的吃食。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "daily": {
+          "price_bp": 10700,
+          "budget_bp": 11400,
+          "stock_bp": 9100
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "old_voice",
+      "source": "声档室",
+      "title": "家属领回录音",
+      "text": "家属领走了一批原盘。剩下的老录音少，来问的人却多了。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "archive": {
+          "price_bp": 11300,
+          "budget_bp": 11100,
+          "stock_bp": 8500
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "free_ride",
+      "source": "环线站务",
+      "title": "免票日",
+      "text": "两晚凭工牌乘车，散票便宜了。站口的水卖得快。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "voucher": {
+          "price_bp": 9000,
+          "budget_bp": 9400,
+          "stock_bp": 11100
+        },
+        "water": {
+          "price_bp": 10600,
+          "budget_bp": 10900,
+          "stock_bp": 9600
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "radio_school",
+      "source": "夜校教务",
+      "title": "拆机课",
+      "text": "每两人一组拆收音机。学校买旧机，拆下的零件流回市面。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "electronics": {
+          "price_bp": 10800,
+          "budget_bp": 11200,
+          "stock_bp": 9400
+        },
+        "repair": {
+          "price_bp": 9600,
+          "budget_bp": 9800,
+          "stock_bp": 11400
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "seed_fair",
+      "source": "屋顶圃",
+      "title": "交换苗种",
+      "text": "住户带着多余的果蔬来换水，梨比往常便宜。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "produce": {
+          "price_bp": 9300,
+          "budget_bp": 9600,
+          "stock_bp": 11800
+        },
+        "water": {
+          "price_bp": 10600,
+          "budget_bp": 10800,
+          "stock_bp": 9400
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "long_cold",
+      "source": "北廊住户",
+      "title": "暖管停供",
+      "text": "夜里墙上结了冰，热食和披肩都有人问。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "daily": {
+          "price_bp": 11100,
+          "budget_bp": 11600,
+          "stock_bp": 8900
+        },
+        "repair": {
+          "price_bp": 10600,
+          "budget_bp": 10800,
+          "stock_bp": 9400
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "ship_break",
+      "source": "拆船场",
+      "title": "驳船退役",
+      "text": "拆下的一批旧设备当天就运到街面。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "repair": {
+          "price_bp": 9200,
+          "budget_bp": 9500,
+          "stock_bp": 11800
+        },
+        "electronics": {
+          "price_bp": 9500,
+          "budget_bp": 9600,
+          "stock_bp": 11100
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "bag_check",
+      "source": "码头行李房",
+      "title": "行李寄存重开",
+      "text": "积压的箱子退回市场，乘客顺便来问余票。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "cargo": {
+          "price_bp": 9200,
+          "budget_bp": 9800,
+          "stock_bp": 11600
+        },
+        "voucher": {
+          "price_bp": 10700,
+          "budget_bp": 11000,
+          "stock_bp": 9500
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "clinic_run",
+      "source": "巡诊艇",
+      "title": "巡诊靠岸",
+      "text": "诊室要补饮水和热食，船员愿意多付一点。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "water": {
+          "price_bp": 10600,
+          "budget_bp": 11000,
+          "stock_bp": 9300
+        },
+        "daily": {
+          "price_bp": 10500,
+          "budget_bp": 10800,
+          "stock_bp": 9600
+        }
+      },
+      "weight": 2
+    },
+    {
+      "id": "charter",
+      "source": "持契商会",
+      "title": "合租夜驳",
+      "text": "有店契的商户凑齐运费，整批果蔬和水走夜驳直送。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "produce": {
+          "price_bp": 9400,
+          "budget_bp": 9700,
+          "stock_bp": 12000
+        },
+        "water": {
+          "price_bp": 9400,
+          "budget_bp": 9600,
+          "stock_bp": 11500
+        }
+      },
+      "weight": 2,
+      "gate": {
+        "owned": true
+      }
+    },
+    {
+      "id": "dock_archive",
+      "source": "产权登记处",
+      "title": "旧址征集",
+      "text": "登记处向持契店铺收老航图和旧票证，用来核对迁铺记录。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "archive": {
+          "price_bp": 10900,
+          "budget_bp": 11700,
+          "stock_bp": 9400
+        },
+        "voucher": {
+          "price_bp": 10800,
+          "budget_bp": 11400,
+          "stock_bp": 9500
+        }
+      },
+      "weight": 2,
+      "gate": {
+        "owned": true
+      }
+    },
+    {
+      "id": "joint_bench",
+      "source": "沿街工坊",
+      "title": "联保开张",
+      "text": "几家店主共用一间维修铺。零件好找了，修好的设备有人接手。",
+      "duration": 2,
+      "lead": 1,
+      "factors": {
+        "repair": {
+          "price_bp": 9200,
+          "budget_bp": 9600,
+          "stock_bp": 11900
+        },
+        "electronics": {
+          "price_bp": 10800,
+          "budget_bp": 11500,
+          "stock_bp": 9500
+        }
+      },
+      "weight": 2,
+      "gate": {
+        "owned": true
+      }
+    }
+  ],
+  "cycles": [
+    {
+      "id": "supply_echo",
+      "first": 4,
+      "period": 4,
+      "cards": [
+        "delay_lot",
+        "warehouse_swap",
+        "water_coupon",
+        "local_care"
+      ]
+    },
+    {
+      "id": "demand_turn",
+      "first": 7,
+      "period": 5,
+      "cards": [
+        "radio_drive",
+        "empty_signs",
+        "owner_network"
+      ]
+    },
+    {
+      "id": "pier_watch",
+      "first": 9,
+      "period": 6,
+      "cards": [
+        "ice_breach",
+        "lift_stop",
+        "dorm_move",
+        "signal_loss",
+        "rain_run",
+        "tow_line",
+        "stamp_jam"
+      ]
+    },
+    {
+      "id": "alley_news",
+      "first": 11,
+      "period": 7,
+      "cards": [
+        "orchard_dark",
+        "lunch_shift",
+        "old_voice",
+        "free_ride",
+        "radio_school",
+        "seed_fair",
+        "long_cold"
+      ]
+    },
+    {
+      "id": "outer_ring",
+      "first": 15,
+      "period": 8,
+      "cards": [
+        "ship_break",
+        "bag_check",
+        "clinic_run",
+        "charter",
+        "dock_archive",
+        "joint_bench"
+      ]
+    }
+  ]
+}

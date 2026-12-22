@@ -1,0 +1,7 @@
+PROJECT NOCTURNE / Art: Xie Run (解润), original one-frame still.
+Runtime art: assets/characters/front_story_busts/xie_run.png (96 x 112 RGBA); SHA-256 4b974a5431ecfcc93b4538243c62c52586486a64ff307d13d0e73bd48376225a.
+Editable vector SHA-256 34ecaa51f20ad79c615f08577a51196c27ba6639e82193e9ef725515545fea58; procedural author source SHA-256 40603fc066236c652106ded8072071eefa974a43aad6f130bbfb1161ba4cfe86.
+Original project-native shapes, hand-authored procedural pixel artwork, AI-assisted; first-party project art for NOCTURNE production and distribution.
+No original game art, photos, third-party images, fonts or other portraits are used in the asset.
+Origin: NOCTURNE-Xie-Run-Existing-Supplier-Original-Still-Bust-R1-Private.zip, SHA-256 d7a8e61f31aeb71cfa24e6ddccebc4518e2585674fa1fddb802bbbbc66477aff. Original artist registry included with source.
+Purpose: optional cosmetic art for existing current xie_run / salt_supplies original bottle supplier; never identity evidence, data source, or game permission.

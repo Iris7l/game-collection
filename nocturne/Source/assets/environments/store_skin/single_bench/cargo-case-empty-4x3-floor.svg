@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="144" viewBox="0 0 192 144">
+<title>Fold-flat cargo case, empty protective floor</title>
+<desc>One continuous thin floor. Four by three equal shallow divisions; no inventory, prompts, hit mask, selection or filled/blocked states.</desc>
+<g id="quiet-backplane">
+<path fill="#203137" d="M0 0h192v144H0z"/>
+<path fill="#293d41" d="M2 2h188v140H2z"/>
+<path fill="#304549" d="M4 8h184v127H4z"/>
+<path fill="#233438" d="M0 0h192v5H0zM0 139h192v5H0z"/>
+<path fill="#516a65" d="M4 6h184v1H4zM4 137h184v1H4z"/>
+<path fill="#203136" d="M47 0h2v144h-2zm48 0h2v144h-2zm48 0h2v144h-2zM0 47h192v2H0zM0 95h192v2H0z"/>
+<path fill="#48605e" d="M49 6h1v132h-1zm48 0h1v132h-1zm48 0h1v132h-1zM4 49h184v1H4zM4 97h184v1H4z"/>
+<path fill="#4b6461" d="M4 6h4v1H4zm180 0h4v1h-4zM4 137h4v1H4zm180 0h4v1h-4z"/>
+</g>
+</svg>

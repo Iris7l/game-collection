@@ -1,0 +1,6 @@
+[
+ {"id":"still","name":"雾化架","en":"Mist Rack","price":112,"maintenance":2,"energy":2,"work":"night","max_jobs":1,"license":"well"},
+ {"id":"loom_bench","name":"织线台","en":"Harness Bench","price":132,"maintenance":3,"energy":3,"work":"night","max_jobs":1,"license":"bench"},
+ {"id":"preserver","name":"低温封盒机","en":"Cold Packer","price":119,"maintenance":2,"energy":2,"work":"night","max_jobs":1,"license":"kitchen"},
+ {"id":"press","name":"压印仪","en":"Seal Press","price":173,"maintenance":4,"energy":3,"work":"night","max_jobs":1,"license":"registry"}
+]

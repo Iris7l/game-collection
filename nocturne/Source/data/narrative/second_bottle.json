@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "id": "well_second_bottle",
+  "status": "dev7_candidate",
+  "ending_ref": "well",
+  "existing_route_required": false,
+  "new_actors": 0,
+  "actors": [
+    "an_zi",
+    "qiu_ma"
+  ],
+  "title": {
+    "zh": "水位线：第二瓶",
+    "en": "The Waterline: A Second Bottle"
+  },
+  "setting": {
+    "zh": "安梓终于敢把两格备用瓶位记到同一张表上。邱麻只肯签自己那一瓶，不替没见过的人代签；隔天的旧水务订单仍要两件真实货，不能以私下照会顶账。",
+    "en": "An Zi finally has two reserve spaces she can put on one form. Qiu Ma will sign for one bottle, never for someone he has not seen. The ordinary water-office order still takes two real units; a private referral cannot count as delivery."
+  },
+  "evidence": {
+    "owner": [
+      "district_title_active",
+      "district_owner_day",
+      "longgame_owner_receipt",
+      "same_title_epoch_at_confirmation"
+    ],
+    "a": [
+      "first_bottle_uid",
+      "actual_separator_job_id",
+      "actual_completed_work_day",
+      "actual_collect_event_id",
+      "matching_paid_collected_song_ce_filter_uid",
+      "same_filter_used_by_job",
+      "an_zi_old_case_or_new_actual_review_bound_to_a"
+    ],
+    "b": [
+      "new_different_bottle_uid",
+      "new_different_separator_job_id",
+      "later_actual_collect_event_id",
+      "actual_completed_work_day",
+      "different_object_from_a"
+    ],
+    "both": [
+      "same_title_epoch",
+      "work_after_title",
+      "authentic_cleansed_water",
+      "current_exact_uid_custody",
+      "not_in_another_consuming_commit"
+    ],
+    "trusted_receipts": [
+      "canonical_title",
+      "actual_industry_work",
+      "actual_industry_collect",
+      "actual_visit",
+      "named_buyer_sale",
+      "district_delivery_with_consumed_uids"
+    ]
+  },
+  "cadence": {
+    "review_from_b_collect_day": 1,
+    "review_window_days": 2,
+    "review_priority": "optional_appended_after_existing_priority",
+    "next_day_from_actual_review": 1,
+    "buyer_from_actual_review": 2,
+    "buyer_pickup_grace_days": 1,
+    "reschedule_limit": 1,
+    "allowed_consumers": {
+      "contact_a": "qiu_ma",
+      "reserve_pair_contract": "clean_water"
+    },
+    "chapter_fulfillment_scope": "once_per_active_title_epoch",
+    "archive_consumes_fulfillment_scope": false,
+    "fallback": "archive_historical_uid_or_opt_in_to_fresh_post_title_pair"
+  },
+  "nodes": [
+    {
+      "id": "review_pair",
+      "actor": "an_zi",
+      "makes": "review_offer_after_regular_priority",
+      "text": {
+        "zh": "安梓把旧单往左挪了一寸：『第一瓶是我核过的。第二瓶能顶一个班，但不能替第一瓶签名。先说你愿不愿让我把哪号瓶子报给邱麻。』",
+        "en": "An Zi slides the old receipt left an inch. ‘I checked the first bottle. The second may cover a shift, but it can't sign for the first. Tell me whether I can give Qiu Ma the number I’m looking at.’"
+      },
+      "choices": [
+        {
+          "id": "contact_a",
+          "next": "contact_matures",
+          "text": {
+            "zh": "仅向邱麻报第一瓶",
+            "en": "Tell Qiu Ma about bottle one only"
+          },
+          "requires": [
+            "actual_review_seen",
+            "a_b_both_still_owned",
+            "no_old_competing_outbound_appointment",
+            "active_title_epoch"
+          ]
+        },
+        {
+          "id": "retain_ab",
+          "next": "retain_matures",
+          "text": {
+            "zh": "两瓶留店，不报给任何人",
+            "en": "Keep both in the shop; tell no one"
+          },
+          "requires": [
+            "actual_review_seen",
+            "a_b_both_still_owned",
+            "no_old_competing_outbound_appointment",
+            "active_title_epoch"
+          ]
+        },
+        {
+          "id": "archive_only",
+          "next": "archive_done",
+          "text": {
+            "zh": "只存已发生的记录",
+            "en": "Keep only the existing records"
+          },
+          "requires": [
+            "actual_review_seen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact_matures",
+      "actor": "an_zi",
+      "makes": "dated_private_invitation_maturation",
+      "text": {
+        "zh": "翌日，安梓只把第一瓶的编号写给邱麻。没有报第二瓶，也没有代替你答应价钱。确认他上柜的日子，再决定卖不卖。",
+        "en": "The next day, An Zi passes only bottle one's number to Qiu Ma. She says nothing about bottle two and agrees to no price for you. Confirm his day at the counter, then decide whether to sell."
+      },
+      "choices": [
+        {
+          "id": "confirm_buyer",
+          "next": "buyer_seen",
+          "text": {
+            "zh": "确认邱麻来店日期",
+            "en": "Confirm Qiu Ma’s visit"
+          },
+          "requires": [
+            "dawn_after_actual_review",
+            "a_b_both_still_owned",
+            "scoped_consent_current"
+          ]
+        },
+        {
+          "id": "revoke",
+          "next": "no_deal",
+          "text": {
+            "zh": "撤回，关掉还没成交的签收",
+            "en": "Withdraw before any sale"
+          },
+          "requires": [
+            "no_sale_committed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyer_seen",
+      "actor": "qiu_ma",
+      "makes": "actual_counter_independent_buyer",
+      "text": {
+        "zh": "邱麻把夜灶的计杯放在一旁：『夜班要这张单上那瓶。另一瓶不用拿来。真到手了，我才签。』",
+        "en": "Qiu Ma sets down his supper-counter measure. ‘The night shift asked for the bottle on this slip. Leave the other one where it is. I sign only when I take it.’"
+      },
+      "choices": [
+        {
+          "id": "sell_original_by_core",
+          "next": "contact_done",
+          "text": {
+            "zh": "按正常报价交割第一瓶",
+            "en": "Sell bottle one at the usual counter quote"
+          },
+          "requires": [
+            "buyer_actual_rsvp_and_seen",
+            "a_instance_matches_and_scanned",
+            "scoped_consent_current",
+            "active_title_epoch",
+            "actual_core_sale_receipt"
+          ]
+        },
+        {
+          "id": "revoke",
+          "next": "no_deal",
+          "text": {
+            "zh": "留下瓶子，不成交",
+            "en": "Keep the bottle; no sale"
+          },
+          "requires": [
+            "no_sale_committed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retain_matures",
+      "actor": "an_zi",
+      "makes": "private_pair_check_and_scoped_existing_board_draft",
+      "text": {
+        "zh": "翌日的水务窗口没有你的名字。你可以拿这两瓶走公开的洁水订单，或继续留给自己的工位；下一班要多少，仍看当天公示的配给单。",
+        "en": "Your name is absent from the next day's water-office sheet. Bring the two bottles to an ordinary clean-water order, or keep them for your workshop. The public requisition still sets what the next shift can take."
+      },
+      "choices": [
+        {
+          "id": "view_existing_contract",
+          "next": "private_contract",
+          "text": {
+            "zh": "核对现有配给站洁水单",
+            "en": "Check the existing clean-water order"
+          },
+          "requires": [
+            "dawn_after_actual_review",
+            "a_b_both_still_owned",
+            "active_title_epoch",
+            "ordinary_contract_currently_posted"
+          ]
+        },
+        {
+          "id": "keep_for_workshop",
+          "next": "workshop_done",
+          "text": {
+            "zh": "不收款，两瓶仍归自己的店",
+            "en": "No sale; both stay with my shop"
+          },
+          "requires": [
+            "dawn_after_actual_review",
+            "a_b_both_still_owned"
+          ]
+        },
+        {
+          "id": "archive_only",
+          "next": "archive_done",
+          "text": {
+            "zh": "只存已发生的记录",
+            "en": "Keep only the existing records"
+          },
+          "requires": [
+            "dawn_after_actual_review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private_contract",
+      "actor": "",
+      "makes": "ordinary_market_authoritative_delivery",
+      "text": {
+        "zh": "这只是原来的配给站洁水单。交付前检查它实际要扣的两瓶；若不是原件，可以回柜改选或只走普通订单，不记到这段故事里。",
+        "en": "This is the same ordinary water-office order. Check the two units it will actually take. If they aren't these bottles, go back or complete a plain order without linking it to this chapter."
+      },
+      "choices": [
+        {
+          "id": "deliver_pair_by_core",
+          "next": "contract_done",
+          "text": {
+            "zh": "普通交付，凭原单入账",
+            "en": "Deliver normally and keep the receipt"
+          },
+          "requires": [
+            "existing_contract_authority",
+            "matching_two_exact_uid_commit",
+            "actual_core_contract_receipt",
+            "active_title_epoch"
+          ]
+        },
+        {
+          "id": "leave",
+          "next": "no_deal",
+          "text": {
+            "zh": "不交付，回店",
+            "en": "Back to the shop without delivering"
+          },
+          "requires": [
+            "no_contract_committed"
+          ]
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "contact_done": {
+      "authority": "named_buyer_sale",
+      "title_transfer": [
+        "a"
+      ],
+      "credits": "only_canonical_sale",
+      "well_contract_fact": false,
+      "relationship": "qiu_signed_exact_a",
+      "text": {
+        "zh": "邱麻实际签收了第一瓶。本次交割不处理第二瓶。",
+        "en": "Qiu Ma signed for bottle one. This handover did not involve bottle two."
+      }
+    },
+    "contract_done": {
+      "authority": "district_delivery_with_consumed_uids",
+      "title_transfer": [
+        "a",
+        "b"
+      ],
+      "credits": "only_canonical_contract",
+      "well_contract_fact": "existing_district_delivery_only",
+      "relationship": "private_no_disclosure",
+      "text": {
+        "zh": "配给站收下原单的两瓶。货款已按正常合同入账。",
+        "en": "The water office took the two units on its receipt. Payment follows the ordinary contract."
+      }
+    },
+    "workshop_done": {
+      "authority": "present_custody",
+      "title_transfer": [],
+      "credits": "none",
+      "well_contract_fact": false,
+      "relationship": "private_no_disclosure",
+      "text": {
+        "zh": "核对了今天的在库原件；你没有承诺交付或在下个班次继续持有。",
+        "en": "Today's stock still contains the originals. You have promised neither delivery nor to keep them next shift."
+      }
+    },
+    "archive_done": {
+      "authority": "historical_record_only",
+      "title_transfer": [],
+      "credits": "none",
+      "well_contract_fact": false,
+      "relationship": "private_no_disclosure",
+      "text": {
+        "zh": "只保留已经发生的工单。不声称今天仍有原件。",
+        "en": "Only the actual work records remain. This does not say you still have either bottle."
+      }
+    },
+    "no_deal": {
+      "authority": "no_transfer",
+      "title_transfer": [],
+      "credits": "none",
+      "well_contract_fact": false,
+      "relationship": "no_fulfillment",
+      "text": {
+        "zh": "这次没有签收或付款。原件按实际库存处理。",
+        "en": "No handover or payment took place. The actual stock record still applies."
+      }
+    }
+  },
+  "local_outcomes_never_mutate": [
+    "wallet",
+    "inventory",
+    "ordinary_rent",
+    "property_title",
+    "well_counter",
+    "well_ending_flag",
+    "global_faction_standing"
+  ],
+  "ending_verification_not_dialogue": {
+    "batches": 8,
+    "batch_days": 5,
+    "water_contracts": 3,
+    "contract_days": 3,
+    "minimum_owner_age": 14,
+    "post_title_only": true,
+    "requires_existing_night_adjudicator": true,
+    "continues_next_open": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "nocturne-original-asset-notice-v1",
+  "project": "NOCTURNE",
+  "pack": "Single-Bench Workbench Art R1",
+  "use": "Private add-only production material; do not mark deployed.",
+  "attribution": "NOCTURNE Art & Audio / Astra, original code-authored vector",
+  "original_permission_notice": "NOCTURNE — Single-Bench Workbench Art R1\nRights/provenance for the four SVG sources listed in Asset-Manifest.json.\n\nOriginal project artwork authored in this NOCTURNE Art & Audio scope, with code-authored SVG paths and flat painted materials; no third-party images, stock texture libraries, original reference-game screenshots, logos or extracted geometry used. Existing NOCTURNE IDs and interface coordinates are factual project references, not artwork copied into these paths. Older independently licensed project art and notices are retained as-is and are not relicensed by this bundle.\n\nProject-use scope: preserve this notice with the source and permit NOCTURNE to use, edit, import and include these four assets in the authorized project build for its owner. This is not a general third-party asset grant, an external release, or advice on real animal care. Do not infer access, ownership, contents or capabilities from the artwork.",
+  "asset_rows": [
+    {
+      "file": "assets/environments/store_skin/single_bench/cargo-case-closed.svg",
+      "author": "NOCTURNE Art & Audio / Astra, original code-authored vector",
+      "kind": "Transparent original SVG markup; no external stock or reference-game imagery.",
+      "purpose": "texture/first-person-facing closed case",
+      "viewbox": [
+        0,
+        0,
+        272,
+        256
+      ],
+      "bytes": 2354,
+      "source_crc32": "a1044303"
+    },
+    {
+      "file": "assets/environments/store_skin/single_bench/cargo-case-open-shell.svg",
+      "author": "NOCTURNE Art & Audio / Astra, original code-authored vector",
+      "kind": "Transparent original SVG markup; no external stock or reference-game imagery.",
+      "purpose": "transparent 2.5D workbench shell",
+      "viewbox": [
+        0,
+        0,
+        272,
+        256
+      ],
+      "bytes": 2285,
+      "source_crc32": "30fcb535"
+    },
+    {
+      "file": "assets/environments/store_skin/single_bench/cargo-case-empty-4x3-floor.svg",
+      "author": "NOCTURNE Art & Audio / Astra, original code-authored vector",
+      "kind": "Transparent original SVG markup; no external stock or reference-game imagery.",
+      "purpose": "empty floor underlay",
+      "viewbox": [
+        0,
+        0,
+        192,
+        144
+      ],
+      "bytes": 856,
+      "source_crc32": "1916b60a"
+    },
+    {
+      "file": "assets/environments/store_skin/single_bench/h2-habitat-canopy.svg",
+      "author": "NOCTURNE Art & Audio / Astra, original code-authored vector",
+      "kind": "Transparent original SVG markup; no external stock or reference-game imagery.",
+      "purpose": "top-only constructed housing trim",
+      "viewbox": [
+        0,
+        0,
+        222,
+        112
+      ],
+      "bytes": 1453,
+      "source_crc32": "9ab57bef"
+    }
+  ]
+}

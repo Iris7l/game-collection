@@ -1,0 +1,6 @@
+D1 landlord greeting only. Asset key landlord_candidate; no canonical personal name in this candidate.
+Displayed runtime PNG: assets/characters/landlord_candidate_front.png SHA256 d2599e554dfa7035be4dcdfa9315f66c1c0d5ea19c0ec48571a084595de45492.
+Editable original: landlord_candidate_front.svg SHA256 9b56018c03853598610c5903cad61b303058b484fff45f04007d12a512aadab6 (included in the thin source pack, not the runtime).
+Provenance: NOCTURNE-Landlord-Candidate-Three-Original-Poses.zip SHA256 3769939aa89965537f8c236ea54bfe26ca073403f58de2390b2580493fb9ebe2; the other two poses are not used here.
+PROJECT NOCTURNE — original art seat, AI-assisted independently authored SVG artwork; cleared for this game's adaptation, inclusion, and distribution as project artwork. No external likeness, image, logo or reference sprite.
+Greeting: project-original Narrative R1 landlord-thread.zh-en.json (private stack archive SHA256 32dd29216165293b78eb3b2ee1a7fd1b4a55a1f96ca763419a7a70b6c560ec4d). Uses only hello_d1. No future payment/debt/ownership text.

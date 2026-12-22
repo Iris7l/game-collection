@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BOX dock{ "wire_spool": 1, "dock_pass": 1 } empty true
+BOX relay{ "relay_chip": 2 } empty true
+CASE cargo_case PORTABLE_RETRIEVED
+CASE insulated_case PORTABLE_RETRIEVED
+DRAWS 50 rewarded 29
+GALLERY 1023 7 restore RESTORED
+INVALID BAD_HARBOR
+OLD RESTORED

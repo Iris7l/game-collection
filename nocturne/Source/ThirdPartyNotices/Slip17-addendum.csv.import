@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://brgv4xcoybg4i"
+
+[deps]
+
+files=["res://ThirdPartyNotices/Slip17-addendum.source.translation", "res://ThirdPartyNotices/Slip17-addendum.author.translation", "res://ThirdPartyNotices/Slip17-addendum.license.translation", "res://ThirdPartyNotices/Slip17-addendum.commercial.translation", "res://ThirdPartyNotices/Slip17-addendum.modification.translation", "res://ThirdPartyNotices/Slip17-addendum.ai.translation", "res://ThirdPartyNotices/Slip17-addendum.evidence.translation", "res://ThirdPartyNotices/Slip17-addendum.specs.translation", "res://ThirdPartyNotices/Slip17-addendum.sha256.translation"]
+
+source_file="res://ThirdPartyNotices/Slip17-addendum.csv"
+dest_files=["res://ThirdPartyNotices/Slip17-addendum.source.translation", "res://ThirdPartyNotices/Slip17-addendum.author.translation", "res://ThirdPartyNotices/Slip17-addendum.license.translation", "res://ThirdPartyNotices/Slip17-addendum.commercial.translation", "res://ThirdPartyNotices/Slip17-addendum.modification.translation", "res://ThirdPartyNotices/Slip17-addendum.ai.translation", "res://ThirdPartyNotices/Slip17-addendum.evidence.translation", "res://ThirdPartyNotices/Slip17-addendum.specs.translation", "res://ThirdPartyNotices/Slip17-addendum.sha256.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

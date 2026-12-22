@@ -2,6 +2,8 @@
 
 下载 Mac 版：https://github.com/Iris7l/game-collection/releases/tag/nocturne-v1.3.0
 
+完整 Godot 4.8 工程在 `Source/`，用 Godot 导入 `Source/project.godot` 即可。
+
 解压整个目录，保留 Nocturne.app 和旁边的 Data 文件夹。打开 Nocturne.app 即可游戏。应用支持 Apple 芯片和 Intel Mac，使用本地签名，未经 Apple 公证。游戏与上一版共用存档位置，新开局前请先保留旧存档。
 
 打烊以后

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bhrarmbtuon0q"
+
+[deps]
+
+files=["res://ThirdPartyNotices/VAULTR-addendum.source.translation", "res://ThirdPartyNotices/VAULTR-addendum.credit.translation", "res://ThirdPartyNotices/VAULTR-addendum.license.translation", "res://ThirdPartyNotices/VAULTR-addendum.permission.translation", "res://ThirdPartyNotices/VAULTR-addendum.modification.translation", "res://ThirdPartyNotices/VAULTR-addendum.assistance.translation", "res://ThirdPartyNotices/VAULTR-addendum.notes.translation", "res://ThirdPartyNotices/VAULTR-addendum.checksum.translation"]
+
+source_file="res://ThirdPartyNotices/VAULTR-addendum.csv"
+dest_files=["res://ThirdPartyNotices/VAULTR-addendum.source.translation", "res://ThirdPartyNotices/VAULTR-addendum.credit.translation", "res://ThirdPartyNotices/VAULTR-addendum.license.translation", "res://ThirdPartyNotices/VAULTR-addendum.permission.translation", "res://ThirdPartyNotices/VAULTR-addendum.modification.translation", "res://ThirdPartyNotices/VAULTR-addendum.assistance.translation", "res://ThirdPartyNotices/VAULTR-addendum.notes.translation", "res://ThirdPartyNotices/VAULTR-addendum.checksum.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

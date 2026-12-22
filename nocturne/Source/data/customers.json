@@ -1,0 +1,3452 @@
+[
+ {
+  "id": "lu_ning",
+  "name": "陆宁",
+  "en": "Lu Ning",
+  "faction": "tide",
+  "category": "archive",
+  "budget": [
+   140,
+   190
+  ],
+  "patience": 2,
+  "role": "consignor",
+  "need": [
+   "archive"
+  ],
+  "weight": 1,
+  "tutorial": true
+ },
+ {
+  "id": "wen_zhou",
+  "name": "温舟",
+  "en": "Wen Zhou",
+  "faction": "echo",
+  "category": "archive",
+  "budget": [
+   190,
+   210
+  ],
+  "patience": 2,
+  "role": "buyer",
+  "need": [
+   "archive"
+  ],
+  "weight": 1,
+  "tutorial": true
+ },
+ {
+  "id": "cistern_keeper",
+  "name": "水表记录员",
+  "en": "Meter Keeper",
+  "faction": "tide",
+  "category": "water",
+  "budget": [
+   62,
+   162
+  ],
+  "patience": 2,
+  "role": "regular",
+  "need": [
+   "water",
+   "repair"
+  ],
+  "weight": 12,
+  "tutorial": false
+ },
+ {
+  "id": "rigging_runner",
+  "name": "空轨换线员",
+  "en": "Rigger",
+  "faction": "loom",
+  "category": "repair",
+  "budget": [
+   86,
+   229
+  ],
+  "patience": 1,
+  "role": "regular",
+  "need": [
+   "repair",
+   "electronics"
+  ],
+  "weight": 11,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "line_spares",
+   "chance_bp": 3000
+  }
+ },
+ {
+  "id": "greenhouse_runner",
+  "name": "温室分拣员",
+  "en": "Sorter",
+  "faction": "orchard",
+  "category": "produce",
+  "budget": [
+   48,
+   171
+  ],
+  "patience": 3,
+  "role": "regular",
+  "need": [
+   "produce",
+   "water"
+  ],
+  "weight": 12,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "grower_inputs",
+   "chance_bp": 3000
+  }
+ },
+ {
+  "id": "archive_listener",
+  "name": "失声鉴听师",
+  "en": "Listening Curator",
+  "faction": "echo",
+  "category": "archive",
+  "budget": [
+   120,
+   245
+  ],
+  "patience": 3,
+  "role": "regular",
+  "need": [
+   "archive",
+   "electronics"
+  ],
+  "weight": 8,
+  "tutorial": false
+ },
+ {
+  "id": "pier_porter",
+  "name": "泊位司秤",
+  "en": "Pier Porter",
+  "faction": "ferry",
+  "category": "cargo",
+  "budget": [
+   97,
+   215
+  ],
+  "patience": 1,
+  "role": "regular",
+  "need": [
+   "cargo",
+   "daily"
+  ],
+  "weight": 9,
+  "tutorial": false
+ },
+ {
+  "id": "mess_runner",
+  "name": "夜灶接班人",
+  "en": "Night Cook",
+  "faction": "hearth",
+  "category": "daily",
+  "budget": [
+   56,
+   152
+  ],
+  "patience": 2,
+  "role": "regular",
+  "need": [
+   "daily",
+   "produce"
+  ],
+  "weight": 15,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "crew_food",
+   "chance_bp": 3000
+  }
+ },
+ {
+  "id": "registry_auditor",
+  "name": "配额公证人",
+  "en": "Quota Clerk",
+  "faction": "seal",
+  "category": "voucher",
+  "budget": [
+   110,
+   245
+  ],
+  "patience": 2,
+  "role": "regular",
+  "need": [
+   "voucher",
+   "archive"
+  ],
+  "weight": 8,
+  "tutorial": false
+ },
+ {
+  "id": "radio_refitter",
+  "name": "天线调律人",
+  "en": "Aerial Tuner",
+  "faction": "drift",
+  "category": "electronics",
+  "budget": [
+   92,
+   230
+  ],
+  "patience": 2,
+  "role": "regular",
+  "need": [
+   "electronics",
+   "repair"
+  ],
+  "weight": 10,
+  "tutorial": false
+ },
+ {
+  "id": "mi_su",
+  "name": "米粟",
+  "en": "Mi Su",
+  "faction": "hearth",
+  "category": "daily",
+  "budget": [
+   60,
+   99
+  ],
+  "patience": 3,
+  "role": "regular",
+  "need": [
+   "daily",
+   "water"
+  ],
+  "weight": 1,
+  "tutorial": true
+ },
+ {
+  "id": "nc001",
+  "name": "蒋荇",
+  "en": "Jiang Xing",
+  "faction": "orchard",
+  "category": "produce",
+  "budget": [
+   48,
+   171
+  ],
+  "patience": 1,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "produce"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "substrate_pod",
+    "bud_kernel"
+   ],
+   "cap": [
+    1,
+    1
+   ],
+   "pocket_profile": "greenhouse_runner"
+  },
+  "shop_demand_view": {
+   "group": "grower_inputs",
+   "chance_bp": 10000
+  }
+ },
+ {
+  "id": "nc002",
+  "name": "鲍径",
+  "en": "Bao Jing",
+  "faction": "loom",
+  "category": "repair",
+  "budget": [
+   86,
+   229
+  ],
+  "patience": 1,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "repair",
+   "electronics"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "wire_spool",
+    "relay_chip"
+   ],
+   "cap": [
+    1,
+    2
+   ],
+   "pocket_profile": "rigging_runner"
+  },
+  "shop_demand_view": {
+   "group": "line_spares",
+   "chance_bp": 10000
+  }
+ },
+ {
+  "id": "nc004",
+  "name": "许芦",
+  "en": "Xu Lu",
+  "faction": "hearth",
+  "category": "daily",
+  "budget": [
+   56,
+   152
+  ],
+  "patience": 1,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "daily",
+   "produce"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "ration_pack",
+    "sun_pear"
+   ],
+   "cap": [
+    1,
+    1
+   ],
+   "pocket_profile": "mess_runner"
+  },
+  "shop_demand_view": {
+   "group": "crew_food",
+   "chance_bp": 10000
+  }
+ },
+ {
+  "id": "nc015",
+  "name": "苏楠",
+  "en": "Su Nan",
+  "faction": "orchard",
+  "category": "produce",
+  "budget": [
+   48,
+   171
+  ],
+  "patience": 3,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "produce"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "substrate_pod",
+    "bud_kernel"
+   ],
+   "cap": [
+    2,
+    3
+   ],
+   "pocket_profile": "greenhouse_runner"
+  },
+  "shop_demand_view": {
+   "group": "grower_inputs",
+   "chance_bp": 10000
+  }
+ },
+ {
+  "id": "nc051",
+  "name": "费露",
+  "en": "Fei Lu",
+  "faction": "hearth",
+  "category": "daily",
+  "budget": [
+   56,
+   152
+  ],
+  "patience": 2,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "daily"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "ration_pack",
+    "dawn_bento"
+   ],
+   "cap": [
+    2,
+    2
+   ],
+   "pocket_profile": "mess_runner"
+  }
+ },
+ {
+  "id": "nc104",
+  "name": "汪满声",
+  "en": "Wang Mansheng",
+  "faction": "echo",
+  "category": "archive",
+  "budget": [
+   120,
+   245
+  ],
+  "patience": 3,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "archive"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "memory_tape",
+    "restored_reel"
+   ],
+   "cap": [
+    1,
+    1
+   ],
+   "pocket_profile": "archive_listener"
+  }
+ },
+ {
+  "id": "nc123",
+  "name": "应岚葭",
+  "en": "Ying Lanjia",
+  "faction": "echo",
+  "category": "archive",
+  "budget": [
+   120,
+   245
+  ],
+  "patience": 2,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "archive"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "restored_reel",
+    "star_chart"
+   ],
+   "cap": [
+    1,
+    2
+   ],
+   "pocket_profile": "archive_listener"
+  }
+ },
+ {
+  "id": "nc146",
+  "name": "缪霁芬",
+  "en": "Miao Jifen",
+  "faction": "drift",
+  "category": "electronics",
+  "budget": [
+   92,
+   230
+  ],
+  "patience": 2,
+  "role": "canonical_ordinary_v1",
+  "need": [
+   "electronics"
+  ],
+  "weight": 0,
+  "tutorial": true,
+  "canonical_ordinary": {
+   "wishes": [
+    "choir_radio",
+    "relay_chip"
+   ],
+   "cap": [
+    1,
+    1
+   ],
+   "pocket_profile": "radio_refitter"
+  }
+ },
+ {
+  "id": "lin_du",
+  "name": "林渡",
+  "en": "Lin Du",
+  "faction": "tide",
+  "category": "water",
+  "budget": [
+   54,
+   132
+  ],
+  "patience": 1,
+  "role": "regular",
+  "need": [
+   "water",
+   "daily"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "gu_xian",
+  "name": "顾弦",
+  "en": "Gu Xian",
+  "faction": "loom",
+  "category": "repair",
+  "budget": [
+   125,
+   290
+  ],
+  "patience": 3,
+  "role": "regular",
+  "need": [
+   "repair",
+   "cargo"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "xia_zhi",
+  "name": "夏枝",
+  "en": "Xia Zhi",
+  "faction": "orchard",
+  "category": "produce",
+  "budget": [
+   48,
+   108
+  ],
+  "patience": 2,
+  "role": "regular",
+  "need": [
+   "produce",
+   "daily"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "he_xun",
+  "name": "何寻",
+  "en": "He Xun",
+  "faction": "echo",
+  "category": "archive",
+  "budget": [
+   146,
+   325
+  ],
+  "patience": 4,
+  "role": "regular",
+  "need": [
+   "archive",
+   "voucher"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "zhao_an",
+  "name": "赵岸",
+  "en": "Zhao An",
+  "faction": "ferry",
+  "category": "cargo",
+  "budget": [
+   93,
+   207
+  ],
+  "patience": 1,
+  "role": "regular",
+  "need": [
+   "cargo",
+   "repair"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "bo_tang",
+  "name": "柏棠",
+  "en": "Bo Tang",
+  "faction": "hearth",
+  "category": "daily",
+  "budget": [
+   74,
+   175
+  ],
+  "patience": 3,
+  "role": "regular",
+  "need": [
+   "daily",
+   "water"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "lu_qi",
+  "name": "卢祺",
+  "en": "Lu Qi",
+  "faction": "seal",
+  "category": "voucher",
+  "budget": [
+   170,
+   345
+  ],
+  "patience": 2,
+  "role": "regular",
+  "need": [
+   "voucher",
+   "electronics"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "you_sheng",
+  "name": "游声",
+  "en": "You Sheng",
+  "faction": "drift",
+  "category": "electronics",
+  "budget": [
+   108,
+   262
+  ],
+  "patience": 3,
+  "role": "regular",
+  "need": [
+   "electronics",
+   "archive"
+  ],
+  "weight": 5,
+  "tutorial": false
+ },
+ {
+  "id": "pier_001",
+  "name": "邵青 · 泵站夜守",
+  "en": "Pier 1",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "repair"
+  ],
+  "faction": "tide",
+  "budget": [
+   48,
+   114
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_002",
+  "name": "叶来 · 潮位测绘员",
+  "en": "Pier 2",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "cargo"
+  ],
+  "faction": "tide",
+  "budget": [
+   71,
+   166
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_003",
+  "name": "尹晴 · 井口领班",
+  "en": "Pier 3",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "electronics"
+  ],
+  "faction": "tide",
+  "budget": [
+   94,
+   218
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_004",
+  "name": "费岭 · 储水员",
+  "en": "Pier 4",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "archive"
+  ],
+  "faction": "tide",
+  "budget": [
+   117,
+   270
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_005",
+  "name": "任茜 · 引水工",
+  "en": "Pier 5",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "voucher"
+  ],
+  "faction": "tide",
+  "budget": [
+   140,
+   322
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_006",
+  "name": "宋向南 · 潜井师",
+  "en": "Pier 6",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "produce"
+  ],
+  "faction": "tide",
+  "budget": [
+   53,
+   138
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_007",
+  "name": "朱帆 · 灌装工",
+  "en": "Pier 7",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "daily"
+  ],
+  "faction": "tide",
+  "budget": [
+   76,
+   190
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_008",
+  "name": "贺乔 · 堤坝巡夜人",
+  "en": "Pier 8",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "repair"
+  ],
+  "faction": "tide",
+  "budget": [
+   99,
+   242
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_009",
+  "name": "宁洋 · 取样员",
+  "en": "Pier 9",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "cargo"
+  ],
+  "faction": "tide",
+  "budget": [
+   122,
+   294
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_010",
+  "name": "杨川 · 水车司机",
+  "en": "Pier 10",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "electronics"
+  ],
+  "faction": "tide",
+  "budget": [
+   145,
+   220
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_011",
+  "name": "何安澜 · 雾网看守",
+  "en": "Pier 11",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "archive"
+  ],
+  "faction": "tide",
+  "budget": [
+   58,
+   162
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_012",
+  "name": "蔡遥 · 试压员",
+  "en": "Pier 12",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "voucher"
+  ],
+  "faction": "tide",
+  "budget": [
+   81,
+   214
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_013",
+  "name": "丁云 · 阀门学徒",
+  "en": "Pier 13",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "produce"
+  ],
+  "faction": "tide",
+  "budget": [
+   104,
+   266
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_014",
+  "name": "泊宁 · 水渠清淤工",
+  "en": "Pier 14",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "daily"
+  ],
+  "faction": "tide",
+  "budget": [
+   127,
+   318
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_015",
+  "name": "周亦尧 · 净水师",
+  "en": "Pier 15",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "repair"
+  ],
+  "faction": "tide",
+  "budget": [
+   150,
+   244
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_016",
+  "name": "谢井 · 抽水艇长",
+  "en": "Pier 16",
+  "role": "regular",
+  "category": "water",
+  "need": [
+   "water",
+   "cargo"
+  ],
+  "faction": "tide",
+  "budget": [
+   63,
+   186
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_1",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_017",
+  "name": "顾冬 · 线缆师",
+  "en": "Pier 17",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "produce"
+  ],
+  "faction": "loom",
+  "budget": [
+   86,
+   238
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_018",
+  "name": "朱乐 · 焊接工",
+  "en": "Pier 18",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "daily"
+  ],
+  "faction": "loom",
+  "budget": [
+   109,
+   290
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_019",
+  "name": "白黎 · 安全绳教练",
+  "en": "Pier 19",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "water"
+  ],
+  "faction": "loom",
+  "budget": [
+   132,
+   216
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_020",
+  "name": "于木 · 机房巡检",
+  "en": "Pier 20",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "cargo"
+  ],
+  "faction": "loom",
+  "budget": [
+   155,
+   268
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_021",
+  "name": "陈亮 · 悬梯司机",
+  "en": "Pier 21",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "electronics"
+  ],
+  "faction": "loom",
+  "budget": [
+   68,
+   210
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_022",
+  "name": "赵七 · 桥架验收员",
+  "en": "Pier 22",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "archive"
+  ],
+  "faction": "loom",
+  "budget": [
+   91,
+   262
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_023",
+  "name": "安修 · 工具铺老板",
+  "en": "Pier 23",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "voucher"
+  ],
+  "faction": "loom",
+  "budget": [
+   114,
+   188
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_024",
+  "name": "卢焱 · 炉前工",
+  "en": "Pier 24",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "produce"
+  ],
+  "faction": "loom",
+  "budget": [
+   137,
+   240
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_025",
+  "name": "岑岚 · 模具师",
+  "en": "Pier 25",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "daily"
+  ],
+  "faction": "loom",
+  "budget": [
+   50,
+   182
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_026",
+  "name": "罗行远 · 计时员",
+  "en": "Pier 26",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "water"
+  ],
+  "faction": "loom",
+  "budget": [
+   73,
+   234
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_027",
+  "name": "莫桐 · 检修班长",
+  "en": "Pier 27",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "cargo"
+  ],
+  "faction": "loom",
+  "budget": [
+   96,
+   286
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_028",
+  "name": "林骁 · 装配学徒",
+  "en": "Pier 28",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "electronics"
+  ],
+  "faction": "loom",
+  "budget": [
+   119,
+   212
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_029",
+  "name": "沈琢 · 铆接工",
+  "en": "Pier 29",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "archive"
+  ],
+  "faction": "loom",
+  "budget": [
+   142,
+   264
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_030",
+  "name": "尉迟真 · 传动师",
+  "en": "Pier 30",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "voucher"
+  ],
+  "faction": "loom",
+  "budget": [
+   55,
+   206
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_031",
+  "name": "宋河 · 电梯维修员",
+  "en": "Pier 31",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "produce"
+  ],
+  "faction": "loom",
+  "budget": [
+   78,
+   258
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_4",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_032",
+  "name": "冯铁 · 风井技工",
+  "en": "Pier 32",
+  "role": "regular",
+  "category": "repair",
+  "need": [
+   "repair",
+   "daily"
+  ],
+  "faction": "loom",
+  "budget": [
+   101,
+   184
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_033",
+  "name": "秋敏 · 果园守夜人",
+  "en": "Pier 33",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "archive"
+  ],
+  "faction": "orchard",
+  "budget": [
+   124,
+   236
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_034",
+  "name": "柏秀 · 授粉师",
+  "en": "Pier 34",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "voucher"
+  ],
+  "faction": "orchard",
+  "budget": [
+   147,
+   288
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_3",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_035",
+  "name": "林荫 · 育种员",
+  "en": "Pier 35",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "repair"
+  ],
+  "faction": "orchard",
+  "budget": [
+   60,
+   230
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_8",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_036",
+  "name": "何晓葵 · 植物病理师",
+  "en": "Pier 36",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "daily"
+  ],
+  "faction": "orchard",
+  "budget": [
+   83,
+   156
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_037",
+  "name": "齐穗 · 菌床管理员",
+  "en": "Pier 37",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "water"
+  ],
+  "faction": "orchard",
+  "budget": [
+   106,
+   208
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_3",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_038",
+  "name": "段盈 · 堆肥工",
+  "en": "Pier 38",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "cargo"
+  ],
+  "faction": "orchard",
+  "budget": [
+   129,
+   260
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_8",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_039",
+  "name": "潘禾 · 花市摊主",
+  "en": "Pier 39",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "electronics"
+  ],
+  "faction": "orchard",
+  "budget": [
+   152,
+   312
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_040",
+  "name": "叶路 · 温棚学徒",
+  "en": "Pier 40",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "archive"
+  ],
+  "faction": "orchard",
+  "budget": [
+   65,
+   254
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_3",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_041",
+  "name": "周小秋 · 采果工",
+  "en": "Pier 41",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "voucher"
+  ],
+  "faction": "orchard",
+  "budget": [
+   88,
+   180
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_8",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_042",
+  "name": "林梨 · 修枝师",
+  "en": "Pier 42",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "repair"
+  ],
+  "faction": "orchard",
+  "budget": [
+   111,
+   232
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_043",
+  "name": "金潇 · 育苗员",
+  "en": "Pier 43",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "daily"
+  ],
+  "faction": "orchard",
+  "budget": [
+   134,
+   284
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_3",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_044",
+  "name": "薛杏 · 果箱打包工",
+  "en": "Pier 44",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "water"
+  ],
+  "faction": "orchard",
+  "budget": [
+   157,
+   336
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_8",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_045",
+  "name": "傅琳 · 种子商",
+  "en": "Pier 45",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "cargo"
+  ],
+  "faction": "orchard",
+  "budget": [
+   70,
+   152
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_046",
+  "name": "丁苇 · 花房雇工",
+  "en": "Pier 46",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "electronics"
+  ],
+  "faction": "orchard",
+  "budget": [
+   93,
+   204
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_3",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_047",
+  "name": "方千 · 菜畦管家",
+  "en": "Pier 47",
+  "role": "regular",
+  "category": "produce",
+  "need": [
+   "produce",
+   "archive"
+  ],
+  "faction": "orchard",
+  "budget": [
+   116,
+   256
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_8",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_048",
+  "name": "柳因 · 老剧院场记",
+  "en": "Pier 48",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "cargo"
+  ],
+  "faction": "echo",
+  "budget": [
+   139,
+   308
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_049",
+  "name": "夏清 · 录音修复师",
+  "en": "Pier 49",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "electronics"
+  ],
+  "faction": "echo",
+  "budget": [
+   52,
+   124
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_050",
+  "name": "季桥 · 报馆编辑",
+  "en": "Pier 50",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "produce"
+  ],
+  "faction": "echo",
+  "budget": [
+   75,
+   176
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_051",
+  "name": "彭希 · 校对员",
+  "en": "Pier 51",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "voucher"
+  ],
+  "faction": "echo",
+  "budget": [
+   98,
+   228
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_052",
+  "name": "崔城 · 放映员",
+  "en": "Pier 52",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "repair"
+  ],
+  "faction": "echo",
+  "budget": [
+   121,
+   280
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_053",
+  "name": "谭澄 · 旧书商",
+  "en": "Pier 53",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "daily"
+  ],
+  "faction": "echo",
+  "budget": [
+   144,
+   332
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_054",
+  "name": "温月白 · 钟楼看守",
+  "en": "Pier 54",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "water"
+  ],
+  "faction": "echo",
+  "budget": [
+   57,
+   148
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_055",
+  "name": "汪童 · 馆藏登记员",
+  "en": "Pier 55",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "cargo"
+  ],
+  "faction": "echo",
+  "budget": [
+   80,
+   200
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_056",
+  "name": "钟弈 · 乐谱誊写员",
+  "en": "Pier 56",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "electronics"
+  ],
+  "faction": "echo",
+  "budget": [
+   103,
+   252
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_057",
+  "name": "施竹 · 遗物代领人",
+  "en": "Pier 57",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "produce"
+  ],
+  "faction": "echo",
+  "budget": [
+   126,
+   304
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_058",
+  "name": "梁述 · 唱片商",
+  "en": "Pier 58",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "voucher"
+  ],
+  "faction": "echo",
+  "budget": [
+   149,
+   230
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_059",
+  "name": "徐晚禾 · 口述史学徒",
+  "en": "Pier 59",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "repair"
+  ],
+  "faction": "echo",
+  "budget": [
+   62,
+   172
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_060",
+  "name": "陈映 · 广告画师",
+  "en": "Pier 60",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "daily"
+  ],
+  "faction": "echo",
+  "budget": [
+   85,
+   224
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_061",
+  "name": "费程 · 文物摄影师",
+  "en": "Pier 61",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "water"
+  ],
+  "faction": "echo",
+  "budget": [
+   108,
+   276
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_062",
+  "name": "郁浅 · 旧城讲解员",
+  "en": "Pier 62",
+  "role": "regular",
+  "category": "archive",
+  "need": [
+   "archive",
+   "cargo"
+  ],
+  "faction": "echo",
+  "budget": [
+   131,
+   202
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_063",
+  "name": "言准 · 摆渡船长",
+  "en": "Pier 63",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "daily"
+  ],
+  "faction": "ferry",
+  "budget": [
+   154,
+   254
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_064",
+  "name": "成洛 · 行李寄存员",
+  "en": "Pier 64",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "water"
+  ],
+  "faction": "ferry",
+  "budget": [
+   67,
+   196
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_065",
+  "name": "岳骥 · 泊位检票员",
+  "en": "Pier 65",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "archive"
+  ],
+  "faction": "ferry",
+  "budget": [
+   90,
+   248
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_066",
+  "name": "张绍 · 货舱水手",
+  "en": "Pier 66",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "electronics"
+  ],
+  "faction": "ferry",
+  "budget": [
+   113,
+   300
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_067",
+  "name": "庄诚 · 码头代办",
+  "en": "Pier 67",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "produce"
+  ],
+  "faction": "ferry",
+  "budget": [
+   136,
+   226
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_068",
+  "name": "徐汀 · 船厂监工",
+  "en": "Pier 68",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "voucher"
+  ],
+  "faction": "ferry",
+  "budget": [
+   49,
+   168
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_069",
+  "name": "屈平 · 拖船司机",
+  "en": "Pier 69",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "repair"
+  ],
+  "faction": "ferry",
+  "budget": [
+   72,
+   220
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_070",
+  "name": "穆桥 · 引航员",
+  "en": "Pier 70",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "daily"
+  ],
+  "faction": "ferry",
+  "budget": [
+   95,
+   272
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_071",
+  "name": "吴骁 · 灯塔值守",
+  "en": "Pier 71",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "water"
+  ],
+  "faction": "ferry",
+  "budget": [
+   118,
+   198
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_072",
+  "name": "金锚 · 轮机手",
+  "en": "Pier 72",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "archive"
+  ],
+  "faction": "ferry",
+  "budget": [
+   141,
+   250
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_073",
+  "name": "姚楚 · 短驳车夫",
+  "en": "Pier 73",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "electronics"
+  ],
+  "faction": "ferry",
+  "budget": [
+   54,
+   192
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_074",
+  "name": "邹浪 · 随船木匠",
+  "en": "Pier 74",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "produce"
+  ],
+  "faction": "ferry",
+  "budget": [
+   77,
+   244
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_075",
+  "name": "彭澈 · 航道测绘员",
+  "en": "Pier 75",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "voucher"
+  ],
+  "faction": "ferry",
+  "budget": [
+   100,
+   170
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_076",
+  "name": "陈砚 · 锚链工",
+  "en": "Pier 76",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "repair"
+  ],
+  "faction": "ferry",
+  "budget": [
+   123,
+   222
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_5",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_077",
+  "name": "宋遇 · 海关理货员",
+  "en": "Pier 77",
+  "role": "regular",
+  "category": "cargo",
+  "need": [
+   "cargo",
+   "daily"
+  ],
+  "faction": "ferry",
+  "budget": [
+   146,
+   274
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_078",
+  "name": "陆寅 · 食堂杂工",
+  "en": "Pier 78",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "voucher"
+  ],
+  "faction": "hearth",
+  "budget": [
+   59,
+   216
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_079",
+  "name": "孟莹 · 煎饼摊主",
+  "en": "Pier 79",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "repair"
+  ],
+  "faction": "hearth",
+  "budget": [
+   82,
+   268
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_080",
+  "name": "卫小满 · 幼儿班老师",
+  "en": "Pier 80",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "cargo"
+  ],
+  "faction": "hearth",
+  "budget": [
+   105,
+   194
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_081",
+  "name": "曹萍 · 宿舍保洁",
+  "en": "Pier 81",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "water"
+  ],
+  "faction": "hearth",
+  "budget": [
+   128,
+   246
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_082",
+  "name": "奚笑 · 灶台领班",
+  "en": "Pier 82",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "archive"
+  ],
+  "faction": "hearth",
+  "budget": [
+   151,
+   298
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_083",
+  "name": "唐群 · 夜校生",
+  "en": "Pier 83",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "electronics"
+  ],
+  "faction": "hearth",
+  "budget": [
+   64,
+   240
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_084",
+  "name": "罗米 · 炊具修理工",
+  "en": "Pier 84",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "produce"
+  ],
+  "faction": "hearth",
+  "budget": [
+   87,
+   166
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_085",
+  "name": "莫芸 · 救济站志愿者",
+  "en": "Pier 85",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "voucher"
+  ],
+  "faction": "hearth",
+  "budget": [
+   110,
+   218
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_086",
+  "name": "傅真 · 烤炉工",
+  "en": "Pier 86",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "repair"
+  ],
+  "faction": "hearth",
+  "budget": [
+   133,
+   270
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_087",
+  "name": "吕荔 · 保温箱配送员",
+  "en": "Pier 87",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "cargo"
+  ],
+  "faction": "hearth",
+  "budget": [
+   156,
+   322
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_088",
+  "name": "谢舟 · 茶楼跑堂",
+  "en": "Pier 88",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "water"
+  ],
+  "faction": "hearth",
+  "budget": [
+   69,
+   138
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_089",
+  "name": "韩瑜 · 餐馆领位",
+  "en": "Pier 89",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "archive"
+  ],
+  "faction": "hearth",
+  "budget": [
+   92,
+   190
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_090",
+  "name": "曲芝 · 夜宵摊老板",
+  "en": "Pier 90",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "electronics"
+  ],
+  "faction": "hearth",
+  "budget": [
+   115,
+   242
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_091",
+  "name": "孙暖 · 家政工",
+  "en": "Pier 91",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "produce"
+  ],
+  "faction": "hearth",
+  "budget": [
+   138,
+   294
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_092",
+  "name": "秦念 · 养老院护工",
+  "en": "Pier 92",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "voucher"
+  ],
+  "faction": "hearth",
+  "budget": [
+   51,
+   236
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_0",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_093",
+  "name": "江咏 · 卖汤人",
+  "en": "Pier 93",
+  "role": "regular",
+  "category": "daily",
+  "need": [
+   "daily",
+   "repair"
+  ],
+  "faction": "hearth",
+  "budget": [
+   74,
+   162
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_094",
+  "name": "顾红 · 票证经办人",
+  "en": "Pier 94",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "electronics"
+  ],
+  "faction": "seal",
+  "budget": [
+   97,
+   214
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_095",
+  "name": "叶今 · 勘界师",
+  "en": "Pier 95",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "produce"
+  ],
+  "faction": "seal",
+  "budget": [
+   120,
+   266
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_096",
+  "name": "唐安 · 店契见证人",
+  "en": "Pier 96",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "daily"
+  ],
+  "faction": "seal",
+  "budget": [
+   143,
+   318
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_097",
+  "name": "费衡 · 遗产登记员",
+  "en": "Pier 97",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "repair"
+  ],
+  "faction": "seal",
+  "budget": [
+   56,
+   134
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_098",
+  "name": "白琼 · 执照代办人",
+  "en": "Pier 98",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "cargo"
+  ],
+  "faction": "seal",
+  "budget": [
+   79,
+   186
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_099",
+  "name": "秦立 · 借据核算员",
+  "en": "Pier 99",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "water"
+  ],
+  "faction": "seal",
+  "budget": [
+   102,
+   238
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_100",
+  "name": "郑融 · 档案公证员",
+  "en": "Pier 100",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "archive"
+  ],
+  "faction": "seal",
+  "budget": [
+   125,
+   290
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_101",
+  "name": "余茵 · 排班员",
+  "en": "Pier 101",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "electronics"
+  ],
+  "faction": "seal",
+  "budget": [
+   148,
+   216
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_102",
+  "name": "常今 · 抵押行掌柜",
+  "en": "Pier 102",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "produce"
+  ],
+  "faction": "seal",
+  "budget": [
+   61,
+   158
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_103",
+  "name": "张冉 · 货单校验员",
+  "en": "Pier 103",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "daily"
+  ],
+  "faction": "seal",
+  "budget": [
+   84,
+   210
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_104",
+  "name": "俞非 · 担保人",
+  "en": "Pier 104",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "repair"
+  ],
+  "faction": "seal",
+  "budget": [
+   107,
+   262
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_105",
+  "name": "左雯 · 工资出纳",
+  "en": "Pier 105",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "cargo"
+  ],
+  "faction": "seal",
+  "budget": [
+   130,
+   314
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_106",
+  "name": "翟茹 · 仲裁员",
+  "en": "Pier 106",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "water"
+  ],
+  "faction": "seal",
+  "budget": [
+   153,
+   240
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_107",
+  "name": "伍斌 · 船票代理人",
+  "en": "Pier 107",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "archive"
+  ],
+  "faction": "seal",
+  "budget": [
+   66,
+   182
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_108",
+  "name": "崔景 · 保险查勘员",
+  "en": "Pier 108",
+  "role": "regular",
+  "category": "voucher",
+  "need": [
+   "voucher",
+   "electronics"
+  ],
+  "faction": "seal",
+  "budget": [
+   89,
+   234
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_7",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_109",
+  "name": "沈东 · 播音师",
+  "en": "Pier 109",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "water"
+  ],
+  "faction": "drift",
+  "budget": [
+   112,
+   286
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_110",
+  "name": "孟策 · 舞台灯控",
+  "en": "Pier 110",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "archive"
+  ],
+  "faction": "drift",
+  "budget": [
+   135,
+   212
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_111",
+  "name": "萧瑾 · 线路监听员",
+  "en": "Pier 111",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "voucher"
+  ],
+  "faction": "drift",
+  "budget": [
+   48,
+   154
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_112",
+  "name": "苏时 · 声场调音师",
+  "en": "Pier 112",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "produce"
+  ],
+  "faction": "drift",
+  "budget": [
+   71,
+   206
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_113",
+  "name": "王莺 · 直播间助理",
+  "en": "Pier 113",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "daily"
+  ],
+  "faction": "drift",
+  "budget": [
+   94,
+   258
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_114",
+  "name": "廖星 · 录音棚值守",
+  "en": "Pier 114",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "repair"
+  ],
+  "faction": "drift",
+  "budget": [
+   117,
+   184
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_115",
+  "name": "杜若 · 天线架设工",
+  "en": "Pier 115",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "cargo"
+  ],
+  "faction": "drift",
+  "budget": [
+   140,
+   236
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_116",
+  "name": "齐铭 · 旧机回收商",
+  "en": "Pier 116",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "water"
+  ],
+  "faction": "drift",
+  "budget": [
+   53,
+   178
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_117",
+  "name": "黄弦 · 夜航报时员",
+  "en": "Pier 117",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "archive"
+  ],
+  "faction": "drift",
+  "budget": [
+   76,
+   230
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_118",
+  "name": "施演 · 街头歌手",
+  "en": "Pier 118",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "voucher"
+  ],
+  "faction": "drift",
+  "budget": [
+   99,
+   282
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_119",
+  "name": "卢响 · 设备租赁员",
+  "en": "Pier 119",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "produce"
+  ],
+  "faction": "drift",
+  "budget": [
+   122,
+   208
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_120",
+  "name": "沈音 · 电台记者",
+  "en": "Pier 120",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "daily"
+  ],
+  "faction": "drift",
+  "budget": [
+   145,
+   260
+  ],
+  "patience": 3,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_121",
+  "name": "江空 · 频谱记录员",
+  "en": "Pier 121",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "repair"
+  ],
+  "faction": "drift",
+  "budget": [
+   58,
+   202
+  ],
+  "patience": 4,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_6",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_122",
+  "name": "高原 · 音箱维修工",
+  "en": "Pier 122",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "cargo"
+  ],
+  "faction": "drift",
+  "budget": [
+   81,
+   254
+  ],
+  "patience": 1,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_9",
+   "chance_bp": 7000
+  }
+ },
+ {
+  "id": "pier_123",
+  "name": "池青 · 通讯塔巡检",
+  "en": "Pier 123",
+  "role": "regular",
+  "category": "electronics",
+  "need": [
+   "electronics",
+   "water"
+  ],
+  "faction": "drift",
+  "budget": [
+   104,
+   180
+  ],
+  "patience": 2,
+  "weight": 2,
+  "tutorial": false,
+  "shop_demand_view": {
+   "group": "shelf_2",
+   "chance_bp": 7000
+  }
+ }
+]

@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "currency": "credit",
+  "limits": {
+    "power_max": 24,
+    "power_daily": 16,
+    "power_qty": 4,
+    "power_cost": 2,
+    "supply_limit": 5,
+    "max_id": 999999,
+    "default_power": 6,
+    "default_filter": 4,
+    "max_filter": 8,
+    "spend_limit": 1000000000,
+    "receipt_limit": 18,
+    "service_fee": 3,
+    "age_limit": 4,
+    "age_bonus": 3,
+    "permit_min_day": 4,
+    "permit_cost": 93
+  },
+  "rigs": [
+    {
+      "id": "separator",
+      "name": "潮线净化台",
+      "en": "Tidescreen",
+      "kind": "water",
+      "price": 95,
+      "service": 7,
+      "wear": 7,
+      "power": 2,
+      "capacity": 2,
+      "priority": 100,
+      "installed": true
+    },
+    {
+      "id": "cultivator",
+      "name": "拾光温室",
+      "en": "Glowhouse",
+      "kind": "hydro",
+      "price": 105,
+      "service": 8,
+      "wear": 6,
+      "power": 2,
+      "capacity": 2,
+      "priority": 200
+    },
+    {
+      "id": "aquarium",
+      "name": "巡潮培养槽",
+      "en": "Tidewell",
+      "kind": "fish",
+      "price": 146,
+      "service": 10,
+      "wear": 8,
+      "power": 3,
+      "capacity": 1,
+      "priority": 300
+    },
+    {
+      "id": "cask",
+      "name": "暮桥熟藏架",
+      "en": "Dusk Hold",
+      "kind": "brew",
+      "price": 127,
+      "service": 9,
+      "wear": 6,
+      "power": 2,
+      "capacity": 2,
+      "priority": 400
+    },
+    {
+      "id": "salvage_bench",
+      "name": "退相分拣站",
+      "en": "Reclaim Bench",
+      "kind": "salvage",
+      "price": 109,
+      "service": 8,
+      "wear": 7,
+      "power": 2,
+      "capacity": 2,
+      "priority": 500
+    },
+    {
+      "id": "sigil_press",
+      "name": "白印授权台",
+      "en": "Whitesign Station",
+      "kind": "sealed",
+      "price": 152,
+      "service": 12,
+      "wear": 9,
+      "power": 3,
+      "capacity": 1,
+      "priority": 600,
+      "permit": "seal"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "cold_filter",
+      "name": "回潮液净化",
+      "unit": "separator",
+      "inputs": {
+        "raw_water": 1,
+        "sealed_casing": 1
+      },
+      "outputs": {
+        "cleansed_water": 1
+      },
+      "days": 1,
+      "cost": 6,
+      "filter": 1,
+      "grade_bonus": 8
+    },
+    {
+      "id": "clean_refinish",
+      "name": "旧配给提纯",
+      "unit": "separator",
+      "inputs": {
+        "bottled_water": 1,
+        "sealed_casing": 1
+      },
+      "outputs": {
+        "cleansed_water": 1
+      },
+      "days": 1,
+      "cost": 8,
+      "filter": 2,
+      "grade_bonus": 13
+    },
+    {
+      "id": "canopy_crop",
+      "name": "织光穗栽培",
+      "unit": "cultivator",
+      "inputs": {
+        "cleansed_water": 1,
+        "substrate_pod": 1,
+        "bud_kernel": 1
+      },
+      "outputs": {
+        "braid_bloom": 1,
+        "nutrient_feed": 2
+      },
+      "days": 3,
+      "cost": 10,
+      "grade_bonus": 5,
+      "stages": [
+        "吸附",
+        "扎光",
+        "收束"
+      ]
+    },
+    {
+      "id": "canopy_cut",
+      "name": "冬灯穗裁培",
+      "unit": "cultivator",
+      "inputs": {
+        "cleansed_water": 1,
+        "substrate_pod": 1,
+        "sun_pear": 1
+      },
+      "outputs": {
+        "braid_bloom": 1,
+        "nutrient_feed": 1
+      },
+      "days": 2,
+      "cost": 8,
+      "grade_bonus": 11,
+      "stages": [
+        "搭床",
+        "收束"
+      ]
+    },
+    {
+      "id": "tide_grow",
+      "name": "巡潮养成",
+      "unit": "aquarium",
+      "inputs": {
+        "cleansed_water": 1,
+        "nutrient_feed": 1,
+        "tidal_egg": 1
+      },
+      "outputs": {
+        "lumen_fish": 1,
+        "luminescent_filament": 1
+      },
+      "days": 3,
+      "cost": 12,
+      "grade_bonus": 0,
+      "tank": {
+        "water": 2,
+        "feed": 2
+      },
+      "stages": [
+        "稳槽",
+        "辨纹",
+        "交接"
+      ]
+    },
+    {
+      "id": "tide_seed",
+      "name": "巡潮留苗",
+      "unit": "aquarium",
+      "inputs": {
+        "cleansed_water": 1,
+        "nutrient_feed": 1,
+        "tidal_egg": 1
+      },
+      "outputs": {
+        "tidal_egg": 2,
+        "luminescent_filament": 1
+      },
+      "days": 3,
+      "cost": 10,
+      "grade_bonus": 5,
+      "tank": {
+        "water": 2,
+        "feed": 2
+      },
+      "stages": [
+        "稳槽",
+        "群谱",
+        "留苗"
+      ]
+    },
+    {
+      "id": "dusk_house",
+      "name": "暮桥熟藏",
+      "unit": "cask",
+      "inputs": {
+        "cleansed_water": 1,
+        "braid_bloom": 1,
+        "resonator": 1
+      },
+      "outputs": {
+        "glimmer_draught": 1
+      },
+      "days": 2,
+      "cost": 14,
+      "grade_bonus": 9,
+      "stages": [
+        "归签",
+        "静置"
+      ]
+    },
+    {
+      "id": "filter_return",
+      "name": "退相纹路回收",
+      "unit": "salvage_bench",
+      "inputs": {
+        "spent_filter": 2,
+        "wire_spool": 1
+      },
+      "outputs": {
+        "filter_mesh": 1,
+        "luminescent_filament": 1
+      },
+      "days": 1,
+      "cost": 7,
+      "grade_bonus": 7
+    },
+    {
+      "id": "seal_register",
+      "name": "白印模块登记",
+      "unit": "sigil_press",
+      "inputs": {
+        "sealed_reagent": 1,
+        "luminescent_filament": 1,
+        "relay_chip": 1
+      },
+      "outputs": {
+        "controlled_module": 1
+      },
+      "days": 2,
+      "cost": 13,
+      "grade_bonus": 12,
+      "stages": [
+        "校签",
+        "登记"
+      ]
+    }
+  ],
+  "supplier": {
+    "raw_water": {
+      "price": 20,
+      "condition": 67
+    },
+    "sealed_casing": {
+      "price": 10,
+      "condition": 87
+    },
+    "filter_mesh": {
+      "price": 28,
+      "condition": 81
+    },
+    "substrate_pod": {
+      "price": 15,
+      "condition": 74
+    },
+    "bud_kernel": {
+      "price": 24,
+      "condition": 83
+    },
+    "tidal_egg": {
+      "price": 46,
+      "condition": 84
+    },
+    "resonator": {
+      "price": 27,
+      "condition": 83
+    },
+    "nutrient_feed": {
+      "price": 29,
+      "condition": 72
+    },
+    "sealed_reagent": {
+      "price": 39,
+      "condition": 86
+    }
+  },
+  "care": {
+    "cleansed_water": {
+      "feed": 0,
+      "water": 4
+    },
+    "nutrient_feed": {
+      "feed": 4,
+      "water": 0
+    }
+  },
+  "modules": {
+    "efficiency": {
+      "name": "均衡片",
+      "item": "relay_chip",
+      "cost": 9,
+      "energy_offset": -1,
+      "grade_offset": -2
+    },
+    "precision": {
+      "name": "验品片",
+      "item": "luminescent_filament",
+      "cost": 11,
+      "energy_offset": 0,
+      "grade_offset": 6
+    }
+  }
+}

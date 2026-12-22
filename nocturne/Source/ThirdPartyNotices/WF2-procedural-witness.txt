@@ -1,0 +1,1 @@
+Original NOCTURNE graphical primitives for a fictional pressed witness tile and cup, authored for this project. No external image/font/asset copied for this addition. Runtime geometry uses existing project draw primitives. Original project licensing and third-party notices remain unchanged.

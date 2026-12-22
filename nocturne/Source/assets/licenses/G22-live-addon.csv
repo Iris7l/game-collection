@@ -1,0 +1,4 @@
+file,author,license,inputs,hash
+src/case_crate_art.gd,NOCTURNE / art,Project original,Exact original CrateArtR1 pure art source kept byte-for-byte,d6f9cd677796bbaa47aabe3fcb3131300f0d3833efd60dc34d04685a7147d1dc
+src/case_live_look.gd,NOCTURNE / art,Project original,Original Nocturne code; no new third-party inputs,cd462468edcf62c324db208636791e5f3acf8e0a13d92893eebb9a0ba49884a8
+src/case_live_board.gd,NOCTURNE / art,Project original,Original Nocturne code; no new third-party inputs,93e4aacc1e370966867bdccea1672b788aef097caf0998aeb111569b7816e123

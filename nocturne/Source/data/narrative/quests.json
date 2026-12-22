@@ -1,0 +1,45 @@
+[
+  {
+    "id": "landing_zero",
+    "name": "最后两秒",
+    "en": "The Last Two Seconds",
+    "start": "tape_counter",
+    "principal": [
+      "lu_ning",
+      "wen_zhou"
+    ],
+    "evidence": "memory_tape",
+    "progress": [
+      "tape_counter",
+      "tape_buyer",
+      "tape_return",
+      "tape_wait",
+      "tape_credit"
+    ],
+    "deadline": "End day 1 for the initial sale; the credit choice is a future design.",
+    "success": "route_received",
+    "fallback": "route_open",
+    "settlement": "No direct award; receipts are the only source of trade revenue.",
+    "phase": "slice+design"
+  },
+  {
+    "id": "last_lift",
+    "name": "末班还有一份",
+    "en": "One More for the Last Lift",
+    "start": "first_supper",
+    "principal": [
+      "mi_su",
+      "zhu_li"
+    ],
+    "evidence": "ration_pack",
+    "progress": [
+      "first_supper",
+      "one_lift"
+    ],
+    "deadline": "Reserved supper releases at close; dispatch choices consume one window per order.",
+    "success": "local_shifts>=1",
+    "fallback": "express_shifts>=1|abstain",
+    "settlement": "Capacity first, credits only through completed orders. No award for choosing a branch.",
+    "phase": "design"
+  }
+]

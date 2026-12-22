@@ -1,0 +1,4 @@
+NOCTURNE project original AI-assisted procedure, derived from original A1 cargo_case geometry.
+Pinned source cargo_case open.glb SHA-256 927ae5708b6745e664dd218199ccbe073ad101d20ec46cc61a40832b0aa891d0.
+Source collection: A1 First Six, project private Library libfile_fde3_f-c5693e54c28c81918fc87ae9bc49bb5c_2b66c10f48a48191ac38cc7cd85e12fa.
+This package adds a reprojected orthographic texture, lining marks and original Godot view. No external reference textures, third-party models or fonts shipped here; no licensing expansion or public permission claimed. Closed endpoint and insulated_case never used to depict this open shell. Preserve this record with any later actual runtime skin.

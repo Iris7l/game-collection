@@ -1,0 +1,28 @@
+PROJECT NOCTURNE / B–17 “Open Palm” EX4. Scope: three listed source changes.
+
+Source is the art. Realtime Godot CanvasItem paths in handover.gd draw
+occluded and foreground palm sections, fingertips, thumbs, cuffs, work
+badges, and cloth folds. Actor IDs and appearances are chosen from the
+same eleven existing NOCTURNE portraits (see AssetRegistry.csv). Alpha is
+composited at runtime, not extracted from a third-party image. Dedicated
+counter hardware, pads, contact shadows, bell details and glass reflections
+live in physical_counter.gd. booth_stage.gd delegates the appearance pass
+and still uses the existing Slip 17 day artwork. No separate hand bitmap or
+remote model service. Changes are original project-specific AI-authored
+code; no external game art, photos, voice samples, fonts, music, or textures
+were introduced. Existing license obligations still apply. Keep original
+AssetRegistry.csv, Slip17-addendum.csv, Slip17-source.txt, NightQuay notices,
+Noto-OFL.txt, Godot-MIT.txt and Godot-Notices.txt with the source release.
+The three-file runtime overlay and new license addendum are separate to
+keep the measured runtime footprint unchanged. Do not mistake the tests'
+own action scripts or original-engine screenshots for art source.
+
+EX5b supplement. EX5B-addendum.csv replaces the prior 3-row addendum for
+this experiment. house_craft.gd adds new runtime-drawn vector geometry for
+three objects plus three customer rig / proportion variations and the rail.
+Existing face images, light plates, and special inspection models are not
+modified or copied into the overlay. No external art, labels or audio added.
+
+EX5C supplement. EX5C-addendum.csv replaces EX5B-addendum.csv for this isolated
+overlay only; no new art asset or third-party input is added. The two changed
+scripts serialize live visit ownership on the same canvas.

@@ -1,0 +1,18 @@
+{
+  "raw_water": 0,
+  "filter_mesh": 1,
+  "cleansed_water": 2,
+  "sealed_casing": 3,
+  "substrate_pod": 4,
+  "bud_kernel": 5,
+  "braid_bloom": 6,
+  "nutrient_feed": 7,
+  "tidal_egg": 8,
+  "lumen_fish": 9,
+  "luminescent_filament": 10,
+  "glimmer_draught": 11,
+  "resonator": 12,
+  "spent_filter": 13,
+  "sealed_reagent": 14,
+  "controlled_module": 15
+}

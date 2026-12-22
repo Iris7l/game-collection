@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "id": "ferry_depot",
+  "vendor": "ferry_depot",
+  "npc": "ji_bai",
+  "name": {
+    "zh": "计白",
+    "en": "Ji Bai"
+  },
+  "role": {
+    "zh": "渡光转舱余货承运人",
+    "en": "Lightwake return-stock hauler"
+  },
+  "district": "ferry",
+  "first_day": 3,
+  "period": 7,
+  "page_size": 6,
+  "purchase_cap": 3,
+  "buyback_cap": 2,
+  "budget": 130,
+  "restock_per_def": 1,
+  "line": {
+    "zh": "过闸单按件编号。翻页不划票；等你把两边的货写完，我们才一起结。",
+    "en": "Every crossing slip names a single unit. Turning the page changes no receipt; we settle once both sides are written down."
+  },
+  "calendar": {
+    "source": "wholesale_calendar",
+    "priority": 235,
+    "open_offset": 0,
+    "expiry_days": 0,
+    "skip_policy": "next_regular_window_no_charge",
+    "actual_contact": "committed_wholesale_receipt_or_explicit_conversation"
+  },
+  "lots": [
+    {
+      "id": "freight_flat_1",
+      "def": "cargo_case",
+      "quantity": 1,
+      "quality": 82,
+      "durability": 80,
+      "ask": 103,
+      "price": 103,
+      "authentic": true,
+      "label": {
+        "zh": "折叠货匣 · 1号票",
+        "en": "Foldflat crate · slip 1"
+      }
+    },
+    {
+      "id": "gantry_scale_1",
+      "def": "freight_scale",
+      "quantity": 1,
+      "quality": 85,
+      "durability": 83,
+      "ask": 132,
+      "price": 132,
+      "authentic": true,
+      "label": {
+        "zh": "悬臂秤 · 1号票",
+        "en": "Cantilever scale · slip 1"
+      }
+    },
+    {
+      "id": "quay_gauge_1",
+      "def": "brass_dial",
+      "quantity": 1,
+      "quality": 88,
+      "durability": 86,
+      "ask": 103,
+      "price": 103,
+      "authentic": true,
+      "label": {
+        "zh": "黄铜表头 · 1号票",
+        "en": "Brass gauge · slip 1"
+      }
+    },
+    {
+      "id": "warm_roll_1",
+      "def": "warm_shawl",
+      "quantity": 1,
+      "quality": 80,
+      "durability": 78,
+      "ask": 80,
+      "price": 80,
+      "authentic": true,
+      "label": {
+        "zh": "蓄热披肩 · 1号票",
+        "en": "Heat shawl · slip 1"
+      }
+    },
+    {
+      "id": "rain_clock_1",
+      "def": "rain_bell",
+      "quantity": 1,
+      "quality": 83,
+      "durability": 81,
+      "ask": 156,
+      "price": 156,
+      "authentic": true,
+      "label": {
+        "zh": "雨量钟 · 1号票",
+        "en": "Rain bell · slip 1"
+      }
+    },
+    {
+      "id": "chorus_set_1",
+      "def": "choir_radio",
+      "quantity": 1,
+      "quality": 86,
+      "durability": 84,
+      "ask": 180,
+      "price": 180,
+      "authentic": true,
+      "label": {
+        "zh": "合唱收音机 · 1号票",
+        "en": "Chorus radio · slip 1"
+      }
+    },
+    {
+      "id": "freight_flat_2",
+      "def": "cargo_case",
+      "quantity": 1,
+      "quality": 86,
+      "durability": 84,
+      "ask": 104,
+      "price": 104,
+      "authentic": true,
+      "label": {
+        "zh": "折叠货匣 · 2号票",
+        "en": "Foldflat crate · slip 2"
+      }
+    },
+    {
+      "id": "gantry_scale_2",
+      "def": "freight_scale",
+      "quantity": 1,
+      "quality": 89,
+      "durability": 87,
+      "ask": 133,
+      "price": 133,
+      "authentic": true,
+      "label": {
+        "zh": "悬臂秤 · 2号票",
+        "en": "Cantilever scale · slip 2"
+      }
+    },
+    {
+      "id": "quay_gauge_2",
+      "def": "brass_dial",
+      "quantity": 1,
+      "quality": 81,
+      "durability": 79,
+      "ask": 104,
+      "price": 104,
+      "authentic": true,
+      "label": {
+        "zh": "黄铜表头 · 2号票",
+        "en": "Brass gauge · slip 2"
+      }
+    },
+    {
+      "id": "warm_roll_2",
+      "def": "warm_shawl",
+      "quantity": 1,
+      "quality": 84,
+      "durability": 82,
+      "ask": 81,
+      "price": 81,
+      "authentic": true,
+      "label": {
+        "zh": "蓄热披肩 · 2号票",
+        "en": "Heat shawl · slip 2"
+      }
+    },
+    {
+      "id": "rain_clock_2",
+      "def": "rain_bell",
+      "quantity": 1,
+      "quality": 87,
+      "durability": 85,
+      "ask": 157,
+      "price": 157,
+      "authentic": true,
+      "label": {
+        "zh": "雨量钟 · 2号票",
+        "en": "Rain bell · slip 2"
+      }
+    },
+    {
+      "id": "chorus_set_2",
+      "def": "choir_radio",
+      "quantity": 1,
+      "quality": 90,
+      "durability": 88,
+      "ask": 181,
+      "price": 181,
+      "authentic": true,
+      "label": {
+        "zh": "合唱收音机 · 2号票",
+        "en": "Chorus radio · slip 2"
+      }
+    },
+    {
+      "id": "freight_flat_3",
+      "def": "cargo_case",
+      "quantity": 1,
+      "quality": 90,
+      "durability": 88,
+      "ask": 105,
+      "price": 105,
+      "authentic": true,
+      "label": {
+        "zh": "折叠货匣 · 3号票",
+        "en": "Foldflat crate · slip 3"
+      }
+    },
+    {
+      "id": "gantry_scale_3",
+      "def": "freight_scale",
+      "quantity": 1,
+      "quality": 82,
+      "durability": 80,
+      "ask": 134,
+      "price": 134,
+      "authentic": true,
+      "label": {
+        "zh": "悬臂秤 · 3号票",
+        "en": "Cantilever scale · slip 3"
+      }
+    },
+    {
+      "id": "quay_gauge_3",
+      "def": "brass_dial",
+      "quantity": 1,
+      "quality": 85,
+      "durability": 83,
+      "ask": 105,
+      "price": 105,
+      "authentic": true,
+      "label": {
+        "zh": "黄铜表头 · 3号票",
+        "en": "Brass gauge · slip 3"
+      }
+    },
+    {
+      "id": "warm_roll_3",
+      "def": "warm_shawl",
+      "quantity": 1,
+      "quality": 88,
+      "durability": 86,
+      "ask": 82,
+      "price": 82,
+      "authentic": true,
+      "label": {
+        "zh": "蓄热披肩 · 3号票",
+        "en": "Heat shawl · slip 3"
+      }
+    },
+    {
+      "id": "rain_clock_3",
+      "def": "rain_bell",
+      "quantity": 1,
+      "quality": 80,
+      "durability": 78,
+      "ask": 158,
+      "price": 158,
+      "authentic": true,
+      "label": {
+        "zh": "雨量钟 · 3号票",
+        "en": "Rain bell · slip 3"
+      }
+    },
+    {
+      "id": "chorus_set_3",
+      "def": "choir_radio",
+      "quantity": 1,
+      "quality": 83,
+      "durability": 81,
+      "ask": 182,
+      "price": 182,
+      "authentic": true,
+      "label": {
+        "zh": "合唱收音机 · 3号票",
+        "en": "Chorus radio · slip 3"
+      }
+    }
+  ],
+  "approval": {
+    "policy": "common_authenticated_only",
+    "daily_budget": 130,
+    "player_asset_limit": 2,
+    "requires_scan": true,
+    "minimum_quality": 55,
+    "same_shift_inventory_return": false,
+    "definition_rule": "catalog legal == 0, not reserved, not rebought from this vendor the same day",
+    "examples": [
+      "ration_pack",
+      "bottled_water",
+      "wire_spool",
+      "cargo_case",
+      "freight_scale",
+      "brass_dial",
+      "warm_shawl",
+      "rain_bell",
+      "choir_radio",
+      "relay_chip"
+    ]
+  },
+  "callback": {
+    "id": "ferry_depot_recheck",
+    "source": "wholesale_receipt",
+    "after_committed_day": 1,
+    "window_days": 2,
+    "scope": "once_per_run_and_authoritative_receipt",
+    "min_received": 1,
+    "only_current_owner_for_forwarding": true,
+    "text": {
+      "zh": "计白：两张单别订厚了。我知道哪家愿为实物写第二张收据。",
+      "en": "Ji Bai: Don't staple those receipts too thick. I know a shop that'll write another one for the actual item."
+    },
+    "choices": [
+      {
+        "id": "forward",
+        "label": {
+          "zh": "为这件原货约独立复核",
+          "en": "Book a separate review for this unit"
+        },
+        "requires": "bound_purchase_uid_still_owned",
+        "effects": [
+          "appointment_after_actual_contact:+2",
+          "same_uid_and_grade",
+          "no_automatic_cargo_or_credit"
+        ]
+      },
+      {
+        "id": "file",
+        "label": {
+          "zh": "核签存档，别再派单",
+          "en": "File the receipt; no further booking"
+        },
+        "requires": "verified_committed_receipt",
+        "effects": [
+          "keep_stock",
+          "stop_this_callback",
+          "no_automatic_cargo_or_credit"
+        ]
+      }
+    ],
+    "followup_buyers": {
+      "cargo_case": "night_broker",
+      "freight_scale": "night_broker",
+      "brass_dial": "warehouse_second",
+      "warm_shawl": "meal_association",
+      "rain_bell": "town_collect",
+      "choir_radio": "dial_hall"
+    }
+  }
+}

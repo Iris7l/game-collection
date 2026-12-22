@@ -1,0 +1,466 @@
+[
+ {
+  "id": "raw_water",
+  "name": "回潮液",
+  "en": "Return Condensate",
+  "category": "water",
+  "base": 25,
+  "w": 1,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "water"
+  ],
+  "source": "industry",
+  "description": "回水柜封装的待检批料。流纹表明它还不是可直接进入工序的澄潮液。",
+  "short": "原水",
+  "aisle": "水品",
+  "shelf": "shelf_1"
+ },
+ {
+  "id": "filter_mesh",
+  "name": "滤纹盒",
+  "en": "Pattern Filter",
+  "category": "repair",
+  "base": 32,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "repair"
+  ],
+  "source": "industry",
+  "description": "一枚只在净水台工作的纹路盒，剩余效期写在机位上。",
+  "short": "滤芯",
+  "aisle": "维修配件",
+  "shelf": "shelf_4"
+ },
+ {
+  "id": "cleansed_water",
+  "name": "澄潮液",
+  "en": "Clear Tide",
+  "category": "water",
+  "base": 72,
+  "w": 1,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "water"
+  ],
+  "source": "industry",
+  "description": "有批次封签的通用澄液；可出售，也可留给温室、水产或暮桥授权工位。",
+  "short": "净水",
+  "aisle": "水品",
+  "shelf": "shelf_1"
+ },
+ {
+  "id": "sealed_casing",
+  "name": "封釉罐",
+  "en": "Fired Casing",
+  "category": "cargo",
+  "base": 12,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "cargo"
+  ],
+  "source": "industry",
+  "description": "旧港统一封装壳。投入加工后随产物进入下游，不重复返还。",
+  "short": "空封罐",
+  "aisle": "基础材料",
+  "shelf": "shelf_2"
+ },
+ {
+  "id": "substrate_pod",
+  "name": "灰培樽",
+  "en": "Grey Bed",
+  "category": "produce",
+  "base": 17,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "produce"
+  ],
+  "source": "industry",
+  "description": "育藏站的虚构培养匣，接口对应温室内的阶段灯。",
+  "short": "培养罐",
+  "aisle": "种养材料",
+  "shelf": "shelf_3"
+ },
+ {
+  "id": "bud_kernel",
+  "name": "拾光种芯",
+  "en": "Glow Kernel",
+  "category": "produce",
+  "base": 29,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "produce"
+  ],
+  "source": "industry",
+  "description": "拾光次序编码在芯侧，温室只接受登记的真品。",
+  "short": "种芯",
+  "aisle": "种养材料",
+  "shelf": "shelf_3"
+ },
+ {
+  "id": "braid_bloom",
+  "name": "织光穗",
+  "en": "Braid Bloom",
+  "category": "produce",
+  "base": 117,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "produce"
+  ],
+  "source": "industry",
+  "description": "卷叶中夹带密度不一的光丝，原料好坏会留在真实批次号上。",
+  "short": "光穗",
+  "aisle": "种养材料",
+  "shelf": "shelf_3"
+ },
+ {
+  "id": "nutrient_feed",
+  "name": "星糠饼",
+  "en": "Star Ration",
+  "category": "daily",
+  "base": 31,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "daily"
+  ],
+  "source": "industry",
+  "description": "夜间系资源凭条；可走真实库存转换，进入鼠舍或水产的配给账。",
+  "short": "饲料",
+  "aisle": "种养材料",
+  "shelf": "shelf_3"
+ },
+ {
+  "id": "tidal_egg",
+  "name": "巡潮苗",
+  "en": "Tide Seed",
+  "category": "produce",
+  "base": 52,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "produce"
+  ],
+  "source": "industry",
+  "description": "虚构水产单元的入栏型芯。其等级会影响状态槽里的缓冲容量。",
+  "short": "鱼苗",
+  "aisle": "种养材料",
+  "shelf": "shelf_3"
+ },
+ {
+  "id": "lumen_fish",
+  "name": "潮纹信使",
+  "en": "Lumen Courier",
+  "category": "produce",
+  "base": 185,
+  "w": 2,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "produce"
+  ],
+  "source": "industry",
+  "description": "用于站内共用展池的虚构水产生物，状态与饲养履历共同定价。",
+  "short": "灯鱼",
+  "aisle": "养殖熟成品",
+  "shelf": "shelf_8"
+ },
+ {
+  "id": "luminescent_filament",
+  "name": "流光丝",
+  "en": "Lumen Filament",
+  "category": "electronics",
+  "base": 54,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "electronics"
+  ],
+  "source": "industry",
+  "description": "水产观察上的副产纹丝。可售，也能用于特种工位。",
+  "short": "发光丝",
+  "aisle": "基础材料",
+  "shelf": "shelf_2"
+ },
+ {
+  "id": "glimmer_draught",
+  "name": "暮桥露",
+  "en": "Duskbridge Reserve",
+  "category": "daily",
+  "base": 290,
+  "w": 1,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 4,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "daily"
+  ],
+  "source": "industry",
+  "description": "暮桥露是游戏中基于光谱标签的虚构熟藏商品，封签记载时间和批次。",
+  "short": "暮桥露",
+  "aisle": "养殖熟成品",
+  "shelf": "shelf_8"
+ },
+ {
+  "id": "resonator",
+  "name": "塔钟引纹",
+  "en": "Tower Sigil",
+  "category": "archive",
+  "base": 32,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "archive"
+  ],
+  "source": "industry",
+  "description": "暮桥设备使用的虚构授权纹，是一次性工序占用量。",
+  "short": "共振器",
+  "aisle": "特种物资",
+  "shelf": "shelf_9"
+ },
+ {
+  "id": "spent_filter",
+  "name": "退相滤芯",
+  "en": "Spent Pattern",
+  "category": "repair",
+  "base": 10,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 0,
+  "legal": 0,
+  "tags": [
+   "repair"
+  ],
+  "source": "industry",
+  "description": "退相件的滤纹效期已用尽；分拣台可回收少量部件。",
+  "short": "旧滤芯",
+  "aisle": "维修配件",
+  "shelf": "shelf_4"
+ },
+ {
+  "id": "sealed_reagent",
+  "name": "封签凝纹",
+  "en": "Sealed Sigil",
+  "category": "electronics",
+  "base": 46,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 0,
+  "legal": 1,
+  "tags": [
+   "electronics"
+  ],
+  "source": "industry",
+  "description": "没有现实对应物的受限物件。注册台只检查游戏内标签、登记许可与来源。",
+  "short": "密封试剂",
+  "aisle": "特种物资",
+  "shelf": "shelf_9"
+ },
+ {
+  "id": "controlled_module",
+  "name": "共振通行件",
+  "en": "Clearance Module",
+  "category": "electronics",
+  "base": 210,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   58,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 4,
+  "fake_bp": 0,
+  "legal": 1,
+  "tags": [
+   "electronics"
+  ],
+  "source": "industry",
+  "description": "具虚构登记限制的通讯座；实体无武器、药物或现实化学用途。",
+  "short": "通讯模块",
+  "aisle": "特种物资",
+  "shelf": "shelf_9"
+ }
+]

@@ -1,0 +1,722 @@
+[
+ {
+  "id": "bottled_water",
+  "name": "潮汐冷凝水",
+  "en": "Tide Condensate",
+  "category": "water",
+  "base": 44,
+  "w": 1,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   70,
+   100
+  ],
+  "durability": [
+   80,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 500,
+  "legal": 0,
+  "tags": [
+   "water",
+   "daily"
+  ],
+  "source": "condenser",
+  "description": "潮务公所封装的饮用水，冷凝环的蓝釉印记能追到值班组。",
+  "short": "瓶装水",
+  "aisle": "水品",
+  "shelf": "shelf_1"
+ },
+ {
+  "id": "wire_spool",
+  "name": "月铜线卷",
+  "en": "Lunar Copper Reel",
+  "category": "repair",
+  "base": 68,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   55,
+   100
+  ],
+  "durability": [
+   55,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 850,
+  "legal": 0,
+  "tags": [
+   "repair",
+   "electronics"
+  ],
+  "source": "yard",
+  "description": "卷芯上留着拆船日期，旧绝缘层遇热会泛白。",
+  "short": "铜线",
+  "aisle": "基础材料",
+  "shelf": "shelf_2"
+ },
+ {
+  "id": "sun_pear",
+  "name": "冬灯梨",
+  "en": "Winterlight Pear",
+  "category": "produce",
+  "base": 52,
+  "w": 1,
+  "h": 1,
+  "stack": 4,
+  "quality": [
+   60,
+   100
+  ],
+  "durability": [
+   55,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 350,
+  "legal": 0,
+  "tags": [
+   "produce",
+   "daily"
+  ],
+  "source": "garden",
+  "description": "穹顶夜间温室的甜梨，脱冷后会很快损失品相。",
+  "short": "冬梨",
+  "aisle": "食品",
+  "shelf": "shelf_0"
+ },
+ {
+  "id": "memory_tape",
+  "name": "潮声母带",
+  "en": "Undertow Master",
+  "category": "archive",
+  "base": 125,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   45,
+   100
+  ],
+  "durability": [
+   40,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 2200,
+  "legal": 1,
+  "tags": [
+   "archive",
+   "electronics"
+  ],
+  "source": "estate",
+  "description": "旧环最后一次靠泊的实录，母带与复刻带的起音标记不同。",
+  "short": "母带",
+  "aisle": "票证档案",
+  "shelf": "shelf_7"
+ },
+ {
+  "id": "cargo_case",
+  "name": "折叠货匣",
+  "en": "Foldflat Crate",
+  "category": "cargo",
+  "base": 92,
+  "w": 2,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   55,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 650,
+  "legal": 0,
+  "tags": [
+   "cargo",
+   "repair"
+  ],
+  "source": "dock",
+  "description": "停用货道流出的浅层真空匣，角上的凹痕决定还能否保压。",
+  "short": "折叠箱",
+  "aisle": "运输工具",
+  "shelf": "shelf_5"
+ },
+ {
+  "id": "ration_pack",
+  "name": "夜班热食包",
+  "en": "Shift Supper",
+  "category": "daily",
+  "base": 38,
+  "w": 1,
+  "h": 1,
+  "stack": 4,
+  "quality": [
+   70,
+   100
+  ],
+  "durability": [
+   65,
+   100
+  ],
+  "rarity": 1,
+  "fake_bp": 400,
+  "legal": 0,
+  "tags": [
+   "daily",
+   "produce"
+  ],
+  "source": "kitchen",
+  "description": "共灶会的热餐券包，缺一个封口就不能送上远航班次。",
+  "short": "热食包",
+  "aisle": "食品",
+  "shelf": "shelf_0"
+ },
+ {
+  "id": "dock_pass",
+  "name": "余泊凭证",
+  "en": "Berth Credit",
+  "category": "voucher",
+  "base": 108,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   70,
+   100
+  ],
+  "durability": [
+   70,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 1800,
+  "legal": 1,
+  "tags": [
+   "voucher",
+   "cargo"
+  ],
+  "source": "clearing",
+  "description": "一段未用尽的停泊时数，换班记录能确认它是否仍有效。",
+  "short": "泊位券",
+  "aisle": "票证档案",
+  "shelf": "shelf_7"
+ },
+ {
+  "id": "relay_chip",
+  "name": "回声继电片",
+  "en": "Echo Relay",
+  "category": "electronics",
+  "base": 86,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   60,
+   100
+  ],
+  "durability": [
+   40,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 1350,
+  "legal": 0,
+  "tags": [
+   "electronics",
+   "repair"
+  ],
+  "source": "relay",
+  "description": "接驳台的旧信号片，板边检修墨迹显示曾由谁更换。",
+  "short": "继电片",
+  "aisle": "基础材料",
+  "shelf": "shelf_2"
+ },
+ {
+  "id": "mist_lens",
+  "name": "雾滴透镜",
+  "en": "Dew Lens",
+  "category": "water",
+  "base": 80,
+  "w": 1,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   75,
+   100
+  ],
+  "durability": [
+   75,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 800,
+  "legal": 0,
+  "tags": [
+   "water",
+   "electronics"
+  ],
+  "source": "workshop",
+  "description": "一只封入露珠的水听器镜头，轻敲镜筒时会出现两圈光。",
+  "short": "透镜",
+  "aisle": "维修配件",
+  "shelf": "shelf_4"
+ },
+ {
+  "id": "line_harness",
+  "name": "引航线束",
+  "en": "Pilot Harness",
+  "category": "repair",
+  "base": 192,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   70,
+   100
+  ],
+  "durability": [
+   70,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 900,
+  "legal": 0,
+  "tags": [
+   "repair",
+   "cargo"
+  ],
+  "source": "workshop",
+  "description": "同轴线与旧继电片编成的引航接头，港口检修班按长度收货。",
+  "short": "线束",
+  "aisle": "维修配件",
+  "shelf": "shelf_4"
+ },
+ {
+  "id": "pear_jelly",
+  "name": "星梨冻",
+  "en": "Pear Preserve",
+  "category": "produce",
+  "base": 121,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   78,
+   100
+  ],
+  "durability": [
+   82,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 400,
+  "legal": 0,
+  "tags": [
+   "produce",
+   "daily"
+  ],
+  "source": "workshop",
+  "description": "用冬灯梨做的航程甜点，亮心是低温慢凝留下的细纹。",
+  "short": "梨冻",
+  "aisle": "食品",
+  "shelf": "shelf_0"
+ },
+ {
+  "id": "restored_reel",
+  "name": "复听盘",
+  "en": "Restored Reel",
+  "category": "archive",
+  "base": 181,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   80,
+   100
+  ],
+  "durability": [
+   78,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 950,
+  "legal": 1,
+  "tags": [
+   "archive",
+   "electronics"
+  ],
+  "source": "workshop",
+  "description": "从受潮母带转录出的档案盘，保留下原始底噪才算修复合格。",
+  "short": "录音盘",
+  "aisle": "票证档案",
+  "shelf": "shelf_7"
+ },
+ {
+  "id": "insulated_case",
+  "name": "保温货箱",
+  "en": "Thermal Trunk",
+  "category": "cargo",
+  "base": 145,
+  "w": 2,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   70,
+   100
+  ],
+  "durability": [
+   80,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 500,
+  "legal": 0,
+  "tags": [
+   "cargo",
+   "produce"
+  ],
+  "source": "workshop",
+  "description": "补好内衬的冷运箱，常被用来接送穹顶果园的种苗。",
+  "short": "保温箱",
+  "aisle": "运输工具",
+  "shelf": "shelf_5"
+ },
+ {
+  "id": "dawn_bento",
+  "name": "破晓便当",
+  "en": "Dawn Bento",
+  "category": "daily",
+  "base": 112,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   78,
+   100
+  ],
+  "durability": [
+   78,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 200,
+  "legal": 0,
+  "tags": [
+   "daily",
+   "cargo"
+  ],
+  "source": "workshop",
+  "description": "短程旅客的两层热餐。包底的织物挡住上层便盒的冷凝水。",
+  "short": "便当",
+  "aisle": "食品",
+  "shelf": "shelf_0"
+ },
+ {
+  "id": "harbor_stamp",
+  "name": "港湾签印",
+  "en": "Harbor Stamp",
+  "category": "voucher",
+  "base": 154,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   72,
+   100
+  ],
+  "durability": [
+   78,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 1000,
+  "legal": 1,
+  "tags": [
+   "voucher",
+   "cargo"
+  ],
+  "source": "workshop",
+  "description": "将泊位余时转成货栈保管权的压印，抵港时可核对时段。",
+  "short": "港印",
+  "aisle": "票证档案",
+  "shelf": "shelf_7"
+ },
+ {
+  "id": "signal_lamp",
+  "name": "寻船灯",
+  "en": "Beacon Lamp",
+  "category": "electronics",
+  "base": 129,
+  "w": 1,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   72,
+   100
+  ],
+  "durability": [
+   72,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 650,
+  "legal": 0,
+  "tags": [
+   "electronics",
+   "cargo"
+  ],
+  "source": "workshop",
+  "description": "离岸作业用的可调信标，继电片会逐拍记录回航节奏。",
+  "short": "航灯",
+  "aisle": "生活用品",
+  "shelf": "shelf_6"
+ },
+ {
+  "id": "rain_bell",
+  "name": "雨量钟",
+  "en": "Rain Bell",
+  "category": "water",
+  "base": 145,
+  "w": 1,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   51,
+   100
+  ],
+  "durability": [
+   45,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 1280,
+  "legal": 0,
+  "tags": [
+   "water",
+   "archive"
+  ],
+  "source": "bathhouse",
+  "description": "第一层穹顶收集到足量凝露时会响一次，如今只剩刻度还在。",
+  "short": "雨量钟",
+  "aisle": "生活用品",
+  "shelf": "shelf_6"
+ },
+ {
+  "id": "brass_dial",
+  "name": "黄铜表头",
+  "en": "Brass Gauge",
+  "category": "repair",
+  "base": 95,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   40,
+   100
+  ],
+  "durability": [
+   40,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 740,
+  "legal": 0,
+  "tags": [
+   "repair",
+   "archive"
+  ],
+  "source": "locks",
+  "description": "从旧闸机拆下的指针表，调校纪年刻在背盖内侧。",
+  "short": "表头",
+  "aisle": "维修配件",
+  "shelf": "shelf_4"
+ },
+ {
+  "id": "moon_seed",
+  "name": "月背种荚",
+  "en": "Farside Pod",
+  "category": "produce",
+  "base": 117,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   62,
+   100
+  ],
+  "durability": [
+   61,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 1670,
+  "legal": 1,
+  "tags": [
+   "produce",
+   "water"
+  ],
+  "source": "seedbank",
+  "description": "进入穹顶前要登记谱系。品相好的种荚在无光处仍呈青白。",
+  "short": "种荚",
+  "aisle": "种养材料",
+  "shelf": "shelf_3"
+ },
+ {
+  "id": "star_chart",
+  "name": "断层星图",
+  "en": "Fault Chart",
+  "category": "archive",
+  "base": 178,
+  "w": 2,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   47,
+   100
+  ],
+  "durability": [
+   45,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 2530,
+  "legal": 1,
+  "tags": [
+   "archive",
+   "cargo"
+  ],
+  "source": "archive",
+  "description": "一张标错年份的航线图。两处航标的位置说明它是迁轨前的印本。",
+  "short": "星图",
+  "aisle": "票证档案",
+  "shelf": "shelf_7"
+ },
+ {
+  "id": "freight_scale",
+  "name": "悬臂秤",
+  "en": "Cantilever Scale",
+  "category": "cargo",
+  "base": 118,
+  "w": 2,
+  "h": 2,
+  "stack": 1,
+  "quality": [
+   40,
+   100
+  ],
+  "durability": [
+   40,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 780,
+  "legal": 0,
+  "tags": [
+   "cargo",
+   "repair"
+  ],
+  "source": "warehouse",
+  "description": "失重货舱靠摆幅计重的机械秤，长短两套刻度保留着旧港标准。",
+  "short": "吊秤",
+  "aisle": "运输工具",
+  "shelf": "shelf_5"
+ },
+ {
+  "id": "warm_shawl",
+  "name": "蓄热披肩",
+  "en": "Heat Shawl",
+  "category": "daily",
+  "base": 72,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   45,
+   100
+  ],
+  "durability": [
+   50,
+   100
+  ],
+  "rarity": 2,
+  "fake_bp": 440,
+  "legal": 0,
+  "tags": [
+   "daily",
+   "produce"
+  ],
+  "source": "shelter",
+  "description": "纤维里包着退役供热管的折光箔，靠泊队常把值班号缝在内角。",
+  "short": "披肩",
+  "aisle": "生活用品",
+  "shelf": "shelf_6"
+ },
+ {
+  "id": "last_ticket",
+  "name": "末班船票",
+  "en": "Terminus Ticket",
+  "category": "voucher",
+  "base": 198,
+  "w": 1,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   52,
+   100
+  ],
+  "durability": [
+   45,
+   100
+  ],
+  "rarity": 4,
+  "fake_bp": 2880,
+  "legal": 1,
+  "tags": [
+   "voucher",
+   "archive"
+  ],
+  "source": "terminus",
+  "description": "已停运环线最后签发的通行纸，余音馆和赔付窗口都在找它。",
+  "short": "末班票",
+  "aisle": "票证档案",
+  "shelf": "shelf_7"
+ },
+ {
+  "id": "choir_radio",
+  "name": "合唱收音机",
+  "en": "Chorus Radio",
+  "category": "electronics",
+  "base": 167,
+  "w": 2,
+  "h": 1,
+  "stack": 1,
+  "quality": [
+   40,
+   100
+  ],
+  "durability": [
+   40,
+   100
+  ],
+  "rarity": 3,
+  "fake_bp": 1460,
+  "legal": 0,
+  "tags": [
+   "electronics",
+   "archive"
+  ],
+  "source": "studio",
+  "description": "电台旧址封存的一台双声道收音机，右侧的旋钮已被磨平。",
+  "short": "收音机",
+  "aisle": "生活用品",
+  "shelf": "shelf_6"
+ }
+]

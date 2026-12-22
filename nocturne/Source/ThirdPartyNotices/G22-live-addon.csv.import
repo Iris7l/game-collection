@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bbv8gjcb7md0x"
+
+[deps]
+
+files=["res://ThirdPartyNotices/G22-live-addon.author.translation", "res://ThirdPartyNotices/G22-live-addon.license.translation", "res://ThirdPartyNotices/G22-live-addon.inputs.translation", "res://ThirdPartyNotices/G22-live-addon.hash.translation"]
+
+source_file="res://ThirdPartyNotices/G22-live-addon.csv"
+dest_files=["res://ThirdPartyNotices/G22-live-addon.author.translation", "res://ThirdPartyNotices/G22-live-addon.license.translation", "res://ThirdPartyNotices/G22-live-addon.inputs.translation", "res://ThirdPartyNotices/G22-live-addon.hash.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

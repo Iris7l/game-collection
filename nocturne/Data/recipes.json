@@ -1,0 +1,216 @@
+[
+  {
+    "id": "dew_optic",
+    "name": "滴光定形",
+    "en": "Set Lens",
+    "machine": "still",
+    "inputs": {
+      "bottled_water": 1
+    },
+    "output": "mist_lens",
+    "qty": 1,
+    "cost": 10,
+    "days": 1
+  },
+  {
+    "id": "braid",
+    "name": "引航编线",
+    "en": "Braid Harness",
+    "machine": "loom_bench",
+    "inputs": {
+      "wire_spool": 1,
+      "relay_chip": 1
+    },
+    "output": "line_harness",
+    "qty": 1,
+    "cost": 12,
+    "days": 1
+  },
+  {
+    "id": "preserve",
+    "name": "封存星梨",
+    "en": "Preserve Pear",
+    "machine": "preserver",
+    "inputs": {
+      "sun_pear": 1,
+      "bottled_water": 1
+    },
+    "output": "pear_jelly",
+    "qty": 1,
+    "cost": 7,
+    "days": 1
+  },
+  {
+    "id": "record",
+    "name": "档案复听",
+    "en": "Transfer Record",
+    "machine": "press",
+    "inputs": {
+      "memory_tape": 1
+    },
+    "output": "restored_reel",
+    "qty": 1,
+    "cost": 19,
+    "days": 2
+  },
+  {
+    "id": "reline",
+    "name": "货匣补衬",
+    "en": "Reline Crate",
+    "machine": "loom_bench",
+    "inputs": {
+      "cargo_case": 1
+    },
+    "output": "insulated_case",
+    "qty": 1,
+    "cost": 14,
+    "days": 1
+  },
+  {
+    "id": "pack_meal",
+    "name": "夜餐配装",
+    "en": "Pack Meal",
+    "machine": "preserver",
+    "inputs": {
+      "ration_pack": 2
+    },
+    "output": "dawn_bento",
+    "qty": 1,
+    "cost": 10,
+    "days": 1
+  },
+  {
+    "id": "certify",
+    "name": "余泊折转",
+    "en": "Certify Berth",
+    "machine": "press",
+    "inputs": {
+      "dock_pass": 1
+    },
+    "output": "harbor_stamp",
+    "qty": 1,
+    "cost": 14,
+    "days": 1
+  },
+  {
+    "id": "tune",
+    "name": "信标调谐",
+    "en": "Tune Beacon",
+    "machine": "still",
+    "inputs": {
+      "relay_chip": 1
+    },
+    "output": "signal_lamp",
+    "qty": 1,
+    "cost": 12,
+    "days": 1
+  },
+  {
+    "id": "twin_lens",
+    "name": "双滴透镜",
+    "en": "Twin lenses",
+    "machine": "still",
+    "inputs": {
+      "bottled_water": 2
+    },
+    "output": "mist_lens",
+    "qty": 2,
+    "cost": 24,
+    "days": 2
+  },
+  {
+    "id": "mist_clock",
+    "name": "雾钟校准",
+    "en": "Mist chime",
+    "machine": "still",
+    "inputs": {
+      "mist_lens": 1,
+      "bottled_water": 1
+    },
+    "output": "rain_bell",
+    "qty": 1,
+    "cost": 8,
+    "days": 1
+  },
+  {
+    "id": "dial_wire",
+    "name": "绕制表头",
+    "en": "Coil meter",
+    "machine": "loom_bench",
+    "inputs": {
+      "wire_spool": 1
+    },
+    "output": "brass_dial",
+    "qty": 1,
+    "cost": 9,
+    "days": 1
+  },
+  {
+    "id": "port_scale",
+    "name": "吊秤校零",
+    "en": "Tare scale",
+    "machine": "loom_bench",
+    "inputs": {
+      "brass_dial": 1
+    },
+    "output": "freight_scale",
+    "qty": 1,
+    "cost": 8,
+    "days": 1
+  },
+  {
+    "id": "pair_jelly",
+    "name": "双份梨冻",
+    "en": "Jelly pair",
+    "machine": "preserver",
+    "inputs": {
+      "sun_pear": 2,
+      "bottled_water": 2
+    },
+    "output": "pear_jelly",
+    "qty": 2,
+    "cost": 16,
+    "days": 2
+  },
+  {
+    "id": "fruit_meal",
+    "name": "梨香便当",
+    "en": "Pear lunch",
+    "machine": "preserver",
+    "inputs": {
+      "sun_pear": 1,
+      "ration_pack": 1
+    },
+    "output": "dawn_bento",
+    "qty": 1,
+    "cost": 8,
+    "days": 1
+  },
+  {
+    "id": "chart_print",
+    "name": "航图压拓",
+    "en": "Chart rubbing",
+    "machine": "press",
+    "inputs": {
+      "harbor_stamp": 1
+    },
+    "output": "star_chart",
+    "qty": 1,
+    "cost": 10,
+    "days": 1
+  },
+  {
+    "id": "radio_plate",
+    "name": "压装音栅",
+    "en": "Radio grille",
+    "machine": "press",
+    "inputs": {
+      "relay_chip": 1,
+      "wire_spool": 1
+    },
+    "output": "choir_radio",
+    "qty": 1,
+    "cost": 6,
+    "days": 1
+  }
+]

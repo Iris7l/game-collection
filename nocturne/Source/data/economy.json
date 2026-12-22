@@ -1,0 +1,14 @@
+{
+  "tier_bp":5000, "quality_weight":35, "durability_weight":15,
+  "market_min_bp":7200, "market_max_bp":13400, "market_pull_bp":7200, "market_noise_bp":600,
+  "fake_value_bp":2600, "buy_bp":7000, "sell_bp":11600, "scan_cost":4,
+  "bargain_bp":1000, "bargain_accept_bp":6200, "bargain_rep_bp":30, "max_rep":100,
+  "buyout":2800, "daily_cost":5, "week":7,
+  "min_accept_bp":1200, "max_accept_bp":9200,
+  "tutorial_uid":"memory_tape", "tutorial_quality":90, "tutorial_durability":90,
+  "tutorial_budget":190, "stock_width":8, "stock_height":4, "max_rent":1100,
+  "shock_bp":1900, "shock_days":2, "shock_chance_bp":1800, "max_shock_bp":2400,
+  "market_flow_bp":180, "spoilage_daily":1, "spoilage_produce":7, "spoilage_meal":3,
+  "inspection_penalty":22, "inspection_chance_bp":1900, "rep_success":1, "rep_broken":3,
+  "production_threshold":65, "condition_premium":7, "recovery_days":2
+}

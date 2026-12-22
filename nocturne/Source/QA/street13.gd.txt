@@ -1,0 +1,70 @@
+
+func _test_cmd(action:String,extra:Dictionary={})->Dictionary:
+	var a:=extra.duplicate(true)
+	a.rev=core.state.rev
+	a.visit=core.state.visit.get("id","")
+	return core.apply(action,a)
+func _run_ui():
+	slots=null
+	volume_on=false
+	menu_visible=false
+	core.start(1,"broker","normal",[],{},true,true,false,true,"free")
+	for i in range(2):
+		for cmd in ["life_open","close","life_sleep","life_dawn"]:_test_cmd(cmd)
+	_test_cmd("life_open")
+	for i in range(10):
+		if core.state.street.poster==core.state.visit.get("npc",""):break
+		_test_cmd("decline")
+	_render()
+	await get_tree().process_frame
+	print("POSTER ",core.state.street.poster," ",core.state.visit.npc," COUNTER ",physical)
+	var desk=physical.get_node("Patrol")
+	desk.open("book")
+	desk.open("case")
+	desk.open("hear")
+	desk.open("gun")
+	desk.open("case")
+	await desk.act("report","")
+	print("WALK ",core.state.street.receipt," ",street_busy)
+	if street_busy:physical.get_node("Patrol").close()
+	_test_cmd("close")
+	detail_mode="walk"
+	_render()
+	await get_tree().process_frame
+	var w=walk_control
+	w._target_loc="commissary"
+	w._bag_change(1)
+	w._primary_clicked()
+	await get_tree().process_frame
+	print("AWAY ",core.state.exp.life.phase,core.state.exp.life.outing.w,core.state.exp.life.outing.h)
+	w.set_reduced_motion(true)
+	w._field.visit("ration_shelf")
+	await get_tree().process_frame
+	print("FOUND ",w._outing().found.size())
+	var id=w._outing().found[0].offer_uid
+	var pos=w._field.get_global_transform_with_canvas()*w._field.item_rect(id).get_center()
+	w._take_pointer(id,pos)
+	var finish=w.cargo.get_global_transform_with_canvas()*w.cargo.center(0,0)
+	var m=InputEventMouseMotion.new()
+	m.position=finish
+	w._input(m)
+	var e=InputEventMouseButton.new()
+	e.button_index=1
+	e.position=finish
+	w._input(e)
+	print("PACKED ",w._outing().packed.size())
+	for dest in [w.cargo.get_global_transform_with_canvas()*w.cargo.center(1,0),w._field.get_global_transform_with_canvas()*(w._field.size*0.5)]:
+		e.position=finish
+		e.pressed=true
+		w._input(e)
+		m.position=dest
+		w._input(m)
+		e.position=dest
+		e.pressed=false
+		w._input(e)
+		finish=dest
+		print("SHIFT ",w._outing().packed.size()," ",w._outing().found[0].x)
+	w._emit_offer(id,"life_pack")
+	w._return_clicked()
+	print("HOME ",core.state.exp.life.phase)
+	get_tree().quit()

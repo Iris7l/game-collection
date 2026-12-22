@@ -1,0 +1,111 @@
+
+func _test_cmd(action:String,extra:Dictionary={})->Dictionary:
+	var a:=extra.duplicate(true)
+	a.rev=core.state.rev
+	a.visit=core.state.visit.get("id","")
+	return core.apply(action,a)
+func _run_ui():
+	slots=null
+	volume_on=false
+	menu_visible=false
+	core.start(10,"broker","calm",[],{},true,true,false,true,"free")
+	_render()
+	_tools()
+	print("TOOLS ",screen.has_node("ToolsDrawer"))
+	_put_tools_away()
+	print("RESERVE ",PhysicalCounter._purchase_note({"cash":170,"rent_due":150,"rent_in":0},50))
+	print("START ",core.state.phase," ",physical.shelf.targets," ",_test_cmd("rat_feed",{"amount":2}).code)
+	var first:Dictionary=core.state.items[0]
+	var uid:String=first.uid
+	print("SHOW ",_test_cmd("display_toggle",{"uid":uid}).code)
+	physical._refresh(core.view())
+	print("HIDDEN ",not physical._objects().has(uid)," HIT ",physical._hit(physical._display_rect(0).get_center())==uid)
+	var repl=core._make(core.state,"sun_pear",75,false)
+	if core._place_at(core.state,repl,{"x":first.x,"y":first.y,"bay":0,"turn":0}):
+		core.state.items.append(repl)
+		print("REUSED ",core.restore(JSON.parse_string(JSON.stringify(core.snapshot()))).code)
+	print("RETURN ",_test_cmd("move",{"uid":uid,"slot":{"x":4,"y":1,"bay":0,"turn":0}}).code," ",core.state.display," ",core.validate(core.state).code)
+	for day in range(1,9):
+		if day==3:
+			_render()
+			print("OFFER ",physical.shelf.targets," animals ",core.state.exp.rats.rats.size()," food ",core.state.exp.rats.feed)
+			var click:=InputEventMouseButton.new()
+			click.button_index=MOUSE_BUTTON_LEFT
+			click.pressed=true
+			click.position=physical.shelf.targets[9].get_center()
+			physical.shelf._gui_input(click)
+			print("DESK BELL ",htab)
+			_accept_keeper()
+			print("KEEPER ",htab," ",core.state.kennel," ",_test_cmd("keeper_accept").code)
+			var nest=hpanel.get_node("Nursery")
+			print("AGES ",nest.residents[0].stage," ",nest.residents[1].stage)
+			nest._layout()
+			click.position=nest.sites[1]
+			nest._gui_input(click)
+			print("SELECT ",animal)
+			var rows:int=hpanel.get_child_count()
+			click.position=Vector2(30,70)
+			hpanel.get_node("Nursery")._gui_input(click)
+			print("FEEDER ",hpanel.get_child_count()>rows)
+			_feed("rat_feed",{"amount":4},core.state.rev)
+			_feed("rat_pair",{"enclosure":"h1","enabled":true},core.state.rev)
+			_port_close()
+		print("MORNING ",day," ",_test_cmd("life_open").code)
+		_render()
+		if is_instance_valid(physical) and is_instance_valid(physical.shelf):print("SHELF ",physical.shelf.targets.keys())
+		else:print("SPECIAL ",core.state.visit.get("side","")," ",core.state.visit.get("npc",""))
+		if day==2:
+			var lot=core._make(core.state,"lumen_fish",87,false)
+			core._allocate(core.state,lot)
+			core.state.items.append(lot)
+			_render()
+			var desk=physical
+			desk._inspect(lot.uid)
+			print("MAT ",htab)
+			if htab==1:
+				_port_go("judge",0,0,lot.uid,core.state.rev)
+				_port_close()
+				print("SAME DESK ",physical==desk," ",core._find(core.state,lot.uid).scanned)
+		if day==4:
+			_port_open(0)
+			_port_go("clue",0,0,"",core.state.rev)
+			_port_go("file",1,1,"",core.state.rev)
+			_port_close()
+			for tab in [0,1,2,4,5,6,7]:
+				_port_open(tab)
+				print("PAPER ",tab," ",htab)
+				_port_close()
+		if day in [5,7]:
+			_test_cmd("rat_feed",{"amount":5})
+			_test_cmd("rat_water",{"amount":6})
+			_test_cmd("rat_clean",{"enclosure":"h1"})
+		for seq in range(20):
+			if core.state.visit.is_empty():break
+			_render()
+			if not is_instance_valid(physical):print("FAIL OLD PAGE");return
+			print("DESK12 ",core.state.visit.side," ",physical._counter_dialogue()," ",screen.has_node("CounterLetter"))
+			if screen.has_node("CounterLetter"):
+				var rows0=core.view().exp.visits.active_buttons
+				if rows0.size() and rows0[0].args.choice=="inspect":
+					var old_rev=core.state.rev
+					_note_answer(rows0[0],core.state.rev,screen.get_node("CounterLetter").get_instance_id())
+					if old_rev==core.state.rev:print("FAIL inspect ",toast)
+					print("AFTER CHECK ",screen.has_node("CounterLetter")," ",core.view().exp.visits.active_buttons.size())
+			if screen.has_node("CounterLetter"):
+				var old_rev=core.state.rev
+				var options0=core.view().exp.visits.active_buttons
+				if options0.size()>1:
+					_note_answer(options0[0],old_rev,screen.get_node("CounterLetter").get_instance_id())
+					if old_rev==core.state.rev:print("FAIL answer ",toast)
+					else:print("ANSWERED ",toast);continue
+			if not _test_cmd("decline").ok:break
+			
+		for cmd in ["close","life_sleep","life_dawn"]:
+			var r=_test_cmd(cmd)
+			if r.code=="LEASE_CHOICE_REQUIRED":
+				var bill=core.view().lease_choice
+				r=_test_cmd("lease_resolve",{"choice":"pay","plan_id":bill.plan_id,"due":bill.due,"due_day":bill.due_day})
+			if not r.ok:print("FAIL ",cmd,r.code);get_tree().quit();return
+		print("SAVE ",core.restore(JSON.parse_string(JSON.stringify(core.snapshot()))).code)
+	print("RATS ",core.state.exp.rats.rats.size()," ",core.state.exp.rats.feed)
+	get_tree().quit()

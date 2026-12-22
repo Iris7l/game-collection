@@ -1,0 +1,843 @@
+{
+  "schema": 1,
+  "version": 1,
+  "id": "service_ring_d05_26",
+  "pack_id": "service_ring_d05_26",
+  "status": "canonical_dev8_candidate",
+  "content_id": "service_ring.supper_stub",
+  "evidence_case": "sr_supper_stub",
+  "region": "service_ring",
+  "day_span": [
+    5,
+    26
+  ],
+  "events": [
+    {
+      "content_id": "service_ring.supper_stub",
+      "kind": "story",
+      "pack": "service_ring_d05_26",
+      "actor_ids": [
+        "he_lu",
+        "mi_su"
+      ],
+      "trigger_event": {
+        "domain": "staple",
+        "code": "STAPLE_BOUGHT",
+        "bindings": {
+          "item": "item_uid",
+          "invoice": "bill_id"
+        },
+        "read": [
+          "event_id",
+          "committed_rev",
+          "day",
+          "item_uid",
+          "bill_id",
+          "def",
+          "paid",
+          "vendor_id"
+        ]
+      },
+      "requires": [
+        {
+          "pred": "event_int_gt",
+          "arg": "paid",
+          "value": 0
+        },
+        {
+          "pred": "event_eq",
+          "arg": "def",
+          "value": "ration_pack"
+        },
+        {
+          "pred": "event_eq",
+          "arg": "vendor_id",
+          "value": "staple_counter"
+        },
+        {
+          "pred": "owns_exact",
+          "bind": "item",
+          "def_id": "ration_pack"
+        },
+        {
+          "pred": "receipt_matches_item",
+          "bind": "item",
+          "receipt": "invoice"
+        }
+      ],
+      "excludes": [
+        {
+          "pred": "same_instance_has_active_intent",
+          "bind": "item"
+        },
+        {
+          "pred": "phase_not_in",
+          "allowed": [
+            "open",
+            "closed_prep"
+          ]
+        }
+      ],
+      "windows": {
+        "surface": "counter_optional",
+        "offer_from_event_day": 1,
+        "duration_days": 2,
+        "min_day": 5,
+        "max_day": 26,
+        "cooldown_days": 7,
+        "same_scope_active": 1,
+        "requires_explicit_opt_in": true,
+        "must_follow_ordinary_queue": true
+      },
+      "priority": 107,
+      "trigger_signature": {
+        "keys": [
+          "invoice",
+          "item"
+        ],
+        "once": "per_event_and_subject"
+      },
+      "conflict_group": {
+        "namespace": "item_custody",
+        "bind": "item",
+        "mode": "intent_only"
+      },
+      "choice_ids": [
+        "pass_to_mi_su",
+        "check_return",
+        "withdraw"
+      ],
+      "choices": [
+        {
+          "id": "pass_to_mi_su",
+          "effects": [
+            {
+              "type": "named_buyer_request",
+              "item_bind": "item",
+              "actor": "mi_su",
+              "profile": "night_cook",
+              "due_from_seen_day": 2,
+              "valid_days": 2,
+              "require_explicit_rsvp": true,
+              "require_current_proof": true,
+              "quote_policy": "existing_actor_market_quote"
+            }
+          ]
+        },
+        {
+          "id": "check_return",
+          "effects": [
+            {
+              "type": "revoke_story_intent",
+              "subject": "item"
+            },
+            {
+              "type": "open_existing_surface",
+              "surface": "staple_returns",
+              "uid_bind": "item",
+              "receipt_bind": "invoice"
+            }
+          ]
+        },
+        {
+          "id": "withdraw",
+          "effects": [
+            {
+              "type": "revoke_story_intent",
+              "subject": "item"
+            }
+          ]
+        }
+      ],
+      "typed_effects": [
+        "named_buyer_request",
+        "open_existing_surface",
+        "revoke_story_intent"
+      ],
+      "next_ids": [],
+      "locale_keys": [
+        "service_ring.supper_stub.title",
+        "service_ring.supper_stub.review_entry",
+        "service_ring.supper_stub.buyer_entry",
+        "service_ring.supper_stub.look",
+        "service_ring.supper_stub.proof",
+        "service_ring.supper_stub.pass_to_mi_su",
+        "service_ring.supper_stub.check_return",
+        "service_ring.supper_stub.withdraw",
+        "service_ring.supper_stub.invite_wait",
+        "service_ring.supper_stub.rsvp",
+        "service_ring.supper_stub.no_extra",
+        "service_ring.supper_stub.return_wait",
+        "service_ring.supper_stub.return_done",
+        "service_ring.supper_stub.sale_done",
+        "service_ring.supper_stub.expired",
+        "service_ring.supper_stub.not_held",
+        "service_ring.supper_stub.withdrawn",
+        "service_ring.supper_stub.no_known_price",
+        "service_ring.supper_stub.original_invoice",
+        "service_ring.supper_stub.original_item",
+        "service_ring.supper_stub.review_wait",
+        "service_ring.supper_stub.archive_note",
+        "service_ring.supper_stub.return_deadline",
+        "service_ring.supper_stub.no_guarantee",
+        "service_ring.supper_stub.enter_review",
+        "service_ring.supper_stub.enter_buyer"
+      ],
+      "evidence_case": "sr_supper_stub",
+      "retired_alias": [
+        "service_ring_trial.ration_text"
+      ],
+      "settlement": {
+        "counter": "committed_counter_sale",
+        "match_actor": "mi_su",
+        "match_uid": "item",
+        "forbids_same_uid_return": true,
+        "credit_policy": "original_core_trade_only",
+        "max_receipts": 1,
+        "fallback": "plain_original_invoice_return_not_story_sale"
+      },
+      "withdrawal": {
+        "policy": "release_intent_only",
+        "on": [
+          "decline",
+          "missed",
+          "deadline",
+          "uid_no_longer_owned",
+          "stock_or_receipt_mismatch"
+        ],
+        "notes": "Unpaid story note never competes for title; ordinary return/purchase/processing remain open."
+      },
+      "source_id": "sr_original_01",
+      "scope_keywords": [
+        "original_receipt",
+        "shared_supplies",
+        "physically_exclusive"
+      ],
+      "status": "canonical_dev8_candidate",
+      "runtime_status": "registered_definition_only",
+      "locale": {
+        "zh_CN": {
+          "title": "末班还有一份",
+          "review_entry": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+          "buyer_entry": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+          "look": "核对实付原单和这一份",
+          "proof": "原单与实际付清的这份热食对应。另一份同款不会替它入账。",
+          "pass_to_mi_su": "只授权米粟签收这份原件",
+          "check_return": "不报姓名，按常供台原单退货",
+          "withdraw": "撤下此单，照常经营",
+          "invite_wait": "今夜不成交。次日再确认米粟的签收约；届时仍需验看原件。",
+          "rsvp": "确认米粟的签收约",
+          "no_extra": "这一步没有动仓、付款或退款。",
+          "return_wait": "没有联系买家。去常供台核对本件原单；是否能退、实退多少，以当日核查为准。",
+          "return_done": "常供台收回对应原件，原单退款已单独入账。没有米粟的签收或售货款。",
+          "sale_done": "米粟实际收下原件。只有这笔普通售价入账，原单不能再次退款。",
+          "expired": "这次没有接待、收款或退货。原单和其他经营照常。",
+          "not_held": "原件已不在本店可用仓格，不能用同款顶替。",
+          "withdrawn": "后续意向已撤回。普通收据、已成交的钱货仍有效。",
+          "no_known_price": "先鉴定这一份，再核报价；不提前透露品相或实际价。",
+          "original_invoice": "常供台原单",
+          "original_item": "原单那一份",
+          "review_wait": "其他来客离开后，自愿接待何芦。等候不等于见面。",
+          "archive_note": "已公开对应普通交易事实，不附加新奖项。",
+          "return_deadline": "原单退货办到第 {day} 天结束；等待米粟可能超过这个期限。",
+          "no_guarantee": "不保证退回原价；米粟也只按当天普通报价。",
+          "enter_review": "接待何芦，核对原单",
+          "enter_buyer": "接待米粟，按原件签收"
+        },
+        "en": {
+          "title": "One for the Last Shift",
+          "review_entry": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both.",
+          "buyer_entry": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”",
+          "look": "Check the paid receipt and its original meal",
+          "proof": "This receipt matches the actual meal you paid for. Another pack of the same kind won’t count.",
+          "pass_to_mi_su": "Offer Mi Su this original meal only",
+          "check_return": "Keep it private and use the original return receipt",
+          "withdraw": "Withdraw the request and carry on",
+          "invite_wait": "No sale tonight. Confirm Mi Su’s visit tomorrow. The original still needs checking before she can take it.",
+          "rsvp": "Confirm Mi Su’s visit",
+          "no_extra": "This step moves no stock, charges nothing and issues no refund.",
+          "return_wait": "No buyer was contacted. Take this item to the staples counter. Eligibility and the refund amount depend on the counter’s current check.",
+          "return_done": "The staples counter took the original back. Its refund has its own entry; there is no Mi Su sale.",
+          "sale_done": "Mi Su took the original. Only the ordinary sale is recorded. The original receipt can’t be refunded again.",
+          "expired": "This window ended without a meeting, sale or return. The original receipt and other business stay as recorded.",
+          "not_held": "The original is no longer available in stock. Another pack of the same kind can’t replace it.",
+          "withdrawn": "The follow-up was withdrawn. Ordinary receipts and completed transfers remain valid.",
+          "no_known_price": "Appraise this meal first. Its condition and actual offer aren’t disclosed yet.",
+          "original_invoice": "Original staples-counter receipt",
+          "original_item": "Original meal on the receipt",
+          "review_wait": "Meet He Lu after the regular queue, if you choose. Waiting does not count as a meeting.",
+          "archive_note": "The ordinary transaction is recorded here with no additional award.",
+          "return_deadline": "The original return window closes at the end of day {day}. Waiting for Mi Su may take longer.",
+          "no_guarantee": "The original price is not guaranteed back. Mi Su pays only the ordinary quote for that day.",
+          "enter_review": "Meet He Lu to check the receipt",
+          "enter_buyer": "Meet Mi Su for the original meal"
+        }
+      },
+      "strings": {
+        "title": {
+          "zh_CN": "末班还有一份",
+          "en": "One for the Last Shift"
+        },
+        "review_entry": {
+          "zh_CN": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+          "en": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both."
+        },
+        "buyer_entry": {
+          "zh_CN": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+          "en": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”"
+        },
+        "look": {
+          "zh_CN": "核对实付原单和这一份",
+          "en": "Check the paid receipt and its original meal"
+        },
+        "proof": {
+          "zh_CN": "原单与实际付清的这份热食对应。另一份同款不会替它入账。",
+          "en": "This receipt matches the actual meal you paid for. Another pack of the same kind won’t count."
+        },
+        "pass_to_mi_su": {
+          "zh_CN": "只授权米粟签收这份原件",
+          "en": "Offer Mi Su this original meal only"
+        },
+        "check_return": {
+          "zh_CN": "不报姓名，按常供台原单退货",
+          "en": "Keep it private and use the original return receipt"
+        },
+        "withdraw": {
+          "zh_CN": "撤下此单，照常经营",
+          "en": "Withdraw the request and carry on"
+        },
+        "invite_wait": {
+          "zh_CN": "今夜不成交。次日再确认米粟的签收约；届时仍需验看原件。",
+          "en": "No sale tonight. Confirm Mi Su’s visit tomorrow. The original still needs checking before she can take it."
+        },
+        "rsvp": {
+          "zh_CN": "确认米粟的签收约",
+          "en": "Confirm Mi Su’s visit"
+        },
+        "no_extra": {
+          "zh_CN": "这一步没有动仓、付款或退款。",
+          "en": "This step moves no stock, charges nothing and issues no refund."
+        },
+        "return_wait": {
+          "zh_CN": "没有联系买家。去常供台核对本件原单；是否能退、实退多少，以当日核查为准。",
+          "en": "No buyer was contacted. Take this item to the staples counter. Eligibility and the refund amount depend on the counter’s current check."
+        },
+        "return_done": {
+          "zh_CN": "常供台收回对应原件，原单退款已单独入账。没有米粟的签收或售货款。",
+          "en": "The staples counter took the original back. Its refund has its own entry; there is no Mi Su sale."
+        },
+        "sale_done": {
+          "zh_CN": "米粟实际收下原件。只有这笔普通售价入账，原单不能再次退款。",
+          "en": "Mi Su took the original. Only the ordinary sale is recorded. The original receipt can’t be refunded again."
+        },
+        "expired": {
+          "zh_CN": "这次没有接待、收款或退货。原单和其他经营照常。",
+          "en": "This window ended without a meeting, sale or return. The original receipt and other business stay as recorded."
+        },
+        "not_held": {
+          "zh_CN": "原件已不在本店可用仓格，不能用同款顶替。",
+          "en": "The original is no longer available in stock. Another pack of the same kind can’t replace it."
+        },
+        "withdrawn": {
+          "zh_CN": "后续意向已撤回。普通收据、已成交的钱货仍有效。",
+          "en": "The follow-up was withdrawn. Ordinary receipts and completed transfers remain valid."
+        },
+        "no_known_price": {
+          "zh_CN": "先鉴定这一份，再核报价；不提前透露品相或实际价。",
+          "en": "Appraise this meal first. Its condition and actual offer aren’t disclosed yet."
+        },
+        "original_invoice": {
+          "zh_CN": "常供台原单",
+          "en": "Original staples-counter receipt"
+        },
+        "original_item": {
+          "zh_CN": "原单那一份",
+          "en": "Original meal on the receipt"
+        },
+        "review_wait": {
+          "zh_CN": "其他来客离开后，自愿接待何芦。等候不等于见面。",
+          "en": "Meet He Lu after the regular queue, if you choose. Waiting does not count as a meeting."
+        },
+        "archive_note": {
+          "zh_CN": "已公开对应普通交易事实，不附加新奖项。",
+          "en": "The ordinary transaction is recorded here with no additional award."
+        },
+        "return_deadline": {
+          "zh_CN": "原单退货办到第 {day} 天结束；等待米粟可能超过这个期限。",
+          "en": "The original return window closes at the end of day {day}. Waiting for Mi Su may take longer."
+        },
+        "no_guarantee": {
+          "zh_CN": "不保证退回原价；米粟也只按当天普通报价。",
+          "en": "The original price is not guaranteed back. Mi Su pays only the ordinary quote for that day."
+        },
+        "enter_review": {
+          "zh_CN": "接待何芦，核对原单",
+          "en": "Meet He Lu to check the receipt"
+        },
+        "enter_buyer": {
+          "zh_CN": "接待米粟，按原件签收",
+          "en": "Meet Mi Su for the original meal"
+        }
+      },
+      "presentation": {
+        "review": {
+          "id": "supper_review",
+          "profile": "supper_review",
+          "kind": "supper_review",
+          "service": "supper_review",
+          "npc": "he_lu",
+          "name": "何芦",
+          "en": "He Lu",
+          "role": "customer_service",
+          "tier": "civic",
+          "faction": "hearth",
+          "side": "service",
+          "item": "ration_pack",
+          "want": "ration_pack",
+          "quote_bp": 10000,
+          "budget_bp": 10000,
+          "patience": 1,
+          "proof": false,
+          "locale_key": "service_ring.supper_stub.review_entry",
+          "line": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+          "line_zh": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+          "line_en": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both."
+        },
+        "buyer": {
+          "id": "supper_buyer",
+          "profile": "supper_buyer",
+          "kind": "supper_buyer",
+          "service": "",
+          "npc": "mi_su",
+          "name": "米粟",
+          "en": "Mi Su",
+          "role": "regular",
+          "tier": "neighborhood",
+          "faction": "hearth",
+          "side": "seeks",
+          "item": "ration_pack",
+          "want": "ration_pack",
+          "quote_bp": 10400,
+          "budget_bp": 10400,
+          "patience": 2,
+          "proof": true,
+          "locale_key": "service_ring.supper_stub.buyer_entry",
+          "line": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+          "line_zh": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+          "line_en": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”"
+        }
+      },
+      "runtime_actions": {
+        "review_inspect": "inspect",
+        "nominate_buyer": "forward",
+        "open_original_return": "check_return",
+        "decline": "withdraw",
+        "buyer_confirm": "hold"
+      },
+      "trigger": {
+        "domain": "staple",
+        "code": "STAPLE_BOUGHT",
+        "vendor": "staple_counter",
+        "def": "ration_pack"
+      },
+      "timing": {
+        "min_day": 5,
+        "max_day": 26,
+        "review_from": 1,
+        "review_days": 2,
+        "rsvp_after": 1,
+        "buyer_after": 2,
+        "buyer_days": 2
+      },
+      "short_id": "sr_supper_stub"
+    }
+  ],
+  "content_index": {
+    "service_ring.supper_stub": {
+      "kind": "story",
+      "actor_ids": [
+        "he_lu",
+        "mi_su"
+      ],
+      "evidence_case": "sr_supper_stub"
+    }
+  },
+  "retired_aliases": {
+    "service_ring_trial.ration_text": {
+      "content_id": "service_ring.supper_stub",
+      "mode": "history_only",
+      "retro_reward": false
+    }
+  },
+  "presentation": {
+    "review": {
+      "id": "supper_review",
+      "profile": "supper_review",
+      "kind": "supper_review",
+      "service": "supper_review",
+      "npc": "he_lu",
+      "name": "何芦",
+      "en": "He Lu",
+      "role": "customer_service",
+      "tier": "civic",
+      "faction": "hearth",
+      "side": "service",
+      "item": "ration_pack",
+      "want": "ration_pack",
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "locale_key": "service_ring.supper_stub.review_entry",
+      "line": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+      "line_zh": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+      "line_en": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both."
+    },
+    "buyer": {
+      "id": "supper_buyer",
+      "profile": "supper_buyer",
+      "kind": "supper_buyer",
+      "service": "",
+      "npc": "mi_su",
+      "name": "米粟",
+      "en": "Mi Su",
+      "role": "regular",
+      "tier": "neighborhood",
+      "faction": "hearth",
+      "side": "seeks",
+      "item": "ration_pack",
+      "want": "ration_pack",
+      "quote_bp": 10400,
+      "budget_bp": 10400,
+      "patience": 2,
+      "proof": true,
+      "locale_key": "service_ring.supper_stub.buyer_entry",
+      "line": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+      "line_zh": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+      "line_en": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”"
+    }
+  },
+  "locale": {
+    "zh_CN": {
+      "title": "末班还有一份",
+      "review_entry": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+      "buyer_entry": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+      "look": "核对实付原单和这一份",
+      "proof": "原单与实际付清的这份热食对应。另一份同款不会替它入账。",
+      "pass_to_mi_su": "只授权米粟签收这份原件",
+      "check_return": "不报姓名，按常供台原单退货",
+      "withdraw": "撤下此单，照常经营",
+      "invite_wait": "今夜不成交。次日再确认米粟的签收约；届时仍需验看原件。",
+      "rsvp": "确认米粟的签收约",
+      "no_extra": "这一步没有动仓、付款或退款。",
+      "return_wait": "没有联系买家。去常供台核对本件原单；是否能退、实退多少，以当日核查为准。",
+      "return_done": "常供台收回对应原件，原单退款已单独入账。没有米粟的签收或售货款。",
+      "sale_done": "米粟实际收下原件。只有这笔普通售价入账，原单不能再次退款。",
+      "expired": "这次没有接待、收款或退货。原单和其他经营照常。",
+      "not_held": "原件已不在本店可用仓格，不能用同款顶替。",
+      "withdrawn": "后续意向已撤回。普通收据、已成交的钱货仍有效。",
+      "no_known_price": "先鉴定这一份，再核报价；不提前透露品相或实际价。",
+      "original_invoice": "常供台原单",
+      "original_item": "原单那一份",
+      "review_wait": "其他来客离开后，自愿接待何芦。等候不等于见面。",
+      "archive_note": "已公开对应普通交易事实，不附加新奖项。",
+      "return_deadline": "原单退货办到第 {day} 天结束；等待米粟可能超过这个期限。",
+      "no_guarantee": "不保证退回原价；米粟也只按当天普通报价。",
+      "enter_review": "接待何芦，核对原单",
+      "enter_buyer": "接待米粟，按原件签收"
+    },
+    "en": {
+      "title": "One for the Last Shift",
+      "review_entry": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both.",
+      "buyer_entry": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”",
+      "look": "Check the paid receipt and its original meal",
+      "proof": "This receipt matches the actual meal you paid for. Another pack of the same kind won’t count.",
+      "pass_to_mi_su": "Offer Mi Su this original meal only",
+      "check_return": "Keep it private and use the original return receipt",
+      "withdraw": "Withdraw the request and carry on",
+      "invite_wait": "No sale tonight. Confirm Mi Su’s visit tomorrow. The original still needs checking before she can take it.",
+      "rsvp": "Confirm Mi Su’s visit",
+      "no_extra": "This step moves no stock, charges nothing and issues no refund.",
+      "return_wait": "No buyer was contacted. Take this item to the staples counter. Eligibility and the refund amount depend on the counter’s current check.",
+      "return_done": "The staples counter took the original back. Its refund has its own entry; there is no Mi Su sale.",
+      "sale_done": "Mi Su took the original. Only the ordinary sale is recorded. The original receipt can’t be refunded again.",
+      "expired": "This window ended without a meeting, sale or return. The original receipt and other business stay as recorded.",
+      "not_held": "The original is no longer available in stock. Another pack of the same kind can’t replace it.",
+      "withdrawn": "The follow-up was withdrawn. Ordinary receipts and completed transfers remain valid.",
+      "no_known_price": "Appraise this meal first. Its condition and actual offer aren’t disclosed yet.",
+      "original_invoice": "Original staples-counter receipt",
+      "original_item": "Original meal on the receipt",
+      "review_wait": "Meet He Lu after the regular queue, if you choose. Waiting does not count as a meeting.",
+      "archive_note": "The ordinary transaction is recorded here with no additional award.",
+      "return_deadline": "The original return window closes at the end of day {day}. Waiting for Mi Su may take longer.",
+      "no_guarantee": "The original price is not guaranteed back. Mi Su pays only the ordinary quote for that day.",
+      "enter_review": "Meet He Lu to check the receipt",
+      "enter_buyer": "Meet Mi Su for the original meal"
+    }
+  },
+  "strings": {
+    "title": {
+      "zh_CN": "末班还有一份",
+      "en": "One for the Last Shift"
+    },
+    "review_entry": {
+      "zh_CN": "何芦把两张单掀开：一张是退货，一张是末班夜灶。两张只认这一份，不能都签。",
+      "en": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both."
+    },
+    "buyer_entry": {
+      "zh_CN": "米粟把名单折到末行：我只接何芦递来的那一份。验好、交到手，才在今晚的人数里加一。",
+      "en": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”"
+    },
+    "look": {
+      "zh_CN": "核对实付原单和这一份",
+      "en": "Check the paid receipt and its original meal"
+    },
+    "proof": {
+      "zh_CN": "原单与实际付清的这份热食对应。另一份同款不会替它入账。",
+      "en": "This receipt matches the actual meal you paid for. Another pack of the same kind won’t count."
+    },
+    "pass_to_mi_su": {
+      "zh_CN": "只授权米粟签收这份原件",
+      "en": "Offer Mi Su this original meal only"
+    },
+    "check_return": {
+      "zh_CN": "不报姓名，按常供台原单退货",
+      "en": "Keep it private and use the original return receipt"
+    },
+    "withdraw": {
+      "zh_CN": "撤下此单，照常经营",
+      "en": "Withdraw the request and carry on"
+    },
+    "invite_wait": {
+      "zh_CN": "今夜不成交。次日再确认米粟的签收约；届时仍需验看原件。",
+      "en": "No sale tonight. Confirm Mi Su’s visit tomorrow. The original still needs checking before she can take it."
+    },
+    "rsvp": {
+      "zh_CN": "确认米粟的签收约",
+      "en": "Confirm Mi Su’s visit"
+    },
+    "no_extra": {
+      "zh_CN": "这一步没有动仓、付款或退款。",
+      "en": "This step moves no stock, charges nothing and issues no refund."
+    },
+    "return_wait": {
+      "zh_CN": "没有联系买家。去常供台核对本件原单；是否能退、实退多少，以当日核查为准。",
+      "en": "No buyer was contacted. Take this item to the staples counter. Eligibility and the refund amount depend on the counter’s current check."
+    },
+    "return_done": {
+      "zh_CN": "常供台收回对应原件，原单退款已单独入账。没有米粟的签收或售货款。",
+      "en": "The staples counter took the original back. Its refund has its own entry; there is no Mi Su sale."
+    },
+    "sale_done": {
+      "zh_CN": "米粟实际收下原件。只有这笔普通售价入账，原单不能再次退款。",
+      "en": "Mi Su took the original. Only the ordinary sale is recorded. The original receipt can’t be refunded again."
+    },
+    "expired": {
+      "zh_CN": "这次没有接待、收款或退货。原单和其他经营照常。",
+      "en": "This window ended without a meeting, sale or return. The original receipt and other business stay as recorded."
+    },
+    "not_held": {
+      "zh_CN": "原件已不在本店可用仓格，不能用同款顶替。",
+      "en": "The original is no longer available in stock. Another pack of the same kind can’t replace it."
+    },
+    "withdrawn": {
+      "zh_CN": "后续意向已撤回。普通收据、已成交的钱货仍有效。",
+      "en": "The follow-up was withdrawn. Ordinary receipts and completed transfers remain valid."
+    },
+    "no_known_price": {
+      "zh_CN": "先鉴定这一份，再核报价；不提前透露品相或实际价。",
+      "en": "Appraise this meal first. Its condition and actual offer aren’t disclosed yet."
+    },
+    "original_invoice": {
+      "zh_CN": "常供台原单",
+      "en": "Original staples-counter receipt"
+    },
+    "original_item": {
+      "zh_CN": "原单那一份",
+      "en": "Original meal on the receipt"
+    },
+    "review_wait": {
+      "zh_CN": "其他来客离开后，自愿接待何芦。等候不等于见面。",
+      "en": "Meet He Lu after the regular queue, if you choose. Waiting does not count as a meeting."
+    },
+    "archive_note": {
+      "zh_CN": "已公开对应普通交易事实，不附加新奖项。",
+      "en": "The ordinary transaction is recorded here with no additional award."
+    },
+    "return_deadline": {
+      "zh_CN": "原单退货办到第 {day} 天结束；等待米粟可能超过这个期限。",
+      "en": "The original return window closes at the end of day {day}. Waiting for Mi Su may take longer."
+    },
+    "no_guarantee": {
+      "zh_CN": "不保证退回原价；米粟也只按当天普通报价。",
+      "en": "The original price is not guaranteed back. Mi Su pays only the ordinary quote for that day."
+    },
+    "enter_review": {
+      "zh_CN": "接待何芦，核对原单",
+      "en": "Meet He Lu to check the receipt"
+    },
+    "enter_buyer": {
+      "zh_CN": "接待米粟，按原件签收",
+      "en": "Meet Mi Su for the original meal"
+    }
+  },
+  "authorization": {
+    "origin": "project_original_text_only",
+    "external_assets": [],
+    "npc_aliases_added": 0,
+    "registered_definitions": 1,
+    "accepted_by_this_file": 0
+  },
+  "short_id": "sr_supper_stub",
+  "trigger": {
+    "domain": "staple",
+    "code": "STAPLE_BOUGHT",
+    "vendor": "staple_counter",
+    "def": "ration_pack"
+  },
+  "timing": {
+    "min_day": 5,
+    "max_day": 26,
+    "review_from": 1,
+    "review_days": 2,
+    "rsvp_after": 1,
+    "buyer_after": 2,
+    "buyer_days": 2
+  },
+  "approved_feedback": {
+    "sale": "sale_done",
+    "original_refund": "return_done",
+    "lost": "not_held",
+    "expired": "expired",
+    "withdrawn": "withdrawn"
+  },
+  "runtime": {
+    "schema": 1,
+    "pack_id": "service_ring_d05_26",
+    "events": [
+      {
+        "content_id": "service_ring.supper_stub",
+        "alias": "sr_supper_stub",
+        "trigger": {
+          "domain": "staple",
+          "code": "STAPLE_BOUGHT",
+          "vendor": "staple_counter",
+          "def": "ration_pack"
+        },
+        "timing": {
+          "min_day": 5,
+          "max_day": 26,
+          "review_from": 1,
+          "review_days": 2,
+          "rsvp_after": 1,
+          "buyer_after": 2,
+          "buyer_days": 2
+        },
+        "effects": [
+          "quote_exact",
+          "open_existing_return",
+          "withdraw_intent"
+        ],
+        "presentation": {
+          "review": {
+            "npc": "he_lu",
+            "side": "service",
+            "item": "ration_pack",
+            "tier": "civic"
+          },
+          "buyer": {
+            "npc": "mi_su",
+            "side": "seeks",
+            "item": "ration_pack",
+            "tier": "neighborhood",
+            "quote_bp": 10400,
+            "budget_bp": 10400,
+            "min_quality": 55
+          }
+        },
+        "locale": {
+          "zh_CN": {
+            "title": "末班还有一份",
+            "review_entry": "何芦翻开两张单：『退回常供台，或留给末班。这一份只能走一头。』",
+            "buyer_entry": "米粟看着名单：『我只收何芦单上的那份。验好交到我手里，才算给末班添了一份。』",
+            "look": "核对付过钱的原单和这一份",
+            "proof": "单上写的是你付过钱的这一份。另一包同款也对不上。",
+            "pass_to_mi_su": "约米粟验收这一份",
+            "check_return": "不报姓名，带原单去常供台查退货",
+            "withdraw": "撤下此单，照常经营",
+            "invite_wait": "现在还没成交。明天起再确认米粟的约；见面还得验原件。",
+            "rsvp": "确认米粟来验收",
+            "no_extra": "这一步没挪货，也没有付款或退款。",
+            "return_wait": "没联系买家。带这份和原单去常供台，能不能退、退多少，当场再查。",
+            "return_done": "常供台收回对应原件，原单退款已单独入账。没有米粟的签收或售货款。",
+            "sale_done": "米粟实际收下原件。只有这笔普通售价入账，原单不能再次退款。",
+            "expired": "这次没有接待、收款或退货。原单和其他经营照常。",
+            "not_held": "原件已不在本店可用仓格，不能用同款顶替。",
+            "withdrawn": "后续意向已撤回。普通收据、已成交的钱货仍有效。",
+            "no_known_price": "先验这一份，再看报价。没验过，不先下结论。",
+            "original_invoice": "常供台原单",
+            "original_item": "原单那一份",
+            "review_wait": "等别的客人都走了，再决定要不要见何芦。现在还没见面。",
+            "archive_note": "已公开对应普通交易事实，不附加新奖项。",
+            "return_deadline": "退货办到第 {day} 天结束。等米粟来，可能赶不上。",
+            "no_guarantee": "退的不一定是原价。米粟也只按当天的柜台价买。",
+            "review_line": "何芦翻开两张单：『退回常供台，或留给末班。这一份只能走一头。』",
+            "buyer_line": "米粟看着名单：『我只收何芦单上的那份。验好交到我手里，才算给末班添了一份。』",
+            "registered": "等其他客人都走了，你可以再接待何芦。现在只是登记，还没见面。",
+            "go_return": "没有联系买家。去常供台核对本件原单；是否能退、实退多少，以当日核查为准。",
+            "terminal_sold": "米粟已收下这份原件。只记这笔卖价，原单不能再拿去退款。",
+            "terminal_returned": "常供台收回了这份原件。退款另外记了，米粟没有签收，也没有卖货款。",
+            "terminal_withdrawn": "后续意向已撤回。普通收据、已成交的钱货仍有效。",
+            "terminal_expired": "这次已过期。没有卖货或退货，原单照旧。",
+            "terminal_unavailable": "现在没有可交接的原件。同款也不能拿来顶。",
+            "review_name": "何芦",
+            "buyer_name": "米粟",
+            "eligible": "只给持有常供台原件和实付票的店办理。预览不是到场、承诺或付款。",
+            "enter_review": "请何芦到柜，核对原单",
+            "enter_buyer": "接待米粟，按原件签收"
+          },
+          "en": {
+            "title": "One for the Last Shift",
+            "review_entry": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both.",
+            "buyer_entry": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”",
+            "look": "Check the paid receipt and its original meal",
+            "proof": "This receipt matches the actual meal you paid for. Another pack of the same kind won’t count.",
+            "pass_to_mi_su": "Offer Mi Su this original meal only",
+            "check_return": "Keep it private and use the original return receipt",
+            "withdraw": "Withdraw the request and carry on",
+            "invite_wait": "No sale tonight. Confirm Mi Su’s visit tomorrow. The original still needs checking before she can take it.",
+            "rsvp": "Confirm Mi Su’s visit",
+            "no_extra": "This step moves no stock, charges nothing and issues no refund.",
+            "return_wait": "No buyer was contacted. Take this item to the staples counter. Eligibility and the refund amount depend on the counter’s current check.",
+            "return_done": "The staples counter took the original back. Its refund has its own entry; there is no Mi Su sale.",
+            "sale_done": "Mi Su took the original. Only the ordinary sale is recorded. The original receipt can’t be refunded again.",
+            "expired": "This window ended without a meeting, sale or return. The original receipt and other business stay as recorded.",
+            "not_held": "The original is no longer available in stock. Another pack of the same kind can’t replace it.",
+            "withdrawn": "The follow-up was withdrawn. Ordinary receipts and completed transfers remain valid.",
+            "no_known_price": "Appraise this meal first. Its condition and actual offer aren’t disclosed yet.",
+            "original_invoice": "Original staples-counter receipt",
+            "original_item": "Original meal on the receipt",
+            "review_wait": "Meet He Lu after the regular queue, if you choose. Waiting does not count as a meeting.",
+            "archive_note": "The ordinary transaction is recorded here with no additional award.",
+            "return_deadline": "The original return window closes at the end of day {day}. Waiting for Mi Su may take longer.",
+            "no_guarantee": "The original price is not guaranteed back. Mi Su pays only the ordinary quote for that day.",
+            "review_line": "He Lu lifts two slips: one for a return, one for the last shift’s kitchen. They name the same meal. You can’t sign both.",
+            "buyer_line": "Mi Su folds the roster to its last line. “Just the meal from He Lu’s slip. Inspect it, put it in my hands, then I’ll add one to tonight’s count.”",
+            "registered": "Meet He Lu after the regular queue, if you choose. Waiting does not count as a meeting.",
+            "go_return": "No buyer was contacted. Take this item to the staples counter. Eligibility and the refund amount depend on the counter’s current check.",
+            "terminal_sold": "Mi Su took the original. Only the ordinary sale is recorded. The original receipt can’t be refunded again.",
+            "terminal_returned": "The staples counter took the original back. Its refund has its own entry; there is no Mi Su sale.",
+            "terminal_withdrawn": "The follow-up was withdrawn. Ordinary receipts and completed transfers remain valid.",
+            "terminal_expired": "This window ended without a meeting, sale or return. The original receipt and other business stay as recorded.",
+            "terminal_unavailable": "The original is no longer available in stock. Another pack of the same kind can’t replace it.",
+            "review_name": "He Lu",
+            "buyer_name": "Mi Su",
+            "eligible": "For shops holding the original staples-counter meal and its paid receipt. A preview is not a meeting, appointment or payment.",
+            "enter_review": "Meet He Lu to check the receipt",
+            "enter_buyer": "Meet Mi Su for the original meal"
+          }
+        }
+      }
+    ]
+  }
+}

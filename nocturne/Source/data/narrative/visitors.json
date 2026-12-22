@@ -1,0 +1,1100 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "night_cook",
+      "npc": "mi_su",
+      "name": "米粟",
+      "en": "Mi Su",
+      "role": "regular",
+      "side": "seeks",
+      "tier": "neighborhood",
+      "faction": "hearth",
+      "items": [
+        "ration_pack",
+        "bottled_water"
+      ],
+      "quote_bp": 10400,
+      "budget_bp": 10400,
+      "patience": 2,
+      "proof": false,
+      "service": "",
+      "line_zh": "还有六分钟换班。夜食和封口水都能记同一张餐单。",
+      "line_en": "Six minutes to shift change. Supper packs and sealed water can go on the same meal slip."
+    },
+    {
+      "id": "first_clerk",
+      "npc": "pei_sha",
+      "name": "裴砂",
+      "en": "Pei Sha",
+      "role": "mentor",
+      "side": "service",
+      "tier": "civic",
+      "faction": "seal",
+      "items": [
+        "dock_pass"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "mentor",
+      "line_zh": "先看空白收据。柜台的公章只盖本次的结算，不替旧签字。",
+      "line_en": "Look at the blank receipt first. The counter stamp closes this sale, not somebody else's old signature."
+    },
+    {
+      "id": "cold_pedlar",
+      "npc": "yan_he",
+      "name": "晏禾",
+      "en": "Yan He",
+      "role": "supplier",
+      "side": "offers",
+      "tier": "independent",
+      "faction": "orchard",
+      "items": [
+        "sun_pear",
+        "pear_jelly"
+      ],
+      "quote_bp": 8750,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "这批在冷柜睡了一晚。哪件你能在明早以前交出去？",
+      "line_en": "This lot spent a night in the cooler. Which one can you move by morning?"
+    },
+    {
+      "id": "line_mentor",
+      "npc": "mu_lian",
+      "name": "牟练",
+      "en": "Mu Lian",
+      "role": "mentor",
+      "side": "service",
+      "tier": "guild",
+      "faction": "loom",
+      "items": [
+        "wire_spool"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "mentor",
+      "line_zh": "待修件和拆件不在同一封单里。给我看你准备开的栏。",
+      "line_en": "Repair stock and salvage don't belong on the same slip. Show me the column you're opening."
+    },
+    {
+      "id": "onboard_ledger",
+      "npc": "sang_shi",
+      "name": "桑实",
+      "en": "Sang Shi",
+      "role": "inspector",
+      "side": "service",
+      "tier": "civic",
+      "faction": "seal",
+      "items": [
+        "harbor_stamp"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "identity",
+      "line_zh": "白印的代班单有一处涂改。你可以核对我今天的授权。",
+      "line_en": "There's a correction on White Seal's shift slip. You're welcome to check my authority for today."
+    },
+    {
+      "id": "bunk_supply",
+      "npc": "hen_shi",
+      "name": "衡石",
+      "en": "Heng Shi",
+      "role": "supplier",
+      "side": "offers",
+      "tier": "guild",
+      "faction": "loom",
+      "items": [
+        "wire_spool",
+        "line_harness",
+        "brass_dial"
+      ],
+      "quote_bp": 8900,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "账本今天只出一件。我走前你愿意细验，就把灯打开。",
+      "line_en": "The ledger releases one unit today. Turn on the lamp if you want a closer look before I go."
+    },
+    {
+      "id": "town_collect",
+      "npc": "hua_ji",
+      "name": "花霁",
+      "en": "Hua Ji",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "specialist",
+      "faction": "echo",
+      "items": [
+        "rain_bell",
+        "choir_radio",
+        "memory_tape"
+      ],
+      "quote_bp": 10900,
+      "budget_bp": 11200,
+      "patience": 3,
+      "proof": true,
+      "service": "",
+      "line_zh": "不是给厅里摆样子的。请把检验证据跟着实物走。",
+      "line_en": "This isn't for the display hall. I need the inspection record to travel with it."
+    },
+    {
+      "id": "salt_supplies",
+      "npc": "xie_run",
+      "name": "解润",
+      "en": "Xie Run",
+      "role": "supplier",
+      "side": "offers",
+      "tier": "guild",
+      "faction": "tide",
+      "items": [
+        "bottled_water",
+        "mist_lens"
+      ],
+      "quote_bp": 8650,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "这次是封口批次，不接别家半瓶兑付。",
+      "line_en": "Sealed batches today. I can't settle anyone else's part bottles."
+    },
+    {
+      "id": "meal_association",
+      "npc": "lian_bao",
+      "name": "连葆",
+      "en": "Lian Bao",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "institution",
+      "faction": "hearth",
+      "items": [
+        "ration_pack",
+        "dawn_bento",
+        "warm_shawl"
+      ],
+      "quote_bp": 10700,
+      "budget_bp": 11000,
+      "patience": 2,
+      "proof": true,
+      "service": "",
+      "line_zh": "我替三班人买。热食以外，只收有检验单的备用品。",
+      "line_en": "I'm buying for three crews. For anything but hot meals I need an inspection record."
+    },
+    {
+      "id": "archive_loader",
+      "npc": "wen_zhou",
+      "name": "温舟",
+      "en": "Wen Zhou",
+      "role": "witness",
+      "side": "service",
+      "tier": "specialist",
+      "faction": "echo",
+      "items": [
+        "memory_tape"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "archive",
+      "line_zh": "这次我来核对回执，不再付一次原带的价。",
+      "line_en": "I'm here to check the receipt, not buy the master a second time."
+    },
+    {
+      "id": "return_late",
+      "npc": "mi_su",
+      "name": "米粟",
+      "en": "Mi Su",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "loyal",
+      "faction": "hearth",
+      "items": [
+        "ration_pack",
+        "dawn_bento",
+        "bottled_water"
+      ],
+      "quote_bp": 10500,
+      "budget_bp": 10800,
+      "patience": 3,
+      "proof": false,
+      "service": "",
+      "line_zh": "上回那一份按时吃上了。今天有人顶班，我还想带一份。",
+      "line_en": "Last time we ate on schedule. Someone's covering today; I'd like another."
+    },
+    {
+      "id": "seal_circle",
+      "npc": "ruo_qu",
+      "name": "若渠",
+      "en": "Ruo Qu",
+      "role": "witness",
+      "side": "service",
+      "tier": "civic",
+      "faction": "seal",
+      "items": [
+        "dock_pass"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "witness",
+      "line_zh": "别猜那个名字。我只想把真收到通知的时间填进去。",
+      "line_en": "Don't guess the name. I just want the time the notice was actually received."
+    },
+    {
+      "id": "night_broker",
+      "npc": "zhu_li",
+      "name": "祝黎",
+      "en": "Zhu Li",
+      "role": "broker",
+      "side": "seeks",
+      "tier": "guild",
+      "faction": "ferry",
+      "items": [
+        "cargo_case",
+        "insulated_case",
+        "freight_scale"
+      ],
+      "quote_bp": 10400,
+      "budget_bp": 10600,
+      "patience": 2,
+      "proof": false,
+      "service": "",
+      "line_zh": "空车过一分钟就得折返。你这件跑哪层？",
+      "line_en": "The empty carriage turns back in a minute. Which deck is this going to?"
+    },
+    {
+      "id": "ferry_depot",
+      "npc": "ji_bai",
+      "name": "计白",
+      "en": "Ji Bai",
+      "role": "supplier",
+      "side": "offers",
+      "tier": "wholesale",
+      "faction": "ferry",
+      "items": [
+        "cargo_case",
+        "insulated_case",
+        "freight_scale"
+      ],
+      "quote_bp": 8300,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "这是剩下的平码货。只剩一个出舱号，不拆成两单。",
+      "line_en": "Standard stock left over. One release number; I'm not splitting it into two orders."
+    },
+    {
+      "id": "lantern_route",
+      "npc": "ni_fei",
+      "name": "倪扉",
+      "en": "Ni Fei",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "institution",
+      "faction": "ferry",
+      "items": [
+        "insulated_case",
+        "cargo_case",
+        "harbor_stamp"
+      ],
+      "quote_bp": 11000,
+      "budget_bp": 11200,
+      "patience": 2,
+      "proof": true,
+      "service": "",
+      "line_zh": "过闸给我那张已经核对的票。货不能换成未签抄件。",
+      "line_en": "Give me the checked slip at the gate. No unendorsed copy in place of the goods."
+    },
+    {
+      "id": "surplus_probe",
+      "npc": "gui_man",
+      "name": "桂满",
+      "en": "Gui Man",
+      "role": "broker",
+      "side": "offers",
+      "tier": "independent",
+      "faction": "hearth",
+      "items": [
+        "warm_shawl",
+        "ration_pack",
+        "dawn_bento"
+      ],
+      "quote_bp": 8100,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "散班以后多出来的。带走就照货主签字结算。",
+      "line_en": "Left over after the last crew clocked out. If you take it, settle on the owner's signature."
+    },
+    {
+      "id": "dial_hall",
+      "npc": "zhao_kun",
+      "name": "兆坤",
+      "en": "Zhao Kun",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "specialist",
+      "faction": "drift",
+      "items": [
+        "relay_chip",
+        "signal_lamp",
+        "choir_radio"
+      ],
+      "quote_bp": 10800,
+      "budget_bp": 11600,
+      "patience": 3,
+      "proof": true,
+      "service": "",
+      "line_zh": "夜间报时位空了一路。检完货，我看能不能替换。",
+      "line_en": "We're missing one signal on the night break. I'll see if it can take over after inspection."
+    },
+    {
+      "id": "orchard_clinic",
+      "npc": "sui_bian",
+      "name": "隋弁",
+      "en": "Sui Bian",
+      "role": "supplier",
+      "side": "offers",
+      "tier": "guild",
+      "faction": "orchard",
+      "items": [
+        "sun_pear",
+        "moon_seed",
+        "pear_jelly"
+      ],
+      "quote_bp": 8900,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "回程舱有两层冷气。一层停车，一层交货，今次只能选后者。",
+      "line_en": "Two cooled decks on the return shuttle. One stops early. Today your goods are on the through deck."
+    },
+    {
+      "id": "white_appraise",
+      "npc": "xu_kui",
+      "name": "徐葵",
+      "en": "Xu Kui",
+      "role": "appraiser",
+      "side": "service",
+      "tier": "civic",
+      "faction": "seal",
+      "items": [
+        "brass_dial",
+        "rain_bell",
+        "freight_scale"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "appraise",
+      "line_zh": "我花钱听判断，不卖这件东西。先看看边和登记戳。",
+      "line_en": "I'm paying for an opinion, not selling this. Look at the edge and the catalogue stamp first."
+    },
+    {
+      "id": "dome_dispatch",
+      "npc": "chang_yue",
+      "name": "常月",
+      "en": "Chang Yue",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "institution",
+      "faction": "orchard",
+      "items": [
+        "bottled_water",
+        "sun_pear",
+        "pear_jelly"
+      ],
+      "quote_bp": 11100,
+      "budget_bp": 11100,
+      "patience": 2,
+      "proof": true,
+      "service": "",
+      "line_zh": "温室分两批收货。我只接已经分过级的这批。",
+      "line_en": "The dome receives in two lots. I'm here for the graded one."
+    },
+    {
+      "id": "bench_callback",
+      "npc": "bai_suo",
+      "name": "柏索",
+      "en": "Bai Suo",
+      "role": "technician",
+      "side": "service",
+      "tier": "guild",
+      "faction": "loom",
+      "items": [
+        "line_harness",
+        "wire_spool"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "warranty",
+      "line_zh": "我来对原收据，不重算货款。要不要请仓里再来一趟，你定。",
+      "line_en": "I'll check the original receipt, not charge you again. Your call if we ask the warehouse to come by."
+    },
+    {
+      "id": "warehouse_second",
+      "npc": "yan_wei",
+      "name": "燕微",
+      "en": "Yan Wei",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "institution",
+      "faction": "loom",
+      "items": [
+        "wire_spool",
+        "line_harness",
+        "brass_dial"
+      ],
+      "quote_bp": 10800,
+      "budget_bp": 11600,
+      "patience": 2,
+      "proof": true,
+      "service": "",
+      "line_zh": "我先看联社票；只收检过、不用返工的货。",
+      "line_en": "Union slip first. I need parts that were checked and won't have to come back."
+    },
+    {
+      "id": "deck_public",
+      "npc": "yi_miao",
+      "name": "仪渺",
+      "en": "Yi Miao",
+      "role": "witness",
+      "side": "service",
+      "tier": "civic",
+      "faction": "drift",
+      "items": [
+        "choir_radio",
+        "relay_chip"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "witness",
+      "line_zh": "播出前还缺一张公开授权。没有也可以报时，不读私档。",
+      "line_en": "We still need a release before airing it. Without one, I'll read the time and leave the private file alone."
+    },
+    {
+      "id": "early_water",
+      "npc": "lu_ning",
+      "name": "陆宁",
+      "en": "Lu Ning",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "neighborhood",
+      "faction": "tide",
+      "items": [
+        "bottled_water",
+        "mist_lens"
+      ],
+      "quote_bp": 10200,
+      "budget_bp": 10600,
+      "patience": 2,
+      "proof": false,
+      "service": "",
+      "line_zh": "今次是替计量班补货，不动上回的录音票。",
+      "line_en": "This is restocking for the meter crew. It doesn't touch the recording receipt."
+    },
+    {
+      "id": "echo_supply",
+      "npc": "shan_qu",
+      "name": "山渠",
+      "en": "Shan Qu",
+      "role": "supplier",
+      "side": "offers",
+      "tier": "guild",
+      "faction": "echo",
+      "items": [
+        "rain_bell",
+        "choir_radio",
+        "restored_reel"
+      ],
+      "quote_bp": 9500,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "关展之后才清点的馆余。这是准出的一件，不是馆藏母带。",
+      "line_en": "Exhibition surplus, counted after closing. Approved stock, not a master from the collection."
+    },
+    {
+      "id": "receipt_keeper",
+      "npc": "heng_ji",
+      "name": "横纪",
+      "en": "Heng Ji",
+      "role": "specialist",
+      "side": "seeks",
+      "tier": "specialist",
+      "faction": "seal",
+      "items": [
+        "last_ticket",
+        "dock_pass",
+        "harbor_stamp"
+      ],
+      "quote_bp": 11000,
+      "budget_bp": 11600,
+      "patience": 3,
+      "proof": true,
+      "service": "",
+      "line_zh": "我买能和登记者对上的原件。做过重新装封也要写出来。",
+      "line_en": "I buy originals I can match to the registry. Note any resealing."
+    },
+    {
+      "id": "press_helper",
+      "npc": "nan_qu",
+      "name": "南渠",
+      "en": "Nan Qu",
+      "role": "supplier",
+      "side": "offers",
+      "tier": "guild",
+      "faction": "drift",
+      "items": [
+        "relay_chip",
+        "signal_lamp",
+        "choir_radio"
+      ],
+      "quote_bp": 8850,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "这次巡播撤掉的库存。吃得下就拿走；不靠两次收听付两次钱。",
+      "line_en": "Stock returned from this broadcast tour. Take it if you have room; no second charge for a second listen."
+    },
+    {
+      "id": "seasonal_exchange",
+      "npc": "lai_ru",
+      "name": "赖茹",
+      "en": "Lai Ru",
+      "role": "exchange",
+      "side": "offers",
+      "tier": "wholesale",
+      "faction": "ferry",
+      "items": [
+        "cargo_case",
+        "insulated_case"
+      ],
+      "quote_bp": 8500,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "",
+      "line_zh": "我先结这箱。若你同意接下一程，我之后再来采购。",
+      "line_en": "I’m settling this crate first. If the next leg works for you, I’ll come back to buy."
+    },
+    {
+      "id": "return_desk",
+      "npc": "he_lu",
+      "name": "何芦",
+      "en": "He Lu",
+      "role": "customer_service",
+      "side": "service",
+      "tier": "loyal",
+      "faction": "hearth",
+      "items": [
+        "ration_pack",
+        "bottled_water",
+        "sun_pear"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "return",
+      "line_zh": "我带来之前买到的那张票。先核对，不用先赔。",
+      "line_en": "I brought my receipt for the last purchase. Check it before you offer anything."
+    },
+    {
+      "id": "new_freight",
+      "npc": "mao_xi",
+      "name": "毛汐",
+      "en": "Mao Xi",
+      "role": "witness",
+      "side": "service",
+      "tier": "guild",
+      "faction": "ferry",
+      "items": [
+        "cargo_case",
+        "dock_pass",
+        "last_ticket",
+        "harbor_stamp"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "manifest",
+      "line_zh": "今天签的是一条班次，不承诺下一个班次能再用。",
+      "line_en": "This ticket reserves one departure. It doesn't promise the next one."
+    },
+    {
+      "id": "day_checker",
+      "npc": "jiu_jia",
+      "name": "仇嘉",
+      "en": "Qiu Jia",
+      "role": "inspector",
+      "side": "service",
+      "tier": "civic",
+      "faction": "tide",
+      "items": [
+        "mist_lens"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "identity",
+      "line_zh": "柜台有复核职责，你可以先向我索取当日班凭。",
+      "line_en": "The counter has a review duty. Ask to see today's shift credential first."
+    },
+    {
+      "id": "trusted_ferry",
+      "npc": "lin_qiao",
+      "name": "林乔",
+      "en": "Lin Qiao",
+      "role": "buyer",
+      "side": "seeks",
+      "tier": "licensed",
+      "faction": "ferry",
+      "items": [
+        "insulated_case",
+        "freight_scale"
+      ],
+      "quote_bp": 10900,
+      "budget_bp": 11800,
+      "patience": 2,
+      "proof": true,
+      "service": "",
+      "line_zh": "这次有预约回执，按许可的那档收货。",
+      "line_en": "I have today's appointment slip. This purchase falls under the licensed rate."
+    },
+    {
+      "id": "ferry_depot_recheck",
+      "npc": "ji_bai",
+      "name": "计白",
+      "en": "Ji Bai",
+      "role": "receipt_clerk",
+      "side": "service",
+      "tier": "wholesale",
+      "faction": "ferry",
+      "items": [
+        "cargo_case",
+        "freight_scale",
+        "brass_dial",
+        "warm_shawl",
+        "rain_bell",
+        "choir_radio"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "wholesale_receipt",
+      "line_zh": "计白：两张单别订厚了。我知道哪家愿为实物写第二张收据。",
+      "line_en": "Ji Bai: Don't staple those receipts too thick. I know a shop that'll write another one for the actual item."
+    },
+    {
+      "id": "equipment_depot",
+      "npc": "song_ce",
+      "name": "宋策",
+      "en": "Song Ce",
+      "role": "equipment_supplier",
+      "side": "service",
+      "tier": "guild",
+      "faction": "loom",
+      "items": [
+        "filter_mesh"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "equipment",
+      "line_zh": "宋策：别把意向票订在收货票上。付了订金只是留一格，真正提到手，才换第二枚印。",
+      "line_en": "Song Ce: Keep the booking slip off the collection receipt. A deposit holds one space. The second stamp comes when you take the unit."
+    },
+    {
+      "id": "staple_counter",
+      "npc": "he_shuan",
+      "name": "贺栓",
+      "en": "He Shuan",
+      "role": "staple_storekeeper",
+      "side": "service",
+      "tier": "guild",
+      "faction": "loom",
+      "items": [
+        "bottled_water",
+        "ration_pack"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "staple",
+      "line_zh": "贺栓把两块牌翻正：『凉抽屉是水，散班架是饭。今早留在架上的，还照原来的号卖。』",
+      "line_en": "He Shuan turns two tags upright. ‘Cold drawer for water, late-shift shelf for supper. What stayed overnight keeps its number.’"
+    },
+    {
+      "id": "lowline_water_check",
+      "npc": "an_zi",
+      "name": "安梓",
+      "en": "An Zi",
+      "role": "assessor",
+      "side": "service",
+      "tier": "civic",
+      "faction": "tide",
+      "items": [
+        "cleansed_water"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "lowline_water",
+      "line_zh": "安梓：这是实出的一瓶，不是给滤纹盒留位的那张票。你若留给夜灶，我会把这件的编号带过去。",
+      "line_en": "An Zi: This is an actual collected bottle, not the cartridge's booking slip. If the supper crews get it, this unit goes on their receipt."
+    },
+    {
+      "id": "lowline_water_buyer",
+      "npc": "qiu_ma",
+      "name": "邱麻",
+      "en": "Qiu Ma",
+      "role": "care_buyer",
+      "side": "seeks",
+      "tier": "institution",
+      "faction": "hearth",
+      "items": [
+        "cleansed_water"
+      ],
+      "quote_bp": 10200,
+      "budget_bp": 10700,
+      "patience": 2,
+      "proof": true,
+      "service": "",
+      "line_zh": "邱麻：只收安梓回信里的那一瓶。验过才能柜台签收，不把第二瓶算进散班配额。",
+      "line_en": "Qiu Ma: Only the bottle on An Zi's reply. Inspect it before we can sign; a second one does not count toward the relief shift's allowance."
+    },
+    {
+      "id": "second_bottle_check",
+      "npc": "an_zi",
+      "name": "安梓",
+      "en": "An Zi",
+      "role": "assessor",
+      "side": "service",
+      "tier": "civic",
+      "faction": "tide",
+      "items": [
+        "cleansed_water"
+      ],
+      "quote_bp": 10000,
+      "budget_bp": 10000,
+      "patience": 1,
+      "proof": false,
+      "service": "second_bottle",
+      "line_zh": "安梓把旧单往左挪了一寸：『第一瓶是我核过的。第二瓶能顶一个班，但不能替第一瓶签名。先说你愿不愿让我把哪号瓶子报给邱麻。』",
+      "line_en": "An Zi slides the old receipt left an inch. ‘I checked the first bottle. The second may cover a shift, but it can't sign for the first. Tell me whether I can give Qiu Ma the number I’m looking at.’"
+    },
+    {
+      "id": "second_bottle_buyer",
+      "npc": "qiu_ma",
+      "name": "邱麻",
+      "en": "Qiu Ma",
+      "role": "care_buyer",
+      "side": "seeks",
+      "tier": "loyal",
+      "faction": "hearth",
+      "items": [
+        "cleansed_water"
+      ],
+      "quote_bp": 10200,
+      "budget_bp": 10700,
+      "patience": 2,
+      "proof": true,
+      "service": "",
+      "line_zh": "邱麻把夜灶的计杯放在一旁：『夜班要这张单上那瓶。另一瓶不用拿来。真到手了，我才签。』",
+      "line_en": "Qiu Ma sets down his supper-counter measure. ‘The night shift asked for the bottle on this slip. Leave the other one where it is. I sign only when I take it.’"
+    }
+  ],
+  "schedule": [
+    {
+      "profile": "first_clerk",
+      "first": 2,
+      "every": 0,
+      "priority": 300,
+      "source": "tutorial",
+      "permit": ""
+    },
+    {
+      "profile": "line_mentor",
+      "first": 5,
+      "every": 0,
+      "priority": 300,
+      "source": "tutorial",
+      "permit": ""
+    },
+    {
+      "profile": "onboard_ledger",
+      "first": 4,
+      "every": 9,
+      "priority": 500,
+      "source": "civic",
+      "permit": ""
+    },
+    {
+      "profile": "day_checker",
+      "first": 10,
+      "every": 9,
+      "priority": 500,
+      "source": "civic",
+      "permit": ""
+    },
+    {
+      "profile": "night_cook",
+      "first": 3,
+      "every": 6,
+      "priority": 80,
+      "source": "regular",
+      "permit": ""
+    },
+    {
+      "profile": "cold_pedlar",
+      "first": 3,
+      "every": 6,
+      "priority": 115,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "bunk_supply",
+      "first": 4,
+      "every": 7,
+      "priority": 122,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "town_collect",
+      "first": 6,
+      "every": 8,
+      "priority": 110,
+      "source": "credential",
+      "permit": ""
+    },
+    {
+      "profile": "salt_supplies",
+      "first": 5,
+      "every": 7,
+      "priority": 120,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "meal_association",
+      "first": 7,
+      "every": 8,
+      "priority": 105,
+      "source": "credential",
+      "permit": ""
+    },
+    {
+      "profile": "night_broker",
+      "first": 6,
+      "every": 6,
+      "priority": 95,
+      "source": "market",
+      "permit": ""
+    },
+    {
+      "profile": "ferry_depot",
+      "first": 7,
+      "every": 7,
+      "priority": 122,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "lantern_route",
+      "first": 12,
+      "every": 9,
+      "priority": 120,
+      "source": "licensed",
+      "permit": "manifest"
+    },
+    {
+      "profile": "surplus_probe",
+      "first": 8,
+      "every": 7,
+      "priority": 115,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "dial_hall",
+      "first": 9,
+      "every": 8,
+      "priority": 125,
+      "source": "credential",
+      "permit": ""
+    },
+    {
+      "profile": "orchard_clinic",
+      "first": 9,
+      "every": 10,
+      "priority": 120,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "white_appraise",
+      "first": 5,
+      "every": 5,
+      "priority": 260,
+      "source": "service",
+      "permit": ""
+    },
+    {
+      "profile": "dome_dispatch",
+      "first": 11,
+      "every": 7,
+      "priority": 130,
+      "source": "credential",
+      "permit": ""
+    },
+    {
+      "profile": "early_water",
+      "first": 8,
+      "every": 8,
+      "priority": 90,
+      "source": "regular",
+      "permit": ""
+    },
+    {
+      "profile": "echo_supply",
+      "first": 12,
+      "every": 11,
+      "priority": 115,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "receipt_keeper",
+      "first": 13,
+      "every": 7,
+      "priority": 130,
+      "source": "credential",
+      "permit": ""
+    },
+    {
+      "profile": "press_helper",
+      "first": 10,
+      "every": 8,
+      "priority": 115,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "seasonal_exchange",
+      "first": 8,
+      "every": 9,
+      "priority": 120,
+      "source": "vendor",
+      "permit": ""
+    },
+    {
+      "profile": "new_freight",
+      "first": 14,
+      "every": 10,
+      "priority": 255,
+      "source": "licensed",
+      "permit": "manifest"
+    },
+    {
+      "profile": "trusted_ferry",
+      "first": 19,
+      "every": 12,
+      "priority": 155,
+      "source": "licensed",
+      "permit": "manifest"
+    },
+    {
+      "profile": "ferry_depot",
+      "first": 3,
+      "every": 7,
+      "priority": 235,
+      "source": "wholesale_calendar",
+      "permit": ""
+    },
+    {
+      "profile": "equipment_depot",
+      "first": 4,
+      "every": 7,
+      "priority": 235,
+      "source": "equipment_calendar",
+      "permit": ""
+    },
+    {
+      "profile": "staple_counter",
+      "first": 5,
+      "every": 7,
+      "priority": 235,
+      "source": "staple_calendar",
+      "permit": ""
+    }
+  ],
+  "random": [
+    "cold_pedlar",
+    "night_broker",
+    "surplus_probe",
+    "salt_supplies",
+    "dome_dispatch",
+    "echo_supply",
+    "press_helper"
+  ],
+  "qualifying_goods": [
+    "bottled_water",
+    "ration_pack",
+    "dawn_bento",
+    "sun_pear",
+    "pear_jelly"
+  ],
+  "self_use": [
+    "mi_su",
+    "mess_runner",
+    "cistern_keeper",
+    "gui_man",
+    "lu_ning"
+  ],
+  "followup": [
+    "archive_loader",
+    "return_late",
+    "seal_circle",
+    "bench_callback",
+    "warehouse_second",
+    "deck_public",
+    "return_desk",
+    "trusted_ferry",
+    "ferry_depot_recheck",
+    "lowline_water_check",
+    "lowline_water_buyer",
+    "second_bottle_check",
+    "second_bottle_buyer"
+  ]
+}

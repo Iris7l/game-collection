@@ -1,0 +1,73 @@
+extends Control
+const Core=preload("res://src/core.gd")
+const Content=preload("res://src/content.gd")
+const H=preload("res://src/harbor.gd")
+func go(c,cmd,extra={}):
+ var a=extra.duplicate(true)
+ a.rev=c.state.rev
+ a.visit=c.state.visit.get("id","")
+ return c.apply(cmd,a)
+func act(c,op,k=0,who=0,uid=""):
+ return go(c,"harbor",{"op":op,"index":k,"who":who,"uid":uid})
+func _ready():
+ var data=Content.load_all()
+ for route in range(6):run(Core.new(data),route)
+ get_tree().quit()
+func run(c,route):
+ var area=int(route/4)
+ var party=route%4
+ c.start(3+route*11,"broker","normal",[],{},true,true,false,true,"free")
+ for d in range(90):
+  if c.state.phase=="settled":go(c,"life_open")
+  if c.state.phase!="open":print("STOP ",c.state.phase);return
+  if d<12:
+   act(c,"clue",0)
+   act(c,"clue",1)
+   var r=act(c,"file",party,H.records().cases[d][8])
+   if not r.ok:print("BADCASE",r);return
+  if not c.state.exp.market.owner and c.state.cash>=1850:go(c,"market_buyout")
+  if c.state.exp.market.owner:
+   act(c,"site",area)
+   act(c,"collect")
+  var trades=0
+  for j in range(18):
+   var v=c.state.visit
+   if v.is_empty():break
+   var won=false
+   if v.side=="offers" and v.has("item") and c.state.cash>100:
+    var obj=v.item
+    if obj.has("uid") and v.get("asks",{}).has(obj.uid) and c.state.cash-v.asks[obj.uid]>=int(c.state.rent)*clampi(7+int(c.state.day)-int(c.state.due_day),0,7)/7 and (c.state.items.size()<14 and v.asks[obj.uid]<c.item_defs[obj.def].base*.86):
+     go(c,"desk_quote",{"basket":{obj.uid:{}},"price":maxi(1,int(v.asks[obj.uid]*.93))})
+     won=go(c,"desk_trade",{"basket":{obj.uid:{}}}).ok
+   elif v.side=="seeks":
+    for item in c.state.items:
+     if c._desk_value(c.state,v,item)<=0:continue
+     var price=c._desk_value(c.state,v,item)
+     if price>v.budget*1.4:continue
+     go(c,"desk_quote",{"basket":{item.uid:{}},"price":mini(v.budget,price)})
+     if go(c,"desk_trade",{"basket":{item.uid:{}}}).ok:
+      won=true
+      break
+   if won:trades+=1
+   elif not go(c,"decline").ok:break
+  var b=c.state.harbor
+  if d%45==0:print("DAY ",d+1," ",c.state.cash," lots ",c.state.items.size()," trades ",trades," ",b.trades," ",b.sites)
+  if b.ending>=0:
+   if b.ending!=route:print("FAIL mismatch ",route)
+   var io=preload("res://src/save_slots.gd").new("quay-smoke-"+str(route))
+   var writes=io.write(2,c.snapshot(),Callable(c,"validate"))
+   var save=io.read(2,Callable(c,"validate"))
+   if not writes.ok or not save.ok or not c.restore(save.state).ok or c.state.harbor.ending!=route:print("FAIL disk ",route,writes);return
+   print("SAVE ",route," cards ",b.get("prints",0))
+   for k in range(3):
+    if H.complete(b,k):
+     var before=c.state.cash
+     if not act(c,"frame",k).ok or act(c,"frame",k).ok or before+[35,45,60][k]!=c.state.cash:print("FAIL exhibit");return
+   print("END ",route," ",b.ending," day ",d+1," ",c.restore(JSON.parse_string(JSON.stringify(c.snapshot()))).code)
+   return
+  for cmd in ["close","life_sleep","life_dawn"]:
+   var r=go(c,cmd)
+   if r.code=="LEASE_CHOICE_REQUIRED":
+    var bill=c.view().lease_choice
+    r=go(c,"lease_resolve",{"choice":"pay","plan_id":bill.plan_id,"due_day":bill.due_day,"due":bill.due})
+   if not r.ok:print("STOP ",cmd,r.code," ",c.state.day," ",c.state.visit.get("side"));return

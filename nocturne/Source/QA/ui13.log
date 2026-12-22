@@ -1,0 +1,130 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TOOLS true
+RESERVE 付完还剩 120。
+按期留租金，还差 30。
+START settled { 5: [P: (5.0, 4.0), S: (21.0, 79.0)] } LOCKED
+SHOW DISPLAY_UPDATED
+HIDDEN true HIT true
+REUSED RESTORED
+RETURN MOVED [] VALID
+MORNING 1 OPENED
+SHELF [5]
+DESK12 seeks 你这儿卖基础材料吗？ false
+DESK12 offers 要不先看录音盘？你慢慢挑。 false
+DESK12 offers 我下周就搬了，这些都想卖掉。 false
+DESK12 seeks 我想看看基础材料，哪种都行。 false
+DESK12 offers 我把东西都带来了，你挑吧。 false
+DESK12 seeks 你这儿还有星图吗？ false
+DESK12 seeks 我来买棚栽材料，便宜些的就行。 false
+DESK12 seeks 楼下卖完了，你这儿有收音机吗？ false
+DESK12 offers 能帮我估个价吗？先看母带。 false
+SAVE RESTORED
+MORNING 2 OPENED
+SHELF [5, 1, 2]
+MAT 1
+SAME DESK true true
+DESK12 offers 我腾柜子翻出来的，有你想收的吗？ false
+DESK12 seeks 我来买水品，便宜些的就行。 false
+DESK12 offers 先看看培养罐吧，其他的也能单卖。 false
+DESK12 offers 能帮我估个价吗？先看保温箱。 false
+DESK12 seeks 我想买共振器，能看看吗？ false
+DESK12 seeks 我在找末班票，你有现货吗？ false
+DESK12 offers 能帮我估个价吗？先看空封罐。 false
+DESK12 offers 我把东西都带来了，你挑吧。 false
+DESK12 seeks 我想看看票证档案，哪种都行。 false
+DESK12 offers 我今天不赶时间，你仔细验吧。 false
+DESK12 seeks 我在找继电片，你有现货吗？ false
+SAVE RESTORED
+OFFER { 5: [P: (5.0, 4.0), S: (21.0, 79.0)], 1: [P: (27.0, 4.0), S: (21.0, 79.0)], 2: [P: (49.0, 4.0), S: (21.0, 79.0)], 7: [P: (71.0, 4.0), S: (21.0, 79.0)], 9: [P: (182.0, 12.0), S: (68.0, 71.0)] } animals 2 food 6
+DESK BELL 9
+KEEPER 6 true LOCKED
+AGES adult juvenile
+SELECT 1
+FEEDER true
+MORNING 3 OPENED
+SHELF [5, 1, 2, 7, 6]
+DESK12 offers 咱们约好的冬梨，我带过来了。 false
+DESK12 seeks 楼下卖完了，你这儿有热食包吗？ false
+DESK12 offers 你看这空封罐能给多少？ false
+DESK12 offers 我下周就搬了，这些都想卖掉。 false
+DESK12 offers 要不先看培养罐？你慢慢挑。 false
+DESK12 seeks 你这儿卖食品吗？ false
+DESK12 offers 我把东西都带来了，你挑吧。 false
+DESK12 seeks 我想看看棚栽材料，哪种都行。 false
+DESK12 offers 能帮我估个价吗？先看收音机。 false
+DESK12 seeks 我在找饲料，你有现货吗？ false
+DESK12 offers 你看这折叠箱能给多少？ false
+SAVE RESTORED
+MORNING 4 OPENED
+SHELF [5, 1, 2, 7, 0, 6]
+PAPER 0 0
+PAPER 1 1
+PAPER 2 2
+PAPER 4 4
+PAPER 5 5
+PAPER 6 6
+PAPER 7 7
+DESK12 service 劳驾，帮我核对一下这张证。 true
+AFTER CHECK true 3
+ANSWERED 口头说法与台账不符；没有货被没收，改由录事核实。
+DESK12 offers 咱们约好的线束，我带过来了。 false
+DESK12 seeks 我在找线束，你有现货吗？ false
+DESK12 offers 要不先看披肩？你慢慢挑。 false
+DESK12 offers 我把东西都带来了，你挑吧。 false
+DESK12 seeks 我想买收音机，能看看吗？ false
+DESK12 seeks 你这儿还有末班票吗？ false
+DESK12 seeks 你这儿还有通讯模块吗？ false
+DESK12 offers 要不先看雨量钟？你慢慢挑。 false
+SAVE RESTORED
+MORNING 5 OPENED
+SHELF [5, 1, 2, 7, 0, 4, 6]
+DESK12 service 能帮我估个价吗？东西我还要带走。 true
+AFTER CHECK true 4
+ANSWERED 判断偏离可见凭据。这件货仍由顾客保管，没有服务收入。
+DESK12 offers 咱们约好的透镜，我带过来了。 false
+DESK12 seeks 你这儿还有鱼苗吗？ false
+DESK12 seeks 想买点运输工具，有什么能挑的？ false
+DESK12 offers 我腾柜子翻出来的，有你想收的吗？ false
+DESK12 seeks 我来买食品，便宜些的就行。 false
+DESK12 seeks 楼下卖完了，你这儿有铜线吗？ false
+DESK12 seeks 我来买线路备件，便宜些的就行。 false
+SAVE RESTORED
+MORNING 6 OPENED
+SHELF [5, 1, 2, 7, 0, 4, 6]
+DESK12 seeks 楼下卖完了，你这儿有收音机吗？ false
+DESK12 seeks 我想买折叠箱，能看看吗？ false
+DESK12 offers 我把东西都带来了，你挑吧。 false
+DESK12 seeks 想买点棚栽材料，有什么能挑的？ false
+DESK12 seeks 你这儿还有铜线吗？ false
+DESK12 offers 我下周就搬了，这些都想卖掉。 false
+DESK12 seeks 我想买透镜，能看看吗？ false
+DESK12 offers 要不先看线束？你慢慢挑。 false
+SAVE RESTORED
+MORNING 7 OPENED
+SHELF [5, 1, 2, 7, 0, 4, 6]
+DESK12 service 麻烦你做个见证，日期可别写错了。 true
+AFTER CHECK true 3
+ANSWERED 刚才的到场日期已写入公告；旧预约日仍保留在原记录上。
+DESK12 offers 咱们约好的折叠箱，我带过来了。 false
+DESK12 seeks 你这儿卖维修配件吗？ false
+DESK12 offers 我下周就搬了，这些都想卖掉。 false
+DESK12 offers 我腾柜子翻出来的，有你想收的吗？ false
+DESK12 seeks 你这儿卖特种物资吗？ false
+DESK12 offers 能帮我估个价吗？先看热食包。 false
+DESK12 seeks 我想看看基础材料，哪种都行。 false
+DESK12 seeks 想买点线路备件，有什么能挑的？ false
+SAVE RESTORED
+MORNING 8 OPENED
+SHELF [5, 1, 2, 7, 0, 4, 6]
+DESK12 offers 咱们约好的折叠箱，我带过来了。 false
+DESK12 offers 咱们约好的披肩，我带过来了。 false
+DESK12 seeks 你这儿还有便当吗？ false
+DESK12 seeks 你这儿还有热食包吗？ false
+DESK12 seeks 我想看看特种物资，哪种都行。 false
+DESK12 offers 我下周就搬了，这些都想卖掉。 false
+DESK12 offers 先看看鱼苗吧，其他的也能单卖。 false
+DESK12 seeks 我想看看棚栽材料，哪种都行。 false
+DESK12 seeks 我在找培养罐，你有现货吗？ false
+SAVE RESTORED
+RATS 4 6

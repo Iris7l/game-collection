@@ -1,0 +1,5 @@
+[
+ {"id":"broker","name":"寄售经纪","en":"Broker","cash":390,"items":["ration_pack","bottled_water"],"category":"daily"},
+ {"id":"engineer","name":"旧件技师","en":"Technician","cash":290,"items":["relay_chip","wire_spool","bottled_water"],"category":"repair"},
+ {"id":"archivist","name":"声纹馆员","en":"Archivist","cash":260,"items":["memory_tape","dock_pass"],"category":"archive"}
+]

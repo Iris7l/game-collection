@@ -1,0 +1,225 @@
+[
+  {
+    "id": "shutter",
+    "name": "卷帘落地",
+    "en": "Shutters Down",
+    "priority": 120,
+    "kind": "lost",
+    "all": [
+      "grace_expired=1",
+      "arrears>0"
+    ],
+    "epilogue": "卷帘门只落了一半就停了。米粟把最后一份饭从底下推了进来。",
+    "epilogue_en": "The shutter sticks halfway. Mi Su pushes one last supper beneath it.",
+    "consequence": "本局结束；应付款核对后保留结算记录。",
+    "continue": false,
+    "phase": "design"
+  },
+  {
+    "id": "custody",
+    "name": "白纸封条",
+    "en": "Under Seal",
+    "priority": 110,
+    "kind": "lost",
+    "all": [
+      "revocations>=2",
+      "appeal_expired=1",
+      "unresolved_claims>=3"
+    ],
+    "epilogue": "白印贴在玻璃上。还没取货的人在门边排起了另一支队。",
+    "epilogue_en": "A white seal clouds the glass. People waiting to collect their things form a second queue.",
+    "consequence": "撤销经营权，只允许查看历史与另开新局。",
+    "continue": false,
+    "phase": "design"
+  },
+  {
+    "id": "civic",
+    "name": "下一站，零站",
+    "en": "Next Stop, Zero",
+    "priority": 100,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "public_stops>=1",
+      "local_shifts>=8",
+      "district_count>=3",
+      "joint_charter=1"
+    ],
+    "epilogue": "第一张正式车票上，零站两个字挤在边上。第一个买票的人坚持付全价。",
+    "epilogue_en": "Landing Zero barely fits on the first printed ticket. The first passenger insists on paying full fare.",
+    "consequence": "开放平价班线；至尊快线合约失效。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "cloister",
+    "name": "不外借的声音",
+    "en": "For the Listening Room Only",
+    "priority": 95,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "private_deposits>=6",
+      "unconsented_releases=0",
+      "archive_orders>=12"
+    ],
+    "epilogue": "目录印好了。姓名栏还是空白，听音室门口多了一把椅子。",
+    "epilogue_en": "The catalogue is in print. The name fields are blank. There’s an extra chair outside the listening room.",
+    "consequence": "获得受托保管订单，原声资料不可对外转卖。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "export",
+    "name": "夜行快线",
+    "en": "Night Express",
+    "priority": 90,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "express_shifts>=12",
+      "district_count>=3",
+      "missed_local>=3"
+    ],
+    "epilogue": "港外的货船记住了店名。隔壁小灶的铁阀上了锁。",
+    "epilogue_en": "Freighters beyond the port know your shop by name. A padlock hangs on the galley next door.",
+    "consequence": "签下外环优先合同，街坊供应减少。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "commons",
+    "name": "长桌",
+    "en": "The Long Table",
+    "priority": 85,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "meals_delivered>=20",
+      "fair_price_days>=10",
+      "broken_promises<=1"
+    ],
+    "epilogue": "米粟没添招牌。她拆了那块板，把桌子接长了两尺。",
+    "epilogue_en": "Mi Su never hangs the new sign. She uses the board to make the table two feet longer.",
+    "consequence": "可承接夜食订阅，同时承担保供承诺。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "salvage",
+    "name": "旧梯新缆",
+    "en": "A New Line for the Old Lift",
+    "priority": 80,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "repair_returns>=15",
+      "reused_batches>=8",
+      "warranty_failures<=1"
+    ],
+    "epilogue": "工人合上电闸。旧梯不再嘎吱作响，反倒有乘客坐过了站。",
+    "epilogue_en": "The crew restores power. The old lift runs so quietly that a passenger misses her stop.",
+    "consequence": "工棚增加维修班，质保锁定一格寄存位。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "orchard",
+    "name": "逆季开花",
+    "en": "Out of Season",
+    "priority": 75,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "cold_orders>=14",
+      "surplus_diverted>=6",
+      "spoiled_lots<=2"
+    ],
+    "epilogue": "穹顶的梨树又开花了。没人再管第一箱梨叫贵客礼。",
+    "epilogue_en": "The pears flower again under the dome. Nobody calls the first crate a gift for dignitaries anymore.",
+    "consequence": "小批量鲜果先购，新增冷链支出。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "ledger",
+    "name": "两本账之间",
+    "en": "Between the Books",
+    "priority": 70,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "claims_settled>=12",
+      "unresolved_claims=0",
+      "credentials_checked>=20"
+    ],
+    "epilogue": "清算所添了一张矮桌。原来够不到高柜台的人，现在能自己签收。",
+    "epilogue_en": "The clearing hall adds a low desk. People who couldn’t reach the counter can sign for themselves.",
+    "consequence": "获得跨区公证单，转手凭证需履历完整。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "signal",
+    "name": "全港静听",
+    "en": "On Every Frequency",
+    "priority": 65,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "broadcasts>=8",
+      "corrections>=3",
+      "unconsented_releases=0"
+    ],
+    "epilogue": "电台第一次念了更正启事。临近交班，八层楼都安静了一会儿。",
+    "epilogue_en": "The station airs its first corrections column. Eight decks go quiet for a moment at shift change.",
+    "consequence": "开通行情订阅，必须保留更正窗口。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "well",
+    "name": "水位线",
+    "en": "The Waterline",
+    "priority": 60,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "balanced_batches>=12",
+      "ration_breaches=0",
+      "reservoir_contracts>=4"
+    ],
+    "epilogue": "最后一层的水，也在换班铃前到了。水位尺旁边的刻痕终于不用再往下画。",
+    "epilogue_en": "Water reaches the last deck before the bell. Nobody needs to scratch a lower mark on the gauge.",
+    "consequence": "稳定基础补给，旱期须履行配额。",
+    "continue": true,
+    "phase": "design"
+  },
+  {
+    "id": "independent",
+    "name": "有间自己的店",
+    "en": "A Place of Your Own",
+    "priority": 10,
+    "kind": "legacy",
+    "all": [
+      "owned=1",
+      "days_owned>=14",
+      "settled_days>=14",
+      "trades>=12"
+    ],
+    "epilogue": "你试了试新钥匙。和旧的一样，得往回拧一点才能开。",
+    "epilogue_en": "You try the new key. Like the old one, it only turns if you ease it back a little.",
+    "consequence": "保持独立，保留现有来客和自由贸易窗口。",
+    "continue": true,
+    "phase": "design"
+  }
+]

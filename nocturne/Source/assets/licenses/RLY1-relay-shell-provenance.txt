@@ -1,0 +1,8 @@
+PROJECT NOCTURNE / RLY1
+Original AI-assisted procedural geometry, sculptural meshes and material colors by NOCTURNE Art.
+New source src/relay_chip_shell.gd is the exact separately validated RelayShellR1 original.
+Verified private source ZIP SHA-256 30280f1eda1f6307e1203d78bcf82110b973d3772aed2595499c5788b0365019.
+Independent engine mesh proof SHA-256 966cc0c03da93b9704619a1b6a8d50038335d225c99997706c8d7359d4119fc8.
+The existing project Relay visual identity and its public Folio shape semantics were used as context only.
+No third-party, reference-game, downloaded texture, photo, font or sound was used in the new mesh.
+Project original. Separate downstream license notices for existing project assets remain unchanged.

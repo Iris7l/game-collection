@@ -1,0 +1,41 @@
+{
+  "scope": "Fictional artwork labels only; never identity or G24 evidence",
+  "fastener_roi": [
+    47,
+    126,
+    28,
+    28
+  ],
+  "waypoint_roi": [
+    80,
+    128,
+    39,
+    22
+  ],
+  "records": [
+    {
+      "id": "record_chenlu",
+      "name": "陈鹭",
+      "fastener": "wedge",
+      "waypoint": "C-2",
+      "role": "搬运登记",
+      "hair": "dock_cap"
+    },
+    {
+      "id": "record_linyu",
+      "name": "林屿",
+      "fastener": "wedge",
+      "waypoint": "K-4",
+      "role": "搬运登记",
+      "hair": "dock_cap"
+    },
+    {
+      "id": "record_shenlan",
+      "name": "沈岚",
+      "fastener": "ring",
+      "waypoint": "C-2",
+      "role": "检修记录",
+      "hair": "relay_crop"
+    }
+  ]
+}

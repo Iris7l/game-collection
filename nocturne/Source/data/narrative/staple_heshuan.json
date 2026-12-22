@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "id": "staple_counter",
+  "vendor": "staple_counter",
+  "npc": "he_shuan",
+  "persona": {
+    "name": {
+      "zh": "贺栓",
+      "en": "He Shuan"
+    },
+    "station_role": {
+      "zh": "退班库管",
+      "en": "Retired storekeeper"
+    },
+    "faction": "loom",
+    "design": {
+      "zh": "五十余岁，旧联社帆布袖套，腰上一串退役空库钥匙。外套有两道白粉笔线；检查点货单时偏头，右手留在铜夹上。",
+      "en": "In his fifties, with old union canvas cuffs and a belt of keys that no longer open anything. Two chalk stripes cross his coat. He tilts his head to tally a load, one hand on the brass clip."
+    },
+    "motivation": {
+      "zh": "退休后只领常供台这一班。以前缺一份热食，账上总写作『小耗损』；现在他把实际空位挂在柜前，宁愿让人知道没货。",
+      "en": "He took just this one shift after retirement. A short meal used to go down as a rounding loss. Now he hangs the actual empty shelf tags in front, where everyone can see them."
+    },
+    "voice": {
+      "zh": "报格位，不报关系。『留位不是发货，发货也不是结账。』",
+      "en": "He talks in shelf spaces, not favors. ‘A claim isn't a delivery. A delivery isn't a sale.’"
+    }
+  },
+  "calendar": {
+    "registration_first_day": 5,
+    "registration_period": 7,
+    "registration_phase": "optional_after_regular_counter",
+    "restock_first_day": 7,
+    "restock_period": 7,
+    "restock_phase": "automatic_dawn_after_registration",
+    "known_pickup_window_days_after_delivery": 1
+  },
+  "shelves": [
+    {
+      "id": "cold_draw",
+      "def": "bottled_water",
+      "capacity": 2,
+      "source_faction": "tide",
+      "public_label": {
+        "zh": "凉抽屉 · 潮汐冷凝水",
+        "en": "Cold drawer · Tide Condensate"
+      },
+      "public_supply": {
+        "zh": "潮务公所的蓝颈瓶。空槽会在固定班次补上；留下的瓶子还待在原来的格里。",
+        "en": "Blue-necked bottles from Tidal Works. The scheduled load fills empty wells; any bottles left here stay where they were."
+      }
+    },
+    {
+      "id": "shift_shelf",
+      "def": "ration_pack",
+      "capacity": 2,
+      "source_faction": "hearth",
+      "public_label": {
+        "zh": "散班架 · 夜班热食包",
+        "en": "Late-shift shelf · Shift Supper"
+      },
+      "public_supply": {
+        "zh": "共灶会把两格热食留给错过饭点的店。没领走的配额会放回这块牌下；验收退件走另一边。",
+        "en": "The communal kitchen keeps two spaces for shops that missed supper. Unclaimed allocations go back under this tag. Inspected returns go the other way."
+      }
+    }
+  ],
+  "rules": {
+    "settled_units_per_day": 2,
+    "policy_authority": "core",
+    "allocation_limit": 1,
+    "allocation_when": "sold_out",
+    "allocation_has_deposit": false,
+    "allocation_releases_same_uid": true,
+    "refund_age_days": 2,
+    "refund_requires_original_purchase_uid": true,
+    "refund_requires_scanned_genuine": true,
+    "refund_retains_quarantined_uid": true,
+    "refund_can_restock": false,
+    "grants_story_cash_stock_standing": false,
+    "request_limit_per_shelf_per_restock": 1
+  },
+  "copy": {
+    "title": {
+      "zh": "贺栓 · 常供台",
+      "en": "He Shuan · Staples counter"
+    },
+    "entry": {
+      "zh": "贺栓把两块牌翻正：『凉抽屉是水，散班架是饭。今早留在架上的，还照原来的号卖。』",
+      "en": "He Shuan turns two tags upright. ‘Cold drawer for water, late-shift shelf for supper. What stayed overnight keeps its number.’"
+    },
+    "next_delivery": {
+      "zh": "补货日：第 {day} 天黎明 · 只补空位",
+      "en": "Next load: dawn of day {day} · empty spaces only"
+    },
+    "counts": {
+      "zh": "现货 {free} · 已留 {held} · 共 {cap} 格",
+      "en": "{free} available · {held} held · {cap} spaces"
+    },
+    "sold_out": {
+      "zh": "这格卖空了。『可以留下一班的一格。现在不用给钱，来拿到手那天再付。』",
+      "en": "This shelf is empty. ‘Leave your name for one space on the next load. No money now. Pay when it’s in your hands.’"
+    },
+    "allocation_waiting": {
+      "zh": "已登记下一班；尚未到货，未付款。",
+      "en": "Space requested on the next load. No stock assigned or payment taken yet."
+    },
+    "allocation_ready": {
+      "zh": "留货已到。第 {until} 天结束前来领取；原件、仓格和款项同时交接。",
+      "en": "Your unit is here. Collect through day {until}; the item, a free slot, and payment change together."
+    },
+    "allocation_released": {
+      "zh": "无人领取的原件已放回货架；没有扣款或退款。",
+      "en": "The unclaimed unit is back on the shelf. Nothing was charged or refunded."
+    },
+    "return_explain": {
+      "zh": "『这不是收旧货。拿本站实付票和它上面那一件。我验单后把退件锁进隔离格，不混回去。』",
+      "en": "‘I don’t buy used goods. Bring our paid receipt and the very item on it. After checking both, I lock the return away from sale stock.’"
+    },
+    "return_price": {
+      "zh": "原实付 {paid} C · 当日核价 {fair} C · 处理费 {fee} C · 实退 {refund} C",
+      "en": "Paid {paid} C · checked value {fair} C · fee {fee} C · refund {refund} C"
+    },
+    "return_wrong_item": {
+      "zh": "同类货也不能顶原单；不退钱，不交货。",
+      "en": "Another item of the same kind can’t stand in for the one on the receipt. No money or goods moved."
+    },
+    "return_closed": {
+      "zh": "过了本站退件期限；原件仍在你手上。",
+      "en": "The counter’s return window has closed. The item stays with you."
+    },
+    "return_committed": {
+      "zh": "原件已入隔离格，退款另记。『上架单跟退货单是两本账。』",
+      "en": "The original is in the returns bin. The refund is listed separately. ‘Shelf ledger and return ledger. Two books.’"
+    },
+    "full_storage": {
+      "zh": "店内没有合适仓格；原件留在本站，未扣款。",
+      "en": "No suitable shop slot. The item stays here; nothing was charged."
+    },
+    "insufficient_cash": {
+      "zh": "余额不足；原件和款项均未变动。",
+      "en": "Not enough credits. The item and balance are unchanged."
+    },
+    "allocation_cycle_used": {
+      "zh": "这架已用过这一班的配额；下一班补货可以再申请。",
+      "en": "This shelf’s claim for the next load has already been used. You can request a place on the following load."
+    }
+  },
+  "seams": {
+    "source_capability": "vendor_staples",
+    "needs_authority_for": [
+      "channel_registration",
+      "weekly_supply_batch",
+      "allocated_stock_transition",
+      "original_paid_purchase_receipt",
+      "original_uid_custody",
+      "verified_current_fair",
+      "isolated_return_receipt"
+    ],
+    "must_not_trigger_for": [
+      "menu_opened",
+      "quoted",
+      "allocation_requested",
+      "view_refreshed",
+      "calendar_seen"
+    ]
+  }
+}

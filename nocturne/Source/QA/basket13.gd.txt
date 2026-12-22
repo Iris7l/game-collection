@@ -1,0 +1,61 @@
+extends Control
+const Core=preload("res://src/core.gd")
+const Content=preload("res://src/content.gd")
+const H=preload("res://src/harbor.gd")
+func go(c,cmd,extra={}):
+ var a=extra.duplicate(true)
+ a.rev=c.state.rev
+ a.visit=c.state.visit.get("id","")
+ return c.apply(cmd,a)
+func act(c,op,k=0,who=0,uid=""):
+ return go(c,"harbor",{"op":op,"index":k,"who":who,"uid":uid})
+func _ready():
+ var c=Core.new(Content.load_all())
+ var multiple=0
+ var denied=0
+ var received=0
+ var singles=0
+ for k in range(1,101):
+  c.start(k,"broker","normal",[],{},true,true,false,true,"free")
+  go(c,"life_open")
+  for j in range(12):
+   var v=c.state.visit
+   if v.is_empty():break
+   if not v.has("key") or v.side!="seeks":
+    go(c,"decline")
+    continue
+   var origin=c.snapshot()
+   var basket={}
+   var total=0
+   for n in range(v.cap):
+    var item=c._make(c.state,v.want,80,false)
+    if not c._allocate(c.state,item):break
+    c.state.items.append(item)
+    var price=c._desk_value(c.state,v,item)
+    if price<=0 or total+price>v.budget:
+     c.state.items.pop_back()
+     break
+    total+=price
+    basket[item.uid]={}
+   if basket.size():
+    var old=c.state.cash
+    var budget=v.budget
+    var rev=c.state.rev
+    var bad=go(c,"desk_quote",{"basket":basket,"price":budget+1})
+    if bad.code!="OVER_BUDGET" or c.state.rev!=rev or c.state.cash!=old:print("FAIL upper ",bad);return
+    denied+=1
+    var result=go(c,"desk_trade",{"basket":basket})
+    if result.ok:
+     if c.state.cash-old!=total or c.state.ledger.closing!=c.state.cash:print("FAIL cash");return
+     if c.state.visit.get("id")==v.id:
+      if c.state.visit.budget!=budget-total:print("FAIL wallet");return
+      received+=1
+     for uid in basket:
+      if not c._find(c.state,uid).is_empty():print("FAIL ghost");return
+     if basket.size()>1:multiple+=1
+     else:singles+=1
+    else:print("UNSOLD ",result.code)
+   if not c.restore(origin).ok:print("FAIL restore");return
+   go(c,"decline")
+ print("CHECKOUT single ",singles," multiple ",multiple," remainder ",received," overbudget ",denied)
+ get_tree().quit()

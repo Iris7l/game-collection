@@ -1,0 +1,10 @@
+Production-source candidate destination: assets/licenses/Bunk-Hen-Shi-Portrait-R1-original.txt
+Artwork: assets/characters/hen_shi.png (96 x 112 RGBA), only hen_shi / bunk_supply.
+Project credit: PROJECT NOCTURNE Art; original hand-authored procedural pixels, AI-assisted.
+PNG SHA-256 04f9822661758edce44cb1638a85db21bce04b003155c786f5ae2c2a0ac4378f.
+Editable source and licensing retained in NOCTURNE-Hen-Shi-Original-96x112-Portrait-Private.zip
+SHA-256 39cba9ff4aaee70eb91702beda8ff28c73eee9e6ccf8963644635ee0eebc51d3.
+First-party art for PROJECT NOCTURNE, including commercial production and distribution.
+No reference game visuals, older character portraits, third-party assets, fonts, real photos or
+personal data were used as asset input. Preserve current engine and font licenses unchanged.
+Editable author script SHA-256 d6509a6fc33a343c06e6d29c7a025f0723bb463dfb852af372315b7c4aa24a12.

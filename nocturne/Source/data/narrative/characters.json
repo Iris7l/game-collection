@@ -1,0 +1,119 @@
+[
+  {
+    "id": "lu_ning",
+    "name": "陆宁",
+    "en": "Lu Ning",
+    "identity": "旧环末班记录员的遗物承办人",
+    "age_band": "30–39",
+    "occupation": "换班计量员",
+    "faction": "tide",
+    "means": "按班计薪，眼下要付寄存柜续费",
+    "role": "consignor",
+    "demand": [
+      "water",
+      "repair"
+    ],
+    "opening": {
+      "side": "offers",
+      "item": "memory_tape",
+      "source": "tide_archive"
+    },
+    "personality": "直爽，绝不替同事答应任何事",
+    "secret": "最后一次靠泊时，录音里报站的是她的母亲；名字从未签过授权。",
+    "goal": "让旧环班次重新被计入工时，不让家人被当作宣传样板。",
+    "voice": "先报数字，再说缘由；把沉默算进工作时间。",
+    "relation": "陌生来客，先记得你是否替她留了票根",
+    "memory": [
+      "first_sale_uid",
+      "consent_requested",
+      "credit_mode"
+    ],
+    "portrait": "铜黄工作领，左耳夹钢笔，鼻梁一道油印"
+  },
+  {
+    "id": "wen_zhou",
+    "name": "温舟",
+    "en": "Wen Zhou",
+    "identity": "对外只接私人物件的馆员",
+    "age_band": "50–59",
+    "occupation": "声音修复师",
+    "faction": "echo",
+    "means": "个人收入稳定，馆款只能报销附有原始票据的物件",
+    "role": "buyer",
+    "demand": [
+      "archive",
+      "electronics"
+    ],
+    "opening": {
+      "side": "seeks",
+      "item": "memory_tape"
+    },
+    "personality": "轻声说话，不轻下定论",
+    "secret": "上次编线路年表时他把零站删了，因为没有带日期的记录。",
+    "goal": "在下一版地图印刷前补上那一小站。",
+    "voice": "先复述听见的原话，纠错时只改一处。",
+    "relation": "对你没有成见，愿不愿意赊单取决于你保留的票据",
+    "memory": [
+      "received_uid",
+      "last_receipt",
+      "access_mode"
+    ],
+    "portrait": "靛蓝短领，灰寸发，单侧透明监听片"
+  },
+  {
+    "id": "mi_su",
+    "name": "米粟",
+    "en": "Mi Su",
+    "identity": "兼管散班名单的临时厨长",
+    "age_band": "40–49",
+    "occupation": "夜班厨师",
+    "faction": "hearth",
+    "means": "每天有一笔固定餐费，当班清账，不接待赊欠",
+    "role": "regular",
+    "demand": [
+      "daily",
+      "water"
+    ],
+    "opening": {
+      "side": "seeks",
+      "item": "ration_pack"
+    },
+    "personality": "说话痛快，愿意把麻烦说成加一双筷子",
+    "secret": "她多报了一份夜食，留给不在名册上的旧环摆渡员。",
+    "goal": "在换乘口开一间直到末班之后才关门的小灶。",
+    "voice": "把需求报成几份饭，习惯问一句能不能趁热。",
+    "relation": "听人说你还留着一包，第一单只谈现付",
+    "memory": [
+      "meal_day",
+      "missed_shift",
+      "late_service"
+    ],
+    "portrait": "石墨短围巾，右肩一处旧蒸汽烫花"
+  },
+  {
+    "id": "zhu_li",
+    "name": "祝黎",
+    "en": "Zhu Li",
+    "identity": "在两套时间表间接单的自由货签员",
+    "age_band": "20–29",
+    "occupation": "货运抄单员",
+    "faction": "ferry",
+    "means": "按整趟结账，交班前现金紧，次日会有周转金",
+    "role": "regular",
+    "demand": [
+      "cargo",
+      "daily"
+    ],
+    "personality": "先核对时间，谈价时干脆",
+    "secret": "自己的换班票盖在被撤销的窗口，快线一开就要重排班。",
+    "goal": "拿下一班准点而且不必垫钱的货梯。",
+    "voice": "以靠泊时间开口；把不可控的事称为‘等一趟’。",
+    "relation": "陌生承运商，重视你是否在交接前备齐货",
+    "memory": [
+      "last_delivery",
+      "missed_connection",
+      "turnaround"
+    ],
+    "portrait": "衣侧缝有双行时刻表，绯色铅笔翻夹在袖口"
+  }
+]

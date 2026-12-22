@@ -1,0 +1,13 @@
+{
+  "lu_ning": 0,
+  "wen_zhou": 1,
+  "cistern_keeper": 2,
+  "rigging_runner": 3,
+  "greenhouse_runner": 4,
+  "archive_listener": 5,
+  "pier_porter": 6,
+  "mess_runner": 7,
+  "registry_auditor": 8,
+  "radio_refitter": 9,
+  "mi_su": 10
+}

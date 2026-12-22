@@ -1,0 +1,6 @@
+Project NOCTURNE - STORE-SKIN01. First-party AI-assisted procedural furniture.
+Three source PNGs cropped from the original approved STORE01 layers, with a two-pixel transparent sampling guard around existing hot areas. Not game screenshots, no texture or mesh from the reference title.
+Original authorized project art archives:
+Worktop Open Frame SHA256 ef5bb0427ead6f20c3cdfcbd128fb5b9b712ad06ee0a0b4548a5ae81c15b5531.
+Left Showcase and Dayshift Drawer SHA256 add60c8c4f169cbc22f0d207e7e821ae637197b104f53231f5e64a7e7be3fa16.
+Each uncropped source and crop location recorded in detached source package. Internal game development. No claim on third-party content.

@@ -1,0 +1,5 @@
+[
+ {"id":"calm","name":"顺潮","en":"Fair Tide","rent":100,"growth_bp":10200,"grace":2,"start_bp":12200,"budget_bp":11500},
+ {"id":"normal","name":"平潮","en":"Slack Tide","rent":150,"growth_bp":10400,"grace":1,"start_bp":10000,"budget_bp":10000},
+ {"id":"hard","name":"逆潮","en":"Head Tide","rent":200,"growth_bp":10600,"grace":0,"start_bp":9100,"budget_bp":9000}
+]

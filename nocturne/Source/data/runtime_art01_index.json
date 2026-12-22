@@ -1,0 +1,1554 @@
+{
+  "schema": "nocturne.runtime-neutral-art.v1",
+  "mode": "full",
+  "phase_qa_only": false,
+  "source_registry_sha256": "afa8ba0f9a05150ee92718c931ad4936b5f3c60eeec6f23df4eb8ffc10a66dbf",
+  "nd_parent_runtime": "918cc944113eacd888450a288041290cb54b920e7b998ba57eb3ca38a6c3904f",
+  "files_sha256": {
+    "detail_back_0.png": "c2d2bce617d147c6f5c247e1adb76af2a284e456ae2b7bce9317bd4463de5e90",
+    "detail_back_1.png": "3db15ed67cdf4188455b6fbd0431ec4897e90ef8416c87f02befc477c58b6ba8",
+    "detail_back_2.png": "694696071d5a410b3a40f4e36c8a4e2b1b5f17098e7281ccc11193dcfd3a58a7",
+    "detail_front_0.png": "63242a1eb7c0b4e613fea06e18514948cfdf9d84c776cb121b727f4c8ce9d5a3",
+    "detail_front_1.png": "51331a95218fd2c5267166e86fa1c095d3dfa8c4c7330640fc4dc020ae7bd580",
+    "detail_front_2.png": "f39760663f2103aaac0b4b25f67cb115e47d94aaa7291c7d1974fcd7eac0daf5",
+    "stock.png": "12bb9cc09a803381dcb595dea27ea8212d5d1777b806f0a8910f83a2078956b1"
+  },
+  "items": {
+    "bottled_water": {
+      "footprint": [
+        1,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          16,
+          0,
+          32,
+          64
+        ],
+        "staging_source_sha256": "0a675c4e271b705b3cd33d9ab3082b4d441a65049b50fcda8d693f12eb6979c2",
+        "family": "water",
+        "entry_art_pack": "exact NDR1 atlas reuse"
+      },
+      "details": {},
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "wire_spool": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          64,
+          16,
+          64,
+          32
+        ],
+        "staging_source_sha256": "fa0ce71ebbba58e1dc18e822a6f4f8098a8ed9f587e1a6e84fc50eb984ceff4a",
+        "family": "repair",
+        "entry_art_pack": "A2"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            2,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "d4edf7739db4c8e94b943cfe757083356111b22db606dacaf5884102dbc49fc8"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            2,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "6c19e504227bbdc8120cc6f25d7f9c64d7a784252067b2bc4c81098a8d4a5363"
+        }
+      },
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "sun_pear": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          144,
+          16,
+          32,
+          32
+        ],
+        "staging_source_sha256": "e456b0ef16673810574d2a990f53b8578942893f3b572d96866c4aaf161a5722",
+        "family": "produce",
+        "entry_art_pack": "B02"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            262,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "8e445169b2f901d3e0f7dc4f82f54c14bda5e37ad31fd4c594d6b86bc4579c0a"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            262,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "3697780a960a9e60325986fc5f4d0bd3b8afcf432dca19cf296ba77cf84032d4"
+        }
+      },
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "memory_tape": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          192,
+          16,
+          64,
+          32
+        ],
+        "staging_source_sha256": "57c2bf4f1a083765505c093fe138e90feb70a61e36dd62950461cc5bede9fe34",
+        "family": "archive",
+        "entry_art_pack": "exact NDR1 atlas reuse"
+      },
+      "details": {},
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "cargo_case": {
+      "footprint": [
+        2,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          256,
+          0,
+          64,
+          64
+        ],
+        "staging_source_sha256": "1ca0ccf88ffdadbd39e5037c9f81f5d344521a574d4a502545528a334f4b25ba",
+        "family": "cargo",
+        "entry_art_pack": "A1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            522,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "205e3b90194caaf6fd929a47f333519b718825b02fc792adeeaade3aec476a82"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            522,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "481b5390c9982c9314d8ec944c8c47815b6dbe4c8ce6db9f5e6fb12f2192edcb"
+        }
+      },
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "ration_pack": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          336,
+          16,
+          32,
+          32
+        ],
+        "staging_source_sha256": "5e99a5f28a8a174672c9b2f8eab45b3a0f83360ff8b2c3351c04bf086d07757b",
+        "family": "daily",
+        "entry_art_pack": "B01"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            782,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "4826ed99032b36f5db21e597ac3bb91bc9a611490c4b7c085fb3984f35594e2b"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            782,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "2ee6865e122afaec00724dab84833be1463030838d782edc121746e029ea184b"
+        }
+      },
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "dock_pass": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          400,
+          16,
+          32,
+          32
+        ],
+        "staging_source_sha256": "973ea351ed80baac59e4345111801726c57d03f15df8543806b2dea719a8a27e",
+        "family": "voucher",
+        "entry_art_pack": "C1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            2,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "4047cc3e93486b826982a60e72ad6e1b712e32d71a574e1f388e721077ea9691"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            2,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "dfdd05ae89733f6c6697f63b010ca7b0bab6e17b4d5b194def63959fa6fa9fa4"
+        }
+      },
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "relay_chip": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          464,
+          16,
+          32,
+          32
+        ],
+        "staging_source_sha256": "e19942f0077341cf23cb5c93c53330924902b8559c1d5ed26b48a43e1ff87a29",
+        "family": "electronics",
+        "entry_art_pack": "exact NDR1 atlas reuse"
+      },
+      "details": {},
+      "fallback": "existing procedural Folio drawing (not 3D GLB)"
+    },
+    "mist_lens": {
+      "footprint": [
+        1,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          16,
+          64,
+          32,
+          64
+        ],
+        "staging_source_sha256": "779c0af777a1e7c3d59e291b4a338fecab424ec5ca4d5fa1d339c1ff734594a5",
+        "family": "water",
+        "entry_art_pack": "A1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            262,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "ec838b0ce746e019c790040eb54194463487276b7aa06164f166510408b63169"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            262,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "c072383c8e96082cc52dcd4c20eaaa6bc22e89819a567649b0859693765e5367"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "line_harness": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          64,
+          80,
+          64,
+          32
+        ],
+        "staging_source_sha256": "483f18dcf0088f469148c4637c30f8230ad553f1fe084069a9ad247d6aa67133",
+        "family": "repair",
+        "entry_art_pack": "A1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            522,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "827ab8a3af299a7ffbad44006df248cab15a1d77e5694bf66fc8e14e812e21b5"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            522,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "2164180eae9bcd0594576f319b96f212d923e5db75aed7a550ac01e613a1e484"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "pear_jelly": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          144,
+          80,
+          32,
+          32
+        ],
+        "staging_source_sha256": "8aa76db3aa09c26e8ee60be56c1b9ea07455a62832c8ecaf0e6ddd106401aa0a",
+        "family": "produce",
+        "entry_art_pack": "B02"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            782,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "bc397b79dfc2c850f5e4fad9336738cd97fc7553954b87aa3eda7a604ece21e1"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            782,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "d5c60485798a8bff0011706a5027c8fc6d792bc0482164a3a38ab39e6080725a"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "restored_reel": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          192,
+          80,
+          64,
+          32
+        ],
+        "staging_source_sha256": "e1a83013529985151ddcde39e689d01a4739e7ea35e4550bf4f00e5ce61fe24b",
+        "family": "archive",
+        "entry_art_pack": "A2"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            2,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "99904f01d27aac6b53390ea3116e731d3f5cee07560258899a4cee7f626b9cdf"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            2,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "d2cccdafe325f7af080f96e3864178828d7018fae0c28702ff96badf5e4669c7"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "insulated_case": {
+      "footprint": [
+        2,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          256,
+          64,
+          64,
+          64
+        ],
+        "staging_source_sha256": "a31cc503b075cd8d9cad7ad99d47f38c3eeefaea2cba4a8a3aabab3d500cf808",
+        "family": "cargo",
+        "entry_art_pack": "A1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            262,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "530005f827c0161ff98e96cd145d1facf472e01f82d3428391e444593ef34755"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            262,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "d990bc8f6fb38ab6fa7e341aa56624ed972a2f4c15de5b7c640573b986336f99"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "dawn_bento": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          320,
+          80,
+          64,
+          32
+        ],
+        "staging_source_sha256": "11f543dbcfe71be6a271b93e95e692d8a92e5adcee739623440aabf71b77c191",
+        "family": "daily",
+        "entry_art_pack": "B01"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            522,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "4e688b29724f20311b29a5d58e67c126d947a5bd342f652c121fd394b2ddacd1"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            522,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "0828ecfba85475841336d81cfd0404ad1105656a3a52d713236c4e87f6568a4a"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "harbor_stamp": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          400,
+          80,
+          32,
+          32
+        ],
+        "staging_source_sha256": "4458860edf0d7c57879a3d1f895535abeb51fe94a4922c98b3f26d85b57aa8ff",
+        "family": "voucher",
+        "entry_art_pack": "C1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            782,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "a91dba78a77d860e3a12fd49bff92f41af43a0052d4a6676bb75fa58922dab53"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            782,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "2c24031bd0cab1d45d5bddaa0473abfa2d739aa81501250d700305d3db362063"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "signal_lamp": {
+      "footprint": [
+        1,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          464,
+          64,
+          32,
+          64
+        ],
+        "staging_source_sha256": "e8e6e84063024bae1292f72c145225baef6c971522407407bbc4079154945f0c",
+        "family": "electronics",
+        "entry_art_pack": "A1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            2,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "33168de486a2ec55c25833fbbfef681fee90265daea019ccf6de1bc1de9df75f"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            2,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "6adf19557b4f3ce0ca7eef905342a6821552ead1c495b6a369747e65ec636e5f"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "rain_bell": {
+      "footprint": [
+        1,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          16,
+          128,
+          32,
+          64
+        ],
+        "staging_source_sha256": "ca1cf5022e7f2c0359f18cef8e1aaa3b0dfd61ff57dcd7a105e4f339359923b2",
+        "family": "water",
+        "entry_art_pack": "A2"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            262,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "de250920966a24fe51de3739f7f315f9e96e555e6042b7a5f46b287794c60938"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            262,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "fb2c25a3f166ef04f161c9a8ba3917c9673de9ebbf4585e3154eb9eaf934804c"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "brass_dial": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          80,
+          144,
+          32,
+          32
+        ],
+        "staging_source_sha256": "e7ba5afcf902c31ef8ebafcbc0d76824e0b4ce365660e5db195769b95b3f266e",
+        "family": "repair",
+        "entry_art_pack": "exact NDR1 atlas reuse"
+      },
+      "details": {},
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "moon_seed": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          144,
+          144,
+          32,
+          32
+        ],
+        "staging_source_sha256": "4922e4bf0b0e56911bb8a379385e978b5c9a479e1a4306395a31b1ecf4bf7d98",
+        "family": "produce",
+        "entry_art_pack": "B02"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            522,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "20633fdf14ad30cdbe5a66c8ec76ea14aa299292457e6d2e81acfdd77e007de8"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            522,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "ac63892ac7fa6cd48892a98b15449dc70122d5372814a4a6f51df2e0a41c5775"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "star_chart": {
+      "footprint": [
+        2,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          192,
+          128,
+          64,
+          64
+        ],
+        "staging_source_sha256": "4b425a603b89ed805f6e1fb29382d5d7dff29071a00c266b4b36d8723279f6d7",
+        "family": "archive",
+        "entry_art_pack": "C1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_0.png",
+          "rect": [
+            782,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "faa0b5523bd2cbc25614b4a849f857b4697011b7b491348ca7a1730dacee074d"
+        },
+        "back": {
+          "page": "detail_back_0.png",
+          "rect": [
+            782,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "929d43b3b4e4a3121209ec98e020f0bc30591d5f43a323a89b4927f593129038"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "freight_scale": {
+      "footprint": [
+        2,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          256,
+          128,
+          64,
+          64
+        ],
+        "staging_source_sha256": "a8ef6dc70a18e7eb797d596d478948e0f3550f64c51f1c9b027d14a8959962a7",
+        "family": "cargo",
+        "entry_art_pack": "A1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            2,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "11b5e545cdf104deb4037f77ea75affb9a4cf09d1cb8b81db6696ddeb4b8d19d"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            2,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "392ee725ca044dfa198bf9a05139aeba8160f45f98b65879c3f53b33af0ebc19"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "warm_shawl": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          320,
+          144,
+          64,
+          32
+        ],
+        "staging_source_sha256": "3a9613b2cf21041f6bda45e6c710516801ea475b176f4b9d6072449cb88b1c73",
+        "family": "daily",
+        "entry_art_pack": "B01"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            262,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "5ad5d961100da2a018ae2791627039732fd0c782200ac2ff426e81638f6bf1d4"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            262,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "f3661f018f0067065b1d08f98c7625af85c56b35c9852e151bae1c61edd815a4"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "last_ticket": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          400,
+          144,
+          32,
+          32
+        ],
+        "staging_source_sha256": "6b1584f4af69116af1c2f67f40674bfc95b6ae6ade8bdbedd9db69cf9199958c",
+        "family": "voucher",
+        "entry_art_pack": "C3"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            522,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "06e662603cbffc0cd33c9d01cdf56c98eb5c23d5eeb66b4f685a875567e30e9c"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            522,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "19867710b3f5dac6ae0dda1da825ae2211d8940cbf9f4cc9ab8493192af2b77b"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "choir_radio": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          448,
+          144,
+          64,
+          32
+        ],
+        "staging_source_sha256": "c6b6e62551abd2275acc07fe4c4c5d53a53c1e5731128b0b1fb5961577378fae",
+        "family": "electronics",
+        "entry_art_pack": "A2"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            782,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "f724895175f6447b0ab084110642e79adb556224386fc931bdfd79d287105465"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            782,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "24cd0b593dce995adc1de23bfd85797a389202b0636c6a1269614b8a42c51b95"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "raw_water": {
+      "footprint": [
+        1,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          16,
+          192,
+          32,
+          64
+        ],
+        "staging_source_sha256": "3f748398f33db284ad3862b0bbbc1c8233f8f4f1c5e9fbe505b6bed2502ddd62",
+        "family": "water",
+        "entry_art_pack": "B01"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            2,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "bf08d4cafaa2651bebdb6cc108652627905367e24dcb238e61702776622d87a4"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            2,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "057b3418c66358117b540203c1216734be23034d41f1d6a5d8c29966e4594454"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "filter_mesh": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          80,
+          208,
+          32,
+          32
+        ],
+        "staging_source_sha256": "d49a50cd9b19c8fc05f062f4ba21257f123a578bced4f74d1c4186df60c38438",
+        "family": "repair",
+        "entry_art_pack": "exact NDR1 atlas reuse"
+      },
+      "details": {},
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "cleansed_water": {
+      "footprint": [
+        1,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          144,
+          192,
+          32,
+          64
+        ],
+        "staging_source_sha256": "dd5072a46306ff39d8a691e9ef380bf6ac1ef4631340a839b8660c605c2bcf11",
+        "family": "water",
+        "entry_art_pack": "B02"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            262,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "c539c578514081ba482de1a69da09dc6a6b51a03f5dbad7e3216a9a93d80bff7"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            262,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "e98d83cba5eab26b54352b72cd981fc5c0ab5aafaa934174d2d884dc5c72f860"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "sealed_casing": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          208,
+          208,
+          32,
+          32
+        ],
+        "staging_source_sha256": "f26d0986d7484196e58afc9a9e9f190147577b8eb2519f7271009a55343857e2",
+        "family": "cargo",
+        "entry_art_pack": "B01"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            522,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "6ff252ed8c54c5487386cf9144f6f5a177e5be7e38703e6d3263faa5ee1a4f94"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            522,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "11c29f24c66ad05a509a4361439a8570424e0ed2340b235f347c063f50dbad93"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "substrate_pod": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          272,
+          208,
+          32,
+          32
+        ],
+        "staging_source_sha256": "5e97f797e9a3f7ca6b204afe43a017c2a40b1ff35cb0867a61e37c78af715caa",
+        "family": "produce",
+        "entry_art_pack": "B01"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            782,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "e7c53be375cfaaf09465c50978bd221e1edc9f23f7253a6682f4c2016fcbb35d"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            782,
+            262,
+            256,
+            256
+          ],
+          "staging_source_sha256": "b7c832c8de6518a4e99e9a7129e86b7c444f92c2b2d56868785f5ddf6c657802"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "bud_kernel": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          336,
+          208,
+          32,
+          32
+        ],
+        "staging_source_sha256": "a11e24c341e5f8314c111ca940bbeaddd199bca422bfc4fd5382025f1dbee50e",
+        "family": "produce",
+        "entry_art_pack": "B02"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            2,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "3b163451e13918322e3354d62e77e475692d88073d8e923246df9375980d0192"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            2,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "d83c1c505b6959207af42fa31dfa0c600a6f25438972f4546475e57254e9faba"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "braid_bloom": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          384,
+          208,
+          64,
+          32
+        ],
+        "staging_source_sha256": "dcd6bbfe822e473cfa45763d6af3582e2d255160c5889dff1181c8b6197e597c",
+        "family": "produce",
+        "entry_art_pack": "B03"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            262,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "476872f81c249c9912c352b9e8a26e953845049e362585670307e84636723199"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            262,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "1431762f416c62e1a2f8dcda5512be837eb950dd8b32a71157f97b8eb49d88fb"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "nutrient_feed": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          464,
+          208,
+          32,
+          32
+        ],
+        "staging_source_sha256": "c7fe1454d69a495767a1e432e78e28d0a2e1fa7c847714ee48726f9aef01433d",
+        "family": "daily",
+        "entry_art_pack": "B03"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            522,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "324600b836c8383805b34d9999059838e3e7eed46f626866df22206d66cd2f46"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            522,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "0337e82b1572358c589a637f2b2a0bd6e1f6752f9c6df0f71914cbc19a65994f"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "tidal_egg": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          16,
+          272,
+          32,
+          32
+        ],
+        "staging_source_sha256": "c98fc5f01041eebe3e01fafd38395db78789132f1002f1bc4e6c4b4504245e5a",
+        "family": "produce",
+        "entry_art_pack": "B03"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            782,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "6d01eafc204471a53bf7d232ebd8fccbe2cd1e61bd5e9f522be4e97f92c9cab9"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            782,
+            522,
+            256,
+            256
+          ],
+          "staging_source_sha256": "06618493e89feff93513f3074110a284951a8cc2ecbc9124f38ce7b2ebc56c1a"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "lumen_fish": {
+      "footprint": [
+        2,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          64,
+          256,
+          64,
+          64
+        ],
+        "staging_source_sha256": "cc4df0c8cc82aae188563129a67c8934554c806dff943ac1655b4a1e5e9dd767",
+        "family": "produce",
+        "entry_art_pack": "B03"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            2,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "8026a89f31568262a29c405a5fed7b521a6922fed91bbc8f39e6bec524c4c779"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            2,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "b7095e1fdb8c386b0c900eec4cd18777570062ef3dfb253ed451cddca57573d8"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "luminescent_filament": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          144,
+          272,
+          32,
+          32
+        ],
+        "staging_source_sha256": "8bd38e112840ec87eae9a33c8f062975a2be4ea40fbd18a965928f9d048e3f40",
+        "family": "electronics",
+        "entry_art_pack": "A3"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            262,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "fbe00021114b4af578513cd076d9d3b18acbdcaae1f9d72788bc64fe75888d40"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            262,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "a35f56362aee271df761b7ef0a2aad16d00fd50b6ee960d60388411e5fa34899"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "glimmer_draught": {
+      "footprint": [
+        1,
+        2
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          208,
+          256,
+          32,
+          64
+        ],
+        "staging_source_sha256": "8d5542046dcc4d676331e39a49ce71bdb9609d4616135b07256b4f51a47d82d2",
+        "family": "daily",
+        "entry_art_pack": "B02"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            522,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "bdb1514d8a2df5aaef323592042d83b6e6b22a36e0936e75c0a90c43cc78d348"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            522,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "69c98ae1cbc2c52433a9fa69769469557a7358482fec0a0ccb11351a17e73d9e"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "resonator": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          272,
+          272,
+          32,
+          32
+        ],
+        "staging_source_sha256": "4f2d2a542e218b75d8c86d54a38131a03805791433a24a5849980863ecd49f88",
+        "family": "archive",
+        "entry_art_pack": "A2"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_1.png",
+          "rect": [
+            782,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "4bfb0efe39ba589a74bd1b7cfcfeacfc27b44e9151839899ef052ae8e4643ce1"
+        },
+        "back": {
+          "page": "detail_back_1.png",
+          "rect": [
+            782,
+            782,
+            256,
+            256
+          ],
+          "staging_source_sha256": "31d5d37be252be0c4d8ebe37f5a24bea045452e222ff4cff453e30e581f6e395"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "spent_filter": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          336,
+          272,
+          32,
+          32
+        ],
+        "staging_source_sha256": "fa2bdfab14c7b6aca843dd31fda197c30f37b1ba58911b65fb652f614882cf11",
+        "family": "repair",
+        "entry_art_pack": "A3"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_2.png",
+          "rect": [
+            2,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "a0e35b3db76c4c7c96d3d6d49d51f20828994819ddca2b26dc73ba27baca1bfd"
+        },
+        "back": {
+          "page": "detail_back_2.png",
+          "rect": [
+            2,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "a96e9fcd56572439308a20e7620cc3e1b42662702a60b4514065d86aebd217d7"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "sealed_reagent": {
+      "footprint": [
+        1,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          400,
+          272,
+          32,
+          32
+        ],
+        "staging_source_sha256": "e5913225929b0534f5a0a7ae42c08d1aee1855d4e22c4cda158e73ec8469e830",
+        "family": "electronics",
+        "entry_art_pack": "C1"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_2.png",
+          "rect": [
+            262,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "68a09162b7d34d4a79860e03777c97ddc1dbe0b21b9b04a33ce95317971198de"
+        },
+        "back": {
+          "page": "detail_back_2.png",
+          "rect": [
+            262,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "daab992a31071302e64544d8ac864e43cb31b427b2b9606dfd5b7c0ed71b2118"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    },
+    "controlled_module": {
+      "footprint": [
+        2,
+        1
+      ],
+      "inventory": {
+        "page": "stock.png",
+        "rect": [
+          448,
+          272,
+          64,
+          32
+        ],
+        "staging_source_sha256": "76c146828e90702727869a64375b7a9219a3cfd10b86b37f18b63b2232e3017f",
+        "family": "electronics",
+        "entry_art_pack": "A2"
+      },
+      "details": {
+        "front": {
+          "page": "detail_front_2.png",
+          "rect": [
+            522,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "426396e199566224579d144da5ddd3493c5fa54c9a0becfddf7ff48159abff82"
+        },
+        "back": {
+          "page": "detail_back_2.png",
+          "rect": [
+            522,
+            2,
+            256,
+            256
+          ],
+          "staging_source_sha256": "786733e3e20e37fee457794041924f542d0716d98d78739210b25d2d21b51ba6"
+        }
+      },
+      "fallback": "existing Pier Wares counter plane"
+    }
+  },
+  "render_scope": "shelf/menu art only; no added SKUs or gameplay, uses existing fallback for details if no new exact art"
+}

@@ -1,0 +1,13 @@
+PROJECT NOCTURNE / SLIP 17
+Only the assets in Slip17-addendum.csv are covered by this supplement.
+Original, project-specific, procedurally drawn pixel art. AI-authored code, no
+third-party source images, fonts, copied game sprites, textures, or meshes. No
+separate third-party art license applies to these three generated works.
+The existing project character atlas is loaded by the live scene (not embedded in
+the new environment). Preserve the project's existing rights notices.
+Build machine: CPython 3.12.16, Pillow 13.0.0, NumPy 2.3.5 (not bundled);
+run python3 tools/art/cast.py and python3 tools/art/wares.py in a fresh folder
+to regenerate. Byte-level output can vary by toolchain/compressor version.
+Godot 4.7.2 GL compatibility: godot --headless --import --path <project>.
+Texture: 2D lossless, no mipmaps, nearest. Use supplied *.png.import or let
+Godot reimport. No render-time Python or network dependency.
