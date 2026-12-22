@@ -1,0 +1,11 @@
+const G=require('../../core.js');const [,,sd0,hrs,tag,forks]=process.argv;let sd=+sd0||1;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+const S=G.fresh();let T=0,full=0,fl={},zt={},prev=0,ab={},fk=(forks||'11111').split('').map(Number);fk.forEach((v,i)=>S.fk['f'+(i+1)]=v);const quiet=process.argv[6];
+let fail=0,tl=[];
+while(T<(+hrs||6)*3600){const f=tag==='rot'?['mech','bio','myst','tool'][S.tides%4]:(tag==='x'?'':tag);if(S.st.dives%5==0)G.arrange(S,f);G.autobuy(S);const st=G.calc(S);let z=S.deep,b=S.kills[z]>=st.need(z)&&G.bossHere(S,z);if(!b&&z>0&&z<6&&G.zhp(S,z)/st.dmg>9)z--;S.zone=z;
+const fm=!(z<6?S.best<=z:(S.abyss+1)%5==0);if(b&&G.bhp(S,z)*(st.T.hp||1)/(st.dmg*st.rate*st.boss*2*(1+st.crit*(st.critD-1)))>st.o2*.85)b=false;if(fail>0&&b){fail--;b=false}
+const nw=!fm;const d=new G.Dive(S,st,z,{rnd,boss:b});d.man=true;let k=0;const auto=process.env.AUTO,leave=1.6+rnd()*2.2;if(!auto)d.noSurf=1;else d.man=false;while(!d.over){d.pilot(.05,300);if(!auto&&d.risk&&d.o2<leave)d.surface();d.step(.05);d.ev.length=0;if(++k>9e3)throw 'stuck'}const dt=d.t+10;T+=dt;G.earn(S,st.inc*dt);
+if(b){const o=fl[z]=fl[z]||{first:null,all:[],lose:0};if(d.win){if(o.first==null){o.first=+(d.t-1.7).toFixed(0);tl.push(G.ZONES[z].n+' '+(T/60).toFixed(0)+'m')}o.all.push(+(d.t-1.7).toFixed(0))}else{o.lose++;fail=3}}
+if(z==6&&S.abyss%10==0&&S.abyss&&!ab[S.abyss])ab[S.abyss]=(T/60).toFixed(0);if(!full&&Object.keys(S.rel).length>=36)full=T;G.checkAch(S);
+S.sk=d.win||d.sunk?0:(S.sk||0)+1;if(G.canTide(S)&&S.sk>13&&G.pearlGain(S)>=Math.max(4,S.ptot*.12)){const g=G.doTide(S,G.rollTides(S,rnd)[1].id);tl.push('~'+S.tides+'(+'+g+')'+(T/60).toFixed(0)+'m');S.sk=0;for(let k=0;k<99;k++){let u=null,m=1/0;for(const p of G.PUPS){const l=G.plv(S,p.id),c=G.cost(p,l)*(p.id=='dmg'?.7:1);if(l<p.max&&c<m){m=c;u=p}}if(!u||!G.buyP(S,u))break}}}
+if(quiet)console.log(tag,forks||'','主线',(tl.find(x=>x.startsWith('失落之城'))||'未通').padEnd(12),'深渊',S.abBest,'ab20',ab[20]||'-');
+else{console.log(tl.join(' '));for(const z in fl){const a=fl[z].all.sort((x,y)=>x-y);console.log(' ',G.ZONES[z].n,'首战',fl[z].first+'s','中位',a[a.length>>1]+'s','场',a.length,'败',fl[z].lose)}console.log('  全文物',(full/60).toFixed(0)+'m 深渊',S.abBest,JSON.stringify(ab),'委托',S.st.quest,'闪',S.st.nova,'潮',S.tides)}

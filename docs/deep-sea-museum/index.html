@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>深海拾遗馆</title>
+<meta name="description" content="深海拾遗馆是一款中文增量游戏（incremental / idle game）。玩家提灯潜入七片海域打捞文物，摆进自己的海洋博物馆，展品摆法决定能力流派。有险区抉择、大闪光、七种守护者招式、珊瑚技能树、涨潮重置、无底深渊、每日同题挑战、排名和展馆参观。手绘风海底画面，类似 Nodebuster 与 Digseum。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"ZCOOL QingKe HuangYou";src:url(font/title.woff2) format("woff2");font-display:swap}
+/* 白色馆藏卡片 + 深青墨色 + 珊瑚红；海的颜色由每片海域决定，昼夜主题通用 */
+:root{color-scheme:light;--ink:#07363f;--ink2:#3f646b;--paper:#fff;--wash:#e2f3f1;--line:#b9d9d7;--hot:#e8432e;--gold:#a86a00;--pearl:#8447ab;--logo:"ZCOOL QingKe HuangYou","PingFang SC","Microsoft YaHei",sans-serif;--big:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0c5b60;color:var(--ink);font:16px/1.5 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h2,h3{font-family:var(--big);font-weight:800;line-height:1.1;margin:0}
+h2{font-size:28px}h3{font-size:19px}p{margin:0}
+svg{display:block}
+.btn{background:var(--ink);color:#fff;border-radius:10px;min-height:44px;padding:8px 18px;font-weight:600}
+.btn:hover:not(:disabled){background:#0f5664}.btn:disabled{background:#c5d6d7;color:#4d6a6f}
+.btn.hot:not(:disabled){background:var(--hot)}.btn.hot:hover:not(:disabled){background:#c93420}
+.btn.line{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}.btn.line:hover{background:var(--wash)}
+.num{font-family:var(--big);font-weight:800;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:4px 22px;padding:8px 16px;flex:none;flex-wrap:wrap}
+#top h1{font:400 26px/1 var(--logo);margin:0 auto 0 0}
+@media(max-width:480px){#top h1{display:none}#top{justify-content:space-between}}
+.cur{display:flex;align-items:center;gap:7px;font-size:22px;line-height:1}.cur svg{width:22px;height:22px}.cur small{font:13px system-ui,sans-serif;color:#bfe0de}
+#main{flex:1;position:relative;overflow:hidden}
+#sea{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+</style>
+<header id="top"><h1>深海拾遗馆</h1>
+  <div class="cur"><svg viewBox="0 0 24 24"><path d="M2 14C1 1 23 1 22 14L16 21H8Z" fill="#ffd257"/><path d="M12 20V5M8 20L5 8M16 20L19 8" stroke="#b57a00" stroke-width="1.8" fill="none"/></svg><b class="num" id="coin">0</b><small id="inc"></small></div>
+  <div class="cur" id="pbox" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e6d3f5"/><circle cx="9" cy="8.500" r="3" fill="#fff"/></svg><b class="num" id="pearl">0</b><small>珍珠</small></div>
+</header>
+<main id="main">
+  <canvas id="sea" aria-label="海底画面，移动鼠标或手指控制提灯"></canvas>
+<style>
+#hud{position:absolute;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 3px #001a}
+#hud>*{position:absolute}
+#air{left:16px;right:16px;top:12px;height:18px;background:#0006;border-radius:9px;overflow:hidden}
+#air i{display:block;height:100%;background:#eafffb;border-radius:9px;transform-origin:left}#air.low i{background:#ff7a66}
+#airt{left:26px;top:11px;font-size:14px;font-weight:700;line-height:20px;color:#07363f;text-shadow:none}
+#got{left:16px;top:38px;font-size:28px;line-height:1.1}#cmb{right:16px;top:36px;font-size:34px;line-height:1;text-align:right}#cmb small{display:block;font:14px system-ui,sans-serif}
+#bossb{left:18%;right:18%;top:78px}#bossb b{display:block;text-align:center;font:800 20px var(--big)}#bossb div{height:14px;background:#0007;border-radius:7px;overflow:hidden}#bossb i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#hint{left:16px;right:16px;bottom:84px;text-align:center;font-size:18px;font-weight:600}
+#up{right:16px;bottom:16px;pointer-events:auto;background:#fff;color:var(--ink);text-shadow:none;min-height:56px;font-size:17px;line-height:1.2}#up small{display:block;font-weight:400;font-size:13px}#up.go{background:var(--hot);color:#fff;font-size:20px;padding:10px 24px}
+#pot{left:16px;top:72px;font-size:24px;line-height:1.15;color:#ffe08a}#pot small{display:block;font:600 14px system-ui,sans-serif;color:#fff}
+#air b{position:absolute;top:0;bottom:0;left:30%;width:3px;background:var(--hot)}#air{position:absolute}
+#nova{left:16px;bottom:16px;width:76px;height:76px;border-radius:50%;pointer-events:auto;background:conic-gradient(#ffd257 var(--c,0%),#07363fcc 0);display:grid;place-items:center;text-shadow:none}#nova span{width:60px;height:60px;border-radius:50%;background:var(--ink);color:#c4e2e0;display:grid;place-items:center;font:800 17px/1.05 var(--big);text-align:center}#nova.ok span{background:#ffd257;color:#3a2600}#nova.ok{animation:nv .7s ease-in-out infinite alternate}@keyframes nv{to{transform:scale(1.1)}}
+#ban{left:16px;right:16px;top:24%;text-align:center;font:800 34px/1.15 var(--big)}#ban small{display:block;font:600 16px/1.4 system-ui,sans-serif}
+#qs{display:grid;gap:6px;font-size:14px}#qs div{display:grid;grid-template-columns:1fr auto;gap:2px 10px}#qs u{grid-column:1/3;height:5px;border-radius:3px;background:var(--wash);overflow:hidden}#qs u i{display:block;height:100%;background:#1fa37a;transform-origin:left}.warn{color:#b32a18;font-weight:700}.good{color:#0f7a58;font-weight:700}#rule{font-size:14px;color:var(--ink2)}
+#runes{left:50%;top:40px;transform:translateX(-50%);display:flex;gap:6px}#runes i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+#dock{position:absolute;left:0;right:0;bottom:0;padding:0 12px 12px;display:grid;gap:10px;justify-items:center;pointer-events:none}
+#dock>*{pointer-events:auto}
+#zones{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:4px}
+#zones button{flex:none;min-height:44px;padding:6px 14px;border-radius:10px;background:#ffffffd9;font-weight:600;line-height:1.2;text-align:left}#zones button small{display:block;font-size:13px;font-weight:400}
+#zones button.on{background:var(--ink);color:#fff}
+#card{background:#fff;border-radius:14px;padding:14px 16px;width:min(620px,100%);display:grid;gap:12px}
+#goal{font-size:16px;display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between}
+#gbar{height:10px;background:var(--wash);border-radius:5px;overflow:hidden}#gbar i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#acts{display:flex;gap:10px;flex-wrap:wrap}#acts .btn{flex:1 1 130px}#dive{font:800 24px var(--big);flex-grow:2!important}
+#res{display:grid;gap:8px}#res .big{font-size:34px;line-height:1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}#res .big small{font:15px system-ui,sans-serif;color:var(--ink2)}
+.quick{display:flex;gap:8px;flex-wrap:wrap}.quick button{background:var(--wash);border-radius:10px;padding:6px 12px;min-height:44px;font-size:14px;line-height:1.25;text-align:left;flex:1 1 128px}.quick button:hover{background:#c9e8e4}.quick b{display:block;font-size:15px}
+.found{display:flex;gap:8px;flex-wrap:wrap}.found span{display:flex;align-items:center;gap:6px;background:#fff1d0;border-radius:10px;padding:3px 10px 3px 4px;font-size:14px;font-weight:600}.found svg{width:34px;height:34px}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px}.tog::before{content:"";width:40px;height:24px;border-radius:12px;background:radial-gradient(circle at 12px 12px,#fff 8px,#0000 8.500px) #8aa9ad}.tog[aria-pressed=true]::before{background:radial-gradient(circle at 28px 12px,#fff 8px,#0000 8.500px) var(--hot)}
+@media(max-height:620px){#card{padding:10px 12px;gap:8px}}
+</style>
+  <div id="hud" hidden><div id="air"><i></i><b hidden></b></div><div id="airt"></div><div id="got" class="num"></div><div id="pot" class="num"></div><div id="ban" aria-live="polite"></div><div id="runes"></div><div id="cmb" class="num"></div><div id="bossb" hidden><b></b><div><i></i></div></div><div id="hint"></div><button id="nova" hidden aria-label="大闪光"><span>大闪光</span></button><button class="btn" id="up">上浮</button></div>
+  <div id="dock"><div id="zones"></div><section id="card" aria-live="off">
+    <div id="res" hidden></div>
+    <div><div id="goal"></div><div id="gbar"><i></i></div></div>
+    <div id="rule" hidden></div><div id="qs" hidden></div>
+    <div id="acts"><button class="btn hot" id="dive">下潜</button><button class="btn" id="fight" hidden></button></div>
+    <div id="autos" hidden><button class="tog" id="tauto" aria-pressed="false">自动连续下潜</button> &nbsp; <button class="tog" id="tbuy" aria-pressed="false" hidden>自动改装</button></div>
+  </section></div>
+<style>
+.panel{position:absolute;inset:0;background:#fff;overflow:auto;overscroll-behavior:contain}
+.in{max-width:1080px;margin:auto;padding:20px 16px 36px;display:grid;gap:18px}
+.head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}.head p{color:var(--ink2);max-width:60ch}
+#p-up{background:#04202b;overflow:hidden;display:flex;flex-direction:column;color:#fff}
+#tree{flex:1;overflow:auto;position:relative}#tbg,#map{position:absolute;left:0;top:0;width:100%;height:100%;display:block}#map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nd{position:absolute;width:var(--n);height:var(--n);margin:calc(var(--n)/-2) 0 0 calc(var(--n)/-2);border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--k) var(--p,0%),#123f4b 0);transition:transform .12s}
+.nd::before{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#1f6573,#0a3440 72%)}
+.nd svg{width:58%;height:58%;position:relative}.nd em{z-index:2;position:absolute;left:50%;top:calc(100% - 3px);transform:translateX(-50%);font:700 13px/1.25 system-ui,sans-serif;font-style:normal;white-space:nowrap;background:#062a35;color:#a9cfd2;padding:0 6px;border-radius:7px}
+.nd:hover{transform:scale(1.1)}.nd:active{transform:scale(.9)}
+.nd.new svg{opacity:.6;filter:grayscale(.7)}
+.nd.own::before,.nd.can::before{background:radial-gradient(circle at 35% 28%,#fff,var(--l) 74%)}
+.nd.can{box-shadow:0 0 0 3px #fff}.nd.can::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--k);animation:pul 1.5s ease-out infinite}.nd.can em{background:#fff;color:#a32512}@keyframes pul{to{transform:scale(1.4);opacity:0}}
+.nd.max{background:conic-gradient(#fff3a0,#e0a92e,#fff3a0,#c98a10,#fff3a0)}.nd.max::before{background:radial-gradient(circle at 35% 28%,#fff,#ffe9a8 74%)}.nd.max em{background:#ffd257;color:#3a2600}
+.nd.q{background:#0f3d49;transform:scale(.62)}.nd.q::before{background:radial-gradient(circle at 35% 28%,#1a5563,#0b323e)}.nd.q span{position:relative;color:#7fb0b5;font:700 22px/1 system-ui,sans-serif}
+.nd.sel{outline:3px dashed #ffe680;outline-offset:6px}.nd.bump{animation:bump .35s}@keyframes bump{40%{transform:scale(1.32)}}
+.spk{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none}
+#ud{flex:none;background:#0a3a47;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;min-height:98px}#ud>svg{width:58px;height:58px;flex:none}#ud>div{flex:1 1 200px;line-height:1.45}#ud h3{display:inline;margin-right:10px}#ud .btn.line{color:#fff;box-shadow:inset 0 0 0 2px #fff8}#ud .btn.line:hover{background:#ffffff1f}#ud .btn:disabled{background:#1d5260;color:#9cc3c7}
+#ud .lv{color:#a9cfd2;font-size:14px}#ud .pv{font-size:15px;color:#ffe08a;font-weight:700}
+@media(max-width:600px){.nd em{font-size:13px;padding:0 3px}.nd.q{transform:scale(.55)}#ud>svg{width:44px;height:44px}#ud .btn{padding:8px 12px}}
+</style>
+  <section class="panel" id="p-up" hidden><div id="tree"><canvas id="tbg"></canvas><div id="map"></div></div><div id="ud"></div></section>
+<style>
+#hall.coral,.visit.coral{background:radial-gradient(circle at 12% 90%,#ff9a86 0 60px,#0000 61px),radial-gradient(circle at 88% 96%,#ffb45e 0 74px,#0000 75px),linear-gradient(#b8465c,#7e2a44)!important}#hall.star,.visit.star{background:radial-gradient(#fff 0 1.500px,#0000 2px) 0 0/68px 54px,radial-gradient(#b9a3f0 0 1.500px,#0000 2px) 30px 22px/92px 78px,linear-gradient(#1c1f56,#3c2a78)!important}#hall.gold,.visit.gold{background:repeating-linear-gradient(90deg,#ffffff26 0 4px,#0000 4px 96px),linear-gradient(#c98a10,#8a5a08)!important}
+#hall{background:repeating-linear-gradient(90deg,#0000 0 118px,#ffffff0d 118px 122px),linear-gradient(#156f79,#0c515a);border-radius:16px 16px 0 0;padding:18px 18px 0;color:#fff;position:relative;overflow:hidden}
+#slots::before{content:"";position:absolute;inset:0 0 112px;background:conic-gradient(from 160deg at 14% -8%,#fff3a033 40deg,#0000 0),conic-gradient(from 160deg at 50% -8%,#fff3a02b 40deg,#0000 0),conic-gradient(from 160deg at 86% -8%,#fff3a033 40deg,#0000 0);pointer-events:none}
+#slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px;margin:auto}
+.slot{aspect-ratio:1.3;border-radius:10px;background:#ffffff1f;box-shadow:inset 0 0 0 2px #ffffff40;position:relative;display:grid;place-items:center}
+.slot svg{width:52%;height:auto;margin-top:-8%}.slot.full{background:#eafaf7;box-shadow:inset 0 -9px 0 var(--t)}.slot.sel,.rel.sel{outline:3px solid #ffd257;outline-offset:2px}
+.slot b{position:absolute;right:6px;top:3px;font-size:13px;color:var(--ink)}.slot .adj{right:auto;left:6px;color:var(--t)}
+@media(max-width:600px){#slots{gap:7px}#hall{padding:12px 10px 0}#floor{margin-inline:-10px}.slot svg{width:56%;margin:10px 0 0}.slot b{top:1px;right:4px}.slot .adj{left:4px}}
+.slot.no{background:none;box-shadow:inset 0 0 0 2px #ffffff26}.slot.no::after{content:"未开放";font-size:13px;color:#c5e4e2}
+#floor{height:112px;margin:12px -18px 0;background:linear-gradient(#d9a05a 0 5px,#0000 5px),repeating-linear-gradient(90deg,#0a464e 0 58px,#0d5059 58px 116px);position:relative}
+.vis{position:absolute;bottom:8px;left:0;width:22px;height:44px}.vis svg{width:22px;height:44px;overflow:visible}.vis.w svg{animation:hop .36s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-3px) rotate(3deg)}}
+.say{position:absolute;bottom:56px;background:#fff;color:var(--ink);font-size:13px;line-height:1.3;border-radius:9px;padding:5px 9px;max-width:210px;width:max-content;animation:say .2s}.say::after{content:"";position:absolute;left:var(--p,14px);top:100%;border:6px solid #0000;border-top-color:#fff}@keyframes say{from{opacity:0}}
+#vip{position:absolute;right:16px;bottom:8px;background:#ffd257;color:#3a2600;border-radius:10px;min-height:44px;padding:4px 14px;font-weight:700}
+#syn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px}#syn div{font-size:14px;color:var(--ink2);line-height:1.4}#syn h3{font-size:20px;color:var(--t);display:flex;justify-content:space-between}#syn .y{color:var(--ink);font-weight:700}
+.zset{display:grid;gap:8px}.zset header{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between}.zset header span{font-size:14px;color:var(--ink2)}.zset header .y{color:var(--hot);font-weight:700}
+.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.rel{background:var(--wash);border-radius:10px;padding:8px 6px;display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;line-height:1.2;position:relative;align-content:start}.rel svg{width:46px;height:46px}.rel small{font-weight:400;font-size:13px;color:var(--t)}
+.rel.no svg{filter:brightness(0);opacity:.16}.rel.no{color:#5d7d82}.rel.on::after{content:"展出中";position:absolute;top:4px;right:4px;font-size:13px;background:var(--ink);color:#fff;border-radius:6px;padding:0 5px;font-weight:400}
+#rd{position:sticky;bottom:0;background:#fff;box-shadow:0 -2px 0 var(--ink);padding:12px 16px;display:flex;gap:14px;align-items:center;margin:0 -16px;flex-wrap:wrap}#rd>svg{width:60px;height:60px;flex:none}#rd>div{flex:1 1 240px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row .btn{padding:6px 14px;font-size:15px}
+</style>
+  <section class="panel" id="p-mus" hidden><div class="in">
+    <div class="head"><h2>展馆</h2><p>展出的文物才有效果。同类相邻 +15%。</p></div>
+    <div id="hall"><div id="slots"></div><div id="floor"><div id="fls"></div><span id="fln"></span><div id="vs"></div><button id="vip" hidden></button></div></div>
+    <div class="row"><b>一键布展</b><button class="btn line" data-ar="">均衡</button><button class="btn line" data-ar="bio">主打生灵</button><button class="btn line" data-ar="tool">主打器物</button><button class="btn line" data-ar="mech">主打机巧</button><button class="btn line" data-ar="myst">主打秘仪</button></div>
+    <div id="syn"></div><div id="sets" style="display:grid;gap:22px"></div><div id="rd" hidden></div></div></section>
+<style>
+#p-tide{background:#f3eafa}
+#tbox{background:radial-gradient(circle at 86% 24%,#fff6d8 0 26px,#fff6d822 27px 48px,#0000 49px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60'%3E%3Cpath d='M0 30Q30 8 60 30T120 30T180 30T240 30V60H0Z' fill='%23ffffff1c'/%3E%3Cpath d='M0 42Q30 24 60 42T120 42T180 42T240 42V60H0Z' fill='%23ffffff26'/%3E%3C/svg%3E") 0 100%/240px 60px repeat-x,linear-gradient(#5e2a80,#9a5cc4);padding-bottom:46px!important;animation:wv 9s linear infinite;color:#fff;border-radius:16px;padding:20px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}#tbox .num{font-size:44px;line-height:1}#tbox p{max-width:52ch}#tbox .btn{background:#fff;color:#5e2a80;font:800 22px var(--big)}#tbox .btn:disabled{background:#c9a5e0;color:#4a1c69}
+@keyframes wv{to{background-position:0 0,240px 100%,0 0}}
+#pus{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pu{background:#fff;border-radius:12px;padding:12px;display:grid;grid-template-columns:52px 1fr;gap:2px 12px;text-align:left;align-content:start;font-size:14px;line-height:1.4}.pu i{grid-row:span 3;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#dcc6ee 74%);display:grid;place-items:center}.pu i svg{width:34px;height:34px}.pu b{font-size:16px}.pu .c{font-weight:700;color:#6b5a78}.pu.can i{box-shadow:0 0 0 3px var(--pearl)}.pu.can .c{color:var(--pearl)}.pu.can:hover{background:#fbf5ff}
+#tlist{display:grid;gap:10px}#tlist button{background:#f3eafa;border-radius:12px;padding:12px 16px;text-align:left;min-height:56px}#tlist button:hover{background:#e4d1f2}#tlist b{font:800 21px var(--big);display:block}
+</style>
+  <section class="panel" id="p-tide" hidden><div class="in"><div class="head"><h2>潮汐</h2><p id="tnow"></p></div><div id="tbox"></div><h3>永久强化</h3><div id="pus"></div></div></section>
+<style>
+#p-pier{background:#d9f0f3}#chal{color:#fff;border-radius:16px;overflow:hidden;position:relative;background:#0b3240}#chal canvas{position:absolute;inset:0;width:100%;height:100%}#chal>div{position:relative;padding:20px;display:grid;gap:12px;background:linear-gradient(90deg,#04202be6 30%,#04202b66)}#chal h3{font-size:30px}#chal .row span{background:#ffffff26;border-radius:8px;padding:3px 10px;font-size:14px}
+.meds{display:flex;gap:18px;flex-wrap:wrap}.meds div{display:flex;gap:8px;align-items:center;font-size:14px;line-height:1.3;opacity:.62}.meds div.y{opacity:1}.meds svg{width:36px;height:36px}.meds b{display:block;font-size:17px}
+#bt{display:flex;gap:8px;flex-wrap:wrap}#bt button{min-height:44px;padding:6px 16px;border-radius:10px;background:#fff;font-weight:600}#bt .on{background:var(--ink);color:#fff}
+#rank{background:#fff;border-radius:14px;overflow:hidden}#rank button{display:grid;grid-template-columns:44px 40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:62px;padding:8px 16px;text-align:left;border-bottom:1px solid #d9f0f3}#rank button:hover:not(:disabled){background:#eef8f9}#rank .me{background:#fff1d0}#rank svg{width:36px;height:42px}#rank i{font:800 24px var(--big);text-align:center}#rank small{display:block;color:var(--ink2);font-size:13px}#rank b.v{font:800 22px var(--big)}#rank p{padding:16px}
+#plate{background:#fff;border-radius:14px;padding:16px;display:grid;gap:10px}#plate input{font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;color:var(--ink);background:#fff;flex:1 1 200px}
+.visit{border-radius:14px 14px 0 0;padding:14px;background:linear-gradient(#156f79,#0c515a)}.visit .vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.visit .slot svg{margin:0}.fl{position:absolute;bottom:6px;width:26px;height:38px}#fln{position:absolute;left:12px;top:12px;font-size:14px;font-weight:600;color:#fff}.say.pay{background:#ffd257;color:#3a2600;font-weight:700}.say.pay::after{border-top-color:#ffd257}
+.vfl{position:relative;height:66px;background:#0a464e;color:#fff;border-radius:0 0 14px 14px;padding:12px 14px;border-top:5px solid #d9a05a;font-size:14px}
+</style>
+  <section class="panel" id="p-pier" hidden><div class="in"><div class="head"><h2>码头</h2></div><div id="chal"><canvas width="900" height="260"></canvas><div id="chb"></div></div><div class="head"><h3>排名</h3><div id="bt"></div></div><p id="bnote" hidden style="font-size:14px;color:var(--ink2)"></p><div id="rank"></div><div id="plate"></div></div></section>
+<style>
+#rm{height:clamp(150px,26vw,270px);overflow:hidden;background:#7a4a2c}#rm svg{width:100%;height:100%}.swim{animation:sw 17s linear infinite}.swim.b{animation-duration:26s;animation-delay:-9s}@keyframes sw{from{transform:translateX(-60px)}to{transform:translateX(230px)}}
+#mt{display:flex;gap:8px;flex-wrap:wrap}#mt button{min-height:44px;padding:6px 18px;border-radius:10px;background:var(--wash);font:800 19px var(--big)}#mt .on{background:var(--ink);color:#fff}
+#road{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px}.hn{flex:0 0 138px;background:var(--wash);border-radius:14px;padding:12px 8px;text-align:center;font-size:13px;line-height:1.35;color:var(--ink2);display:grid;justify-items:center;align-content:start;gap:3px;position:relative}.hn svg{width:48px;height:48px;filter:grayscale(1);opacity:.45}.hn b{font-size:15px;color:var(--ink)}.hn.y{background:#fff1d0}.hn.y svg{filter:none;opacity:1}.hn.nx{box-shadow:inset 0 0 0 3px var(--hot)}.hn u{text-decoration:none;font-weight:700;color:var(--hot)}
+#achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.ac{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;background:var(--wash);border-radius:12px;padding:10px;font-size:14px;line-height:1.35;align-items:center}.ac svg{width:40px;height:40px;grid-row:span 2;filter:grayscale(1);opacity:.4}.ac.y{background:#fff1d0}.ac.y svg{filter:none;opacity:1}.ac u{height:6px;border-radius:3px;background:#fff;overflow:hidden;display:block}.ac u i{display:block;height:100%;background:#1fa37a;transform-origin:left}.ac span{color:var(--ink2);display:block}
+#lets{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}#lets button{background:#f1cf8d;border-radius:12px;padding:16px;display:grid;justify-items:center;gap:6px;font:800 19px var(--big)}#lets button svg{width:72px;height:72px}#lets button:hover{background:#f7dca6}#lets button:disabled{background:var(--wash);color:#6d8b90;font-size:15px}#lets button:disabled svg{filter:grayscale(1);opacity:.35}
+.ward{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.ward button{background:var(--wash);border-radius:12px;padding:12px;display:grid;justify-items:center;gap:6px;font-weight:600;min-height:120px}.ward button .sw{width:100%;height:64px;border-radius:8px;background:linear-gradient(#156f79,#0c515a)}.ward button svg{width:58px;height:70px;background:#0b3240;border-radius:8px}.ward .on{box-shadow:inset 0 0 0 3px var(--hot)}.ward button:disabled{opacity:.55}.ward small{font-weight:400}
+#stt{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:15px;justify-content:start}#stt dd{margin:0;font-weight:700}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+textarea{width:100%;height:84px;font:13px monospace;border:2px solid var(--line);border-radius:10px;padding:8px;color:var(--ink);background:#fff}
+</style>
+  <section class="panel" id="p-more" hidden><div id="rm"></div><div class="in"><div class="head"><h2>馆长室</h2><div id="mt"></div></div>
+    <div data-m="hon"><h3>荣誉之路　<span id="acn"></span></h3><p style="font-size:14px;color:var(--ink2);margin-top:4px">每个成就：全部收入 +2%</p><div id="road"></div><div id="achs"></div></div>
+    <div data-m="let" hidden><div id="lets"></div></div>
+    <div data-m="war" hidden style="display:grid;gap:16px"><h3>提灯</h3><div class="ward" id="w-skin"></div><h3>展馆墙面</h3><div class="ward" id="w-wall"></div><h3>称号</h3><div class="ward" id="w-title"></div></div>
+    <div data-m="set" hidden><div class="cols"><div style="display:grid;gap:14px;align-content:start"><h3>设置</h3><div><button class="tog" id="tsnd">音效</button><br><button class="tog" id="tmus">配乐</button><br><button class="tog" id="tfx">特效</button></div><h3>航行记录</h3><dl id="stt" style="margin:0"></dl></div>
+    <div style="display:grid;gap:14px;align-content:start"><h3>怎么玩</h3><p style="font-size:15px;line-height:1.7">用提灯照碎东西，换贝币。<br>氧气低于红线时，收入最高 ×3，算作低氧奖励。氧气耗尽前上浮才能拿到。<br>打碎东西给大闪光充能。大闪光能打断守护者的招式。<br>手动操作收入 +25%。自动驾驶会在红线前上浮。<br>空格：下潜、大闪光　回车：上浮　方向键：移动</p><h3>存档</h3><p style="font-size:14px;color:var(--ink2)" id="svn"></p><textarea id="svt" aria-label="存档码" placeholder="存档码"></textarea><div class="row"><button class="btn line" id="sve">导出并复制</button><button class="btn line" id="svi">载入</button><button class="btn line" id="svr">清空重来</button></div></div></div></div></div></section>
+<style>
+body:has(#title:not([hidden])) :is(#dock,#nav,#top){visibility:hidden}#p-more [data-m]{display:grid;gap:14px}#p-more [data-m][hidden]{display:none}#title{position:absolute;inset:0;z-index:6;background:linear-gradient(#0b5b6b66,#04202be8);display:grid;place-items:center;text-align:center;color:#fff;padding:16px}#title>div{display:grid;gap:18px;justify-items:center}#title h2{font-family:var(--logo);font-weight:400;font-size:clamp(56px,12vw,116px);line-height:1;text-shadow:0 5px 0 #07363f}#title p{font-size:18px}#title svg{width:min(380px,76vw);height:auto}#title .btn{font:800 28px var(--big);padding:12px 54px}
+@media(max-height:500px){#top{padding:4px 12px}.cur{font-size:18px}#nav button{min-height:46px;padding:3px 0;font-size:13px}#nav svg{width:20px;height:20px;margin-bottom:0}#nav i{top:2px}
+#title>div{gap:8px}#title svg{width:200px}#title h2{font-size:52px}#title .btn{font-size:20px;padding:6px 40px}
+#dock{padding:0 8px 8px;gap:4px;max-height:100%}#zones button{min-height:40px;padding:3px 12px}#card{width:min(760px,100%);padding:8px 12px;gap:6px;max-height:calc(100vh - 150px);overflow:auto}#qs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}#res .big{font-size:24px}#dive{font-size:18px}.btn{padding:5px 14px}
+#ud{min-height:0;padding:6px 12px}#ud>svg{width:36px;height:36px}#rm{height:110px}#nova{width:60px;height:60px;bottom:8px}#nova span{width:48px;height:48px;font-size:13px}#up{bottom:8px;min-height:46px}#hint{bottom:12px}#ban{font-size:24px;top:30%}#bossb{top:34px}#pot{font-size:18px;top:64px}#cmb{font-size:24px}#got{font-size:22px}}
+</style>
+<style>
+#toasts{position:absolute;top:78px;left:12px;display:grid;gap:8px;justify-items:start;pointer-events:none;z-index:4;max-width:min(330px,90%)}
+.toast{background:#fff;border-radius:12px;padding:8px 14px 8px 8px;display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35;animation:pop .25s ease-out;box-shadow:0 3px 0 #07363f}.toast svg{width:46px;height:46px;flex:none}.toast b{display:block;font-size:16px}.toast.txt{padding-left:14px}
+#toasts.pn{top:auto;bottom:112px;left:auto;right:12px;justify-items:end}#toasts.dv{left:auto;right:12px;top:112px;justify-items:end;max-width:min(270px,58%)}#airt.r{left:auto;right:26px;color:#fff}
+@keyframes pop{from{transform:translateX(-40px);opacity:0}}
+#ov{position:absolute;inset:0;background:#062a31d9;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+#dlg{background:#fff;border-radius:16px;padding:24px;width:min(520px,100%);display:grid;gap:14px;max-height:100%;overflow:auto}#dlg p{white-space:pre-line;line-height:1.7}
+#nav{flex:none;display:flex;background:var(--ink)}#nav svg{width:26px;height:26px;margin:0 auto 1px}#nav button{flex:1;min-height:64px;padding:5px 0;color:#c4e2e0;font:700 14px/1.2 var(--big);position:relative}#nav button.on{background:#fff;color:var(--ink)}#nav i{position:absolute;top:4px;left:calc(50% + 12px);min-width:20px;height:20px;border-radius:10px;background:var(--hot);color:#fff;font:700 13px/20px system-ui,sans-serif;padding:0 5px}
+</style>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="title"><div><svg viewBox="0 0 380 170" aria-hidden="true"><path d="M60 66L190 8L320 66Z" fill="#ffd257"/><path d="M190 8L320 66H190Z" fill="#e5a51a"/><circle cx="190" cy="46" r="12" fill="#fff3a0"/><path d="M52 66H328V80H52ZM44 150H336V166H44Z" fill="#dff1f0"/><path d="M190 66H328V80H190ZM190 150H336V166H190Z" fill="#a9cfd0"/><path d="M72 80H94V150H72ZM118 80H140V150H118ZM240 80H262V150H240ZM286 80H308V150H286Z" fill="#dff1f0"/><path d="M164 150V112C164 86 216 86 216 112V150Z" fill="#07363f"/><path d="M174 150V114C174 98 206 98 206 114V150Z" fill="#fff3a0"/><path d="M30 166V130M30 150L16 132M30 144L44 126M352 166V124M352 148L338 130M352 140L366 122" stroke="#ff8a70" stroke-width="9" stroke-linecap="round" fill="none"/></svg><h2>深海拾遗馆</h2><button class="btn hot" id="begin">开始</button></div></div>
+  <div id="ov" hidden><div id="dlg" role="dialog" aria-modal="true"></div></div>
+</main>
+<nav id="nav"></nav>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
