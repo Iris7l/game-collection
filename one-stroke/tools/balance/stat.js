@@ -1,0 +1,7 @@
+const N=+process.argv[2],diff=+process.argv[3]||0,pol=process.argv[4]||'bot2';const L=require('./lib.js')();
+const o={n:0,win:0,die:[],lvAt:{},ev1:[],low:0,T:0,sn:[],gap:[],full:[],dens:{},ttk:{}};
+for(let r=0;r<N;r++){L.newGame(r%3,diff,false);const G=L.G;let m,last=0,lv=1,e1=0,fu=0;for(let i=0;i<60*900&&!G.over;i++){if(i%4==0)m=L[pol]();L.step(1/60,m);if(G.pend.some(p=>p.k=='win'))break;L.botPend();if(G.lv>lv){o.gap.push([G.t,G.t-last]);last=G.t;lv=G.lv}if(!e1&&G.evos){e1=G.t}if(!fu&&!L.options().length)fu=G.t;if(i%60==0){o.T++;if(G.hp<G.maxhp*.35)o.low++}if(i%3600==0){const k=i/3600;(o.lvAt[k]=o.lvAt[k]||[]).push(G.lv);(o.dens[k]=o.dens[k]||[]).push(G.en.length)}}
+ o.n++;if(G.won)o.win++;else o.die.push(Math.round(G.t));if(e1)o.ev1.push(Math.round(e1));if(fu)o.full.push(Math.round(fu));o.sn.push([G.seals,G.maxSeal,Math.round(100*(G.dmgBy.seal||0)/Object.values(G.dmgBy).reduce((a,b)=>a+b,0)),G.evos])}
+const av=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10;console.log(pol,'难度',diff,'胜',o.win+'/'+o.n,'死亡秒',o.die.sort((a,b)=>a-b).join(','));
+console.log('等级/分钟',Object.values(o.lvAt).map(av).join(' '));console.log('在场/分钟',Object.values(o.dens).map(av).join(' '));console.log('首次进化',av(o.ev1),'全满',o.full.length,o.full.length?av(o.full):'','危险时间占比',Math.round(o.low/o.T*100)+'%');
+console.log('升级间隔 0-3/3-6/6-9/9-12分',[0,180,360,540].map(a=>av(o.gap.filter(g=>g[0]>=a&&g[0]<a+180).map(g=>g[1]))).join(' '));console.log('圈数/最大圈/封印占比/进化',[0,1,2,3].map(i=>av(o.sn.map(s=>s[i]))).join(' '));

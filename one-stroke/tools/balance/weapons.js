@@ -1,0 +1,3 @@
+const L=require('./lib.js')();const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+console.log('兵器实战输出/秒（第6分钟怪潮，同一走位，3次取中位）');
+for(const k in L.WP){const row=[];for(const [l,b,e] of [[1,'',0],[4,'A',0],[4,'B',0],[8,'A',0],[8,'B',0],[8,'A',1],[8,'B',1]]){const v=[];for(let q=0;q<3;q++){L.newGame(0,0,false);const G=L.G;G.w={};L.addW(k);Object.assign(G.w[k],{l,b,e:!!e});L.stats();G.t=360;G.ev=99;G.el=99;G.bi=3;G.shT=1e9;let m;for(let i=0;i<60*30;i++){if(i%4==0)m=L.bot2();G.hp=100;G.doll=9;L.step(1/60,m);G.pend.length=0;G.xp=0;G.t=360+(i%60)/60}v.push(G.dmgBy[k]/30||0)}row.push(Math.round(med(v)))}console.log(k.padEnd(5),row.join('\t'))}
