@@ -1,0 +1,2 @@
+# ONE LAST THING!
+PT Game Studio / AI Mini 001 — V0.6 release candidate. 24 existing puzzles, curated early/rest difficulty without changing level IDs; ASMR-first without looping music. Detailed sprites and atlases, shape-clipped material, tray and scene images, completion reveal and transition. Old art fallback. Simulated Canvas/host tests; authenticated browser and visual/audio review pending.

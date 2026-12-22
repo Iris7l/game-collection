@@ -1,0 +1,761 @@
+{
+  "monster_atlas": {
+    "animation": null,
+    "aspect_ratio": [
+      1254,
+      1254
+    ],
+    "compression_suggestion": "original",
+    "description": "A precision sprite atlas for premium cozy creature collecting game. EXACT 4 columns by 4 rows of equal square cells, no borders, no text, no labels, no extra objects, flat solid pure dark navy #12232e background for every cell. Each creature centered with ample empty padding, fully within cell, consistent scale, front three-quarter studio view, tactile high-end 3D collectible toys, exquisite material, cute expressive eyes, distinct silhouettes. Row 1: tiny green seedling with leaves, translucent blue axolotl droplet, fluffy pink bunny mochi, red mushroom cap sprite. Row 2: lavender cloud sheep, pink moon axolotl with feathery gills, mint crystal shell turtle, orange baby flame dragon. Row 3: blue star fox, violet winged dream dragon, teal cosmic galaxy leviathan curled into ball, mossy fish. Row 4: flower petal fairy, mushroom bunny, cloud coral, moon pearl shell. No shadows outside creature, no floor. All exactly 16 cells.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "A precision sprite atlas for premium cozy creature collecting game. EXACT 4 columns by 4 rows of equal square cells, no borders, no text, no labels, no extra objects, flat solid pure dark navy #12232e background for every cell. Each creature centered with ample empty padding, fully within cell, consistent scale, front three-quarter studio view, tactile high-end 3D collectible toys, exquisite material, cute expressive eyes, distinct silhouettes. Row 1: tiny green seedling with leaves, translucent blue axolotl droplet, fluffy pink bunny mochi, red mushroom cap sprite. Row 2: lavender cloud sheep, pink moon axolotl with feathery gills, mint crystal shell turtle, orange baby flame dragon. Row 3: blue star fox, violet winged dream dragon, teal cosmic galaxy leviathan curled into ball, mossy fish. Row 4: flower petal fairy, mushroom bunny, cloud coral, moon pearl shell. No shadows outside creature, no floor. All exactly 16 cells.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2E875FSK8DQ1E75XV2YJ81_2902001e-d98e-46b1-a686-965767c06cf8_50fcc28e-eef1-40b1-987e-8e2e67bde1b9.webp"
+  },
+  "hero_lab": {
+    "animation": null,
+    "aspect_ratio": [
+      940,
+      1672
+    ],
+    "compression_suggestion": "original",
+    "description": "Portrait 9:16 premium mobile casual game background, a whimsical botanical bioluminescent creature incubation laboratory, polished cream ceramic and pale jade glass, softly glowing amber and teal accents, cinematic toy photography, macro depth of field, tiny plants and soft lights ONLY at very edges. Large clear empty pale mint central space reserved for a physics merge tank, no creatures, no lettering, no interface, no text. Elegant high-end collectible toy aesthetic.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Portrait 9:16 premium mobile casual game background, a whimsical botanical bioluminescent creature incubation laboratory, polished cream ceramic and pale jade glass, softly glowing amber and teal accents, cinematic toy photography, macro depth of field, tiny plants and soft lights ONLY at very edges. Large clear empty pale mint central space reserved for a physics merge tank, no creatures, no lettering, no interface, no text. Elegant high-end collectible toy aesthetic.",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2E8GKM5BYD6WFPPVE2994D_da1bd4c0-ece2-4295-8715-e9a3326416e5_715fbdd8-af46-4591-bd8b-c14cbf6a2b03.webp"
+  },
+  "hero_mascot": {
+    "animation": null,
+    "aspect_ratio": [
+      1124,
+      1205
+    ],
+    "compression_suggestion": "original",
+    "description": "One irresistibly cute original fantasy collectible creature, a baby moon axolotl mixed with a tiny dragon, plump ivory and blush pink translucent jelly skin, iridescent lavender feather gills, tiny curled tail, big glossy expressive black eyes, tiny star embedded in forehead, premium designer vinyl toy and high-end animated movie character, beautifully detailed subsurface scattering, soft studio lighting, front 3/4 pose, centered entire body, transparent cutout, no lettering, no extra objects.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One irresistibly cute original fantasy collectible creature, a baby moon axolotl mixed with a tiny dragon, plump ivory and blush pink translucent jelly skin, iridescent lavender feather gills, tiny curled tail, big glossy expressive black eyes, tiny star embedded in forehead, premium designer vinyl toy and high-end animated movie character, beautifully detailed subsurface scattering, soft studio lighting, front 3/4 pose, centered entire body, transparent cutout, no lettering, no extra objects.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2E8TASZGP7Y57Z6YYNQ1FE_fa5d894f-6934-42fe-8267-2dc53859ec35_81926006-5de0-41f9-8c87-7d14e424bd8e.webp"
+  },
+  "merge_pop": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Satisfying ASMR soft jelly creature merge, short rounded wet bubble pop with subtle crystal chime, clean close-mic sound, no voice, no music, silence after first 0.4 seconds",
+    "duration_secs": 0.26,
+    "loop": false,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2EE2HHD5J8YXCRD0X23VM1_7f6afb4a-856b-4b45-86c9-c847bafb7db5_e3c903a6-8ac5-47f8-b1e0-8f97fc7e1b26.ogg",
+    "prompt": "Satisfying ASMR soft jelly creature merge, short rounded wet bubble pop with subtle crystal chime, clean close-mic sound, no voice, no music, silence after first 0.4 seconds",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2EE2HHD5J8YXCRD0X23VM1_7f6afb4a-856b-4b45-86c9-c847bafb7db5_e3c903a6-8ac5-47f8-b1e0-8f97fc7e1b26.mp3"
+  },
+  "bloop_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1196,
+      1096
+    ],
+    "compression_suggestion": "original",
+    "description": "Single original premium 3D designer collectible character sprite for a cozy creature merge game: a translucent ocean-blue jelly axolotl droplet with tiny translucent fins and suspended glimmer bubbles, smiling glossy eyes. Front three-quarter view, compact rounded body silhouette suitable for physics merging, beautifully crafted tactile material, soft studio lighting and realistic subsurface scattering, bright expressive black eyes, high-end animated movie quality. Centered full body fills 80% of square frame. Transparent cutout, no floor, no lettering, no props, no background.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single original premium 3D designer collectible character sprite for a cozy creature merge game: a translucent ocean-blue jelly axolotl droplet with tiny translucent fins and suspended glimmer bubbles, smiling glossy eyes. Front three-quarter view, compact rounded body silhouette suitable for physics merging, beautifully crafted tactile material, soft studio lighting and realistic subsurface scattering, bright expressive black eyes, high-end animated movie quality. Centered full body fills 80% of square frame. Transparent cutout, no floor, no lettering, no props, no background.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2EG6P9EKG0PVFWSG21TV7M_11b34363-6040-46af-9d9e-ef0070c7ffd7_3bfa4758-d9b3-4c48-9072-86342eae9445.webp"
+  },
+  "pip_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1091,
+      1211
+    ],
+    "compression_suggestion": "original",
+    "description": "One original premium 3D designer collectible game creature sprite: mint green dew-drop seedling, two luminous leaf ears, little paws, bashful expressive eyes, fine translucent leaf veins. Full body centered, 80% fill, front three-quarter view, compact near circular silhouette, tactile materials, softly lit high-end animated film toy aesthetic, no floor no text no background. Transparent cutout.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One original premium 3D designer collectible game creature sprite: mint green dew-drop seedling, two luminous leaf ears, little paws, bashful expressive eyes, fine translucent leaf veins. Full body centered, 80% fill, front three-quarter view, compact near circular silhouette, tactile materials, softly lit high-end animated film toy aesthetic, no floor no text no background. Transparent cutout.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FJ4AE99KGQ7JWJE7BTCH1_e15f335a-7426-47ef-a1b9-eb35d644501c_ecc83dda-55fa-45f7-a5b4-2e823c1e485d.webp"
+  },
+  "mochi_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1237,
+      1201
+    ],
+    "compression_suggestion": "original",
+    "description": "One original premium 3D designer collectible game creature sprite: fluffy blush pink bunny mochi, dense plush fur, tiny cream paws and soft long ears. Full body centered, 80% fill, front three-quarter view, compact near circular silhouette, tactile materials, softly lit high-end animated film toy aesthetic, no floor no text no background. Transparent cutout.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One original premium 3D designer collectible game creature sprite: fluffy blush pink bunny mochi, dense plush fur, tiny cream paws and soft long ears. Full body centered, 80% fill, front three-quarter view, compact near circular silhouette, tactile materials, softly lit high-end animated film toy aesthetic, no floor no text no background. Transparent cutout.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FJ7ZMX386BBM18070VR35_5805aa09-5a9c-4e51-a205-d3b839cfea0b_82bd4b5c-e496-4c5f-ad93-5839b96ef184.webp"
+  },
+  "shroom_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1163,
+      1212
+    ],
+    "compression_suggestion": "original",
+    "description": "One original premium 3D designer collectible game creature sprite: cream woodland mushroom sprite with coral red cap, ivory dots, tiny feet, detailed velvety cap. Full body centered, 80% fill, front three-quarter view, compact near circular silhouette, tactile materials, softly lit high-end animated film toy aesthetic, no floor no text no background. Transparent cutout.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One original premium 3D designer collectible game creature sprite: cream woodland mushroom sprite with coral red cap, ivory dots, tiny feet, detailed velvety cap. Full body centered, 80% fill, front three-quarter view, compact near circular silhouette, tactile materials, softly lit high-end animated film toy aesthetic, no floor no text no background. Transparent cutout.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FJBSAWQDA7QVETW76KT55_1968504e-615d-492e-a6bb-53c1402e7fe9_97483fd6-3534-4a32-8f61-32e694aabd47.webp"
+  },
+  "nimbus_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1194,
+      1247
+    ],
+    "compression_suggestion": "original",
+    "description": "Single premium 3D designer collectible creature for mobile physics merge game: lavender cloud sheep, soft sculpted wool and pearl horns. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single premium 3D designer collectible creature for mobile physics merge game: lavender cloud sheep, soft sculpted wool and pearl horns. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FW5QJNGW4TPZBGPD61SE6_f2f23a38-8e66-4cb8-82dc-9036eb375c3c_2cbdf501-99a7-4509-bf8b-f1ede89b4f88.webp"
+  },
+  "shellby_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1186,
+      1167
+    ],
+    "compression_suggestion": "original",
+    "description": "Single premium 3D designer collectible creature for mobile physics merge game: mint crystal turtle with faceted translucent shell. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single premium 3D designer collectible creature for mobile physics merge game: mint crystal turtle with faceted translucent shell. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FWBCFZ2BJFFEAMZAZK1MH_38076504-e1f9-4a51-b1ef-c913921bc0bf_5cedecbc-619c-456e-8ac5-663d8d84ad18.webp"
+  },
+  "ember_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1189,
+      1262
+    ],
+    "compression_suggestion": "original",
+    "description": "Single premium 3D designer collectible creature for mobile physics merge game: orange pocket flame dragon with tiny wings and amber scales. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single premium 3D designer collectible creature for mobile physics merge game: orange pocket flame dragon with tiny wings and amber scales. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FWFJ0N63X0Z8R1QEC18ZF_6958c984-0681-44cf-b835-86f3c1f84e4a_04afb91c-1838-4c3f-83a0-6fb420c7fb04.webp"
+  },
+  "lumi_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1196,
+      1250
+    ],
+    "compression_suggestion": "original",
+    "description": "Single premium 3D designer collectible creature for mobile physics merge game: blue star fox with fluffy constellation tail. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single premium 3D designer collectible creature for mobile physics merge game: blue star fox with fluffy constellation tail. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FWK4Q00WHK6SPV1Y40HRY_defca436-c0c8-4b80-933c-81ca903d2ae8_5053547e-1925-4eee-b1af-b300c474c22a.webp"
+  },
+  "dream_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1193,
+      1254
+    ],
+    "compression_suggestion": "original",
+    "description": "Single premium 3D designer collectible creature for mobile physics merge game: lavender dream dragon with iridescent wings. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single premium 3D designer collectible creature for mobile physics merge game: lavender dream dragon with iridescent wings. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FWQ9E2J4QTRBS0CDRASJ5_f2175b0c-ada6-4ed4-920e-b863326e54c4_437dc890-1ee7-4403-bb33-c6baa4553fd4.webp"
+  },
+  "cosmic_hd": {
+    "animation": null,
+    "aspect_ratio": [
+      1112,
+      1212
+    ],
+    "compression_suggestion": "original",
+    "description": "Single premium 3D designer collectible creature for mobile physics merge game: teal cosmic leviathan curled around glowing miniature stars. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single premium 3D designer collectible creature for mobile physics merge game: teal cosmic leviathan curled around glowing miniature stars. Irresistibly cute expressive eyes, compact round silhouette, full body centered, 80% frame fill, front three-quarter view, fine tactile material, high-end soft studio light, transparent cutout, no text, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FWV8WAJ5X3WFX5TC8H24A_961ccc24-94d1-490e-8600-ed73f42089d6_579c1daf-eb52-4d8c-8305-4f62fbcb19d6.webp"
+  },
+  "lab_music": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Original instrumental seamless cozy magical creature lab ambient loop, delicate felt piano, soft marimba and airy pads, gentle 72 bpm, no drums no vocals, low density, warm whimsical discovery, quiet enough for ASMR pops to stand out.",
+    "duration_secs": 36.6643125,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/music/direct_asset_generation_01MA2FX5PJCB5ZJKVW3YSCVZWK_9af272cc-5f47-4038-be32-dd924355bcc1_fef67696-bf6d-48e6-a8b4-0d203c43bd70.ogg",
+    "prompt": "Original instrumental seamless cozy magical creature lab ambient loop, delicate felt piano, soft marimba and airy pads, gentle 72 bpm, no drums no vocals, low density, warm whimsical discovery, quiet enough for ASMR pops to stand out.",
+    "subtype": "music",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/music/direct_asset_generation_01MA2FX5PJCB5ZJKVW3YSCVZWK_9af272cc-5f47-4038-be32-dd924355bcc1_fef67696-bf6d-48e6-a8b4-0d203c43bd70.mp3"
+  },
+  "hatch_chime": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close soft crackling eggshell opening followed by a delicate ascending three-note crystal chime and fairy dust, satisfying clean ASMR, no music bed no voices",
+    "duration_secs": 1.02,
+    "loop": false,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FX9X97SCDK2CBPZ6SPDW2_6326ef83-822d-49e0-8d4e-bea1667c90ad_2b9a3322-9f63-4f69-b48a-ab7063ddbe97.ogg",
+    "prompt": "Close soft crackling eggshell opening followed by a delicate ascending three-note crystal chime and fairy dust, satisfying clean ASMR, no music bed no voices",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FX9X97SCDK2CBPZ6SPDW2_6326ef83-822d-49e0-8d4e-bea1667c90ad_2b9a3322-9f63-4f69-b48a-ab7063ddbe97.mp3"
+  },
+  "hybrid_atlas_1": {
+    "animation": null,
+    "aspect_ratio": [
+      1254,
+      1254
+    ],
+    "compression_suggestion": "original",
+    "description": "EXACT 4 columns × 4 rows equal square cells, no borders no grid lines no text, flat solid pure dark navy #12232e background. One centered entire original fantasy creature per cell, fully inside with padding. Consistent premium high-end 3D designer collectible toy style, tactile jelly, plush, crystal, soft light, expressive eyes, compact individual silhouette. In exact row-major order: cell 1: Ferncap, Mossy crown with tiny fern fronds.; cell 2: Sky Sprout, Floating seed with cloud petals.; cell 3: Lunar Orchid, Moon orchid with feathery gills.; cell 4: Jade Bud, Crystal seed with jade leaves.; cell 5: Cinder Fern, Warm ember fern with glowing tips.; cell 6: Starleaf, Leaf spirit patterned with constellations.; cell 7: Dream Lotus, Lotus dragon with lavender petals.; cell 8: Nebula Seed, Tiny galaxy enclosed in a seed pod.; cell 9: Bubble Bun, Jelly rabbit with translucent ears.; cell 10: Reefcap, Aquatic mushroom with bubble spots.; cell 11: Pearl Axolotl, Water dragon with pearly gills.; cell 12: Aquamarine, Crystal turtle with water-filled shell.; cell 13: Steam Wisp, Warm vapor sprite with tiny horns.; cell 14: Comet Drop, Blue droplet with comet tail.; cell 15: Tide Drake, Ocean dragon with translucent fins.; cell 16: Galaxy Jelly, Deep-space jelly full of stars.. No other characters, no accessories outside the body, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "EXACT 4 columns × 4 rows equal square cells, no borders no grid lines no text, flat solid pure dark navy #12232e background. One centered entire original fantasy creature per cell, fully inside with padding. Consistent premium high-end 3D designer collectible toy style, tactile jelly, plush, crystal, soft light, expressive eyes, compact individual silhouette. In exact row-major order: cell 1: Ferncap, Mossy crown with tiny fern fronds.; cell 2: Sky Sprout, Floating seed with cloud petals.; cell 3: Lunar Orchid, Moon orchid with feathery gills.; cell 4: Jade Bud, Crystal seed with jade leaves.; cell 5: Cinder Fern, Warm ember fern with glowing tips.; cell 6: Starleaf, Leaf spirit patterned with constellations.; cell 7: Dream Lotus, Lotus dragon with lavender petals.; cell 8: Nebula Seed, Tiny galaxy enclosed in a seed pod.; cell 9: Bubble Bun, Jelly rabbit with translucent ears.; cell 10: Reefcap, Aquatic mushroom with bubble spots.; cell 11: Pearl Axolotl, Water dragon with pearly gills.; cell 12: Aquamarine, Crystal turtle with water-filled shell.; cell 13: Steam Wisp, Warm vapor sprite with tiny horns.; cell 14: Comet Drop, Blue droplet with comet tail.; cell 15: Tide Drake, Ocean dragon with translucent fins.; cell 16: Galaxy Jelly, Deep-space jelly full of stars.. No other characters, no accessories outside the body, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G27G42S2GNDB29GMVP9SE_a9da7132-f9a7-4e2a-90c6-0b073103f06e_63cd47cf-1a2f-4e7e-976a-40a67fe6f07d.webp"
+  },
+  "hybrid_atlas_2": {
+    "animation": null,
+    "aspect_ratio": [
+      1254,
+      1254
+    ],
+    "compression_suggestion": "original",
+    "description": "EXACT 4 columns × 4 rows equal square cells, no borders no grid lines no text, flat solid pure dark navy #12232e background. One centered entire original fantasy creature per cell, fully inside with padding. Consistent premium high-end 3D designer collectible toy style, tactile jelly, plush, crystal, soft light, expressive eyes, compact individual silhouette. In exact row-major order: cell 1: Cotton Lamb, Fluffy rabbit sheep with cloud wool.; cell 2: Moon Bun, Rabbit with iridescent gills and moon ears.; cell 3: Quartz Bunny, Plush rabbit with a crystal crown.; cell 4: Toast Puff, Warm orange rabbit with tiny flame tail.; cell 5: Stardust Hare, Blue rabbit with luminous stars.; cell 6: Dream Hare, Winged lavender rabbit.; cell 7: Orbit Puff, Round plush creature with a star halo.; cell 8: Mist Morel, Cloud mushroom with soft mist cap.; cell 9: Mooncap, Lunar mushroom with glowing gills.; cell 10: Gemcap, Faceted crystal mushroom.; cell 11: Astral Toadstool, Star-patterned mushroom sprite.; cell 12: Fablecap, Winged mushroom dragon.; cell 13: Cosmic Spore, Galactic mushroom with orbiting spores.; cell 14: Nimbus Newt, Cloud axolotl with pearlescent gills.; cell 15: Thunder Puff, Warm cloud with tiny lightning horns.; cell 16: Sky Fox, Cloud fox with a comet tail.. No other characters, no accessories outside the body, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "EXACT 4 columns × 4 rows equal square cells, no borders no grid lines no text, flat solid pure dark navy #12232e background. One centered entire original fantasy creature per cell, fully inside with padding. Consistent premium high-end 3D designer collectible toy style, tactile jelly, plush, crystal, soft light, expressive eyes, compact individual silhouette. In exact row-major order: cell 1: Cotton Lamb, Fluffy rabbit sheep with cloud wool.; cell 2: Moon Bun, Rabbit with iridescent gills and moon ears.; cell 3: Quartz Bunny, Plush rabbit with a crystal crown.; cell 4: Toast Puff, Warm orange rabbit with tiny flame tail.; cell 5: Stardust Hare, Blue rabbit with luminous stars.; cell 6: Dream Hare, Winged lavender rabbit.; cell 7: Orbit Puff, Round plush creature with a star halo.; cell 8: Mist Morel, Cloud mushroom with soft mist cap.; cell 9: Mooncap, Lunar mushroom with glowing gills.; cell 10: Gemcap, Faceted crystal mushroom.; cell 11: Astral Toadstool, Star-patterned mushroom sprite.; cell 12: Fablecap, Winged mushroom dragon.; cell 13: Cosmic Spore, Galactic mushroom with orbiting spores.; cell 14: Nimbus Newt, Cloud axolotl with pearlescent gills.; cell 15: Thunder Puff, Warm cloud with tiny lightning horns.; cell 16: Sky Fox, Cloud fox with a comet tail.. No other characters, no accessories outside the body, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G2BW5K8NK5N3ZK3EWJ7EW_a19e71ea-9a65-4ffb-9a05-68eef2a96aab_27bab0b5-f082-4aba-b4b2-6f058f764df4.webp"
+  },
+  "hybrid_atlas_3": {
+    "animation": null,
+    "aspect_ratio": [
+      1254,
+      1254
+    ],
+    "compression_suggestion": "original",
+    "description": "EXACT 4 columns × 4 rows equal square cells, no borders no grid lines no text, flat solid pure dark navy #12232e background. One centered entire original fantasy creature per cell, fully inside with padding. Consistent premium high-end 3D designer collectible toy style, tactile jelly, plush, crystal, soft light, expressive eyes, compact individual silhouette. In exact row-major order: cell 1: Cloud Drake, Woolly winged dragon.; cell 2: Nebula Lamb, Cloud sheep carrying miniature galaxies.; cell 3: Opal Newt, Axolotl with an opal shell.; cell 4: Solar Newt, Orange and pink dragon with flame gills.; cell 5: Moon Fox, Star fox with feather gills.; cell 6: Aurora Drake, Iridescent dragon with aurora wings.; cell 7: Cosmic Axolotl, Galaxy dragon with starlit gills.; cell 8: Magma Shell, Crystal turtle with volcanic heart.; cell 9: Constellation Shell, Star-patterned turtle shell.; cell 10: Amethyst Drake, Crystal winged dragon.; cell 11: Planet Turtle, Turtle carrying a miniature planet.; cell 12: Mossfish, A fish made from moss and rain.; cell 13: Petal Fairy, A fairy with the softest flower petals.; cell 14: Mushroom Bunny, A rabbit with a mushroom crown.; cell 15: Cloud Coral, A floating reef made of clouds.; cell 16: Flame Flower, A blossom warmed by a tiny flame.. No other characters, no accessories outside the body, no floor.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "EXACT 4 columns × 4 rows equal square cells, no borders no grid lines no text, flat solid pure dark navy #12232e background. One centered entire original fantasy creature per cell, fully inside with padding. Consistent premium high-end 3D designer collectible toy style, tactile jelly, plush, crystal, soft light, expressive eyes, compact individual silhouette. In exact row-major order: cell 1: Cloud Drake, Woolly winged dragon.; cell 2: Nebula Lamb, Cloud sheep carrying miniature galaxies.; cell 3: Opal Newt, Axolotl with an opal shell.; cell 4: Solar Newt, Orange and pink dragon with flame gills.; cell 5: Moon Fox, Star fox with feather gills.; cell 6: Aurora Drake, Iridescent dragon with aurora wings.; cell 7: Cosmic Axolotl, Galaxy dragon with starlit gills.; cell 8: Magma Shell, Crystal turtle with volcanic heart.; cell 9: Constellation Shell, Star-patterned turtle shell.; cell 10: Amethyst Drake, Crystal winged dragon.; cell 11: Planet Turtle, Turtle carrying a miniature planet.; cell 12: Mossfish, A fish made from moss and rain.; cell 13: Petal Fairy, A fairy with the softest flower petals.; cell 14: Mushroom Bunny, A rabbit with a mushroom crown.; cell 15: Cloud Coral, A floating reef made of clouds.; cell 16: Flame Flower, A blossom warmed by a tiny flame.. No other characters, no accessories outside the body, no floor.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G2FMAKK9F41V3P31ARKV6_a7424f58-cb18-4c09-b47c-bb71bcf824c1_808f5f99-dd9f-4aca-8147-22ab468b3a69.webp"
+  },
+  "hab_forest": {
+    "animation": null,
+    "aspect_ratio": [
+      1448,
+      1086
+    ],
+    "compression_suggestion": "original",
+    "description": "Landscape 4:3 premium miniature botanical terrarium diorama, misty emerald moss, tiny rounded mushrooms, ceramic stepping stones and ferns at the sides, warm sunbeams, gentle soft studio light. Large empty flat ground in foreground for six small collectible creatures to be overlaid; no characters, no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Landscape 4:3 premium miniature botanical terrarium diorama, misty emerald moss, tiny rounded mushrooms, ceramic stepping stones and ferns at the sides, warm sunbeams, gentle soft studio light. Large empty flat ground in foreground for six small collectible creatures to be overlaid; no characters, no text.",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G2ZGRYEYM6GK6T9AWGN44_d9de2ed3-4f17-4d59-a457-a621d22f21e7_d9ff27d1-c37d-4cdf-972b-e91bdaade56f.webp"
+  },
+  "hab_reef": {
+    "animation": null,
+    "aspect_ratio": [
+      1448,
+      1086
+    ],
+    "compression_suggestion": "original",
+    "description": "Landscape 4:3 premium miniature underwater glass terrarium diorama, soft turquoise water, coral and seaweed at edges, pearl shells, caustic rays, empty central sandy foreground for six creatures, no characters, no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Landscape 4:3 premium miniature underwater glass terrarium diorama, soft turquoise water, coral and seaweed at edges, pearl shells, caustic rays, empty central sandy foreground for six creatures, no characters, no text.",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G33AW7X3JDQCF28ZJHABT_d22a1b37-ac27-4f3b-8113-e661f08f7ca4_81ea59df-148b-4e2a-8abd-1e6b4ef201e6.webp"
+  },
+  "hab_stars": {
+    "animation": null,
+    "aspect_ratio": [
+      1448,
+      1086
+    ],
+    "compression_suggestion": "original",
+    "description": "Landscape 4:3 miniature dreamy cosmic terrarium diorama, lilac starfield, tiny luminous planets and crescent moon at edges, soft lavender lunar sand in empty foreground for six creatures, premium 3D collectible toy display, no characters no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Landscape 4:3 miniature dreamy cosmic terrarium diorama, lilac starfield, tiny luminous planets and crescent moon at edges, soft lavender lunar sand in empty foreground for six creatures, premium 3D collectible toy display, no characters no text.",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G371RBKMBVWK0Y0M84VPM_475b649a-b700-4c67-b073-4471b63d8c29_362dfd60-1902-4cfa-8be5-adc0617fb76f.webp"
+  },
+  "bloop_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1015,
+      1333
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body compact blue jelly axolotl collectible transformed into a rare opalescent rainbow crystal creature with faceted fins, suspended gold star particles inside transparent body, large expressive eyes, exquisite tactile render, transparent background no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body compact blue jelly axolotl collectible transformed into a rare opalescent rainbow crystal creature with faceted fins, suspended gold star particles inside transparent body, large expressive eyes, exquisite tactile render, transparent background no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G3CER23RAYEZ68Q3VNCHH_8541f629-1dfa-465b-a2cc-ebc2165cf9e4_962aff30-7fde-4aea-8196-3d826364f607.webp"
+  },
+  "mochi_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      868,
+      1477
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body pink bunny mochi rare mutation with pearlescent snow-white plush fur, pink crystal crown, iridescent ears, blue star-shaped birthmark, bright expressive eyes, premium designer toy, compact round silhouette, transparent background no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body pink bunny mochi rare mutation with pearlescent snow-white plush fur, pink crystal crown, iridescent ears, blue star-shaped birthmark, bright expressive eyes, premium designer toy, compact round silhouette, transparent background no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2G3G9BBA2D94CV6ZQ6N3Y6_ef846028-b907-4d9f-97b5-b8c8fbbf8b12_6cb0a899-3a6f-431f-9367-d9146672d0c5.webp"
+  },
+  "shroom_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1023,
+      1308
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: iridescent amethyst mushroom creature with golden cap spots and translucent crystal stem. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: iridescent amethyst mushroom creature with golden cap spots and translucent crystal stem. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GDN28HB6K0NFJ59S4MA3P_60d20b5c-3055-4f56-99c7-834e28ee609e_dc52933d-0f74-4701-b65f-353cd1a6582e.webp"
+  },
+  "nimbus_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1092,
+      1228
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: pearl white cloud sheep with opal wool and rainbow crystal horns. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: pearl white cloud sheep with opal wool and rainbow crystal horns. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GDSX5TZR7KWTHA4M9H30B_d9500ab4-5b86-4cb2-8ded-48cc4e43505a_53e272d0-9140-4dee-b5b3-c02be409401c.webp"
+  },
+  "axolune_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1135,
+      1202
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: lunar axolotl dragon with midnight sapphire jelly skin, luminous golden gills. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: lunar axolotl dragon with midnight sapphire jelly skin, luminous golden gills. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GDYJ1CBBRT6QGRCH2NM70_5c2dd08f-acdb-4070-8327-db183cecd2c0_115c20fc-4470-494b-a5dc-1d433e93cc7c.webp"
+  },
+  "shellby_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1115,
+      1137
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: rose quartz turtle with rainbow crystal shell. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: rose quartz turtle with rainbow crystal shell. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GE2DRF643CZ7Y5PVNMN5H_a9458236-1962-4676-885c-f4677a37a12e_8a1d2161-b79f-41fb-80ff-871252603416.webp"
+  },
+  "ember_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1122,
+      1337
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: ice-blue flame dragon with silver scales and blue crystal horns. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: ice-blue flame dragon with silver scales and blue crystal horns. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GE7G3SYQKTC7EFXQ85MT4_f500c6c0-004b-4d87-982c-ebcbddf36d70_70924eca-bdd8-443f-b544-0195d4c5b1a5.webp"
+  },
+  "lumi_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1084,
+      1179
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: golden star fox with opal tail and white constellation fur. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: golden star fox with opal tail and white constellation fur. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GEC86RCK5520VX1QBAR0S_71977985-8cc5-4078-a40d-6b57dfaeac79_70c04bfb-d0a7-4147-8cc8-44b05e2690ca.webp"
+  },
+  "dream_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1215,
+      1186
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: aurora green dream dragon with prismatic wings. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: aurora green dream dragon with prismatic wings. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GEH4B3DH0TCKH24VASWKX_c6d42dfc-634f-4ff2-a20c-8517990585e5_012446dc-78b7-4f97-875f-129485373804.webp"
+  },
+  "cosmic_shimmer": {
+    "animation": null,
+    "aspect_ratio": [
+      1181,
+      1269
+    ],
+    "compression_suggestion": "original",
+    "description": "Single full-body original rare mutation of a premium cozy monster merging collectible: golden cosmic leviathan with dark violet translucent galaxy body and orbiting stars. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Single full-body original rare mutation of a premium cozy monster merging collectible: golden cosmic leviathan with dark violet translucent galaxy body and orbiting stars. Compact rounded shape, big friendly glossy eyes, luxurious 3D designer toy tactile render, detailed material, soft studio lighting, centered with padding, transparent cutout no floor no text. Distinct silhouette, not a generic ball.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GEP6KXGSWCSX5ZC5E2EG5_4b7ad9c3-8444-42e9-89f5-08ef799240cf_28a27016-af48-4d08-a27d-2c05a6a89e11.webp"
+  },
+  "hybrid_hd_11": {
+    "animation": null,
+    "aspect_ratio": [
+      1131,
+      1146
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original tiny moss-covered fish with jade fins and dew beads. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original tiny moss-covered fish with jade fins and dew beads. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GGQW2CN5A92GTQ9CCC1C7_ad4ea6a4-5427-46f3-8641-e458b8646106_ee17340f-d32f-4674-a263-ac675bf8be56.webp"
+  },
+  "hybrid_hd_12": {
+    "animation": null,
+    "aspect_ratio": [
+      973,
+      1486
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original blush pink petal fairy with translucent flower wings. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original blush pink petal fairy with translucent flower wings. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GGWETBVCJSXD7FM67ZJ1E_edeb0d6c-6188-4fc7-b5af-c67fdc3145ce_ddd40a35-5e72-4e6d-a0c2-647bfe56469f.webp"
+  },
+  "hybrid_hd_13": {
+    "animation": null,
+    "aspect_ratio": [
+      933,
+      1447
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original plush bunny with coral mushroom cap and cream paws. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original plush bunny with coral mushroom cap and cream paws. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GH0K5GEJEGQKTW1QE4EXH_ab982099-e0fa-4807-94b5-e93a70d01003_e0454542-8830-489b-8db2-82cea79c9aa6.webp"
+  },
+  "hybrid_hd_15": {
+    "animation": null,
+    "aspect_ratio": [
+      1031,
+      1269
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original luminous moon pearl creature nestled in iridescent lavender shell. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original luminous moon pearl creature nestled in iridescent lavender shell. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GH4P3MH6Z066GFVFJEFH6_7d6fac7c-51e4-4840-9adb-39e532eeb283_c4a95618-328c-4bd3-a57f-3426d9c81174.webp"
+  },
+  "hybrid_hd_25": {
+    "animation": null,
+    "aspect_ratio": [
+      677,
+      1452
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original translucent aqua jelly rabbit with floating bubbles inside. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original translucent aqua jelly rabbit with floating bubbles inside. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GH8H6YZXXC3MVZ86EACAN_1b8198f9-4e48-412f-9478-98ee39f92cbe_c55d676b-0b5e-4b42-9376-e8058696c0ce.webp"
+  },
+  "hybrid_hd_35": {
+    "animation": null,
+    "aspect_ratio": [
+      988,
+      1462
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original soft lavender plush rabbit with faceted crystal crown. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original soft lavender plush rabbit with faceted crystal crown. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GHCK6PN3Z0VMEBMBCBQJB_f95d5f33-b5b4-4877-84a0-d0b4e3acf524_ccd1b576-7cbb-4c26-9cc8-16e252ca98cf.webp"
+  },
+  "hybrid_hd_54": {
+    "animation": null,
+    "aspect_ratio": [
+      1167,
+      1251
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original iridescent aurora dragon with luminous butterfly-like wings. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original iridescent aurora dragon with luminous butterfly-like wings. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GHH0BFAFPC2523PQDVGQP_ba710a7a-8180-4aa2-a7fc-fa9cc1d22012_bda83257-5868-408a-91d7-c0ddf4107372.webp"
+  },
+  "hybrid_hd_59": {
+    "animation": null,
+    "aspect_ratio": [
+      1047,
+      1056
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original cute cosmic turtle carrying a tiny ringed planet on its shell. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original cute cosmic turtle carrying a tiny ringed planet on its shell. Premium 3D designer toy creature, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio light, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GHP7AXW064J26A12SF5R6_7a79af83-8fa5-4875-a9a8-5096e070beec_6b228d3b-dcfe-4199-aac4-8b67b4d270d4.webp"
+  },
+  "hybrid_hd_14": {
+    "animation": null,
+    "aspect_ratio": [
+      941,
+      1453
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original floating cloud coral creature with fluffy lavender branching coral and pearl eyes. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original floating cloud coral creature with fluffy lavender branching coral and pearl eyes. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GXKRGP6K0H10YXV30VV29_ac1c293e-c7d4-41dc-b009-a80fff082075_645b102a-dcac-42d9-864f-19b273b0d37d.webp"
+  },
+  "hybrid_hd_16": {
+    "animation": null,
+    "aspect_ratio": [
+      963,
+      1469
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original tiny flame flower creature with orange petals and glowing amber core. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original tiny flame flower creature with orange petals and glowing amber core. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GXS1RD3N8M6T99S9ZYZ44_f9749328-4984-44d9-afa8-1d54a199223e_3ac82819-7670-41a4-9397-df8fd700c2cb.webp"
+  },
+  "hybrid_hd_17": {
+    "animation": null,
+    "aspect_ratio": [
+      915,
+      1460
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original mossy ferncap creature with tiny fern fronds and emerald dew. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original mossy ferncap creature with tiny fern fronds and emerald dew. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GXXHQNEV7WTVSSYQ9ZTS4_8ef95124-393f-4155-8884-99b71257576a_5868e9f1-2fa9-4d2e-9c90-aed76780da78.webp"
+  },
+  "hybrid_hd_19": {
+    "animation": null,
+    "aspect_ratio": [
+      957,
+      1479
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original moon orchid creature with feathery pearlescent gills. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original moon orchid creature with feathery pearlescent gills. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GY2SKK2H1JWG0QH5HVM52_a5a6326f-e2de-4ac2-80e8-187374a04013_b9b12ed7-060a-4046-86c0-06a6bf97dd93.webp"
+  },
+  "hybrid_hd_23": {
+    "animation": null,
+    "aspect_ratio": [
+      1067,
+      1283
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original dream lotus baby dragon with lavender petals and little wings. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original dream lotus baby dragon with lavender petals and little wings. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GY88KEEYP9CSJY9EASDEK_cd74a69b-f269-468c-8c57-a764479d8879_3f492551-46af-48ae-9e8d-77a0714fc276.webp"
+  },
+  "hybrid_hd_27": {
+    "animation": null,
+    "aspect_ratio": [
+      881,
+      1335
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original pearl axolotl water dragon with pearly gills and translucent fins. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original pearl axolotl water dragon with pearly gills and translucent fins. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GYE0G1HREKYXN309BNSQN_011215ae-42c9-4ad4-b6da-d0e7c55f6da5_8f83e57f-6a99-4ced-bc1e-8f5feadf6972.webp"
+  },
+  "hybrid_hd_32": {
+    "animation": null,
+    "aspect_ratio": [
+      915,
+      1427
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original deep-space galaxy jelly creature with glowing stars suspended inside. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original deep-space galaxy jelly creature with glowing stars suspended inside. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GYK3PKXSW4F1560E1G4FJ_f9bf7b5b-1286-41e6-862c-836fe4d91a37_4f22aa28-4dfd-4ee8-93da-fe60ee8c9e4a.webp"
+  },
+  "hybrid_hd_58": {
+    "animation": null,
+    "aspect_ratio": [
+      1211,
+      1177
+    ],
+    "compression_suggestion": "original",
+    "description": "One full body original amethyst crystal winged baby dragon with faceted scales. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "One full body original amethyst crystal winged baby dragon with faceted scales. Premium 3D designer collectible toy, compact cute silhouette, expressive glossy eyes, rich tactile surface, soft cinematic studio lighting, centered with padding, transparent cutout, no floor no text.",
+    "subtype": "character",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2GYQKWFHKFP1FT0J6JHKKZ_9d8346f6-e812-4ea3-9c60-0288c4897e7b_3de2aa20-8895-4525-8ed6-31e367df2bc6.webp"
+  }
+}

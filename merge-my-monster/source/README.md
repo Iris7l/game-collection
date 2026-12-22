@@ -1,0 +1,1 @@
+PT-MINI-004 V0.7.1 private. Endless physics merge, 60 species, 10 shimmer forms, 49 gene recipes, habitat with persistent 15-snack friendship progression and tiered DNA feeding costs, free petting, achievements, old saves retained.

@@ -8,5 +8,11 @@
 | 梯潮港夜班当铺 (NOCTURNE) 1.3.0 | 夜班当铺经营 | [下载 Mac 版](https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip) | [nocturne](nocturne/) |
 | 网吧模拟器 (Internet Cafe Sim) | 3D 第一人称经营 | [网页在线玩](https://iris7l.github.io/game-collection/internet-cafe-sim/) | [internet-cafe-sim](internet-cafe-sim/) |
 | 跑酷冲刺 (Runner Game) | 跑酷 | [网页在线玩](https://iris7l.github.io/game-collection/runner-game/) | [runner-game](runner-game/) |
+| BLAST OUT! | 平台击飞对战 | [网页在线玩](https://iris7l.github.io/game-collection/blast-out/) | [blast-out](blast-out/) |
+| BOOM PARTY! | 炸弹对战 | [网页在线玩](https://iris7l.github.io/game-collection/boom-party/) | [boom-party](boom-party/) |
+| GOLD RUSH PARTY! | 黄金矿工 | [网页在线玩](https://iris7l.github.io/game-collection/gold-rush-party/) | [gold-rush-party](gold-rush-party/) |
+| MERGE MY MONSTER! | 物理合成 | [网页在线玩](https://iris7l.github.io/game-collection/merge-my-monster/) | [merge-my-monster](merge-my-monster/) |
+| ONE LAST THING! | 收纳拼放 | [网页在线玩](https://iris7l.github.io/game-collection/one-last-thing/) | [one-last-thing](one-last-thing/) |
+| RESTORE EVERYTHING! | 修复清洁 | [网页在线玩](https://iris7l.github.io/game-collection/restore-everything/) | [restore-everything](restore-everything/) |
 
 游戏目录网页：https://iris7l.github.io/game-collection/

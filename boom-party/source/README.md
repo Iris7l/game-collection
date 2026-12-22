@@ -1,0 +1,12 @@
+# BOOM PARTY! V0.1
+Original canvas arena prototype, 1 human vs 7 clearly labeled AI. Three procedural themes, daily seeded map, touch and keyboard, chain blasts, four upgrades, closing arena, score and persistence. Art drawn in code; synthesized sound. No third-party assets incorporated. Sources: index.html UI; game.js simulation and renderer. Edit mode previews map; play mode enables game.
+V0.1.1: added imminent blast zone warnings, corrected time-limit placement and animation frame cleanup.
+V0.2: original BOP mascot and distinct robot rivals, 12-stage campaign, configurable three difficulty presets, per-stage stars, saved unlocks, eight-bot party unlocked at stage seven, daily score board. Art is original layered canvas illustration.
+V0.2.1: separate easy/normal/hard AI parameters, starter shield limited to easy/normal, compact starter zones, daily difficulty does not overwrite saved choice.
+V0.2.2: softer three-stage onboarding with extra shield charges, fewer crates, slower and less evasive bots and longer fuse; independent FFA target selection with obstacle-aware routes, bomb cooldowns, and no scripted win.
+V0.2.3: classic four-corner opening, guaranteed symmetric destructible exit gates, four competitors for stages 1–9; persistent route plans to rival attack cells, explicit blast retreat and wait, obstacle-aware weighted paths; no sparse corner clusters.
+V0.2.4: lighter beginner crate density with intact exit gates, hold attack position during cooldown, stronger target lock, imperfect beginner dodging.
+V0.2.5: beginner opponents have slower attack cooldown, longer fuses, limited upgrades and delayed reaction to player bombs; final rival on stage 1 visibly hesitates. Player starts stage 1 with two bombs and three-tile range. No automatic victory.
+V0.2.6: replaced all four map power-up glyphs with original layered vector illustrations (bomb, flame, winged shoe, shield), pickup labels and particles, explicit HUD item icons. No changes to AI, maps, or balance. Assets are rendered in code, no external files.
+V0.2.7: removed standalone PARTY menu entry; large battles remain in campaign stages 10–12 and daily challenge remains unchanged. No gameplay balance changes.
+V0.3: stages 4–6 introduce marked ice tiles with one-cell sliding inertia; stages 7–9 introduce paired portals, stages 8–9 include star crates with short chain blasts. Stages 10–12 retain larger battles; themes corrected to match names. Daily leaderboard menu clarified and submission status displayed. Stages 1–3 and balance settings unchanged.

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BLAST OUT!</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#14181f}iframe{position:absolute;left:50%;top:50%;width:720px;height:1280px;border:0;transform-origin:0 0}</style></head>
+<body><iframe id="g" src="game.html" title="BLAST OUT!" allow="autoplay; web-share; clipboard-write"></iframe>
+<script>
+const g=document.getElementById('g');
+function fit(){const s=Math.min(innerWidth/720,innerHeight/1280);g.style.transform='scale('+s+') translate(-50%,-50%)';}
+addEventListener('resize',fit);fit();g.addEventListener('load',()=>g.contentWindow.focus());
+</script></body></html>

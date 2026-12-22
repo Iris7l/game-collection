@@ -1,0 +1,28 @@
+{
+  "blast_menu_music": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Original instrumental seamless arcade menu loop, 112 BPM, playful funky bass, clean muted electric guitar syncopation, light punchy drums, subtle warm retro synth accents, mischievous upbeat energy, restrained dynamics, no vocals, no famous melody, no sound effects, clean loop without fade-out.",
+    "duration_secs": 30.000166666666665,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/music/direct_asset_generation_01MA2XSXRN0G7YSJ87S9A9W247_504441f9-d741-40e8-ac5a-bac3c0740450_910668f1-bee1-4bb3-8db1-751fca98a665.ogg",
+    "prompt": "Original instrumental seamless arcade menu loop, 112 BPM, playful funky bass, clean muted electric guitar syncopation, light punchy drums, subtle warm retro synth accents, mischievous upbeat energy, restrained dynamics, no vocals, no famous melody, no sound effects, clean loop without fade-out.",
+    "subtype": "music",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/music/direct_asset_generation_01MA2XSXRN0G7YSJ87S9A9W247_504441f9-d741-40e8-ac5a-bac3c0740450_910668f1-bee1-4bb3-8db1-751fca98a665.mp3"
+  },
+  "blast_bouncy_electro_funk": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Original instrumental BOUNCY ELECTRO FUNK for a playful cartoon knockback arena arcade game, 124 BPM steady danceable 4/4. Immediately introduce an irresistible, distinctive short two-bar major-pentatonic synth hook, rubbery pitch-bending pluck synth, syncopated round elastic synth bass with short rests and offbeat accents, crisp kick and claps, light shuffled hi-hats and playful call-and-response bleeps. The melody should be recognizable after one listen, humorous and infectious, with a little variation every 8 bars. Bright early Flash-game arcade energy, playful rather than tense, moderately fast but relaxed and groovy. No distorted rock guitar, no cinematic tension, no aggressive EDM drop, no dark chords, no vocals, no gunfire sounds. Write a new original melody, not a cover. Clean uncluttered mix that leaves room for game SFX, seamless loop with no intro or outro fade. Keep the hook and bass clearly audible throughout.",
+    "duration_secs": 29.0249375,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/music/direct_asset_generation_01MA2YK47DGSVDRTZ7MTAETPBG_c9cc40a3-f3a9-46ee-a060-dc2b355ad242_2b6b4655-f683-431b-9eb4-4b970d85f55c.ogg",
+    "prompt": "Original instrumental BOUNCY ELECTRO FUNK for a playful cartoon knockback arena arcade game, 124 BPM steady danceable 4/4. Immediately introduce an irresistible, distinctive short two-bar major-pentatonic synth hook, rubbery pitch-bending pluck synth, syncopated round elastic synth bass with short rests and offbeat accents, crisp kick and claps, light shuffled hi-hats and playful call-and-response bleeps. The melody should be recognizable after one listen, humorous and infectious, with a little variation every 8 bars. Bright early Flash-game arcade energy, playful rather than tense, moderately fast but relaxed and groovy. No distorted rock guitar, no cinematic tension, no aggressive EDM drop, no dark chords, no vocals, no gunfire sounds. Write a new original melody, not a cover. Clean uncluttered mix that leaves room for game SFX, seamless loop with no intro or outro fade. Keep the hook and bass clearly audible throughout.",
+    "subtype": "music",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/music/direct_asset_generation_01MA2YK47DGSVDRTZ7MTAETPBG_c9cc40a3-f3a9-46ee-a060-dc2b355ad242_2b6b4655-f683-431b-9eb4-4b970d85f55c.mp3"
+  }
+}

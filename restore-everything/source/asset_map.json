@@ -1,0 +1,943 @@
+{
+  "restore_click_v2": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close-miked satisfying tiny metallic screwdriver ratchet clicks and a crisp plastic electronic component snapping into place, quiet natural workshop ASMR, no voice, no music, one short crisp click at the start then silence.",
+    "duration_secs": 1.99,
+    "loop": false,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2CG60T96FRMY5FM8XJ9B9N_31fa7f40-a442-4015-9493-9272c5d23e29_8a634c1e-b3b0-41c1-96e7-3c69e3c1e60e.ogg",
+    "prompt": "Close-miked satisfying tiny metallic screwdriver ratchet clicks and a crisp plastic electronic component snapping into place, quiet natural workshop ASMR, no voice, no music, one short crisp click at the start then silence.",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2CG60T96FRMY5FM8XJ9B9N_31fa7f40-a442-4015-9493-9272c5d23e29_8a634c1e-b3b0-41c1-96e7-3c69e3c1e60e.mp3"
+  },
+  "restore_objects_v2": {
+    "animation": null,
+    "aspect_ratio": [
+      1198,
+      1063
+    ],
+    "compression_suggestion": "original",
+    "description": "Premium realistic product photography game sprite atlas. EXACT 2x2 grid, equal square cells, each object centered in its cell with generous padding and no overlap, transparent background, no text or borders. Top left silver black vintage film camera front view; top right single ivory leather sneaker side view; bottom left vintage silver and charcoal cassette player closed front view; bottom right mint green tabletop electric fan front view. Clean restored condition, authentic materials, realistic soft studio light, all objects fully visible.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Premium realistic product photography game sprite atlas. EXACT 2x2 grid, equal square cells, each object centered in its cell with generous padding and no overlap, transparent background, no text or borders. Top left silver black vintage film camera front view; top right single ivory leather sneaker side view; bottom left vintage silver and charcoal cassette player closed front view; bottom right mint green tabletop electric fan front view. Clean restored condition, authentic materials, realistic soft studio light, all objects fully visible.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2CHFGW24AQEDTCHW6H8F8T_3faee30e-8f18-4bbd-a623-5717b1090dd4_b2078bbb-59e1-4d70-9052-5c5b2f06dc21.webp"
+  },
+  "restore_workbench_v2": {
+    "animation": null,
+    "aspect_ratio": [
+      940,
+      1672
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic overhead view of premium cozy antique restoration workbench, vertical 9:16. Warm pale oak wood with realistic grain, soft daylight, uncluttered entire center, no objects, text, tools, hands, borders. Natural matte wood finish.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic overhead view of premium cozy antique restoration workbench, vertical 9:16. Warm pale oak wood with realistic grain, soft daylight, uncluttered entire center, no objects, text, tools, hands, borders. Natural matte wood finish.",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2CHM3KXTRWKC4NT6GCAH88_e23e5edf-4348-4c9c-8185-e7e059847034_024a989b-cf08-4d8b-a439-71740ea77fe2.webp"
+  },
+  "restore_brush_v2": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close-miked ASMR gentle dry bristle brush scrubbing dusty textured plastic, grainy natural friction, no music, voice or room echo, seamless loop.",
+    "duration_secs": 4,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2CHR7SVA2E3VYA07G7DEP2_4940ba5a-3294-4e31-b1df-5b8abab21e57_94a9f311-edd0-4347-8b67-fd117a372805.ogg",
+    "prompt": "Close-miked ASMR gentle dry bristle brush scrubbing dusty textured plastic, grainy natural friction, no music, voice or room echo, seamless loop.",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2CHR7SVA2E3VYA07G7DEP2_4940ba5a-3294-4e31-b1df-5b8abab21e57_94a9f311-edd0-4347-8b67-fd117a372805.mp3"
+  },
+  "console_front_v3": {
+    "animation": null,
+    "aspect_ratio": [
+      910,
+      1514
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic premium product photo, isolated transparent background, EXACT straight-on orthographic front view of a generic original 1998 mint sage green handheld game console, portrait body aspect ratio 352:562. Large dark charcoal screen bezel at upper 45%, olive blank rectangular LCD, black cross directional pad lower left, two muted rose circular buttons lower right, two small horizontal buttons below, speaker slits bottom right. Clean restored matte injection molded plastic, subtle microtexture, no logos, no text, no perspective tilt, entire object tightly framed with small padding. Game sprite.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic premium product photo, isolated transparent background, EXACT straight-on orthographic front view of a generic original 1998 mint sage green handheld game console, portrait body aspect ratio 352:562. Large dark charcoal screen bezel at upper 45%, olive blank rectangular LCD, black cross directional pad lower left, two muted rose circular buttons lower right, two small horizontal buttons below, speaker slits bottom right. Clean restored matte injection molded plastic, subtle microtexture, no logos, no text, no perspective tilt, entire object tightly framed with small padding. Game sprite.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2D5YSHCQ6GPY47QN6RJPKJ_1d0c4751-9f07-4f33-ab2b-4d06a98a22aa_240e8aa1-8c30-40bb-b979-c421b4052f58.webp"
+  },
+  "camera_v3": {
+    "animation": null,
+    "aspect_ratio": [
+      1483,
+      944
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated restored silver and black 1970s mechanical film camera, straight front view, authentic brushed aluminum, black leatherette texture, large optical lens with delicate glass reflections, no brand, no text, transparent background, full object tightly framed with small padding, premium product photo.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated restored silver and black 1970s mechanical film camera, straight front view, authentic brushed aluminum, black leatherette texture, large optical lens with delicate glass reflections, no brand, no text, transparent background, full object tightly framed with small padding, premium product photo.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2D62BKSCG0DXWME2FD4EAP_8848fb13-3744-4dc7-a813-3160a460d0ae_9eece042-bee4-4670-8b26-121f3f6eb02b.webp"
+  },
+  "cassette_v3": {
+    "animation": null,
+    "aspect_ratio": [
+      883,
+      1468
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated vintage silver charcoal portable cassette player with transparent cassette window, straight front view, slim portrait shape, brushed metal and smoked plastic, distinct mechanical buttons, no branding, transparent background, entire object tightly framed.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated vintage silver charcoal portable cassette player with transparent cassette window, straight front view, slim portrait shape, brushed metal and smoked plastic, distinct mechanical buttons, no branding, transparent background, entire object tightly framed.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2D6AECPXQNHTM11939YYX9_78bdde03-2cc0-4d8d-adb9-2824f830ec9a_6b7dde4a-b261-480c-ab70-238d03322346.webp"
+  },
+  "rinse_v3": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close-miked gentle trickling water washing suds off a leather shoe, small bubbles popping, satisfying soft liquid splashes, no music, no voice, seamless loop",
+    "duration_secs": 4,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2D6HXQG88W5AJ2D9ZX4YCB_3a3f7253-0403-4d8a-adfa-e3cd142fce01_23318e37-7f6a-411a-99f9-398cdb8247f1.ogg",
+    "prompt": "Close-miked gentle trickling water washing suds off a leather shoe, small bubbles popping, satisfying soft liquid splashes, no music, no voice, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2D6HXQG88W5AJ2D9ZX4YCB_3a3f7253-0403-4d8a-adfa-e3cd142fce01_23318e37-7f6a-411a-99f9-398cdb8247f1.mp3"
+  },
+  "polish_v3": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close-miked microfiber cloth softly buffing glass and polished metal, delicate friction, smooth ASMR, no music, no voices, seamless loop",
+    "duration_secs": 3.63,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2D6NAS9QBKYWXQYSAAHN64_46bf7492-e045-4730-bf25-759983d3e227_c688d3b2-2639-46d5-9e85-d2577bb3e42a.ogg",
+    "prompt": "Close-miked microfiber cloth softly buffing glass and polished metal, delicate friction, smooth ASMR, no music, no voices, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2D6NAS9QBKYWXQYSAAHN64_46bf7492-e045-4730-bf25-759983d3e227_c688d3b2-2639-46d5-9e85-d2577bb3e42a.mp3"
+  },
+  "sneaker_v3": {
+    "animation": null,
+    "aspect_ratio": [
+      1500,
+      629
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated single clean ivory leather low top sneaker side profile facing left, fine grained leather, off-white rubber sole, realistic stitching and cream laces, no logo, transparent background, full object tightly framed, premium product photo.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated single clean ivory leather low top sneaker side profile facing left, fine grained leather, off-white rubber sole, realistic stitching and cream laces, no logo, transparent background, full object tightly framed, premium product photo.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2D7QM8Q8XGHK6B74F6DXGM_9049d559-4a76-4819-b1de-db538457c3ed_c8a65b38-238a-48fa-8e38-643502ca34c7.webp"
+  },
+  "fan_v3": {
+    "animation": null,
+    "aspect_ratio": [
+      1018,
+      1520
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated restored mint green 1950s tabletop electric fan, straight front view, round fine chrome wire grille, four mint metal blades, mint pedestal and rounded base, real powder coat, no logos, transparent background, full object tightly framed.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated restored mint green 1950s tabletop electric fan, straight front view, round fine chrome wire grille, four mint metal blades, mint pedestal and rounded base, real powder coat, no logos, transparent background, full object tightly framed.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2D7VS6Q8JCR109Y64WJQDV_c6c88790-c333-4d38-9288-784f62333b3f_29918f57-6b5f-4525-b2e4-ae6c6a3f6913.webp"
+  },
+  "console_back_v3": {
+    "animation": null,
+    "aspect_ratio": [
+      852,
+      1477
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated back view of generic 1998 sage green handheld game console, straight orthographic no tilt, portrait 352:562 body ratio, rounded corners, molded matte plastic, central battery cover and subtle vent slots. No screws, no text, no branding. Entire object tightly framed with small padding, transparent background.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated back view of generic 1998 sage green handheld game console, straight orthographic no tilt, portrait 352:562 body ratio, rounded corners, molded matte plastic, central battery cover and subtle vent slots. No screws, no text, no branding. Entire object tightly framed with small padding, transparent background.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2D7ZG5XE0GQNF54EFXQ52C_71b8f7f9-af8e-4aa2-bfd3-b89f74830115_bedcbf5e-6aaa-4626-a47a-dc80c04b35c9.webp"
+  },
+  "board_v4": {
+    "animation": null,
+    "aspect_ratio": [
+      950,
+      1566
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated green printed circuit board for vintage handheld gaming device, straight overhead orthographic, tall portrait 286:484 proportion, tiny realistic solder joints, copper traces, black chips, resistors, leave upper center and lower center relatively uncluttered for removable modules, no case, transparent background, tightly framed.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated green printed circuit board for vintage handheld gaming device, straight overhead orthographic, tall portrait 286:484 proportion, tiny realistic solder joints, copper traces, black chips, resistors, leave upper center and lower center relatively uncluttered for removable modules, no case, transparent background, tightly framed.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DG8CMV22BFCNDQ05A2N9H_9760524d-afac-40da-8fdd-0d6ec088d6ba_e778475a-a763-4374-b64b-6995491f9dfa.webp"
+  },
+  "display_v4": {
+    "animation": null,
+    "aspect_ratio": [
+      1326,
+      815
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated small vintage handheld console LCD display module with metal frame, olive green blank screen, straight overhead, landscape 4:3, transparent background, no text.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated small vintage handheld console LCD display module with metal frame, olive green blank screen, straight overhead, landscape 4:3, transparent background, no text.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DGBT58NTQ2KCMMB8C8DH6_e0765881-ea7c-414e-8ef5-98d40e0ebc87_a08ffcc5-1e90-4fe9-ae73-1ce683959795.webp"
+  },
+  "power_v4": {
+    "animation": null,
+    "aspect_ratio": [
+      1251,
+      687
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated small vintage electronics power module, gold contacts and three tiny cylindrical capacitors on circuit board, straight overhead, landscape 6:5, transparent background.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated small vintage electronics power module, gold contacts and three tiny cylindrical capacitors on circuit board, straight overhead, landscape 6:5, transparent background.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DGG4BZPEBBS0H8K5JQR12_7185854a-bd98-46c5-8577-c628d6456cba_6c6789bd-cfe6-40ac-94ca-c08618879bbb.webp"
+  },
+  "driver_v4": {
+    "animation": null,
+    "aspect_ratio": [
+      205,
+      1481
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated precision Phillips screwdriver vertically oriented tip pointing up, warm walnut brown ribbed handle below, brushed steel shaft, straight overhead, transparent background, fully visible.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated precision Phillips screwdriver vertically oriented tip pointing up, warm walnut brown ribbed handle below, brushed steel shaft, straight overhead, transparent background, fully visible.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DGN2C4486Y8FN5J4X62WS_2aa465c7-0176-4328-b8c4-364bbe9adacf_6087954c-67ee-40be-abfa-84742a7c2d2e.webp"
+  },
+  "brush_v4": {
+    "animation": null,
+    "aspect_ratio": [
+      446,
+      1175
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated small natural bristle cleaning brush vertically oriented bristles pointing up, golden dense bristles, short walnut handle below, overhead product photo, transparent background.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated small natural bristle cleaning brush vertically oriented bristles pointing up, golden dense bristles, short walnut handle below, overhead product photo, transparent background.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DGT9XBR22RMNFVS3NX53R_6366c08a-0dc2-4ac5-98c4-0891e2b1bca6_f515509d-4af1-40ce-8561-9a4f6ea28e35.webp"
+  },
+  "cloth_v4": {
+    "animation": null,
+    "aspect_ratio": [
+      1089,
+      786
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated folded sage beige microfiber cleaning cloth, rectangular with realistic woven texture, straight overhead, transparent background.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated folded sage beige microfiber cleaning cloth, rectangular with realistic woven texture, straight overhead, transparent background.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DGZ8Q3C81AYNZEQCZRHY0_731f420e-e3b6-4feb-a999-d4dab7429c55_d0a95faf-b310-419d-9c46-b9166d60fd3f.webp"
+  },
+  "sponge_v4": {
+    "animation": null,
+    "aspect_ratio": [
+      1299,
+      822
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated pale yellow porous cleaning sponge, rectangular rounded corners, straight overhead, transparent background.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated pale yellow porous cleaning sponge, rectangular rounded corners, straight overhead, transparent background.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DH3DMDHTNKA41MPHWQDWR_90c6cc0a-66f3-41e4-a711-d9d4e63ce1c4_3e6a65f2-1883-4b5d-86cd-a0cb8217a811.webp"
+  },
+  "air_v4": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close microphone soft dry puffs of air from a rubber electronics dust blower, gentle tiny dust movement, subtle natural ASMR, no music or voice, seamless loop",
+    "duration_secs": 3,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DJHFJAAQDJC8MSH1MKKBX_ba9de996-02fd-4948-94d9-9c926a47a6fb_3ac8b739-be33-4c14-9740-c5f7535e280f.ogg",
+    "prompt": "Close microphone soft dry puffs of air from a rubber electronics dust blower, gentle tiny dust movement, subtle natural ASMR, no music or voice, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DJHFJAAQDJC8MSH1MKKBX_ba9de996-02fd-4948-94d9-9c926a47a6fb_3ac8b739-be33-4c14-9740-c5f7535e280f.mp3"
+  },
+  "ratchet_v4": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close-miked precision screwdriver ratchet gently turning a tiny metal screw, crisp fine metallic ticks, no music or voice, seamless loop",
+    "duration_secs": 3,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DJN9W0HPAWWX0F0BXMPK4_8a972c6b-d488-4f24-ba25-7d94d6797d93_9f4b3491-4d55-40af-81b7-69cb519cdace.ogg",
+    "prompt": "Close-miked precision screwdriver ratchet gently turning a tiny metal screw, crisp fine metallic ticks, no music or voice, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DJN9W0HPAWWX0F0BXMPK4_8a972c6b-d488-4f24-ba25-7d94d6797d93_9f4b3491-4d55-40af-81b7-69cb519cdace.mp3"
+  },
+  "grime_v5": {
+    "animation": null,
+    "aspect_ratio": [
+      1248,
+      1248
+    ],
+    "compression_suggestion": "original",
+    "description": "Square seamless photorealistic macro texture of aged brown-black oily dust, granular dirt and irregular dried mud flecks with transparent gaps, isolated on transparent background, no object, no text, scattered unevenly, game overlay texture.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Square seamless photorealistic macro texture of aged brown-black oily dust, granular dirt and irregular dried mud flecks with transparent gaps, isolated on transparent background, no object, no text, scattered unevenly, game overlay texture.",
+    "subtype": "effect",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DXXK95E1BEJ7HE2TTDWZV_69ff71fc-c2aa-4fd5-b4ad-246af70ab338_78184e1c-61d8-46cd-bd93-9840906f2f78.webp"
+  },
+  "scuff_v5": {
+    "animation": null,
+    "aspect_ratio": [
+      1236,
+      1248
+    ],
+    "compression_suggestion": "original",
+    "description": "Square macro texture overlay of worn fine scratches, tiny abrasions, rub marks, oxidation speckles, irregular translucent white and dark gray marks on transparent background, no object, no text, realistic subtle wear.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Square macro texture overlay of worn fine scratches, tiny abrasions, rub marks, oxidation speckles, irregular translucent white and dark gray marks on transparent background, no object, no text, realistic subtle wear.",
+    "subtype": "effect",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DY1MH182DZA4DJYDGC0AW_5f0bb4ba-00fc-480e-8361-14334f0fca0f_8696b463-d627-4d89-b7f5-c5cf076eab3e.webp"
+  },
+  "foam_v5": {
+    "animation": null,
+    "aspect_ratio": [
+      1143,
+      1163
+    ],
+    "compression_suggestion": "original",
+    "description": "Square isolated photorealistic irregular cluster of dense white soap suds and translucent small iridescent bubbles with transparent gaps, overhead, transparent background, no object, no text, natural varied bubble sizes.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Square isolated photorealistic irregular cluster of dense white soap suds and translucent small iridescent bubbles with transparent gaps, overhead, transparent background, no object, no text, natural varied bubble sizes.",
+    "subtype": "effect",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2DY5S6T80ET770ADMMJ3KZ_608bc5ad-07fc-48cb-a451-f9ad7e952a0d_059cb92c-c54a-49d2-9cf6-6c14e60c35ba.webp"
+  },
+  "shutter_v5": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close-miked vintage mechanical film camera shutter click and short lever sound, dry, clean ASMR, no voices or music",
+    "duration_secs": 1.63,
+    "loop": false,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DY9E7N2RD1342F324NEWK_71ef331d-a4ce-4033-b9a2-d96e19912bf8_83a8bd84-25ec-4f1d-b57a-1090a108ab06.ogg",
+    "prompt": "Close-miked vintage mechanical film camera shutter click and short lever sound, dry, clean ASMR, no voices or music",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DY9E7N2RD1342F324NEWK_71ef331d-a4ce-4033-b9a2-d96e19912bf8_83a8bd84-25ec-4f1d-b57a-1090a108ab06.mp3"
+  },
+  "tape_v5": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Soft vintage cassette transport mechanical whir and subtle tape hiss, seamless loop, no music or voice",
+    "duration_secs": 3,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DYD5T3NS42M8VHF5A9RXP_2d461960-9b4d-40cf-9753-770b42d02ed2_f3331551-459d-476d-b49c-a1a08c746516.ogg",
+    "prompt": "Soft vintage cassette transport mechanical whir and subtle tape hiss, seamless loop, no music or voice",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DYD5T3NS42M8VHF5A9RXP_2d461960-9b4d-40cf-9753-770b42d02ed2_f3331551-459d-476d-b49c-a1a08c746516.mp3"
+  },
+  "fan_v5": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Gentle vintage desk fan motor hum with soft steady air movement, seamless loop, quiet ASMR, no music or voice",
+    "duration_secs": 3,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DYNM7BK66TV19ZER5ZZFK_e7fb3167-6622-4cc2-abca-81c5de226176_8ad2085d-c6bc-414b-bc10-ee4eff5dca3b.ogg",
+    "prompt": "Gentle vintage desk fan motor hum with soft steady air movement, seamless loop, quiet ASMR, no music or voice",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2DYNM7BK66TV19ZER5ZZFK_e7fb3167-6622-4cc2-abca-81c5de226176_8ad2085d-c6bc-414b-bc10-ee4eff5dca3b.mp3"
+  },
+  "washer_v6": {
+    "animation": null,
+    "aspect_ratio": [
+      353,
+      1481
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated compact professional pressure washer spray gun, sage green and charcoal body, short metal lance pointing up, vertical overhead orthographic view, transparent background, premium restoration game tool sprite",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated compact professional pressure washer spray gun, sage green and charcoal body, short metal lance pointing up, vertical overhead orthographic view, transparent background, premium restoration game tool sprite",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2EG2SX85HJR63XQD5BSS2K_0a2442a0-c18c-45a7-a8ab-497152b4816b_fd5c11cc-dba5-40f3-a3a1-4c64d42908bd.webp"
+  },
+  "studio_v6": {
+    "animation": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic cozy professional vintage restoration workshop interior, portrait composition, warm oak counters, shelves with clean tools, soft daylight, cream walls and sage cabinets, no people, no text. Clear central work area. Premium realistic game backdrop",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic cozy professional vintage restoration workshop interior, portrait composition, warm oak counters, shelves with clean tools, soft daylight, cream walls and sage cabinets, no people, no text. Clear central work area. Premium realistic game backdrop",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2EGS49W9WQ2KNKJ5R75WK5_c9c4a197-4c34-4bde-aa53-2e8517f76848_96bc62cb-9b09-453c-848a-350d3b4ebc14.webp"
+  },
+  "jet_v6": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Close-miked gentle continuous pressure washing water jet splashing against a surface, clean ASMR, no voice or music, seamless loop",
+    "duration_secs": 4,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2EGWEGP5NBY6ZWY2G0PHHW_c6d564bc-be24-449f-b5da-212a7be3941f_1b855a52-aa1b-4728-bc36-df584626bb84.ogg",
+    "prompt": "Close-miked gentle continuous pressure washing water jet splashing against a surface, clean ASMR, no voice or music, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2EGWEGP5NBY6ZWY2G0PHHW_c6d564bc-be24-449f-b5da-212a7be3941f_1b855a52-aa1b-4728-bc36-df584626bb84.mp3"
+  },
+  "motor_v6": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Quiet close-miked electric rotating cleaning brush motor with soft bristle friction, satisfying ASMR, no voice or music, seamless loop",
+    "duration_secs": 4,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2EH0DH1QCHJYHEMNJZ06VY_acfc8251-7550-472d-ad59-2a11f0043e4c_c363ba3b-0749-4e70-8034-f0e2fe88b37e.ogg",
+    "prompt": "Quiet close-miked electric rotating cleaning brush motor with soft bristle friction, satisfying ASMR, no voice or music, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2EH0DH1QCHJYHEMNJZ06VY_acfc8251-7550-472d-ad59-2a11f0043e4c_c363ba3b-0749-4e70-8034-f0e2fe88b37e.mp3"
+  },
+  "rotary_v6": {
+    "animation": null,
+    "aspect_ratio": [
+      443,
+      1470
+    ],
+    "compression_suggestion": "original",
+    "description": "Photoreal isolated cordless rotary scrubber with circular cream bristle head at top and sage handle below, straight overhead transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photoreal isolated cordless rotary scrubber with circular cream bristle head at top and sage handle below, straight overhead transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2EJ3YFRF2TJ8R984K07790_4b8b4abf-2143-4568-8d88-bd3f4efb4991_6a06ac50-5b75-4abb-8986-fc999851d87c.webp"
+  },
+  "foamer_v6": {
+    "animation": null,
+    "aspect_ratio": [
+      723,
+      1215
+    ],
+    "compression_suggestion": "original",
+    "description": "Photoreal isolated foam cannon with upward nozzle and translucent white soap reservoir, sage green accents, overhead transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photoreal isolated foam cannon with upward nozzle and translucent white soap reservoir, sage green accents, overhead transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2EJ8HD0XB2VKHMNZJ6R9GW_e72731f7-becd-46ff-a86f-08ced8504555_4f1f0868-975c-47e5-ae9e-906331689c61.webp"
+  },
+  "nozzle_v6": {
+    "animation": null,
+    "aspect_ratio": [
+      1180,
+      1016
+    ],
+    "compression_suggestion": "original",
+    "description": "Photoreal isolated two interchangeable brass and stainless washer nozzles, wide fan and narrow jet, overhead transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photoreal isolated two interchangeable brass and stainless washer nozzles, wide fan and narrow jet, overhead transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2EJCS47V372FP5GWBKMSBW_a0355d95-b974-43ab-ab55-c5287285eda6_d9c92108-3dee-4bde-a252-24b991bab1da.webp"
+  },
+  "station_v6": {
+    "animation": null,
+    "aspect_ratio": [
+      1195,
+      1066
+    ],
+    "compression_suggestion": "original",
+    "description": "Photoreal compact benchtop automatic parts cleaning station with glass lid and brushed stainless body, sage trim, front view isolated transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photoreal compact benchtop automatic parts cleaning station with glass lid and brushed stainless body, sage trim, front view isolated transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2EJGV5C9ARKXAQR0542PDM_c4bc08b5-f0cd-433a-908e-977e6497cdf5_783b07df-40d9-4240-8d7f-7f48d0968990.webp"
+  },
+  "rotary_pro_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      772,
+      1436
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic professional dual head cordless rotary cleaning brush, two cream circular bristle discs side by side above a sage and brushed steel handle, vertical overhead view, premium workshop game sprite, transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic professional dual head cordless rotary cleaning brush, two cream circular bristle discs side by side above a sage and brushed steel handle, vertical overhead view, premium workshop game sprite, transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F1TBJS939Z2T6X87DZKAW_e60c830e-0dc1-4423-872e-f048c4adcbb2_74fe8516-776c-4370-8149-658e3820dcfb.webp"
+  },
+  "rotary_max_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      981,
+      1238
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic industrial heavy duty triple rotating cleaning brush with three distinct round bristle heads in triangular configuration, dark forest green and metal handle below, straight overhead view, transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic industrial heavy duty triple rotating cleaning brush with three distinct round bristle heads in triangular configuration, dark forest green and metal handle below, straight overhead view, transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F1XZ1K323DE57GEAF6YFE_df304161-327f-4af7-a8e7-60c2ba670f06_3c666d93-4fa9-43b6-9f04-fb6ca1f4a274.webp"
+  },
+  "washer_pro_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      299,
+      1473
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic professional high pressure washing lance and gun, brass coupling, sage green grip, vertically oriented nozzle up, transparent background, straight overhead product photo",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic professional high pressure washing lance and gun, brass coupling, sage green grip, vertically oriented nozzle up, transparent background, straight overhead product photo",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F23XP9RE36BQQSF2NZ67E_966d6afa-b611-4fde-9691-3a8ce191e2de_6a08ceef-5187-4452-8e31-892f2b632a14.webp"
+  },
+  "washer_max_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      443,
+      1465
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic industrial pressure washing gun with twin brass nozzles and rugged black sage ergonomic grip, vertical overhead view, transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic industrial pressure washing gun with twin brass nozzles and rugged black sage ergonomic grip, vertical overhead view, transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F27GVNWP4R36SZ4DKCH53_f02d6913-d403-4ff8-937e-e50643d2f006_ae9ad765-6b61-4464-909b-c37f122eaba1.webp"
+  },
+  "driver_pro_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      178,
+      1448
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic cordless electric precision screwdriver, brushed metal body sage grip, bit upward, vertical overhead view, transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic cordless electric precision screwdriver, brushed metal body sage grip, bit upward, vertical overhead view, transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F2C898WY6E70XWX4X46YW_27171f29-10f2-4a04-bea8-b52d1a63f10c_da9b43de-3bf9-41f2-95a9-804e0734dc6d.webp"
+  },
+  "studio_mid_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic premium specialist restoration workshop interior, portrait, pale oak countertop across foreground, organized tool pegboard, cream cabinets, professional repair equipment and warm task lights, no people or text",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic premium specialist restoration workshop interior, portrait, pale oak countertop across foreground, organized tool pegboard, cream cabinets, professional repair equipment and warm task lights, no people or text",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F2GQ12AR65XMH1N9VAJA8_c38df017-fb96-4bf4-9448-046a3ce0b09d_ee334a8f-d736-41ad-938d-46fcea4c0d10.webp"
+  },
+  "studio_max_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic high-end master restoration laboratory interior, portrait, sophisticated dark sage cabinets, warm oak worktop across foreground, spotless equipment and sophisticated lighting, no people or text",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic high-end master restoration laboratory interior, portrait, sophisticated dark sage cabinets, warm oak worktop across foreground, spotless equipment and sophisticated lighting, no people or text",
+    "subtype": "background",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F2MSNHJPXERTNAX4MNAJV_1de1de31-d983-4da7-bf07-fb814e08160b_aac10c12-9135-46c0-889d-de2bb7c64b0e.webp"
+  },
+  "watch_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      1119,
+      1207
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated restored antique brass pocket watch with ivory roman numeral face, straight overhead front view, chain neatly beside it, transparent background, no brand, tightly framed",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated restored antique brass pocket watch with ivory roman numeral face, straight overhead front view, chain neatly beside it, transparent background, no brand, tightly framed",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F2R9KXJYTQ3TF4N5TJ6V8_158e42c5-bd41-4c6a-b00a-e954f6644752_a378e697-84d9-4e82-aa7a-d10ad385dda8.webp"
+  },
+  "driver_mid_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      183,
+      1474
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated high torque cordless precision screwdriver, dark sage metal cylindrical grip and gold torque ring, bit pointing upward, straight overhead product photo transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated high torque cordless precision screwdriver, dark sage metal cylindrical grip and gold torque ring, bit pointing upward, straight overhead product photo transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F4BQJ26M7NSZ85FEXNTRK_46f3ee01-f3c1-4c27-bfef-839b7a08961b_47fa3cf6-170b-41e5-b30f-b23d86208c31.webp"
+  },
+  "driver_max_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      186,
+      1490
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated professional digital torque precision screwdriver with small display and machined dark steel handle, tip upward, overhead transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated professional digital torque precision screwdriver with small display and machined dark steel handle, tip upward, overhead transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F4FJ4DHA4HNDC4APE047V_0547641c-6abe-4cd4-8796-b4a9b0792c21_18235def-fe4e-4581-bb6f-747484351bb6.webp"
+  },
+  "assist_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      1208,
+      1052
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated compact powered detail cleaning handpiece with curved sage housing and round microfiber contact pad, overhead transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated compact powered detail cleaning handpiece with curved sage housing and round microfiber contact pad, overhead transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F4M4QG6G61PCWE08VEZEB_3a9c0103-40cb-4b84-a734-99a636235e20_978b67a4-2211-44e2-b528-c728eb442472.webp"
+  },
+  "vase_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      655,
+      1444
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated restored antique ivory porcelain vase with hand painted blue botanical motifs, elegant curved form, front view, transparent background no text",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated restored antique ivory porcelain vase with hand painted blue botanical motifs, elegant curved form, front view, transparent background no text",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F4QVK58A7DQDZ3T9TZMM2_f65ab815-10c9-4267-9c30-bd578e12c102_33129018-4175-4239-82af-da7aab97aa07.webp"
+  },
+  "foam_pro_v7": {
+    "animation": null,
+    "aspect_ratio": [
+      442,
+      1509
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic isolated premium adjustable foam cannon with brass spray head and large transparent reservoir, sage handle, vertically oriented nozzle up, transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic isolated premium adjustable foam cannon with brass spray head and large transparent reservoir, sage handle, vertically oriented nozzle up, transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2F4VZSHMTBNTSADH7J1VJ5_b7ce72d9-5879-481f-9442-0c579c9d2f26_d108b7da-c16b-477f-83cd-6c1ab4e0445d.webp"
+  },
+  "customers_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      1176,
+      1206
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic stylized premium cozy simulator portrait sprite atlas, exactly 2x2 equal cells with transparent background and generous padding, four distinct friendly adult customers waist-up, no overlap or text: top left young woman in blue denim jacket, top right middle-aged man in tan sweater, bottom left elderly woman in lavender cardigan, bottom right young man in dark green shirt. Natural expressions, consistent soft light, each centered in own quadrant.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic stylized premium cozy simulator portrait sprite atlas, exactly 2x2 equal cells with transparent background and generous padding, four distinct friendly adult customers waist-up, no overlap or text: top left young woman in blue denim jacket, top right middle-aged man in tan sweater, bottom left elderly woman in lavender cardigan, bottom right young man in dark green shirt. Natural expressions, consistent soft light, each centered in own quadrant.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FV56DDJYB8H447WWRG9J0_8ded65c3-639d-480f-a40b-4961949f1ebb_c9717464-82bb-41cc-be94-ca277f6cfa2a.webp"
+  },
+  "radio_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      1410,
+      884
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic restored 1960s wooden tabletop radio, front view, cream fabric grille, analog dial and two brass knobs, tightly framed transparent background, no brand",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic restored 1960s wooden tabletop radio, front view, cream fabric grille, analog dial and two brass knobs, tightly framed transparent background, no brand",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FV954VHJ6FMFB88WE8MFE_9f4395f4-9eb2-4b0a-b5bd-1184520d26ed_d8538de7-9779-4631-bbc1-6ed89a9c32d4.webp"
+  },
+  "typewriter_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      1224,
+      1050
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic restored 1950s sage green manual typewriter, front slightly elevated view with metal keys, cream keycaps, no paper, no brand, transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic restored 1950s sage green manual typewriter, front slightly elevated view with metal keys, cream keycaps, no paper, no brand, transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FVCT57M1M7A0Y4FTKGZNV_84920800-2e13-4a8d-a051-318aa91a3ca8_7d888061-ca78-4cd8-baec-fa8ab47eb880.webp"
+  },
+  "shelf_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      1051,
+      1089
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic compact oak wall mounted tool pegboard with shelves, neatly organized brushes, sockets and repair implements, straight front view transparent background, cozy restoration workshop",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic compact oak wall mounted tool pegboard with shelves, neatly organized brushes, sockets and repair implements, straight front view transparent background, cozy restoration workshop",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FVGG8K97QVXMZ12N3GZ6N_b0987e76-8ce7-47e3-8110-87f7cb23a79a_7001463c-7949-487a-b63a-f73f3503498e.webp"
+  },
+  "lamp_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      657,
+      1464
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic elegant adjustable brass desk task lamp with warm cream shade, straight front view transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic elegant adjustable brass desk task lamp with warm cream shade, straight front view transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FVMFCB0QFG319Z6WEVDY3_53d1303d-0768-4b9e-b975-502b4e3ebae8_7de8d2a7-78de-48e0-b438-570ec7199243.webp"
+  },
+  "plant_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      1154,
+      1208
+    ],
+    "compression_suggestion": "original",
+    "description": "Isolated photorealistic lush small pothos houseplant in cream ceramic pot, front view transparent background",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Isolated photorealistic lush small pothos houseplant in cream ceramic pot, front view transparent background",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FVRTDDAPQ59P195Z1AQ12_0e0663a7-f847-4534-8028-93442ff57394_7dc0ce24-973b-437e-8b3b-fc6c415e3436.webp"
+  },
+  "chemicals_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      908,
+      1175
+    ],
+    "compression_suggestion": "original",
+    "description": "Photorealistic premium restoration game sprite atlas exactly 2x2 equal cells, four isolated distinct bottles centered in their cells with transparent background, top left amber degreaser with white trigger, top right blue rust treatment small dropper bottle, bottom left ivory delicate surface cleaner bottle, bottom right sage soft foam sprayer. No text, no overlap, generous padding.",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Photorealistic premium restoration game sprite atlas exactly 2x2 equal cells, four isolated distinct bottles centered in their cells with transparent background, top left amber degreaser with white trigger, top right blue rust treatment small dropper bottle, bottom left ivory delicate surface cleaner bottle, bottom right sage soft foam sprayer. No text, no overlap, generous padding.",
+    "subtype": "object",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FVXT6DPAZ5EDSDGSV5WDV_b566cc82-df7e-42d1-9333-62a43ebb12cf_ec1ce124-f1bd-4882-a2d0-1ba11eda5836.webp"
+  },
+  "rust_v8": {
+    "animation": null,
+    "aspect_ratio": [
+      1485,
+      985
+    ],
+    "compression_suggestion": "original",
+    "description": "Macro photographic transparent overlay of scattered orange-brown corrosion flakes, dark rust pits and oxidized metallic patina in irregular patches, transparent gaps, no background object, no text",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "prompt": "Macro photographic transparent overlay of scattered orange-brown corrosion flakes, dark rust pits and oxidized metallic patina in irregular patches, transparent gaps, no background object, no text",
+    "subtype": "effect",
+    "type": "image",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/images/direct_asset_generation_01MA2FW389GGTEH3G8S1BCDMWY_0b800f27-5766-4746-b923-070cfa1535e1_356b228c-f6e1-494c-bc86-3898f5923a91.webp"
+  },
+  "soft_click_v8": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Very soft close-miked muted wooden tool placement and gentle cloth contact, warm low frequency, no sharp transient, no metallic ring, no voice, no music",
+    "duration_secs": 1.18,
+    "loop": false,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FXF99JDAGF98J3GTTD4N6_7d6e84ea-f6a1-441a-a9e4-2b2c36da4cdf_721906d2-5214-4e9c-9f74-bde30860e25f.ogg",
+    "prompt": "Very soft close-miked muted wooden tool placement and gentle cloth contact, warm low frequency, no sharp transient, no metallic ring, no voice, no music",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FXF99JDAGF98J3GTTD4N6_7d6e84ea-f6a1-441a-a9e4-2b2c36da4cdf_721906d2-5214-4e9c-9f74-bde30860e25f.mp3"
+  },
+  "soft_motor_v8": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Quiet smooth low-pitched electric cleaning brush hum with soft fabric friction, gentle ASMR, no squeal, no harsh high frequencies, seamless loop",
+    "duration_secs": 4,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FXM94NDVQJ5AJ9ZCQNSSN_caecc12a-1f78-4987-a1f5-afd293f6f4dc_9366316a-8d0c-4848-ad21-54026f143124.ogg",
+    "prompt": "Quiet smooth low-pitched electric cleaning brush hum with soft fabric friction, gentle ASMR, no squeal, no harsh high frequencies, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FXM94NDVQJ5AJ9ZCQNSSN_caecc12a-1f78-4987-a1f5-afd293f6f4dc_9366316a-8d0c-4848-ad21-54026f143124.mp3"
+  },
+  "soft_water_v8": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Gentle close-miked low pressure water trickle and soft sponge squeezing, warm mellow ASMR, no high frequency hiss, seamless loop",
+    "duration_secs": 4,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FXQYFR4H64KK4QATTQ8W9_892eacad-8077-4dbd-85de-5373d0a93100_0ec22ef0-bef3-4022-b627-7b8c61faa997.ogg",
+    "prompt": "Gentle close-miked low pressure water trickle and soft sponge squeezing, warm mellow ASMR, no high frequency hiss, seamless loop",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2FXQYFR4H64KK4QATTQ8W9_892eacad-8077-4dbd-85de-5373d0a93100_0ec22ef0-bef3-4022-b627-7b8c61faa997.mp3"
+  },
+  "wet_wipe_v85": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Very close microphone ASMR of a damp microfiber cloth firmly wiping a foam-covered smooth glass handheld device screen in short continuous rhythmic strokes. Rich audible wet friction, creamy soap suds squishing and tiny bubbles crackling, low-mid textured shhh swish, immediate foreground sound, full and present, no silence or distant room tone, no sharp squeak, hiss, shrill frequencies, music or voice. Seamless loop with consistent lively wet wiping sound.",
+    "duration_secs": 4.62,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2HMW0KVH0C0XKVPG8B20PF_ae29b1dc-4efe-4d18-9be0-e4f519487d1f_d972adda-5270-4ba3-badd-5fab8f4ffcb1.ogg",
+    "prompt": "Very close microphone ASMR of a damp microfiber cloth firmly wiping a foam-covered smooth glass handheld device screen in short continuous rhythmic strokes. Rich audible wet friction, creamy soap suds squishing and tiny bubbles crackling, low-mid textured shhh swish, immediate foreground sound, full and present, no silence or distant room tone, no sharp squeak, hiss, shrill frequencies, music or voice. Seamless loop with consistent lively wet wiping sound.",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2HMW0KVH0C0XKVPG8B20PF_ae29b1dc-4efe-4d18-9be0-e4f519487d1f_d972adda-5270-4ba3-badd-5fab8f4ffcb1.mp3"
+  },
+  "bubble_wipe_v86": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "LOUD PRESENT tactile macro ASMR: thick wet foamy soap suds being vigorously rubbed and compressed back and forth by a damp sponge on smooth glass. Dense continuous tiny bubbles crackling, popping, fizzing and rich wet squelch on every stroke, audible creamy bubbly lather, rhythmic scratchy-wet swishes. Extremely close microphone, strong consistent foreground amplitude, full body in low-mid frequencies and clear bubble texture. Start immediately, no silent gaps, no distant ambience, no sharp squeal, no piercing treble, no music or voices. Seamless 5 second loop. NOT dry cloth buffing and NOT gentle quiet water trickle.",
+    "duration_secs": 5,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2HVNE8BCVH1K7W7BSNEAN0_1c5f3d82-3fb8-4a15-a584-c4d28cffcdb7_98838ac3-6cb9-4581-b0c4-741bed169f36.ogg",
+    "prompt": "LOUD PRESENT tactile macro ASMR: thick wet foamy soap suds being vigorously rubbed and compressed back and forth by a damp sponge on smooth glass. Dense continuous tiny bubbles crackling, popping, fizzing and rich wet squelch on every stroke, audible creamy bubbly lather, rhythmic scratchy-wet swishes. Extremely close microphone, strong consistent foreground amplitude, full body in low-mid frequencies and clear bubble texture. Start immediately, no silent gaps, no distant ambience, no sharp squeal, no piercing treble, no music or voices. Seamless 5 second loop. NOT dry cloth buffing and NOT gentle quiet water trickle.",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2HVNE8BCVH1K7W7BSNEAN0_1c5f3d82-3fb8-4a15-a584-c4d28cffcdb7_98838ac3-6cb9-4581-b0c4-741bed169f36.mp3"
+  },
+  "air_asMR_v87": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Very close-miked, prominent and satisfying ASMR of a handheld electronics dust blower blowing dust off a circuit board. Rich full-bodied forceful rushing air, textured soft gusts and rhythmic puffs, immediate audible foreground, consistently strong level, warm low-mid airflow with clear natural detail. Continuous flowing air with no silent gaps, no piercing whistle, no shrill squeal, no harsh treble, no music, no voices, no loud motor. Seamless loop.",
+    "duration_secs": 5,
+    "loop": true,
+    "opus_url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2JADF0ENQWQ24PWFSPFYZQ_9665c71d-939f-46d6-83eb-4aed16370393_6945b7e7-0e58-47f0-a1c5-45de1182cfb4.ogg",
+    "prompt": "Very close-miked, prominent and satisfying ASMR of a handheld electronics dust blower blowing dust off a circuit board. Rich full-bodied forceful rushing air, textured soft gusts and rhythmic puffs, immediate audible foreground, consistently strong level, warm low-mid airflow with clear natural detail. Continuous flowing air with no silent gaps, no piercing whistle, no shrill squeal, no harsh treble, no music, no voices, no loud motor. Seamless loop.",
+    "subtype": "effect",
+    "type": "audio",
+    "url": "https://d2oir5eh8rty2e.cloudfront.net/assets/sounds/effect/direct_asset_generation_01MA2JADF0ENQWQ24PWFSPFYZQ_9665c71d-939f-46d6-83eb-4aed16370393_6945b7e7-0e58-47f0-a1c5-45de1182cfb4.mp3"
+  }
+}
