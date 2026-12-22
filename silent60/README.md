@@ -4,7 +4,7 @@
 
 ## 在线试玩 / 单文件离线运行
 
-- **GitHub Pages 在线试玩**：https://iris7l.github.io/silent60-black-tide/silent60/
+- **GitHub Pages 在线试玩**：https://iris7l.github.io/game-collection/silent60/
 - **单文件离线版**：直接下载本文件夹里的 `Silent60_BlackTide.html`，电脑浏览器双击即可离线运行（内置全部贴图、模型与 Web Audio 音效，无需联网）。
 
 ## 核心特色

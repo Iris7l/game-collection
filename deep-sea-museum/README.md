@@ -4,7 +4,7 @@
 
 增量游戏。捞到的贝币用来改装提灯和潜水装备，展馆里的文物会带来能力和门票收入，离开后展馆照常营业。
 
-**[网页在线玩](https://iris7l.github.io/silent60-black-tide/deep-sea-museum/)**，电脑和手机浏览器都可以。整个游戏约 200 KB，不需要独立显卡。
+**[网页在线玩](https://iris7l.github.io/game-collection/deep-sea-museum/)**，电脑和手机浏览器都可以。整个游戏约 200 KB，不需要独立显卡。
 
 ![下潜](screenshots/dive.webp)
 

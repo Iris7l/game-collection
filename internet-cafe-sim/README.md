@@ -2,7 +2,7 @@
 
 > **单文件 3D 第一人称经营模拟游戏**：从零开始经营一家网吧——买设备、装工位、招待顾客、定价、清扫、睡觉、赚钱。
 
-**🎯 [在线试玩 →](https://iris7l.github.io/silent60-black-tide/internet-cafe-sim/)**（部署在 GitHub Pages，打开即玩）
+**🎯 [在线试玩 →](https://iris7l.github.io/game-collection/internet-cafe-sim/)**（部署在 GitHub Pages，打开即玩）
 
 ---
 
@@ -68,7 +68,7 @@
 
 **部署到 GitHub Pages（已启用）**：
 1. Settings → Pages → Source 选 `main branch / (root)` → Save
-2. 几分钟后 `https://iris7l.github.io/silent60-black-tide/internet-cafe-sim/` 就能访问
+2. 几分钟后 `https://iris7l.github.io/game-collection/internet-cafe-sim/` 就能访问
 
 **本地跑**：
 ```bash

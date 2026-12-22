@@ -1,6 +1,6 @@
 # 梯潮港夜班当铺 (NOCTURNE) 1.3.0
 
-下载 Mac 版：https://github.com/Iris7l/silent60-black-tide/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip
+下载 Mac 版：https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip
 
 完整 Godot 4.8 工程在 `Source/`，用 Godot 导入 `Source/project.godot` 即可。
 

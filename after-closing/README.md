@@ -4,7 +4,7 @@
 
 二次元风格的卡牌爬塔游戏，玩法类似《杀戮尖塔》。花见、绯月、灯里三名角色共用一套牌组和一条生命，轮流站到前排作战。
 
-**[网页在线玩](https://iris7l.github.io/silent60-black-tide/after-closing/)**，电脑和手机浏览器都可以，建议用电脑。首次加载约 5 MB，其余模型在后台读取。
+**[网页在线玩](https://iris7l.github.io/game-collection/after-closing/)**，电脑和手机浏览器都可以，建议用电脑。首次加载约 5 MB，其余模型在后台读取。
 
 ![战斗](screenshots/battle.webp)
 
