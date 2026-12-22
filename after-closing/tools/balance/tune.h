@@ -1,0 +1,1 @@
+static int TH=80,GMAX=15,FS=2,FQ=2,FZ=1,CRK=10,U0=8,U1=20,GOLD0=80;
