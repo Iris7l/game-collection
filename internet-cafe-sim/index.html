@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网吧模拟器</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{overflow:hidden;font-family:'Microsoft YaHei',sans-serif;background:#000}
+        canvas{display:block;width:100vw;height:100vh}
+        #ui{position:fixed;inset:0;pointer-events:none;z-index:10}
+        #ui *{pointer-events:auto}
+        .hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+        .hud-g{display:flex;gap:5px}
+        .hud-i{background:rgba(0,0,0,.7);color:#fff;padding:5px 10px;border-radius:4px;font-size:11px;backdrop-filter:blur(3px)}
+        #loc{position:absolute;top:36px;left:8px;background:rgba(0,0,0,.7);color:#aaa;padding:4px 8px;border-radius:4px;font-size:10px}
+        #time{position:absolute;top:36px;right:8px;background:rgba(0,0,0,.7);color:#ccc;padding:4px 8px;border-radius:4px;font-size:10px}
+        #crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:12px;height:12px;pointer-events:none}
+        #crosshair::before,#crosshair::after{content:'';position:absolute;background:rgba(255,255,255,.6)}
+        #crosshair::before{width:1.5px;height:100%;left:50%;transform:translateX(-50%)}
+        #crosshair::after{width:100%;height:1.5px;top:50%;transform:translateY(-50%)}
+        #prompt{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:7px 16px;border-radius:4px;font-size:12px;display:none;border:1px solid rgba(255,255,255,.15)}
+        #inv-bar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:3px}
+        .inv-s{width:48px;height:48px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.2);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;color:#aaa;cursor:pointer;position:relative}
+        .inv-s.active{border-color:#4af;background:rgba(74,158,255,.15)}
+        .inv-s .ico{font-size:16px}
+        .inv-s .cnt{position:absolute;top:1px;right:3px;font-size:8px;color:#6c6}
+        #carry-info{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:10px;color:#888;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:3px}
+        #held-item{position:absolute;bottom:15%;right:15%;font-size:11px;color:#fff;background:rgba(0,0,0,.7);padding:5px 10px;border-radius:4px;display:none}
+        #dirt-meter{position:absolute;top:56px;left:8px;background:rgba(0,0,0,.7);color:#aaa;padding:4px 8px;border-radius:4px;font-size:10px;display:none}
+        .panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(10,10,18,.97);color:#fff;padding:20px 24px;border-radius:10px;display:none;z-index:20;max-height:80vh;overflow-y:auto;min-width:420px;max-width:600px;pointer-events:auto}
+        .panel h2{text-align:center;margin-bottom:12px;font-size:15px}
+        .panel-x{position:absolute;top:8px;right:12px;background:none;border:none;color:#888;font-size:16px;cursor:pointer}
+        #shop-panel{border:1px solid #4af}
+        #shop-panel h2{color:#4af}
+        .si{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin:3px 0;background:rgba(255,255,255,.03);border-radius:4px;border:1px solid rgba(255,255,255,.05);cursor:pointer;transition:.1s}
+        .si:hover{background:rgba(74,158,255,.1);border-color:rgba(74,158,255,.3)}
+        .si.off{opacity:.3;cursor:not-allowed}
+        .si .nm{font-size:11px}.si .ds{font-size:9px;color:#777}
+        .si .pr{color:#6c6;font-weight:600;font-size:12px}
+        .cat-h{font-size:10px;color:#888;margin:8px 0 4px;padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .tier{font-size:8px;padding:1px 4px;border-radius:2px;margin-left:4px}
+        .t-b{background:#1a3a1a;color:#6c6}.t-s{background:#1a2a4a;color:#6af}.t-p{background:#3a1a3a;color:#c6f}
+        .notif{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:6px 16px;border-radius:4px;font-size:11px;z-index:30;border:1px solid rgba(74,158,255,.4);animation:nA 2.5s ease forwards;pointer-events:none}
+        .notif.e{border-color:rgba(100,200,100,.5)}.notif.w{border-color:rgba(255,100,50,.5)}
+        @keyframes nA{0%{opacity:0;transform:translateX(-50%) translateY(-5px)}10%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1}100%{opacity:0}}
+        #start{position:fixed;inset:0;background:linear-gradient(160deg,#070714,#0f1a2e);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:100;color:#fff}
+        #start h1{font-size:36px;margin-bottom:4px}
+        #start .sub{color:#556;font-size:12px;margin-bottom:28px}
+        #start button{padding:11px 40px;font-size:14px;background:#4a9eff;color:#fff;border:none;border-radius:5px;cursor:pointer}
+        #start button:hover{background:#5cb0ff}
+        .ctrl{margin-top:20px;color:#445;font-size:10px;text-align:center;line-height:2.2}
+        #sleep-ov{position:fixed;inset:0;background:#000;z-index:50;display:none;justify-content:center;align-items:center;color:#fff;font-size:16px;flex-direction:column;gap:8px;pointer-events:auto}
+        #pricing-panel{border:1px solid #f94;min-width:360px}
+        #pricing-panel h2{color:#f94}
+        .pr-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+        .pr-row label{font-size:11px}.pr-row input{width:90px}.pr-row .v{font-size:11px;color:#6c6;min-width:32px;text-align:right}
+        .mtab{padding:5px 10px;font-size:10px;background:rgba(255,255,255,.05);color:#888;border:1px solid rgba(255,255,255,.1);border-radius:3px;cursor:pointer}
+        .mtab.active{background:rgba(74,158,255,.15);color:#4af;border-color:rgba(74,158,255,.4)}
+        .item-card{display:flex;gap:10px;padding:8px;margin:4px 0;background:rgba(255,255,255,.03);border-radius:5px;border:1px solid rgba(255,255,255,.05);cursor:pointer;align-items:center}
+        .item-card:hover{background:rgba(74,158,255,.08);border-color:rgba(74,158,255,.2)}
+        .item-card.off{opacity:.35;cursor:not-allowed}
+        .item-preview{width:60px;height:50px;background:rgba(0,0,0,.3);border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+        .item-preview canvas{width:60px;height:50px}
+        .item-detail{flex:1}.item-detail h4{font-size:11px;margin-bottom:2px}.item-detail p{font-size:9px;color:#777}
+        .item-card .pr{color:#6c6;font-weight:600;font-size:12px;white-space:nowrap}
+        .status-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px}
+        .status-row .label{color:#888}.status-row .val{color:#fff}
+        #tutorial{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(5,8,20,.96);color:#fff;padding:24px 30px;border-radius:12px;border:1px solid rgba(74,158,255,.5);z-index:90;display:none;max-width:520px;width:90%;pointer-events:auto;box-shadow:0 8px 40px rgba(0,0,0,.7)}
+        #tutorial h2{color:#4af;font-size:16px;margin-bottom:12px;text-align:center}
+        #tutorial .tut-step{font-size:12px;line-height:2;color:#ccc}
+        #tutorial .tut-step b{color:#4af}
+        #tutorial .tut-step .key{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:3px;padding:1px 6px;font-size:10px;color:#fff;font-weight:bold;margin:0 2px}
+        #tutorial .tut-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+        #tutorial .tut-nav button{padding:8px 20px;font-size:12px;background:#4a9eff;color:#fff;border:none;border-radius:4px;cursor:pointer}
+        #tutorial .tut-nav button:hover{background:#5cb0ff}
+        #tutorial .tut-nav .skip{background:none;border:1px solid #444;color:#888}
+        #tutorial .tut-nav .skip:hover{color:#fff;border-color:#666}
+        #tutorial .tut-pg{font-size:10px;color:#556}
+        #tut-hint{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(10,20,40,.92);color:#cde;padding:8px 16px;border-radius:6px;font-size:11px;z-index:15;display:none;border:1px solid rgba(74,158,255,.3);max-width:360px;text-align:center;pointer-events:none;animation:tutPulse 2s infinite}
+        @keyframes tutPulse{0%,100%{border-color:rgba(74,158,255,.3)}50%{border-color:rgba(74,158,255,.7)}}
+    </style>
+</head>
+<body>
+<div id="start">
+    <h1>网吧模拟器</h1>
+    <p class="sub">Internet Cafe Simulator</p>
+    <button onclick="showTutorial()">开始游戏</button>
+    <div class="ctrl">
+        WASD移动 | 鼠标视角 | E互动/拾取<br>
+        Q放下手中物品 | F清扫 | ESC退出
+    </div>
+</div>
+<div id="tutorial">
+    <h2>📖 新手指引</h2>
+    <div class="tut-step" id="tut-content"></div>
+    <div class="tut-nav">
+        <button class="skip" onclick="skipTut()">跳过教程</button>
+        <span class="tut-pg" id="tut-pg">1/6</span>
+        <button onclick="nextTut()">下一步 →</button>
+    </div>
+</div>
+<div id="tut-hint"></div>
+<div id="ui">
+    <div class="hud"><div class="hud-g"><div class="hud-i">💰<span id="h-m">¥3000</span></div><div class="hud-i">👥<span id="h-c">0</span></div></div><div class="hud-g"><div class="hud-i">🖥️<span id="h-s">0台</span></div><div class="hud-i">⭐<span id="h-r">3.0</span></div></div></div>
+    <div id="loc">📍 网吧</div>
+    <div id="time">第1天 08:00</div>
+    <div id="dirt-meter">🧹 清洁度: 100%</div>
+    <div id="crosshair"></div>
+    <div id="prompt"></div>
+    <div id="held-item"></div>
+    <div id="carry-info">背包 0/6</div>
+    <div id="inv-bar"></div>
+</div>
+<div class="panel" id="mgmt-panel" style="min-width:600px;max-width:700px;border:1px solid #4af;">
+    <button class="panel-x" onclick="closeP()">&times;</button>
+    <h2 style="color:#4af">💻 管理电脑</h2>
+    <div style="display:flex;gap:5px;margin-bottom:10px">
+        <button class="mtab active" data-t="shop" onclick="mgmtTab('shop')">🛒 在线商城</button>
+        <button class="mtab" data-t="status" onclick="mgmtTab('status')">📊 经营状态</button>
+        <button class="mtab" data-t="finance" onclick="mgmtTab('finance')">💰 财务/房租</button>
+        <button class="mtab" data-t="pricing" onclick="mgmtTab('pricing')">🏷️ 定价</button>
+    </div>
+    <div id="mgmt-c"></div>
+</div>
+<div class="panel" id="shop-panel" style="display:none"></div>
+<div class="panel" id="pricing-panel" style="display:none"></div>
+<div id="sleep-ov"><div>💤 睡眠中...</div><div id="sl-t" style="font-size:12px;color:#888"></div></div>
+<canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ======================== DATA ========================
+const CATS=['桌子','椅子','主机','显示器','键鼠','耳机'];
+const CKEYS=['desk','chair','pc','monitor','kb','headset'];
+const TIERS={budget:{l:'经济',c:'t-b'},standard:{l:'标准',c:'t-s'},premium:{l:'高端',c:'t-p'}};
+const CAT={
+// 经济型全套≈¥680，日收入≈¥200，约3天回本
+// 标准型全套≈¥1900，日收入≈¥500，约4天回本
+// 高端型全套≈¥3900，日收入≈¥1000，约4天回本
+desk_b:{name:'简易桌',cat:'桌子',tier:'budget',price:80,sat:1},
+desk_s:{name:'标准电脑桌',cat:'桌子',tier:'standard',price:180,sat:3},
+desk_p:{name:'电竞桌',cat:'桌子',tier:'premium',price:380,sat:6},
+chair_b:{name:'普通椅子',cat:'椅子',tier:'budget',price:50,sat:1},
+chair_s:{name:'人体工学椅',cat:'椅子',tier:'standard',price:200,sat:4},
+chair_p:{name:'电竞椅',cat:'椅子',tier:'premium',price:450,sat:7},
+pc_b:{name:'办公主机i3',cat:'主机',tier:'budget',price:350,sat:2},
+pc_s:{name:'游戏主机i5',cat:'主机',tier:'standard',price:980,sat:6},
+pc_p:{name:'发烧主机i7',cat:'主机',tier:'premium',price:2000,sat:10},
+mon_b:{name:'21寸60Hz',cat:'显示器',tier:'budget',price:150,sat:1},
+mon_s:{name:'27寸144Hz',cat:'显示器',tier:'standard',price:380,sat:5},
+mon_p:{name:'32寸曲面',cat:'显示器',tier:'premium',price:800,sat:8},
+kb_b:{name:'普通键鼠',cat:'键鼠',tier:'budget',price:35,sat:1},
+kb_s:{name:'机械键鼠',cat:'键鼠',tier:'standard',price:120,sat:3},
+kb_p:{name:'旗舰外设',cat:'键鼠',tier:'premium',price:200,sat:5},
+hs_b:{name:'入耳耳机',cat:'耳机',tier:'budget',price:15,sat:1},
+hs_s:{name:'头戴7.1',cat:'耳机',tier:'standard',price:80,sat:3},
+hs_p:{name:'旗舰耳机',cat:'耳机',tier:'premium',price:180,sat:5},
+mop:{name:'拖把',cat:'工具',tier:'budget',price:20,sat:0},
+// 装饰品 - 提升评分
+plant_s:{name:'小盆栽',cat:'装饰',tier:'budget',price:30,sat:0,deco:0.05},
+plant_l:{name:'落地绿植',cat:'装饰',tier:'standard',price:120,sat:0,deco:0.12},
+poster:{name:'电竞海报',cat:'装饰',tier:'budget',price:25,sat:0,deco:0.04},
+painting:{name:'壁画(风景)',cat:'装饰',tier:'standard',price:200,sat:0,deco:0.15},
+neon:{name:'霓虹灯牌',cat:'装饰',tier:'premium',price:350,sat:0,deco:0.2},
+ledstrip:{name:'LED灯带',cat:'装饰',tier:'budget',price:45,sat:0,deco:0.06},
+// 食品饮料 - 顾客随机点单，卖出获利
+food_water:{name:'矿泉水',cat:'食品',tier:'budget',price:2,sat:0,sell:5},
+food_cola:{name:'可乐',cat:'食品',tier:'budget',price:3,sat:0,sell:6},
+food_coffee:{name:'咖啡',cat:'食品',tier:'standard',price:5,sat:0,sell:12},
+food_noodle:{name:'泡面',cat:'食品',tier:'budget',price:3,sat:0,sell:8},
+food_chips:{name:'薯片',cat:'食品',tier:'budget',price:4,sat:0,sell:7},
+food_redbull:{name:'红牛',cat:'食品',tier:'standard',price:6,sat:0,sell:10},
+food_bento:{name:'便当',cat:'食品',tier:'standard',price:8,sat:0,sell:18},
+// 车辆
+car_basic:{name:'二手面包车',cat:'车辆',tier:'budget',price:2000,sat:0},
+car_sedan:{name:'轿车',cat:'车辆',tier:'standard',price:5000,sat:0},
+};
+
+const SLOTS=[
+{x:-4.5,z:-3,r:Math.PI/2},{x:-4.5,z:-.5,r:Math.PI/2},{x:-4.5,z:2,r:Math.PI/2},{x:-4.5,z:4.5,r:Math.PI/2},{x:-4.5,z:7,r:Math.PI/2},
+{x:4.5,z:-3,r:-Math.PI/2},{x:4.5,z:-.5,r:-Math.PI/2},{x:4.5,z:2,r:-Math.PI/2},{x:4.5,z:4.5,r:-Math.PI/2},{x:4.5,z:7,r:-Math.PI/2}
+];
+
+// ======================== STATE ========================
+const G={
+money:3000,day:1,hour:8,min:0,
+stations:[],customers:[],
+inventory:[],// [{id, cat}...] max 6 items carried
+carInventory:[],// items in car trunk (unlimited)
+held:null,// item id currently in hand
+pricing:{budget:8,standard:18,premium:35},
+rent:800,// weekly rent
+rentDueDay:7,// next rent due day
+rating:3.0,panel:null,started:false,
+loc:'cafe',spawnT:0,
+dirt:0,// 0-100, 100=very dirty
+hasCar:null,// null or car id
+carParked:{x:12,z:14},
+inCar:false,
+packages:[],delivered:[],
+usedStock:[],lastStockDay:0,
+assembling:null,// {slotIdx, placed:{}}
+foodStock:{},// {food_id: quantity}
+decorations:[],// [{id, x, y, z, mesh}] placed decorations
+decoBonus:0,// total decoration rating bonus
+};
+
+const MAX_CARRY=6;
+
+// ======================== THREE ========================
+const canvas=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:true});
+R.setSize(innerWidth,innerHeight);R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.toneMapping=THREE.LinearToneMapping;R.toneMappingExposure=1.6;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x88ccee);
+const cam=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,200);
+cam.position.set(0,1.7,8);
+
+// Lighting
+scene.add(new THREE.AmbientLight(0xffffff,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(10,20,8);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-40;sun.shadow.camera.right=40;sun.shadow.camera.top=40;sun.shadow.camera.bottom=-40;
+scene.add(sun);
+
+function addPL(x,y,z,int=1){const l=new THREE.PointLight(0xffffff,int,7);l.position.set(x,y,z);scene.add(l);}
+for(let x=-3;x<=3;x+=3)for(let z=-3;z<=7;z+=2.5)addPL(x,3.6,z,1);
+
+// ======================== HELPERS ========================
+function bx(w,h,d,c,props={}){
+    const mat=new THREE.MeshStandardMaterial({color:c,...props});
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.castShadow=true;m.receiveShadow=true;return m;
+}
+function cyl(rt,rb,h,c){
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,8),new THREE.MeshStandardMaterial({color:c}));
+    m.castShadow=true;return m;
+}
+
+// ======================== WORLD ========================
+// Cafe
+const flr=bx(16,.2,18,0x999999);flr.position.set(0,-.1,2);flr.receiveShadow=true;scene.add(flr);
+const ceil=bx(16,.15,18,0xeeeeee);ceil.position.set(0,4,2);scene.add(ceil);
+function wall(w,h,d,x,y,z){const m=bx(w,h,d,0xdddddd);m.position.set(x,y,z);scene.add(m);}
+wall(16,4,.2,0,2,-7);wall(.2,4,18,-8,2,2);wall(.2,4,18,8,2,2);
+wall(5,4,.2,-5.5,2,11);wall(5,4,.2,5.5,2,11);wall(6,1.2,.2,0,3.4,11);
+
+// Counter
+const ctr=bx(2.5,1,.7,0x8b6b4a);ctr.position.set(5.5,.5,8.5);scene.add(ctr);
+// Management computer on counter
+const mPC=new THREE.Group();
+const mMon=bx(.45,.32,.025,0x111111);mMon.position.set(0,.28,-.08);mPC.add(mMon);
+const mScr=bx(.4,.27,.01,0x1a3a5a,{emissive:0x112244,emissiveIntensity:.4});mScr.position.set(0,.28,-.06);mPC.add(mScr);
+const mSt=bx(.03,.12,.03,0x888888);mSt.position.set(0,.08,-.08);mPC.add(mSt);
+const mKb=bx(.3,.012,.1,0x222222);mKb.position.set(0,.02,.12);mPC.add(mKb);
+mPC.position.set(5.5,1.05,8.5);
+mPC.userData={type:'mgmt-pc'};
+scene.add(mPC);
+
+// Slot markers
+const slotM=[];
+SLOTS.forEach((s,i)=>{const m=bx(1.4,.02,1.8,0xaabbdd,{transparent:true,opacity:.4,emissive:0x4466aa,emissiveIntensity:.2});m.position.set(s.x,.01,s.z);m.rotation.y=s.r;m.userData={type:'slot',idx:i};scene.add(m);slotM.push(m);});
+
+// Ground & road
+const gnd=bx(120,.1,120,0x77aa55);gnd.position.set(0,-.2,40);gnd.receiveShadow=true;scene.add(gnd);
+const road=bx(10,.12,120,0x555555);road.position.set(0,-.14,40);scene.add(road);
+const sw1=bx(2.5,.14,120,0xaaaaaa);sw1.position.set(-6.25,-.08,40);scene.add(sw1);
+const sw2=bx(2.5,.14,120,0xaaaaaa);sw2.position.set(6.25,-.08,40);scene.add(sw2);
+const roofC=bx(16.4,.3,18.4,0xcc5533);roofC.position.set(0,4.15,2);scene.add(roofC);
+
+// HOME (z=30)
+const HP={x:0,z:30};
+const hf=bx(8,.2,8,0xbb9966);hf.position.set(HP.x,-.1,HP.z);scene.add(hf);
+function hw(w,h,d,x,y,z){const m=bx(w,h,d,0xeeddcc);m.position.set(x,y,z);scene.add(m);}
+hw(8,3,.2,HP.x,1.5,HP.z-4);hw(.2,3,8,HP.x-4,1.5,HP.z);hw(.2,3,8,HP.x+4,1.5,HP.z);
+hw(2.5,3,.2,HP.x-2.75,1.5,HP.z+4);hw(2.5,3,.2,HP.x+2.75,1.5,HP.z+4);hw(3,.8,.2,HP.x,2.6,HP.z+4);
+const hRoof=bx(8.4,.25,8.4,0xcc5533);hRoof.position.set(HP.x,3.12,HP.z);scene.add(hRoof);
+const hCeil=bx(8,.15,8,0xeeeeee);hCeil.position.set(HP.x,3,HP.z);scene.add(hCeil);
+addPL(HP.x,2.8,HP.z,.8);
+const bed=bx(1.8,.4,2.2,0x6b4a2a);bed.position.set(HP.x-2,.2,HP.z-2);bed.userData={type:'bed'};scene.add(bed);
+const matt=bx(1.6,.2,2,0x4466aa);matt.position.set(HP.x-2,.5,HP.z-2);scene.add(matt);
+const pillow=bx(.5,.15,.35,0xeeeeff);pillow.position.set(HP.x-2,.65,HP.z-2.8);scene.add(pillow);
+
+// SECOND-HAND MARKET (z=20, x=-18)
+const MP={x:-18,z:20};
+const mFlr=bx(10,.2,12,0xaa9977);mFlr.position.set(MP.x,-.1,MP.z);scene.add(mFlr);
+function mw(w,h,d,x,y,z){const m=bx(w,h,d,0xccbbaa);m.position.set(x,y,z);scene.add(m);}
+mw(10,3.5,.2,MP.x,1.75,MP.z-6);mw(.2,3.5,12,MP.x-5,1.75,MP.z);mw(.2,3.5,12,MP.x+5,1.75,MP.z);
+mw(3.5,3.5,.2,MP.x-3.25,1.75,MP.z+6);mw(3.5,3.5,.2,MP.x+3.25,1.75,MP.z+6);mw(3,1,.2,MP.x,3,MP.z+6);
+const mRoof=bx(10.4,.25,12.4,0x885533);mRoof.position.set(MP.x,3.62,MP.z);scene.add(mRoof);
+const mCeil=bx(10,.15,12,0xddddcc);mCeil.position.set(MP.x,3.5,MP.z);scene.add(mCeil);
+addPL(MP.x,3.2,MP.z,.8);addPL(MP.x,3.2,MP.z-3,.6);addPL(MP.x,3.2,MP.z+3,.6);
+// Sign
+const mSign=bx(2,.5,.1,0x44aa44,{emissive:0x228822,emissiveIntensity:.3});mSign.position.set(MP.x,2.8,MP.z+6.1);scene.add(mSign);
+
+// Shelves in market
+const shelfPositions=[
+    {x:MP.x-3,z:MP.z-3},{x:MP.x-3,z:MP.z},{x:MP.x-3,z:MP.z+3},
+    {x:MP.x+3,z:MP.z-3},{x:MP.x+3,z:MP.z},{x:MP.x+3,z:MP.z+3},
+];
+const shelfMeshes=[];
+shelfPositions.forEach(p=>{
+    const shelf=new THREE.Group();
+    const frame=bx(.15,1.5,.6,0x6b4a2a);frame.position.set(-.4,.75,0);shelf.add(frame);
+    const frame2=frame.clone();frame2.position.x=.4;shelf.add(frame2);
+    [.4,.8,1.2].forEach(y=>{const plank=bx(.9,.03,.55,0x8b6b4a);plank.position.y=y;shelf.add(plank);});
+    shelf.position.set(p.x,0,p.z);
+    shelf.userData={type:'shelf',idx:shelfMeshes.length};
+    scene.add(shelf);shelfMeshes.push(shelf);
+});
+
+// Items on shelves (visual) - will be populated
+const shelfItems=[];// {mesh, shelfIdx, itemData}
+
+function refreshMarketVisuals(){
+    shelfItems.forEach(si=>scene.remove(si.mesh));
+    shelfItems.length=0;
+    G.usedStock.forEach((item,i)=>{
+        const sIdx=i%shelfPositions.length;
+        const row=Math.floor(i/shelfPositions.length);
+        const sp=shelfPositions[sIdx];
+        const mesh=createItemMesh(item.originalId||item.id,0.35);
+        mesh.position.set(sp.x+(row%3-1)*0.25, .45+Math.floor(row/3)*.4, sp.z);
+        mesh.userData={type:'market-item',idx:i};
+        scene.add(mesh);
+        shelfItems.push({mesh,shelfIdx:sIdx,itemData:item});
+    });
+}
+
+// CAR DEALERSHIP (z=20, x=18)
+const DP={x:18,z:20};
+const dFlr=bx(12,.2,10,0xaaaaaa);dFlr.position.set(DP.x,-.1,DP.z);scene.add(dFlr);
+function dw(w,h,d,x,y,z){const m=bx(w,h,d,0xddddee);m.position.set(x,y,z);scene.add(m);}
+dw(12,3.5,.2,DP.x,1.75,DP.z-5);dw(.2,3.5,10,DP.x-6,1.75,DP.z);dw(.2,3.5,10,DP.x+6,1.75,DP.z);
+dw(4,3.5,.2,DP.x-4,1.75,DP.z+5);dw(4,3.5,.2,DP.x+4,1.75,DP.z+5);dw(4,1,.2,DP.x,3,DP.z+5);
+const dRoof=bx(12.4,.25,10.4,0x5555aa);dRoof.position.set(DP.x,3.62,DP.z);scene.add(dRoof);
+addPL(DP.x,3.2,DP.z,1);
+const dSign=bx(2.5,.5,.1,0x3355aa,{emissive:0x2244aa,emissiveIntensity:.3});dSign.position.set(DP.x,2.8,DP.z+5.1);scene.add(dSign);
+
+// Display cars in dealership
+function createCarMesh(type,scale=1){
+    const g=new THREE.Group();
+    const isVan=type==='car_basic';
+    const bodyC=isVan?0x888888:0x3355aa;
+    const bodyW=isVan?1.8:1.6,bodyH=isVan?1.2:0.8,bodyD=isVan?3.5:4;
+    const body=bx(bodyW,bodyH,bodyD,bodyC,{metalness:.4,roughness:.4});body.position.y=.6+bodyH/2;g.add(body);
+    // Cabin
+    const cabW=isVan?1.6:1.4,cabH=isVan?.8:.7,cabD=isVan?1.8:1.8;
+    const cab=bx(cabW,cabH,cabD,bodyC,{metalness:.3});cab.position.set(0,.6+bodyH+cabH/2,isVan?-.5:-.3);g.add(cab);
+    // Windows
+    const winMat={color:0x88ccff,transparent:true,opacity:.5,metalness:.8};
+    const fw=bx(cabW-.1,.5,.03,0x88ccff,winMat);fw.position.set(0,.6+bodyH+.3,isVan?-1.35:-1.15);g.add(fw);
+    // Wheels
+    const wC=0x222222;
+    [[-bodyW/2-.1,-.8],[bodyW/2+.1,-.8],[-bodyW/2-.1,bodyD/2-.6],[bodyW/2+.1,bodyD/2-.6]].forEach(([wx,wz])=>{
+        const w=cyl(.25,.25,.15,wC);w.rotation.z=Math.PI/2;w.position.set(wx,.25,wz);g.add(w);
+    });
+    // Headlights
+    [-.5,.5].forEach(hx=>{const hl=bx(.2,.1,.05,0xffffcc,{emissive:0xffffaa,emissiveIntensity:.5});hl.position.set(hx,.8,bodyD/2);g.add(hl);});
+    g.scale.setScalar(scale);
+    return g;
+}
+
+// Cars in dealership
+const dealerCars=[];
+[{id:'car_basic',x:DP.x-2.5,z:DP.z-1},{id:'car_sedan',x:DP.x+2.5,z:DP.z-1}].forEach(dc=>{
+    const mesh=createCarMesh(dc.id,.7);
+    mesh.position.set(dc.x,0,dc.z);mesh.rotation.y=Math.PI/2;
+    mesh.userData={type:'dealer-car',carId:dc.id};
+    scene.add(mesh);dealerCars.push(mesh);
+});
+
+// Player's car (hidden initially)
+let playerCarMesh=null;
+function spawnPlayerCar(){
+    if(playerCarMesh)scene.remove(playerCarMesh);
+    playerCarMesh=createCarMesh(G.hasCar,1);
+    playerCarMesh.position.set(G.carParked.x,0,G.carParked.z);
+    playerCarMesh.userData={type:'player-car'};
+    scene.add(playerCarMesh);
+}
+
+// Trees & lamps
+function tree(x,z){const t=cyl(.12,.18,2,0x6b4a2a);t.position.set(x,1,z);scene.add(t);const l=new THREE.Mesh(new THREE.SphereGeometry(.9,6,5),new THREE.MeshStandardMaterial({color:0x44aa44}));l.position.set(x,2.5,z);l.castShadow=true;scene.add(l);}
+tree(-12,14);tree(12,14);tree(-12,30);tree(12,30);tree(-12,40);tree(12,40);tree(-8,22);tree(8,22);
+
+// Dirt system visuals
+const dirtSpots=[];
+function updateDirtVisuals(){
+    const needed=Math.floor(G.dirt/5);
+    while(dirtSpots.length<needed&&dirtSpots.length<20){
+        const d=bx(.3+Math.random()*.3,.01,.3+Math.random()*.3,0x555544,{transparent:true,opacity:.4});
+        d.position.set(-5+Math.random()*10,.02,-5+Math.random()*12);
+        scene.add(d);dirtSpots.push(d);
+    }
+    while(dirtSpots.length>needed){const d=dirtSpots.pop();scene.remove(d);}
+}
+
+// Package visuals at door - each item shown as its own 3D model
+let pkgMeshes=[];// individual meshes at the door
+function updatePkgVisual(){
+    // Remove old
+    pkgMeshes.forEach(m=>scene.remove(m));
+    pkgMeshes=[];
+    // Create one 3D mesh per delivered item
+    G.delivered.forEach((id,i)=>{
+        const mesh=createItemMesh(id,.6);
+        const col=i%4,row=Math.floor(i/4);
+        mesh.position.set(1.5+col*.7, 0, 11.3+row*.6);
+        mesh.userData={type:'package',pkgIdx:i};
+        scene.add(mesh);
+        pkgMeshes.push(mesh);
+    });
+}
+
+// ======================== ITEM 3D MODELS ========================
+function createItemMesh(id,scale=1){
+    const g=new THREE.Group();
+    const item=CAT[id];if(!item)return g;
+    const cat=item.cat;
+    if(cat==='桌子'){
+        const top=bx(.8,.03,.5,0x7a6a4a);top.position.y=.5;g.add(top);
+        [[-0.35,.25,-.2],[.35,.25,-.2],[-.35,.25,.2],[.35,.25,.2]].forEach(p=>{const l=bx(.03,.5,.03,0x888888);l.position.set(...p);g.add(l);});
+    }else if(cat==='椅子'){
+        const s=bx(.3,.03,.3,0x4a4a4a);s.position.y=.3;g.add(s);
+        const b=bx(.28,.3,.03,0x4a4a4a);b.position.set(0,.48,-.13);g.add(b);
+        const p=cyl(.02,.02,.25,0x888888);p.position.y=.15;g.add(p);
+    }else if(cat==='主机'){
+        const c=bx(.15,.35,.3,0x1a1a1a);c.position.y=.175;g.add(c);
+        const led=bx(.01,.01,.01,0x00ff00,{emissive:0x00ff00,emissiveIntensity:3});led.position.set(0,.3,.16);g.add(led);
+    }else if(cat==='显示器'){
+        const m=bx(.45,.3,.02,0x111111);m.position.y=.35;g.add(m);
+        const s=bx(.4,.25,.01,0x333344);s.position.set(0,.35,.015);g.add(s);
+        const st=bx(.03,.12,.03,0x888888);st.position.y=.12;g.add(st);
+    }else if(cat==='键鼠'){
+        const k=bx(.3,.015,.1,0x222222);k.position.y=.01;g.add(k);
+        const m=bx(.04,.015,.06,0x222222);m.position.set(.2,.01,0);g.add(m);
+    }else if(cat==='耳机'){
+        const band=new THREE.Mesh(new THREE.TorusGeometry(.06,.01,6,12,Math.PI),new THREE.MeshStandardMaterial({color:0x222222}));
+        band.position.y=.12;band.rotation.z=Math.PI;g.add(band);
+    }else if(cat==='工具'){
+        const pole=cyl(.015,.015,.8,0xaa8844);pole.position.y=.4;g.add(pole);
+        const head=bx(.2,.02,.08,0x888888);head.position.y=.02;g.add(head);
+    }else if(cat==='装饰'){
+        if(id==='plant_s'){
+            const pot=cyl(.04,.035,.06,0xcc6633);pot.position.y=.03;g.add(pot);
+            const leaf=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshStandardMaterial({color:0x33aa33}));leaf.position.y=.1;g.add(leaf);
+        }else if(id==='plant_l'){
+            const pot=cyl(.06,.05,.12,0xaa5522);pot.position.y=.06;g.add(pot);
+            const trunk=cyl(.015,.012,.3,0x664422);trunk.position.y=.25;g.add(trunk);
+            for(let i=0;i<3;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.06,6,5),new THREE.MeshStandardMaterial({color:0x228822}));l.position.set(Math.sin(i*2.1)*.04,.35+i*.06,Math.cos(i*2.1)*.04);g.add(l);}
+        }else if(id==='poster'||id==='painting'){
+            const frame=bx(.4,.3,.02,id==='poster'?0xdddddd:0x8B4513);g.add(frame);
+            const art=bx(.35,.25,.01,id==='poster'?0x2244aa:0x44aa66);art.position.z=.011;g.add(art);
+        }else if(id==='neon'){
+            const tube=bx(.5,.12,.02,0xff00ff,{emissive:0xff00ff,emissiveIntensity:.6});g.add(tube);
+        }else if(id==='ledstrip'){
+            const strip=bx(.6,.015,.01,0x00ffff,{emissive:0x00ffff,emissiveIntensity:.5});g.add(strip);
+        }
+    }else if(cat==='食品'){
+        if(id==='food_water'||id==='food_cola'||id==='food_redbull'){
+            const bottle=cyl(.02,.02,.1,id==='food_water'?0x88ccff:id==='food_cola'?0xcc2200:0x2244cc);bottle.position.y=.05;g.add(bottle);
+        }else if(id==='food_coffee'){
+            const cup=cyl(.025,.02,.07,0xffffff);cup.position.y=.035;g.add(cup);
+        }else if(id==='food_noodle'){
+            const cup=cyl(.03,.03,.08,0xffcc00);cup.position.y=.04;g.add(cup);
+        }else if(id==='food_chips'){
+            const bag=bx(.06,.08,.02,0xff6600);bag.position.y=.04;g.add(bag);
+        }else if(id==='food_bento'){
+            const box=bx(.1,.03,.08,0x222222);box.position.y=.015;g.add(box);
+        }
+    }else if(cat==='车辆'){
+        return createCarMesh(id,.3);
+    }
+    g.scale.setScalar(scale);
+    return g;
+}
+
+// ======================== FIRST PERSON HANDS + HELD ITEM ========================
+const handGroup=new THREE.Group();
+// Simple arm/hand meshes
+const armR=bx(.06,.3,.06,0xffcc99);armR.position.set(.25,-.3,.4);armR.rotation.x=-.3;
+handGroup.add(armR);
+cam.add(handGroup);
+scene.add(cam);
+
+let heldMesh=null;
+function updateHeldVisual(){
+    if(heldMesh){handGroup.remove(heldMesh);heldMesh=null;}
+    if(G.held){
+        heldMesh=createItemMesh(G.held,.5);
+        heldMesh.position.set(.3,-.2,-.5);
+        heldMesh.rotation.set(.1,-.2,0);
+        handGroup.add(heldMesh);
+        document.getElementById('held-item').style.display='block';
+        const hint=G.held==='mop'?'[F]清扫 [Q]放下':'[Q]放下 [E]安装';
+        document.getElementById('held-item').textContent='手持: '+CAT[G.held].name+' | '+hint;
+    }else{
+        document.getElementById('held-item').style.display='none';
+    }
+}
+
+// ======================== PLAYER ========================
+const pp=new THREE.Vector3(0,1.7,8);
+const eu=new THREE.Euler(0,0,0,'YXZ');
+let lk=false;const keys={};let walkT=0;
+
+document.addEventListener('keydown',e=>{keys[e.code]=true;onKey(e);});
+document.addEventListener('keyup',e=>{keys[e.code]=false;});
+document.addEventListener('mousemove',e=>{
+    if(!lk||G.panel)return;
+    eu.setFromQuaternion(cam.quaternion);eu.y-=e.movementX*.002;eu.x-=e.movementY*.002;
+    eu.x=Math.max(-1.4,Math.min(1.4,eu.x));cam.quaternion.setFromEuler(eu);
+});
+document.addEventListener('pointerlockchange',()=>{lk=document.pointerLockElement===canvas;});
+canvas.addEventListener('click',()=>{if(!G.panel&&G.started)canvas.requestPointerLock();});
+
+function updatePlayer(dt){
+    if(G.panel||G.inCar)return;
+    const spd=4.5;
+    const fwd=new THREE.Vector3(),rt=new THREE.Vector3();
+    cam.getWorldDirection(fwd);fwd.y=0;fwd.normalize();
+    rt.crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize();
+    const mv=new THREE.Vector3();
+    if(keys.KeyW)mv.add(fwd);if(keys.KeyS)mv.sub(fwd);
+    if(keys.KeyD)mv.add(rt);if(keys.KeyA)mv.sub(rt);
+    let moving=mv.length()>0;
+    if(moving){mv.normalize().multiplyScalar(spd*dt);pp.add(mv);}
+    // Walk bobbing (simulates feet movement)
+    if(moving){walkT+=dt*10;pp.y=1.7+Math.sin(walkT)*0.06;}else{walkT=0;pp.y=1.7;}
+    // Arm swing
+    armR.rotation.x=moving?-.3+Math.sin(walkT)*.15:-.3;
+    cam.position.copy(pp);
+    // Location
+    let loc='outside';
+    if(pp.z<11&&pp.z>-7&&pp.x>-8&&pp.x<8)loc='cafe';
+    else if(pp.z>HP.z-4&&pp.z<HP.z+4&&pp.x>HP.x-4&&pp.x<HP.x+4)loc='home';
+    else if(pp.x>MP.x-5&&pp.x<MP.x+5&&pp.z>MP.z-6&&pp.z<MP.z+6)loc='market';
+    else if(pp.x>DP.x-6&&pp.x<DP.x+6&&pp.z>DP.z-5&&pp.z<DP.z+5)loc='dealer';
+    if(loc!==G.loc){G.loc=loc;const n={cafe:'📍 网吧',outside:'📍 室外',home:'📍 我的家',market:'📍 二手市场',dealer:'📍 汽车市场'};document.getElementById('loc').textContent=n[loc];}
+}
+
+// ======================== INTERACTION ========================
+const ray=new THREE.Raycaster();ray.far=3;
+
+function checkInt(){
+    if(G.panel){document.getElementById('prompt').style.display='none';return;}
+    ray.setFromCamera(new THREE.Vector2(0,0),cam);
+    const hits=ray.intersectObjects(scene.children,true);
+    const pr=document.getElementById('prompt');
+    for(const h of hits){
+        let o=h.object;while(o&&!o.userData.type)o=o.parent;if(!o)continue;
+        const t=o.userData.type;
+        if(t==='package'){const pId=G.delivered[o.userData.pkgIdx];pr.textContent=`[E] 拿起: ${CAT[pId]?CAT[pId].name:'物品'}`;pr.style.display='block';return;}
+        if(t==='mgmt-pc'){pr.textContent='[E] 使用管理电脑';pr.style.display='block';return;}
+        if(t==='slot'){
+            const sidx=o.userData.idx;const used=G.stations.some(s=>s.slotIndex===sidx);
+            if(!used){
+                const comp=slotComponents[sidx];
+                const placed=comp?CKEYS.filter(k=>comp[k]).length:0;
+                const missing=comp?CATS.filter((_,i)=>!comp[CKEYS[i]]).join('、'):'全部';
+                if(G.held){const hCat=CAT[G.held]?.cat;pr.textContent=`[E] 安装${hCat||'物品'} (已装${placed}/6)`;}
+                else pr.textContent=placed>0?`工位(${placed}/6) 还需: ${missing}`:'[E] 手持设备后按E安装';
+                pr.style.display='block';return;
+            }
+        }
+        if(t==='station'){const st=G.stations[o.userData.si];if(st&&st.occupied&&st.customer){const c=st.customer;let txt=`已消费¥${c.totalPaid.toFixed(1)} | 剩${Math.max(0,((c.totalTime-c.timeSpent)*60)).toFixed(0)}分`;if(c.wantFood)txt+=` | 🍴想要${CAT[c.wantFood].name} [E]提供`;pr.textContent=txt;}else pr.textContent=`工位 - 空闲`;pr.style.display='block';return;}
+        if(t==='bed'){pr.textContent='[E] 睡觉';pr.style.display='block';return;}
+        if(t==='market-item'){const it=G.usedStock[o.userData.idx];if(it)pr.textContent=`[E] 购买 ${it.name} ¥${it.price} (${it.condition}%新)`;pr.style.display='block';return;}
+        if(t==='dealer-car'){pr.textContent=`[E] 购买 ${CAT[o.userData.carId].name} ¥${CAT[o.userData.carId].price}`;pr.style.display='block';return;}
+        if(t==='player-car'){pr.textContent=G.held?'[E] 放入后备箱':'[E] 从后备箱取物 / [G] 上车';pr.style.display='block';return;}
+        break;
+    }
+    pr.style.display='none';
+}
+
+function interact(){
+    if(G.panel)return;
+    ray.setFromCamera(new THREE.Vector2(0,0),cam);
+    const hits=ray.intersectObjects(scene.children,true);
+    for(const h of hits){
+        let o=h.object;while(o&&!o.userData.type)o=o.parent;if(!o)continue;
+        const t=o.userData.type;
+        if(t==='package'){
+            const pIdx=o.userData.pkgIdx;
+            if(pIdx===undefined||!G.delivered[pIdx])return;
+            if(G.held){// Already holding something, put in inventory first
+                if(G.inventory.length>=MAX_CARRY){notify('手上有东西且背包满了','w');return;}
+                G.inventory.push(G.held);
+            }
+            const itemId=G.delivered.splice(pIdx,1)[0];
+            G.held=itemId;
+            updateHeldVisual();updatePkgVisual();renderInv();
+            notify(`拿起: ${CAT[itemId].name}`,'e');return;
+        }
+        if(t==='mgmt-pc'){openMgmt();return;}
+        if(t==='slot'){
+            const idx=o.userData.idx;const used=G.stations.some(s=>s.slotIndex===idx);
+            if(!used&&G.held){placeAtSlot(idx);return;}
+            else if(!used&&!G.held){notify('先从背包拿起设备(点击背包栏)再来安装','w');return;}
+        }
+        if(t==='bed'){goSleep();return;}
+        if(t==='market-item'){
+            const mIdx=o.userData.idx;const item=G.usedStock[mIdx];
+            if(!item)return;
+            if(G.money<item.price){notify('余额不足','w');return;}
+            if(G.held){
+                if(G.inventory.length>=MAX_CARRY){notify('手上有东西且背包满了','w');return;}
+                G.inventory.push(G.held);
+            }
+            G.money-=item.price;G.held=item.originalId;
+            G.usedStock.splice(mIdx,1);refreshMarketVisuals();updateHeldVisual();renderInv();
+            notify(`购买二手: ${item.name}`,'e');return;
+        }
+        if(t==='dealer-car'){
+            const cid=o.userData.carId;
+            if(G.money<CAT[cid].price){notify('余额不足','w');return;}
+            if(G.hasCar){notify('已有车辆','w');return;}
+            G.money-=CAT[cid].price;G.hasCar=cid;spawnPlayerCar();
+            notify(`购买车辆: ${CAT[cid].name}！停在网吧旁`,'e');return;
+        }
+        if(t==='player-car'){
+            if(G.held){// Put in trunk
+                G.carInventory.push(G.held);G.held=null;updateHeldVisual();renderInv();
+                notify('放入后备箱','e');
+            }else if(G.carInventory.length>0){// Take from trunk directly to hand
+                const item=G.carInventory.pop();
+                G.held=item;updateHeldVisual();renderInv();
+                notify(`从后备箱取出: ${CAT[item].name}`,'e');
+            }
+            return;
+        }
+        if(t==='station'){
+            const st=G.stations[o.userData.si];
+            if(st&&st.occupied&&st.customer&&st.customer.wantFood){
+                const fid=st.customer.wantFood;
+                if(G.foodStock[fid]>0){
+                    G.foodStock[fid]--;G.money+=CAT[fid].sell;
+                    st.customer.wantFood=null;st.customer.fedCount=(st.customer.fedCount||0)+1;
+                    notify(`提供${CAT[fid].name} +¥${CAT[fid].sell}`,'e');
+                }else{notify(`缺货: ${CAT[fid].name}，去管理电脑进货`,'w');}
+                return;
+            }
+        }
+        break;
+    }
+    // If nothing matched but holding a decoration, place it at crosshair point
+    if(G.held&&CAT[G.held]&&CAT[G.held].cat==='装饰'&&G.loc==='cafe'){
+        ray.setFromCamera(new THREE.Vector2(0,0),cam);
+        const hits2=ray.intersectObjects(scene.children,true);
+        for(const h2 of hits2){
+            if(h2.distance>5)break;
+            const pt=h2.point;
+            const mesh=createItemMesh(G.held,.8);
+            const isWall=(Math.abs(pt.x)>6||pt.z<-5||pt.z>10);
+            if(isWall){mesh.position.set(pt.x,pt.y,pt.z);mesh.lookAt(cam.position);}
+            else{mesh.position.set(pt.x,0.01,pt.z);}
+            mesh.userData={type:'deco',idx:G.decorations.length};
+            scene.add(mesh);
+            const deco=CAT[G.held].deco||0;
+            G.decorations.push({id:G.held,mesh});
+            G.decoBonus+=deco;G.rating=Math.min(5,G.rating+deco);
+            notify(`放置${CAT[G.held].name} | 评分+${deco}`,'e');
+            G.held=null;updateHeldVisual();renderInv();
+            return;
+        }
+    }
+}
+
+// ======================== ASSEMBLY ========================
+// Track what's been placed at each slot
+const slotComponents={};// {slotIdx: {desk:id,...}}
+const slotMeshGroups={};// {slotIdx: THREE.Group} - partial station meshes
+
+function placeAtSlot(idx){
+    if(!G.held)return;
+    const item=CAT[G.held];if(!item)return;
+    const catKey=CKEYS[CATS.indexOf(item.cat)];
+    if(!catKey){notify('此物品不能安装在工位上','w');return;}
+    if(!slotComponents[idx])slotComponents[idx]={};
+    if(slotComponents[idx][catKey]){notify(`该位置已有${item.cat}，先移除旧的`,'w');return;}
+    slotComponents[idx][catKey]=G.held;
+    G.held=null;updateHeldVisual();
+    notify(`已安装: ${item.name}`,'e');
+
+    // Immediately rebuild visual with whatever components are placed so far
+    rebuildSlotVisual(idx);
+
+    // Check if station complete
+    const comp=slotComponents[idx];
+    const done=CKEYS.every(k=>comp[k]);
+    if(done){
+        // Mark as operational station
+        const slot=SLOTS[idx];
+        const mesh=slotMeshGroups[idx];
+        mesh.userData={type:'station',si:G.stations.length};
+        slotM[idx].visible=false;
+        G.stations.push({slotIndex:idx,components:{...comp},mesh,occupied:false,customer:null,
+            tier:getTier(comp),satisfaction:getSat(comp)});
+        notify('✓ 工位组装完成！可以接客了','e');
+    }else{
+        const placed=CKEYS.filter(k=>comp[k]).length;
+        slotM[idx].material.color.setHex(0xaaffaa);
+        slotM[idx].material.emissive.setHex(0x44aa44);
+        notify(`(${placed}/6) 继续安装其余组件...`);
+    }
+}
+
+// Rebuild the 3D visual at a slot with whatever components are currently placed
+function rebuildSlotVisual(idx){
+    // Remove old group
+    if(slotMeshGroups[idx]){scene.remove(slotMeshGroups[idx]);}
+    const comp=slotComponents[idx];
+    const slot=SLOTS[idx];
+    const mesh=buildStationMesh(comp);
+    mesh.position.set(slot.x,0,slot.z);
+    mesh.rotation.y=slot.r;
+    scene.add(mesh);
+    slotMeshGroups[idx]=mesh;
+}
+
+function buildStationMesh(comp){
+    const g=new THREE.Group();const tier=getTier(comp);
+    const dc=tier==='premium'?0x2a2a2a:tier==='standard'?0x5a4a3a:0x7a6a4a;
+    const cc=tier==='premium'?0x8b1a1a:tier==='standard'?0x1a1a4a:0x4a4a4a;
+    const dm=new THREE.MeshStandardMaterial({color:dc,roughness:.6});
+    const mm=new THREE.MeshStandardMaterial({color:0x888888,metalness:.7,roughness:.3});
+    if(comp.desk){const t=bx(1.3,.05,.65,dc);t.position.y=.74;g.add(t);[[-0.6,-.28],[.6,-.28],[-.6,.28],[.6,.28]].forEach(([lx,lz])=>{const l=bx(.04,.74,.04,0x888888);l.position.set(lx,.37,lz);g.add(l);});if(tier==='premium'){const rgb=bx(1.2,.015,.015,0x4488ff,{emissive:0x4488ff,emissiveIntensity:1.5});rgb.position.set(0,.72,-.32);g.add(rgb);}}
+    if(comp.monitor){const mw=tier==='premium'?.68:tier==='standard'?.56:.46,mh=tier==='premium'?.38:.3;const mon=bx(mw,mh,.025,0x111111);mon.position.set(0,.74+mh/2+.16,-.22);g.add(mon);const scr=bx(mw-.04,mh-.03,.01,0x050505);scr.position.set(0,.74+mh/2+.16,-.2);scr.userData={isScreen:true};g.add(scr);const st=bx(.04,.16,.04,0x888888);st.position.set(0,.82,-.22);g.add(st);}
+    if(comp.kb){const k=bx(.36,.012,.11,0x2a2a2a);k.position.set(-.05,.76,.1);g.add(k);const ms=bx(.05,.018,.07,0x2a2a2a);ms.position.set(.28,.76,.1);g.add(ms);}
+    if(comp.headset){const band=new THREE.Mesh(new THREE.TorusGeometry(.06,.01,6,12,Math.PI),new THREE.MeshStandardMaterial({color:0x222222}));band.position.set(.5,.84,0);band.rotation.z=Math.PI;g.add(band);}
+    if(comp.pc){const pc=bx(.18,.4,.35,0x1a1a1a);pc.position.set(.5,.2,-.1);g.add(pc);const led=bx(.008,.008,.008,0x00ff00,{emissive:0x00ff00,emissiveIntensity:3});led.position.set(.5,.35,.08);g.add(led);}
+    if(comp.chair){const cg=new THREE.Group();const s=bx(.4,.045,.38,cc);s.position.y=.44;cg.add(s);const bkH=tier==='premium'?.55:.42;const bk=bx(.38,bkH,.04,cc);bk.position.set(0,.44+bkH/2+.02,-.17);cg.add(bk);const p=cyl(.02,.02,.34,0x888888);p.position.y=.21;cg.add(p);const base=cyl(.16,.16,.025,0x888888);base.position.y=.04;cg.add(base);cg.position.set(0,0,.65);g.add(cg);}
+    return g;
+}
+function getTier(c){let t={budget:0,standard:0,premium:0};Object.values(c).forEach(id=>{if(id&&CAT[id])t[CAT[id].tier]++;});if(t.premium>=3)return'premium';if(t.standard>=3)return'standard';return'budget';}
+function getSat(c){return Object.values(c).reduce((s,id)=>s+(id&&CAT[id]?CAT[id].sat:0),0);}
+
+// ======================== CUSTOMERS ========================
+const SKINS=[0xffdbac,0xf1c27d,0xe0ac69,0xc68642,0x8d5524];
+const HAIRS=[0x1a1a1a,0x4a3020,0x8b4513,0xd4a03c,0xcc3333];
+const SHIRTS=[0x3355aa,0xaa3333,0x33aa55,0x8833aa,0xaa8833,0x333333,0xeeeeee,0xdd6644];
+const PANTSC=[0x222233,0x333322,0x1a1a3a,0x3a3a3a];
+
+function makeCust(){
+    const g=new THREE.Group();
+    const skin=SKINS[Math.random()*SKINS.length|0],hair=HAIRS[Math.random()*HAIRS.length|0];
+    const shirt=SHIRTS[Math.random()*SHIRTS.length|0],pants=PANTSC[Math.random()*PANTSC.length|0];
+    const sc=.92+Math.random()*.16;// height variation
+    const isFemale=Math.random()<.45;
+    const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7});
+    // Head - sphere
+    const headGeo=new THREE.SphereGeometry(.11,12,10);
+    const head=new THREE.Mesh(headGeo,mat(skin));head.position.y=1.58;g.add(head);
+    // Hair styles
+    const hs=Math.random()*5|0;
+    if(hs===0){// Short hair cap
+        const h=new THREE.Mesh(new THREE.SphereGeometry(.115,10,8,0,Math.PI*2,0,Math.PI*.55),mat(hair));h.position.y=1.61;g.add(h);
+    }else if(hs===1){// Longer hair
+        const h=new THREE.Mesh(new THREE.SphereGeometry(.125,10,8,0,Math.PI*2,0,Math.PI*.6),mat(hair));h.position.y=1.6;g.add(h);
+        const back=new THREE.Mesh(new THREE.BoxGeometry(.2,.15,.05),mat(hair));back.position.set(0,1.5,-.08);g.add(back);
+    }else if(hs===2){// Buzz cut
+        const h=new THREE.Mesh(new THREE.SphereGeometry(.112,10,8,0,Math.PI*2,0,Math.PI*.45),mat(hair));h.position.y=1.61;g.add(h);
+    }else if(hs===3){// Side part
+        const h=new THREE.Mesh(new THREE.BoxGeometry(.2,.04,.18),mat(hair));h.position.set(.02,1.67,0);h.rotation.z=.1;g.add(h);
+    }
+    // Neck
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.08,8),mat(skin));neck.position.y=1.46;g.add(neck);
+    // Torso - tapered cylinder
+    const tw=isFemale?.14:.16,th=.4;
+    const torso=new THREE.Mesh(new THREE.CylinderGeometry(tw*.85,tw,th,8),mat(shirt));
+    torso.position.y=1.22;g.add(torso);
+    // Hips
+    const hipW=isFemale?.15:.14;
+    const hips=new THREE.Mesh(new THREE.CylinderGeometry(tw,hipW,.12,8),mat(shirt));
+    hips.position.y=.98;g.add(hips);
+    // Arms - upper + lower
+    [-1,1].forEach(s=>{
+        const armGroup=new THREE.Group();armGroup.position.set(s*(tw+.02),1.35,0);
+        const upper=new THREE.Mesh(new THREE.CylinderGeometry(.035,.03,.25,6),mat(shirt));
+        upper.position.y=-.12;armGroup.add(upper);
+        const lower=new THREE.Mesh(new THREE.CylinderGeometry(.03,.025,.23,6),mat(skin));
+        lower.position.y=-.3;armGroup.add(lower);
+        const hand=new THREE.Mesh(new THREE.SphereGeometry(.025,6,5),mat(skin));
+        hand.position.y=-.42;armGroup.add(hand);
+        armGroup.userData={isArm:true,side:s};g.add(armGroup);
+    });
+    // Legs - upper + lower with knees
+    [-1,1].forEach(s=>{
+        const legGroup=new THREE.Group();legGroup.position.set(s*.07,.9,0);
+        const upper=new THREE.Mesh(new THREE.CylinderGeometry(.05,.045,.4,7),mat(pants));
+        upper.position.y=-.22;legGroup.add(upper);
+        const lower=new THREE.Mesh(new THREE.CylinderGeometry(.04,.035,.38,7),mat(pants));
+        lower.position.y=-.56;legGroup.add(lower);
+        // Shoe
+        const shoe=new THREE.Mesh(new THREE.BoxGeometry(.06,.04,.12),mat(0x222222));
+        shoe.position.set(0,-.76,.02);legGroup.add(shoe);
+        legGroup.userData={isLeg:true,side:s};g.add(legGroup);
+    });
+    // Accessories
+    if(Math.random()<.2){// Glasses
+        const gl=new THREE.Mesh(new THREE.TorusGeometry(.03,.005,4,12),mat(0x333333));
+        gl.position.set(.04,1.58,.1);gl.rotation.y=Math.PI/2;g.add(gl);
+        const gl2=gl.clone();gl2.position.x=-.04;g.add(gl2);
+        const bridge=new THREE.Mesh(new THREE.BoxGeometry(.03,.005,.005),mat(0x333333));
+        bridge.position.set(0,1.58,.11);g.add(bridge);
+    }
+    if(Math.random()<.12){// Hat/cap
+        const cap=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.06,10),mat(Math.random()*0xffffff));
+        cap.position.y=1.68;g.add(cap);
+        const brim=new THREE.Mesh(new THREE.BoxGeometry(.1,.01,.06),mat(0x222222));
+        brim.position.set(0,1.65,.09);g.add(brim);
+    }
+    if(isFemale&&Math.random()<.3){// Ponytail
+        const pt=new THREE.Mesh(new THREE.CylinderGeometry(.03,.015,.18,6),mat(hair));
+        pt.position.set(0,1.48,-.12);pt.rotation.x=.4;g.add(pt);
+    }
+    g.scale.setScalar(sc);g.castShadow=true;
+    return g;
+}
+
+function spawnCust(){
+    if(!G.stations.length)return;
+    const free=G.stations.filter(s=>!s.occupied);if(!free.length)return;
+    const target=free[Math.random()*free.length|0];
+    const price=G.pricing[target.tier];
+    const max=target.tier==='premium'?50:target.tier==='standard'?25:12;
+    if(price>max&&Math.random()>.2)return;
+    const mesh=makeCust();mesh.position.set((Math.random()-.5)*2,0,12);scene.add(mesh);
+    target.occupied=true;
+    const stayH=.5+Math.random()*3.5;
+    const cust={mesh,state:'walk',target,totalTime:stayH,timeSpent:0,lastBill:0,totalPaid:0,walkAnim:0};
+    target.customer=cust;G.customers.push(cust);
+}
+
+function updateCusts(dt){
+    const rm=[];
+    for(let i=0;i<G.customers.length;i++){
+        const c=G.customers[i];
+        if(c.state==='walk'){
+            const slot=SLOTS[c.target.slotIndex];
+            const off=new THREE.Vector3(0,0,.65).applyAxisAngle(new THREE.Vector3(0,1,0),slot.r);
+            const tgt=new THREE.Vector3(slot.x+off.x,0,slot.z+off.z);
+            const dir=tgt.clone().sub(c.mesh.position);dir.y=0;
+            if(dir.length()<.3){
+                c.state='sit';c.mesh.position.copy(tgt);
+                c.mesh.lookAt(new THREE.Vector3(slot.x,0,slot.z));
+                turnScr(c.target,true);
+            }else{
+                dir.normalize();c.mesh.position.x+=dir.x*2*dt;c.mesh.position.z+=dir.z*2*dt;
+                c.mesh.lookAt(tgt);
+                // Leg animation
+                c.walkAnim+=dt*8;
+                c.mesh.traverse(ch=>{
+                    if(ch.userData.isLeg){ch.rotation.x=Math.sin(c.walkAnim+ch.userData.side)*0.4;}
+                    if(ch.userData.isArm){ch.rotation.x=Math.sin(c.walkAnim+ch.userData.side+Math.PI)*0.3;}
+                });
+            }
+        }else if(c.state==='sit'){
+            const gmH=(dt*3)/60;c.timeSpent+=gmH;
+            const bi=Math.floor(c.timeSpent*4),lb=Math.floor(c.lastBill*4);
+            if(bi>lb){const charge=G.pricing[c.target.tier]*.25;G.money+=charge;c.totalPaid+=charge;c.lastBill=c.timeSpent;}
+            // Random food request
+            if(!c.wantFood&&!c.foodAsked&&c.timeSpent>.3&&Math.random()<dt*.15){
+                const foods=['food_water','food_cola','food_coffee','food_noodle','food_chips','food_redbull','food_bento'];
+                c.wantFood=foods[Math.random()*foods.length|0];c.foodAsked=true;
+                c.foodTimer=2;// 2 game hours to serve
+                notify(`💬 工位#${c.target.slotIndex+1}想要: ${CAT[c.wantFood].name}`,'');
+            }
+            if(c.wantFood){c.foodTimer-=gmH;if(c.foodTimer<=0){c.wantFood=null;G.rating=Math.max(1,G.rating-.03);}}
+            if(c.timeSpent>=c.totalTime){
+                c.state='leave';c.target.occupied=false;c.target.customer=null;turnScr(c.target,false);
+                const tip=c.fedCount?c.fedCount*2:0;G.money+=tip;
+                notify(`顾客离开 ¥${c.totalPaid.toFixed(1)}/${c.timeSpent.toFixed(1)}h${tip?` +小费¥${tip}`:''}`,'e');
+                if(c.target.satisfaction>12)G.rating=Math.min(5,G.rating+.015);
+                if(c.fedCount)G.rating=Math.min(5,G.rating+.02*c.fedCount);
+                G.dirt=Math.min(100,G.dirt+3+Math.random()*5);
+                updateDirtVisuals();
+            }
+            // Reset leg pose while seated
+            c.mesh.traverse(ch=>{if(ch.userData.isLeg)ch.rotation.x=-.5;if(ch.userData.isArm)ch.rotation.x=-.3;});
+        }else if(c.state==='leave'){
+            const exit=new THREE.Vector3((Math.random()-.5),0,13);
+            const dir=exit.clone().sub(c.mesh.position);dir.y=0;
+            if(dir.length()<.5){scene.remove(c.mesh);rm.push(i);}
+            else{dir.normalize();c.mesh.position.x+=dir.x*2.5*dt;c.mesh.position.z+=dir.z*2.5*dt;c.mesh.lookAt(exit);
+                c.walkAnim+=dt*8;c.mesh.traverse(ch=>{if(ch.userData.isLeg)ch.rotation.x=Math.sin(c.walkAnim+ch.userData.side)*.4;if(ch.userData.isArm)ch.rotation.x=Math.sin(c.walkAnim+ch.userData.side+Math.PI)*.3;});
+            }
+        }
+    }
+    for(let i=rm.length-1;i>=0;i--)G.customers.splice(rm[i],1);
+}
+
+function turnScr(st,on){
+    const mat=on?new THREE.MeshStandardMaterial({color:0x4499ff,emissive:0x2266aa,emissiveIntensity:.6}):new THREE.MeshStandardMaterial({color:0x050505});
+    st.mesh.traverse(ch=>{if(ch.userData?.isScreen)ch.material=mat;});
+}
+
+// ======================== TIME ========================
+function updateTime(dt){
+    const gm=dt*3;G.min+=gm;
+    if(G.min>=60){G.min-=60;G.hour++;const a=G.stations.filter(s=>s.occupied).length;if(a)G.money-=a*.5;if(G.hour>=24){G.hour=0;G.day++;notify(`第${G.day}天`);
+        // Rent system - due every 7 days
+        if(G.day>=G.rentDueDay){
+            G.money-=G.rent;G.rentDueDay+=7;
+            if(G.money<0)notify(`⚠️ 房租¥${G.rent}已扣除！余额不足，尽快赚钱！`,'w');
+            else notify(`💰 房租¥${G.rent}已自动扣除 | 下次: 第${G.rentDueDay}天`,'w');
+        }
+    }}
+    // Package delivery
+    for(let i=G.packages.length-1;i>=0;i--){G.packages[i].t-=gm;if(G.packages[i].t<=0){const p=G.packages.splice(i,1)[0];G.delivered.push(p.id);notify(`📦 ${CAT[p.id].name} 已送达门口`,'e');updatePkgVisual();}}
+    // Spawn
+    if(G.hour>=8&&G.hour<23&&G.stations.length){G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=Math.max(1.5,5-G.rating*.4-G.stations.length*.2);spawnCust();}}
+}
+
+// ======================== CLEANING ========================
+function tryClean(){
+    if(G.loc!=='cafe'){notify('只能在网吧里清扫','w');return;}
+    if(G.held!=='mop'){notify('需要手持拖把(F键清扫)','w');return;}
+    if(G.dirt<=0){notify('地面已经很干净了');return;}
+    G.dirt=Math.max(0,G.dirt-15);
+    updateDirtVisuals();
+    notify(`清扫中...清洁度${100-G.dirt}%`,'e');
+}
+
+// ======================== SLEEP ========================
+function goSleep(){
+    const ov=document.getElementById('sleep-ov');ov.style.display='flex';
+    document.getElementById('sl-t').textContent=`第${G.day}天结束...`;
+    document.exitPointerLock();
+    setTimeout(()=>{G.hour=8;G.min=0;G.day++;G.dirt=Math.min(100,G.dirt+5);updateDirtVisuals();refreshStock();
+        document.getElementById('sl-t').textContent=`第${G.day}天 早上8:00`;
+        setTimeout(()=>{ov.style.display='none';},1000);},2000);
+}
+
+// ======================== SECOND HAND STOCK ========================
+function refreshStock(){
+    G.usedStock=[];
+    const all=Object.entries(CAT).filter(([_,v])=>CATS.includes(v.cat));
+    const n=4+Math.floor(Math.random()*5);
+    for(let i=0;i<n;i++){
+        const[id,item]=all[Math.random()*all.length|0];
+        const cond=40+Math.floor(Math.random()*50);
+        const disc=.3+(cond/100)*.3;
+        G.usedStock.push({originalId:id,name:item.name+'(二手)',cat:item.cat,tier:item.tier,price:Math.floor(item.price*disc),sat:Math.max(1,Math.floor(item.sat*(cond/100))),condition:cond});
+    }
+    refreshMarketVisuals();
+}
+refreshStock();
+
+// ======================== SHOP UI ========================
+// Management PC panel
+let mgmtTabCurrent='shop';
+function openMgmt(){G.panel='mgmt';document.getElementById('mgmt-panel').style.display='block';document.exitPointerLock();mgmtTab(mgmtTabCurrent);}
+window.mgmtTab=function(tab){
+    mgmtTabCurrent=tab;
+    document.querySelectorAll('.mtab').forEach(b=>b.classList.toggle('active',b.dataset.t===tab));
+    const el=document.getElementById('mgmt-c');
+    if(tab==='shop')renderShop(el);
+    else if(tab==='status')renderStatus(el);
+    else if(tab==='finance')renderFinance(el);
+    else if(tab==='pricing')renderPrice(el);
+};
+function openShop(){openMgmt();mgmtTab('shop');}
+function openPrice(){openMgmt();mgmtTab('pricing');}
+window.closeP=function(){G.panel=null;document.querySelectorAll('.panel').forEach(p=>p.style.display='none');};
+
+// Item preview ASCII art / visual hints per category
+const ITEM_PREVIEW={
+    desk_b:'┌──────┐\n│ 简易桌 │\n├──┤├──┤\n│  ││  │',
+    desk_s:'┌───────┐\n│标准桌面│\n│ 线缆槽 │\n├──┤├──┤',
+    desk_p:'╔═══RGB══╗\n║ 碳纤维面 ║\n║ 电竞桌  ║\n╚══┤├══╝',
+    chair_b:'  [_]  \n  | |  \n /   \\ \n普通椅',
+    chair_s:'  {_}  \n ╔═╗  \n ║腰║  \n人体工学',
+    chair_p:' [[头]] \n ╔══╗ \n ║电竞║ \n ╚脚托╝',
+    pc_b:'┌───┐\n│i3 │\n│8GB│\n└───┘',
+    pc_s:'┌───┐\n│i5 │\n│RTX│\n│3060│\n└───┘',
+    pc_p:'┌───┐\n│i7 │\n│RTX│\n│4080│\n└RGB┘',
+    mon_b:' ┌────┐\n │21\" │\n │60Hz│\n └─┬──┘',
+    mon_s:' ┌─────┐\n │ 27\" │\n │144Hz│\n └──┬──┘',
+    mon_p:'╭──────╮\n│ 32\"曲面│\n│ 240Hz │\n╰───┬───╯',
+    kb_b:'[|||||||] ○\n普通键鼠',
+    kb_s:'[机械轴] ◉\n青轴+游戏鼠',
+    kb_p:'[客制化] ◎\n旗舰无线套',
+    hs_b:' ╭─╮\n(  )\n入耳式',
+    hs_s:' ╭───╮\n(7.1ch)\n头戴式',
+    hs_p:' ╭═══╮\n║降噪║\n旗舰级',
+    mop:'  │\n  │\n ═╪═\n 拖把',
+    plant_s:' 🌱\n ╭╮\n╰╯\n小盆栽',
+    plant_l:' 🌿🌿\n  │\n  │\n╰━━╯',
+    poster:'┌─────┐\n│GAME │\n│ 海报 │\n└─────┘',
+    painting:'╔═════╗\n║ 山水 ║\n║ 壁画 ║\n╚═════╝',
+    neon:'╔═NEON═╗\n║★彡★彡║\n╚══════╝',
+    ledstrip:'━━━━━━━\n RGB灯带\n━━━━━━━',
+    food_water:' ╭╮\n │││\n ╰╯\n矿泉水',
+    food_cola:' ╭╮\n│C│\n ╰╯\n可乐',
+    food_coffee:' ╭─╮\n│☕│\n ╰─╯\n咖啡',
+    food_noodle:'╭───╮\n│面面│\n╰───╯\n泡面',
+    food_chips:'╭──╮\n│薯│\n│片│\n╰──╯',
+    food_redbull:'╭╮\n│R│\n│B│\n╰╯',
+    food_bento:'┌───┐\n│饭菜│\n└───┘\n便当',
+    car_basic:'  ___\n╔═╤══╗\n║面包车║\n╚○══○╝',
+    car_sedan:'  __\n╔══╤═╗\n║ 轿车 ║\n╚○══○╝',
+};
+
+function renderShop(el){
+    if(!el)el=document.getElementById('mgmt-c');
+    let h=`<p style="font-size:10px;color:#888;margin-bottom:8px">线上购买 → 配送到门口 → 一件件拿进来安装</p>`;
+    if(G.delivered.length)h+=`<p style="font-size:10px;color:#6c6;margin-bottom:6px">📦 ${G.delivered.length}件已送达门口</p>`;
+    if(G.packages.length)h+=`<p style="font-size:10px;color:#ffa;margin-bottom:6px">🚚 ${G.packages.length}件配送中</p>`;
+    CATS.forEach(cat=>{
+        h+=`<div class="cat-h">${cat}</div>`;
+        Object.entries(CAT).filter(([_,v])=>v.cat===cat).forEach(([id,item])=>{
+            const ok=G.money>=item.price;
+            const preview=ITEM_PREVIEW[id]||'';
+            h+=`<div class="item-card ${ok?'':'off'}" onclick="${ok?`buyOnline('${id}')`:''}">
+                <div class="item-preview"><pre style="font-size:7px;line-height:1.2;color:#aaa;margin:0">${preview}</pre></div>
+                <div class="item-detail"><h4>${item.name}</h4><p>满意度+${item.sat} | <span class="tier ${TIERS[item.tier].c}">${TIERS[item.tier].l}</span> | 配送30-60分</p></div>
+                <div class="pr">¥${item.price}</div>
+            </div>`;
+        });
+    });
+    // 装饰品
+    h+=`<div class="cat-h">🎨 装饰品 <span style="font-size:9px;color:#888">(提升评分吸引顾客)</span></div>`;
+    Object.entries(CAT).filter(([_,v])=>v.cat==='装饰').forEach(([id,item])=>{
+        const ok=G.money>=item.price;const preview=ITEM_PREVIEW[id]||'';
+        h+=`<div class="item-card ${ok?'':'off'}" onclick="${ok?`buyOnline('${id}')`:''}">
+            <div class="item-preview"><pre style="font-size:7px;line-height:1.2;color:#aaa;margin:0">${preview}</pre></div>
+            <div class="item-detail"><h4>${item.name}</h4><p>评分+${item.deco} | 拿到店内按E放置</p></div>
+            <div class="pr">¥${item.price}</div>
+        </div>`;
+    });
+    // 食品饮料
+    h+=`<div class="cat-h">🍜 食品饮料 <span style="font-size:9px;color:#888">(顾客随机点单 · 进货批量x5)</span></div>`;
+    Object.entries(CAT).filter(([_,v])=>v.cat==='食品').forEach(([id,item])=>{
+        const stock=G.foodStock[id]||0;const ok=G.money>=item.price*5;
+        const preview=ITEM_PREVIEW[id]||'';
+        h+=`<div class="item-card ${ok?'':'off'}" onclick="${ok?`buyFood('${id}')`:''}">
+            <div class="item-preview"><pre style="font-size:7px;line-height:1.2;color:#aaa;margin:0">${preview}</pre></div>
+            <div class="item-detail"><h4>${item.name}</h4><p>进价¥${item.price} 售价¥${item.sell} | 库存:${stock}</p></div>
+            <div class="pr">¥${item.price*5}/5份</div>
+        </div>`;
+    });
+    // 工具
+    h+=`<div class="cat-h">🔧 工具/车辆</div>`;
+    h+=`<div class="item-card" onclick="buyOnline('mop')"><div class="item-preview"><pre style="font-size:7px;line-height:1.2;color:#aaa;margin:0">${ITEM_PREVIEW.mop}</pre></div><div class="item-detail"><h4>🧹 拖把</h4><p>清洁地面用 | 按F使用</p></div><div class="pr">¥20</div></div>`;
+    el.innerHTML=h;
+}
+window.buyOnline=function(id){
+    const item=CAT[id];if(!item||G.money<item.price){notify('余额不足','w');return;}
+    G.money-=item.price;
+    const t=30+Math.random()*30;G.packages.push({id,t});
+    notify(`已下单: ${item.name} | ${Math.ceil(t)}分钟送达`,'e');renderShop();
+};
+window.buyFood=function(id){
+    const item=CAT[id];if(!item){return;}
+    const cost=item.price*5;
+    if(G.money<cost){notify('余额不足','w');return;}
+    G.money-=cost;
+    G.foodStock[id]=(G.foodStock[id]||0)+5;
+    notify(`进货: ${item.name} x5 | 库存${G.foodStock[id]}`,'e');renderShop();
+};
+
+function renderStatus(el){
+    let h='<h3 style="margin:0 0 8px;font-size:13px;color:#0ff">📊 顾客状态</h3>';
+    const seated=G.customers.filter(c=>c.state==='sit');
+    if(seated.length===0){h+=`<p style="color:#888;font-size:11px">当前没有上机顾客</p>`;}
+    else{
+        h+=`<table style="width:100%;font-size:10px;border-collapse:collapse"><tr style="color:#aaa"><th>工位</th><th>等级</th><th>已用</th><th>剩余</th><th>已付</th><th>需求</th></tr>`;
+        seated.forEach(c=>{
+            const remain=Math.max(0,c.totalTime-c.timeSpent);
+            const tierL=TIERS[c.target.tier]?TIERS[c.target.tier].l:c.target.tier;
+            const food=c.wantFood?`🍴${CAT[c.wantFood].name}`:'—';
+            h+=`<tr style="border-top:1px solid #333"><td>#${c.target.slotIndex+1}</td><td>${tierL}</td><td>${(c.timeSpent*60|0)}分</td><td>${(remain*60|0)}分</td><td>¥${c.totalPaid.toFixed(1)}</td><td style="color:${c.wantFood?'#fa4':'#666'}">${food}</td></tr>`;
+        });
+        h+=`</table>`;
+    }
+    h+=`<div style="margin-top:10px;font-size:10px;color:#aaa">总工位: ${G.stations.length} | 在线: ${seated.length} | 空闲: ${G.stations.filter(s=>!s.occupied).length}</div>`;
+    el.innerHTML=h;
+}
+function renderFinance(el){
+    const dailyIncome=G.customers.reduce((s,c)=>s+c.totalPaid,0);
+    const stationCost=G.stations.length*0.5*(G.hour-8);
+    const rentIn=G.rentDueDay-G.day;
+    let h='<h3 style="margin:0 0 8px;font-size:13px;color:#0ff">💰 财务总览</h3>';
+    h+=`<div style="font-size:11px;line-height:2">`;
+    h+=`<div>💵 当前余额: <b style="color:#0f0">¥${Math.floor(G.money)}</b></div>`;
+    h+=`<div>📅 今日(第${G.day}天)收入: <span style="color:#8f8">¥${dailyIncome.toFixed(1)}</span></div>`;
+    h+=`<div>⚡ 今日电费支出: <span style="color:#f88">¥${stationCost.toFixed(1)}</span></div>`;
+    h+=`<div style="margin-top:6px;border-top:1px solid #333;padding-top:6px">🏠 房租: ¥${G.rent}/周</div>`;
+    h+=`<div style="color:${rentIn<=2?'#f44':'#fa4'}">📆 下次交租: 第${G.rentDueDay}天 (还剩${rentIn}天)</div>`;
+    h+=`<div style="margin-top:6px;border-top:1px solid #333;padding-top:6px">📈 工位数: ${G.stations.length}台</div>`;
+    h+=`<div>💡 评分: ${G.rating.toFixed(1)}/5.0 (装饰加成+${G.decoBonus.toFixed(2)})</div>`;
+    h+=`<div>🎨 装饰: ${G.decorations.length}件</div>`;
+    const totalFood=Object.values(G.foodStock).reduce((a,b)=>a+b,0);
+    h+=`<div>🍜 食品库存: ${totalFood}份</div>`;
+    h+=`</div>`;
+    el.innerHTML=h;
+}
+function renderPrice(el){
+    if(!el)el=document.getElementById('price-c');
+    let h='<h3 style="margin:0 0 8px;font-size:13px;color:#0ff">💲 定价设置</h3>';
+    ['budget','standard','premium'].forEach(t=>{
+        const mx=t==='premium'?60:t==='standard'?35:15;
+        h+=`<div class="pr-row"><label>${TIERS[t].l}/小时</label><input type="range" min="3" max="${mx}" value="${G.pricing[t]}" oninput="setP('${t}',this.value)"><span class="v" id="pv-${t}">¥${G.pricing[t]}</span></div>`;
+    });
+    h+=`<p style="font-size:9px;color:#666;margin-top:8px">建议: 经济¥6-10 | 标准¥15-22 | 高端¥28-45</p>`;
+    h+=`<p style="font-size:9px;color:#666;margin-top:4px">固定开支: 电费¥0.5/台/时 | 房租¥${G.rent}/周(每7天)</p>`;
+    h+=`<p style="font-size:9px;color:#f94;margin-top:4px">下次交租: 第${G.rentDueDay}天 (还有${G.rentDueDay-G.day}天)</p>`;
+    el.innerHTML=h;
+}
+window.setP=function(t,v){G.pricing[t]=+v;document.getElementById(`pv-${t}`).textContent=`¥${v}`;};
+
+// ======================== INVENTORY UI ========================
+function renderInv(){
+    const bar=document.getElementById('inv-bar');
+    bar.innerHTML=G.inventory.map((id,i)=>{
+        const it=CAT[id];const active=G.held===id?'active':'';
+        return`<div class="inv-s ${active}" onclick="pickUp(${i})" title="${it?it.name:id}"><span class="ico">${it?it.cat[0]:'?'}</span><span>${it?it.name.slice(0,3):''}</span></div>`;
+    }).join('');
+    document.getElementById('carry-info').textContent=`背包 ${G.inventory.length}/${MAX_CARRY}${G.carInventory.length?` | 车${G.carInventory.length}件`:''}`;
+}
+window.pickUp=function(i){
+    if(i>=G.inventory.length)return;
+    G.held=G.inventory.splice(i,1)[0];
+    updateHeldVisual();renderInv();
+};
+
+// ======================== INPUT ========================
+function onKey(e){
+    if(e.code==='Escape'){if(G.panel)closeP();return;}
+    if(e.code==='Tab'){e.preventDefault();G.panel==='shop'?closeP():openShop();}
+    if(e.code==='KeyP'&&!G.panel){G.panel==='price'?closeP():openPrice();}
+    if(e.code==='KeyE')interact();
+    if(e.code==='KeyQ'){// Put held item back to inventory
+        if(G.held){
+            if(G.inventory.length<MAX_CARRY){G.inventory.push(G.held);notify(`${CAT[G.held].name} → 背包`,'e');}
+            else{notify('背包满了','w');return;}
+            G.held=null;updateHeldVisual();renderInv();
+        }
+    }
+    if(e.code==='KeyF'){// Clean with mop OR pick up mop from inventory
+        if(G.held==='mop'){tryClean();}
+        else{
+            const mopIdx=G.inventory.indexOf('mop');
+            if(mopIdx>=0){// Auto-equip mop from inventory
+                if(G.held){// Put current item back first
+                    if(G.inventory.length>=MAX_CARRY){notify('背包满了,无法切换','w');return;}
+                    G.inventory.push(G.held);
+                }
+                G.inventory.splice(mopIdx,1);G.held='mop';
+                updateHeldVisual();renderInv();notify('拿起拖把 - 再按F清扫,Q放下','e');
+            }else if(!G.held){notify('没有拖把，在管理电脑商城里购买','w');}
+            else{notify('按Q放下当前物品，再按F拿拖把','w');}
+        }
+    }
+}
+
+// ======================== HUD ========================
+function updateHUD(){
+    document.getElementById('h-m').textContent=`¥${Math.floor(G.money)}`;
+    document.getElementById('h-c').textContent=G.customers.filter(c=>c.state==='sit').length+'人';
+    document.getElementById('h-s').textContent=G.stations.length+'台';
+    document.getElementById('h-r').textContent=G.rating.toFixed(1);
+    const hh=String(G.hour|0).padStart(2,'0'),mm=String(G.min|0).padStart(2,'0');
+    const rentIn=G.rentDueDay-G.day;
+    document.getElementById('time').textContent=`第${G.day}天 ${hh}:${mm} | 租金${rentIn}天后¥${G.rent}`;
+    const dm=document.getElementById('dirt-meter');
+    if(G.loc==='cafe'){dm.style.display='block';dm.textContent=`🧹 清洁度: ${100-G.dirt|0}%`;dm.style.color=G.dirt>60?'#f66':G.dirt>30?'#fa4':'#aaa';}else dm.style.display='none';
+}
+function notify(t,type=''){const d=document.createElement('div');d.className=`notif ${type}`;d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2500);}
+
+// ======================== LOOP ========================
+const clock=new THREE.Clock();
+function anim(){
+    requestAnimationFrame(anim);
+    const dt=Math.min(clock.getDelta(),.1);
+    if(G.started){updatePlayer(dt);updateTime(dt);updateCusts(dt);checkInt();updateHUD();updateHints(dt);}
+    R.render(scene,cam);
+}
+anim();
+
+// ======================== START ========================
+window.startGame=function(){document.getElementById('start').style.display='none';document.getElementById('tutorial').style.display='none';G.started=true;canvas.requestPointerLock();showHint(0);};
+
+// ======================== TUTORIAL ========================
+const TUT_STEPS=[
+    `<b>欢迎来到网吧模拟器！</b><br><br>
+    你拥有一间空店铺和¥3000启动资金。<br>
+    目标：购买设备→组装工位→接待顾客→赚钱扩张！<br><br>
+    <span style="color:#888">按照以下步骤开始你的网吧经营之旅 ↓</span>`,
+
+    `<b>第一步：购买设备</b><br><br>
+    走到<b>柜台上的电脑</b>前按 <span class="key">E</span> 打开管理电脑<br>
+    (或按 <span class="key">Tab</span> 快捷打开商城)<br><br>
+    每个工位需要6个组件：<br>
+    🪑 桌子 → 椅子 → 主机 → 显示器 → 键鼠 → 耳机<br><br>
+    分为3档：<b style="color:#6c6">经济</b> / <b style="color:#6af">标准</b> / <b style="color:#c6f">高端</b><br>
+    <span style="color:#888">建议新手先买一套经济型(≈¥680)快速开业</span>`,
+
+    `<b>第二步：取包裹 & 安装</b><br><br>
+    下单后等待30-60分钟送达门口(📦出现在店门口)<br><br>
+    ① 走到门口对着包裹按 <span class="key">E</span> → 直接拿在手里<br>
+    ② 走到墙边的<b>安装位(绿色标记)</b>按 <span class="key">E</span> → 安装<br>
+    ③ 每装一件立即显示，6件全装完=工位开张！<br><br>
+    <span class="key">Q</span> 放下手中物品 → 存入背包(最多6件)<br>
+    <span style="color:#888">拿不下了？买车把东西放后备箱</span>`,
+
+    `<b>第三步：接待顾客赚钱</b><br><br>
+    工位就绪后顾客自动上门！<br><br>
+    💰 <b>计费规则：</b>每15分钟收一次费(按小时费率)<br>
+    📊 对着顾客按 <span class="key">E</span> 查看消费/剩余时间<br><br>
+    🍜 <b>食物点单：</b>顾客会随机想吃东西<br>
+    → 管理电脑进货食品 → 对着点单顾客按 <span class="key">E</span> 提供<br>
+    → 赚差价+小费+提升评分<br><br>
+    <span style="color:#888">评分越高，顾客来得越快！</span>`,
+
+    `<b>第四步：日常经营</b><br><br>
+    🧹 <b>清扫：</b>顾客离开后地面变脏<br>
+    → 购买拖把 → 按 <span class="key">F</span> 自动拿起/清扫<br><br>
+    🎨 <b>装饰：</b>买盆栽/海报/霓虹灯<br>
+    → 拿在手里 → 对着墙壁或地面按 <span class="key">E</span> 放置<br>
+    → 永久提升评分！<br><br>
+    💲 <b>定价：</b>管理电脑"定价"标签调整费率<br>
+    <span style="color:#888">定价过高顾客会走掉哦</span>`,
+
+    `<b>第五步：注意事项</b><br><br>
+    🏠 <b>房租：</b>每7天交¥800，不交就GAME OVER<br>
+    🌙 <b>睡觉：</b>出门去家里(右边建筑)按 <span class="key">E</span> 睡觉<br>
+    🚗 <b>买车：</b>去车行买车(存物品/去二手市场)<br>
+    🏪 <b>二手市场：</b>便宜但品质随机的设备<br><br>
+    <b style="color:#4af">操作速查：</b><br>
+    <span class="key">WASD</span>移动 <span class="key">鼠标</span>视角 <span class="key">E</span>互动<br>
+    <span class="key">Q</span>放下 <span class="key">F</span>清扫 <span class="key">Tab</span>商城 <span class="key">Esc</span>退出菜单`
+];
+let tutStep=0;
+window.showTutorial=function(){
+    document.getElementById('start').style.display='none';
+    document.getElementById('tutorial').style.display='block';
+    tutStep=0;renderTut();
+};
+window.skipTut=function(){startGame();};
+window.nextTut=function(){
+    tutStep++;
+    if(tutStep>=TUT_STEPS.length){startGame();return;}
+    renderTut();
+};
+function renderTut(){
+    document.getElementById('tut-content').innerHTML=TUT_STEPS[tutStep];
+    document.getElementById('tut-pg').textContent=`${tutStep+1}/${TUT_STEPS.length}`;
+}
+
+// In-game contextual hints
+const HINTS=[
+    '走到柜台电脑按E打开商城，购买你的第一套设备！',
+    '包裹已送达门口！走过去按E拿起来，再去工位按E安装',
+    '工位组装完成！顾客很快就会来了',
+    '顾客想吃东西了！去管理电脑进货食品',
+    '地面脏了！按F拿拖把清扫'
+];
+let hintIdx=-1,hintTimer=0;
+function showHint(idx){
+    if(idx<=hintIdx)return;
+    hintIdx=idx;hintTimer=12;
+    const el=document.getElementById('tut-hint');
+    el.textContent='💡 '+HINTS[idx];el.style.display='block';
+}
+function updateHints(dt){
+    if(hintTimer>0){hintTimer-=dt;if(hintTimer<=0){document.getElementById('tut-hint').style.display='none';}}
+    // Trigger hints based on game state
+    if(hintIdx===0&&G.delivered.length>0)showHint(1);
+    if(hintIdx<=1&&G.stations.length>0)showHint(2);
+    if(hintIdx<=2&&G.customers.some(c=>c.wantFood))showHint(3);
+    if(hintIdx<=3&&G.dirt>40)showHint(4);
+}
+
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);});
+</script>
+</body>
+</html>
