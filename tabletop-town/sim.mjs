@@ -1,0 +1,26 @@
+import {Town,N,near8,XY} from './src/core.js';import {CARDS,DAY} from './src/data.js';
+// 镇长机器人：按优先级派人，尽量把上下游挨着放
+const PLAN=['home','garden','field','home','lumber','quarry','mill','bakery','smith','tower','home','market','home','well','garden','mine','tavern','barracks','tower','tower','home','field','church','tower','castle'];
+const NEARTO={mill:['field'],bakery:['mill'],tavern:['garden'],well:['field','garden'],field:['mill','well'],smith:['mine','lumber'],market:['bakery','mill']};
+export function play(seed,diff=0,o={}){const T=o.T||new Town(seed,diff);let r=(()=>{let s=seed*17+3;return()=>(s=(s*16807)%2147483647)/2147483647})();const lazy=o.lazy||0,log=[];let acc=0,g=0;
+ const tick=()=>{const S=T.slots;const used=new Set(T.people.map(p=>p.at));
+  // 武器
+  for(let i=0;i<N;i++)if(S[i]&&CARDS[S[i].k]?.arm&&!S[i].site){const p=T.people.find(p=>p.role=='none');if(p){T.assign(p,i);}else if(S[i]&&T.price(S[i].k)>5)T.sell(i)}
+  const need=T.foodNeed*1.15,have=T.foodHave,hungry=have<need;
+  // 盖房
+  const site=S.findIndex(s=>s&&s.site&&s.k!='mix');if(site<0){const c={};let pick=null;for(const k of PLAN){c[k]=(c[k]||0)+1;if(T.countAll(k)<c[k]&&T.ideas.includes(k)&&!(k=='home'&&T.people.length<T.cap-1)){pick=k;break}}if(pick&&(S.filter(x=>!x).length>4)){const nd=T.needOf(pick);if(Object.keys(nd).every(x=>T.total(x)>=nd[x]*(lazy?1:.5))){let b=-1,bv=-1e9;for(let i=0;i<N;i++)if(!S[i]){let v=r()*.3-Math.abs(i%9-4)*.05;for(const j of near8(i))if(S[j]){if((NEARTO[pick]||[]).includes(S[j].k))v+=3}if(v>bv){bv=v;b=i}}if(b>=0)T.startSite(pick,b)}}}
+  // 卖
+  const nSite=S.findIndex(s=>s&&s.site);for(let i=0;i<N;i++){const s=S[i];if(!s||s.site||CARDS[s.k].t!='r')continue;const keep={wood:10,stone:12,ore:6,iron:5,wheat:4,flour:4,bread:99,tomato:99,carrot:99,stew:99,ham:99,beer:0}[s.k]??0;const tot=T.total(s.k);if(tot>keep&&!(CARDS[s.k].f&&have<need*1.6))T.sell(i,Math.min(s.n,tot-keep))}
+  // 买
+  if(S.filter(x=>!x).length>8){if(T.people.length<T.cap&&T.coins>=T.packPrice('manp')&&have>need)T.buy('manp');const un=['mill','bakery','tavern','well','market'].filter(x=>!T.ideas.includes(x)).length,uc=['smith','tower','barracks','mine','castle','church'].filter(x=>!T.ideas.includes(x)).length;if(T.day>=4&&T.coins>=T.packPrice('armsp')+6&&T.people.some(p=>p.role=='none'))T.buy('armsp');else if(T.coins>=T.packPrice('craftp')&&uc&&T.day>2)T.buy('craftp');else if(T.coins>=T.packPrice('farmp')&&un)T.buy('farmp');else if(T.coins>=3+(T.day>3?20:0)||(T.coins>=3&&!S.some(s=>s&&CARDS[s.k].t=='n')))T.buy('wildp')}
+  // 派人
+  const val=i=>{const s=S[i];if(!s||s.k=='mix')return-1;const w=T.workers(i).length;if(w>=T.slotCap(s))return-1;const C=CARDS[s.k];if(s.site){const nd=s.need;return Object.keys(nd).every(k=>(s.buf[k]||0)>=nd[k])?9:-1}
+   const f=C.t=='n'?C.out[0]:null;if(s.k=='bush')return hungry?8:3;if(s.k=='tree'||s.k=='lumber')return T.total('wood')<8?6:2.2;if(s.k=='rock'||s.k=='quarry')return T.total('stone')<8?6.2:2.1;if(s.k=='garden')return hungry?7:2.5;if(s.k=='field'||s.k=='wild')return T.total('wheat')<4?(T.count('mill')?5.5:2.4):1;if(s.k=='vein'||s.k=='mine')return T.total('ore')<5?4.5:2;if(C.rc&&T.recipe(i))return hungry&&s.k!='smith'?8.5:5.8;if(s.k=='barracks')return 3;if(s.k=='market')return near8(i).some(j=>S[j]&&CARDS[S[j].k].t=='r'&&!CARDS[S[j].k].f)?3.2:-1;return-1};
+  for(const p of T.people){const q=p.at>=0&&S[p.at];if(q&&(q.site||q.k=='home'&&T.workers(p.at).length>1&&T.people.length<T.cap||q.go&&q.k!='market'&&(CARDS[q.k].t=='n'?1:r()>.05)))continue;p.at=-1}
+  // 生孩子
+  const h=S.findIndex((s,i)=>s&&s.k=='home'&&!s.site);if(h>=0&&T.people.length<T.cap&&!hungry&&T.workers(h).length<2){const id=T.people.filter(p=>p.at<0);if(have>need*.8){const two=id.concat(T.people.filter(p=>p.at>=0&&!(S[p.at]&&S[p.at].site))).slice(0,2);two.forEach(p=>T.assign(p,h))}}
+  for(const p of T.people.filter(p=>p.at<0)){let b=-1,bv=0;for(let i=0;i<N;i++){const v=val(i)+r()*.3;if(v>bv){bv=v;b=i}}if(b>=0)T.assign(p,b)}};
+ if(o.T)return tick;while(g++<200000){if(T.stage=='day'){acc+=.25;if(acc>=(lazy?4:1)){acc=0;tick()}T.step(.25);T.ev.length=0}
+  else if(T.stage=='dusk'){const s=T.supper();log.push([T.day,T.people.length,T.foodHave,T.coins,T.slots.filter(x=>x&&!x.site&&CARDS[x.k].t=='b').length,s.hungry.length+s.left.length]);T.ev.length=0;if(T.raid){T.startRaid();let q=0;while(!T.bt.over&&q++<4000){T.fight(.05);T.bt.ev.length=0}const B=T.bt;log[log.length-1].push((B.win?'胜':'败')+B.t.toFixed(0)+'s伤'+B.u.filter(u=>u.p&&u.hp<=0).length+'毁'+B.u.filter(u=>u.b!=null&&u.hp<=0).length);T.endRaidNow();if(T.stage=='won'||T.stage=='lost')return{T,log}}
+   if(T.day%2){const o=T.lawOffer();T.laws.push(o[r()*o.length|0])}T.dawn()}}return{T,log}}
+import {RM} from './src/core.js';if(typeof process!='undefined'&&process.argv[1].endsWith('sim.mjs')){if(process.argv[2])[RM[0],RM[1]]=process.argv[2].split(',').map(Number);for(const d of[0,1,2])for(const lz of[0,1]){let w=0,dd={},pop=0,bl=0;const n=40;for(let i=0;i<n;i++){const{T,log}=play(i*7+1,d,{lazy:lz});w+=T.stage=='won';if(T.stage!='won')dd[T.day]=(dd[T.day]||0)+1;pop+=T.people.length;bl+=T.stat.built;if(i==0&&d==0&&process.argv[3])console.log(log.map(l=>l.join(',')).join(' | '),T.ideas.join(' '))}console.log(d,lz?'懒':'勤','胜',w/n,'败在',JSON.stringify(dd),'人口',pop/n,'建筑',bl/n)}}

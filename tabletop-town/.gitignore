@@ -1,0 +1,4 @@
+node_modules/
+dist/
+kaykit/
+package-lock.json

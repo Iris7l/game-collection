@@ -1,0 +1,2 @@
+import {Town} from '../src/core.js';import {CARDS} from '../src/data.js';
+for(const k in CARDS){const nd=CARDS[k].need;if(!nd)continue;const ks=Object.keys(nd);if(ks.length<2){console.log(k,'单料');continue}const T=new Town(3);T.slots.fill(null);T.ideas=T.ideas.filter(x=>x!=k);ks.forEach((x,i)=>T.put(x,i,nd[x]));let r;for(let i=1;i<ks.length;i++)r=T.move(i,0);const got=T.slots[0]&&T.slots[0].k;console.log(k,JSON.stringify(nd),r,got==k?'OK':'得到 '+got)}
