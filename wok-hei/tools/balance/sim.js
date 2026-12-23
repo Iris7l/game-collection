@@ -1,0 +1,46 @@
+// 自动玩：node sim.js 局数 起始种子 摊子 难度 [流派强制]
+const G=require('../../core.js');const N=+process.argv[2]||50,S0=+process.argv[3]||1,ST=+process.argv[4]||0,DF=+process.argv[5]||0,SK=process.argv[6]||'good';
+const subs=[];for(let n=0;n<=10;n++){subs[n]=[];for(let m=1;m<1<<n;m++){let k=0,a=[];for(let i=0;i<n;i++)if(m>>i&1){k++;a.push(i)}if(k<=5)subs[n].push(a)}}
+const ONLY=(process.argv[6]||'').startsWith('only:')?({cat:[5,8],pair:[1,3,7,9,10,11],mix:[4,6],five:[6],small:'s'})[process.argv[6].slice(5)]:null;
+function best(S){let b=null,o=null;const h=S.hand,n=Math.min(10,h.length);for(const a of subs[n]){const cs=a.map(i=>h[i]),r=G.cook(S,cs);if(ONLY&&(ONLY==='s'?cs.length<=3:ONLY.includes(r.i.p))){if(!o||r.v>o.v)o={v:r.v,cs,r}}if(!b||r.v>b.v)b={v:r.v,cs,r}}return ONLY&&o?o:ONLY?Object.assign({},b,{v:b.v*.5}):b}
+let R=(s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296})(S0*77+5);
+function tryRedraw(S,keep){const dis=S.hand.filter(c=>!keep.includes(c)).slice(0,5);if(!dis.length)return null;let t=0,K=5;const h0=S.hand;for(let z=0;z<K;z++){const p=S.draw.slice();const h=h0.filter(c=>!dis.includes(c));for(let i=0;i<dis.length&&p.length;i++)h.push(p.splice(Math.floor(R()*p.length),1)[0]);S.hand=h;t+=best(S).v}S.hand=h0;return{v:t/K,dis}}
+function noviceBest(S){let b=null;const h=S.hand,n=Math.min(10,h.length);for(const a of subs[n]){const cs=a.map(i=>h[i]),i=G.info(S,cs),q=G.plv(S,i.p);let v=(q[0]+cs.reduce((t,c)=>t+c.v,0)+(i.dish?i.dish.u:0))*(q[1]+(i.dish?i.dish.h:0));for(const k of S.cust)if(G.CI[k].f(i,S))v*=1.1;v*=.75+R()*.5;if(!b||v>b.v)b={v,cs}}return b}
+function noviceTurn(S){let b=noviceBest(S);if(S.swaps>0&&R()<.75){const i=G.info(S,b.cs);if(!i.dish||i.p<4){const d=S.hand.filter(c=>!b.cs.includes(c)).slice(0,1+Math.floor(R()*4));if(d.length){G.swap(S,d.map(c=>c.id));b=noviceBest(S)}}}return b}
+function noviceShop(S,log){G.openShop(S);for(let g=0;g<6;g++){const o=[];S.goods.forEach((q,i)=>{if(G.can(S,q.c)&&!(q.t==='help'&&S.helpers.length>=G.slots(S)))o.push(['g',i])});if(S.packs.length&&G.can(S,S.packs[0].c))o.push(['p',0]);if(S.vouN&&G.can(S,G.price(S,10)))o.push(['v']);if(!o.length||(S.money<8&&g&&R()<.5))break;const c=o.find(q=>q[0]==='g'&&S.goods[q[1]].t==='help')||o[Math.floor(R()*o.length)];if(c[0]==='g')G.buy(S,c[1]);else if(c[0]==='v')G.buyVou(S);else{const q=G.openPack(S,0);if(q.k==='ing')q.o.slice(0,2).forEach(c=>G.gain(S,c));else if(q.k==='learn')S.lv[q.o[0]]++;else if(q.k==='help'){if(q.o[0])G.hire(S,q.o[0])}else S.bag.push(q.o[0])}}
+ while(S.bag.length){const k=S.bag[0],q=G.ITEM[k],cs=[];const d=S.deck.slice();while(cs.length<q.pick)cs.push(d.splice(Math.floor(R()*d.length),1)[0]);if(!G.useItem(S,k,cs))S.bag.shift()}}
+function turn(S){if(SK==='novice')return noviceTurn(S);let b=best(S);while(S.swaps>0&&S.draw.length){const need=(S.target-S.score);if(b.v>=need)break;const per=need/S.plays;if(SK==='weak'&&b.v>=per)break;const cand=[];const cc=[0,0,0,0,0],ic={};S.hand.forEach(c=>{cc[c.c]++;ic[c.i]=(ic[c.i]||0)+1});const mc=cc.indexOf(Math.max(...cc));cand.push(S.hand.filter(c=>c.c===mc).slice(0,7));const seen={};cand.push(S.hand.slice().sort((a,b)=>b.v+(b.t?9:0)-a.v-(a.t?9:0)).filter(c=>!seen[c.c]&&(seen[c.c]=1)));cand.push(S.hand.filter(c=>ic[c.i]>=2));cand.push(b.cs);const top=Object.keys(ic).sort((a,b)=>ic[b]-ic[a])[0];cand.push(S.hand.filter(c=>c.i==top));let q=null;for(const k of cand){if(S.hand.length-k.length<1)continue;const r=tryRedraw(S,k);if(r&&(!q||r.v>q.v))q=r}if(!q||q.v<b.v*(S.swaps>=S.plays?1.02:1.12))break;G.swap(S,q.dis.map(c=>c.id));b=best(S)}return b}
+function power(S,K=5){// 平均每道菜的对数
+ const sv={hand:S.hand,draw:S.draw,cust:S.cust,plays:S.plays,played:S.played,per:S.per,last:S.lastPat,swaps:S.swaps,used:S.usedPat,boss:S.boss};S.per=1;S.plays=2;S.played=1;S.lastPat=0;S.swaps=1;S.usedPat=[];let t=0;let q=(s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296})(12345);
+ for(let z=0;z<K;z++){const d=S.deck.slice();const h=[];const n=Math.min(8,G.handMax(S));while(h.length<n&&d.length)h.push(d.splice(Math.floor(q()*d.length),1)[0]);S.hand=h;S.cust=['meat','veg','sea','full','dish','big','hot','pair','new','nogar'].filter((_,i)=>(i*7+z*3)%10<3+S.mCust);t+=Math.log(best(S).v)}
+ Object.assign(S,{hand:sv.hand,draw:sv.draw,cust:sv.cust,plays:sv.plays,played:sv.played,per:sv.per,lastPat:sv.last,swaps:sv.swaps,usedPat:sv.used,boss:sv.boss});return t/K}
+const left=S=>Math.max(1,(8-S.night)*3+2-S.per);
+function proj(S,id){const l=left(S);return{soup:l*1.6,pickle:l*14,knife:3,trike:4,book:l*2.4,wok:0}[id]||0}
+function valHelp(S,id,p0){const m={id,s:proj(S,id)};S.helpers.push(m);const h=G.HI[id];if(h.on)h.on(S);let v=power(S)-p0;if(h.off)h.off(S);S.helpers.pop();if(h.pay)v+=.16*Math.min(1,left(S)/12);if(id==='guard')v+=.12;if(id==='wok')v+=.27;if(id==='radio')v*=.45;if(id==='horn')v*=.5;if(id==='owl')v+=.25;if(id==='cat')v+=.1;return v}
+function shop(S,log){if(SK==='novice')return noviceShop(S,log);G.openShop(S);let g=0;while(g++<8){let p0=power(S),did=false;const res=S.night<=2?0:Math.min(25,S.night*3);
+  // 买帮手/手艺
+  let bb=null;S.goods.forEach((q,i)=>{if(!G.can(S,q.c))return;let v=0,cut=-1;if(q.t==='help'){if(S.helpers.length<G.slots(S))v=valHelp(S,q.k,p0);else{let wv=9;S.helpers.forEach((m,j)=>{const sv=S.helpers.slice();S.helpers.splice(j,1);const h=G.HI[m.id];if(h.off)h.off(S);const p1=power(S);const vn=valHelp(S,q.k,p1);const lose=p0-p1;if(h.on)h.on(S);S.helpers=sv;if(vn-lose>v){v=vn-lose;cut=j}});}}else if(q.t==='learn'){S.lv[q.k]++;v=power(S)-p0;S.lv[q.k]--}else v=.05;const e=v/Math.sqrt(q.c);if(v>.03&&(!bb||e>bb.e))bb={i,v,e,cut}});
+  if(bb&&(bb.v>.1||S.money>res+5)){if(bb.cut>=0)G.fire(S,bb.cut);if(G.buy(S,bb.i)==='ok'){did=true;log.buy++}}
+  if(!did&&S.vouN&&S.money>=G.price(S,10)+(S.night<=2?4:0)){G.buyVou(S);did=true}
+  if(!did&&S.packs.length&&S.money>=S.packs[0].c+Math.min(res,10)){const o=G.openPack(S,0);did=true;if(o.k==='ing'){const p=power(S);const sc=o.o.map(c=>{S.deck.push(c);const v=power(S)-p;S.deck.pop();return[v+(c.t?.02:0),c]}).sort((a,b)=>b[0]-a[0]);sc.slice(0,2).forEach(q=>{if(q[0]>-.005)G.gain(S,q[1])})}else if(o.k==='item'){useItems(S,o.o)}else if(o.k==='learn'){let b=null;o.o.forEach(k=>{S.lv[k]++;const v=power(S);S.lv[k]--;if(!b||v>b.v)b={k,v}});S.lv[b.k]++}else{let b=null;o.o.filter(Boolean).forEach(k=>{if(S.helpers.length<G.slots(S)){const v=valHelp(S,k,p0);if(!b||v>b.v)b={k,v}}});if(b)G.hire(S,b.k)}}
+  if(!did&&S.money>=S.reroll+res+4&&S.reroll<9){G.reroll(S);did=true}
+  if(!did)break}
+ while(S.bag.length){const k=S.bag[0];if(!applyItem(S,k)){S.bag.shift()}}}
+function applyItem(S,k){const q=G.ITEM[k],p0=power(S);S.bag.includes(k)||S.bag.push(k);if(!q.pick)return G.useItem(S,k,[]);let b=null;for(let z=0;z<9;z++){const n=q.min||q.pick,cs=[];const d=S.deck.slice();if(k==='i_toss'||q.cat!=null)d.sort((a,b)=>(a.v+(a.t?20:0)+R()*4)-(b.v+(b.t?20:0)+R()*4));while(cs.length<n&&d.length)cs.push(d.splice(k==='i_toss'||q.cat!=null?0:Math.floor(R()*d.length),1)[0]);const sv=cs.map(c=>Object.assign({},c)),dk=S.deck.slice();if(q.tr)cs.forEach(c=>c.t=q.tr);else if(k==='i_toss')S.deck=S.deck.filter(c=>!cs.includes(c));else if(k==='i_copy')S.deck.push(Object.assign({},cs[0]));else if(k==='i_same'){Object.assign(cs[0],{i:cs[1].i,c:cs[1].c,v:cs[1].v})}else{const g=G.ING.filter(g=>g.c===q.cat&&!g.x);cs.forEach((c,i)=>Object.assign(c,{i:g[i%4].i,c:q.cat,v:g[i%4].v}))}const v=power(S);S.deck=dk;cs.forEach((c,i)=>Object.assign(c,sv[i]));if(!b||v>b.v)b={v,cs}}if(b.v>p0-.01)return G.useItem(S,k,b.cs);return false}
+function useItems(S,o){for(const k of o){if(applyItem(S,k))return;const j=S.bag.indexOf(k);if(j>=0)S.bag.splice(j,1)}}
+const out={win:0,die:{},hs:{},hw:{},pat:G.PAT.map(()=>0),dish:0,plays:0,ratio:[],money:[],sat:0,beg:0,nights:0,time:Date.now()};const curve={};
+for(let s=0;s<N;s++){const S=G.newRun(S0*1000+s,ST,DF),log={buy:0};let over=false;
+ while(!over){if(S.phase==='boss'){G.chooseBoss(S,0);continue}
+  while(S.phase==='play'){const b=turn(S);const r=G.play(S,b.cs.map(c=>c.id));out.pat[r.r.i.p]++;out.plays++;if(r.r.i.dish)out.dish++;out.sat+=r.r.sat.length}
+  const key=S.night+'.'+S.per;(curve[key]=curve[key]||[]).push(S.score/S.target);
+  if(S.phase==='beg'){G.beg(S);out.beg++}
+  if(S.phase==='lose'){out.die[key]=(out.die[key]||0)+1;over=true;break}
+  if(G.wonRun(S)){out.win++;over=true;break}
+  G.settle(S);(out.money[S.night]=out.money[S.night]||[]).push(S.money);shop(S,log);G.next(S)}
+ const w=S.night===8&&S.per===2&&S.phase==='win';S.helpers.forEach(m=>{out.hs[m.id]=(out.hs[m.id]||0)+1;if(w)out.hw[m.id]=(out.hw[m.id]||0)+1})}
+const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
+if(process.argv[7]==='json')console.log(JSON.stringify({N,win:out.win,die:out.die,hs:out.hs,hw:out.hw,pat:out.pat,plays:out.plays}));else{
+console.log('摊子',ST,'难度',DF,SK,'局',N,'通关',out.win,(100*out.win/N).toFixed(0)+'%','说情',out.beg,'耗时',((Date.now()-out.time)/1000).toFixed(0)+'s');
+console.log('死在',JSON.stringify(out.die));console.log('得分/目标 中位',Object.keys(curve).map(k=>k+':'+med(curve[k]).toFixed(2)).join(' '));
+console.log('做法',G.PAT.map((p,i)=>p.n+(100*out.pat[i]/out.plays).toFixed(0)).join(' '),'| 有菜名',(100*out.dish/out.plays).toFixed(0)+'%','每道哄好',(out.sat/out.plays).toFixed(2));
+console.log('钱',out.money.map((a,i)=>i+':'+med(a)).filter(Boolean).join(' '))}
