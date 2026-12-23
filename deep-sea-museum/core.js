@@ -201,7 +201,7 @@ const COLS = 4;
 function fresh() {
   return { v: 1, coins: 0, run: 0, life: 0, pearls: 0, ptot: 0, up: {}, pu: {}, rel: {}, hall: [], deep: 0, best: 0,
     kills: [0,0,0,0,0,0,0], abyss: 0, abBest: 0, tide: 'calm', tides: 0, pity: 0, ach: {}, letters: 0, zone: 0, fk: {}, q: [], qn: 0, name: '', pub: 1, title: '', skin: 'base', wall: 'base', day: { d: 0, best: 0, medal: 0, tries: 0, fd: 0, fg: 0 }, likes: [], fl: 0, got: 0, rt: 0, shown: 0,
-    sold: {}, st: { dives: 0, breaks: 0, combo: 0, time: 0, gold: 0, rune: 0, boss: 0, chain: 0, best: 0, nova: 0, quest: 0, clutch: 0, day: 0, silver: 0, goldm: 0 }, last: 0, opt: { snd: 1, mus: 0, fx: 1, auto: 0, buy: 1, song: 1, nv: 0 } };
+    sold: {}, st: { dives: 0, breaks: 0, combo: 0, time: 0, gold: 0, rune: 0, boss: 0, chain: 0, best: 0, nova: 0, nvc: 0, quest: 0, clutch: 0, day: 0, silver: 0, goldm: 0 }, last: 0, opt: { snd: 1, mus: 0, fx: 1, auto: 0, buy: 1, song: 1, nv: 0 } };
 }
 function hallInfo(S, slots) {
   const cnt = { bio:0, tool:0, mech:0, myst:0 }, adj = [], h = S.hall;
@@ -455,7 +455,7 @@ class Dive {
   crack(t) { const b = this.boss; b.guard = 0; b.sh = 0; b.act = 0; b.done = 1; b.stun = t; b.cd = t + 3.5; this.dark = 0; for (const e of this.e) if (e.k === 'link') e.dead = true; this.ev.push({ t: 'crack', x: b.x, y: b.y }); }
   // 大闪光：攒满后一次照亮一大片，还能破掉守护者的招式
   nova(mul) {
-    const s = this.s; if (this.demo || this.over || !s.nova || this.ch < this.chN) return false; this.ch = 0;
+    const s = this.s; if (this.demo || this.over || !s.nova || this.ch < this.chN) return false; this.ch = 0; if (mul === 1) this.S.st.nvc = (this.S.st.nvc || 0) + 1;
     const R = Math.max(190, this.rad * 2.6) * s.nR, D = this.dmg() * 9 * s.nova * (mul || 1), n0 = this.n, x = this.lx, y = this.ly; this.ev.push({ t: 'nova', x, y, R });
     for (const e of this.e.slice()) if (!e.dead && (e.x - x) ** 2 + (e.y - y) ** 2 < (R + e.r) ** 2) this.hurt(e, D, 'nova');
     const b = this.boss; if (b && !b.dead && (b.x - x) ** 2 + (b.y - y) ** 2 < (R + b.r) ** 2) { if (b.guard || this.dark > 0) this.crack(2.5); this.hurt(b, D * s.boss, 'nova'); }

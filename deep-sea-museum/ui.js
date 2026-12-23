@@ -25,7 +25,7 @@ function clean(o) {
   for (const k of ['name', 'title', 'skin', 'wall']) if (typeof o[k] === 'string') b[k] = o[k].slice(0, 14); if (o.day && typeof o.day === 'object') for (const k in b.day) b.day[k] = n(o.day[k], 0); if (Array.isArray(o.likes)) b.likes = o.likes.filter(x => typeof x === 'string').slice(-300); b.rt = n(o.rt, 180); b.fl = Math.floor(n(o.fl, 0)); b.got = Math.floor(n(o.got, 0)); b.shown = n(o.shown, 0);
   if (Array.isArray(o.q)) b.q = o.q.slice(0, 3).map(q => q && ['type', 'combo', 'haul', 'nova', 'gold'].includes(q.k) && (q.k !== 'type' || G.TN[q.a]) && n(q.n, 0) ? { k: q.k, a: G.TN[q.a] ? q.a : undefined, n: q.n, p: n(q.p, 0), r: ['coin', 'relic', 'pearl'].includes(q.r) ? q.r : 'coin' } : null); b.qn = n(o.qn, 0); b.old = o.fk ? 0 : 1; b.pub = o.pub === 0 ? 0 : 1;
   if (Array.isArray(o.kills)) b.kills = b.kills.map((_, i) => n(o.kills[i], 0)); G.ACH.forEach((_, i) => { if (o.ach && o.ach[i]) b.ach[i] = 1; });
-  if (G.TIDES.some(t => t.id === o.tide)) b.tide = o.tide; for (const k in b.st) b.st[k] = n(o.st && o.st[k], 0); for (const k in b.opt) b.opt[k] = o.opt && k in o.opt ? (o.opt[k] ? 1 : 0) : b.opt[k]; return b;
+  if (G.TIDES.some(t => t.id === o.tide)) b.tide = o.tide; for (const k in b.st) b.st[k] = n(o.st && o.st[k], 0); if (o.st && o.st.nvc == null && b.st.nova > 0) b.st.nvc = 2; for (const k in b.opt) b.opt[k] = o.opt && k in o.opt ? (o.opt[k] ? 1 : 0) : b.opt[k]; return b;
 }
 function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let store = null, me = null, cloud = null, cloudOK = false, dirty = false, lastCloud = 0, writing = false, wiped = false;
@@ -88,16 +88,16 @@ function events(d, quiet) {
     if (e.t === 'relic' && d.chal) continue; if (e.t === 'relic') { relicToast(e.g); if (!quiet) { burst(e.x, e.y, 'gold', 22); chord(e.g.isNew ? [5, 7, 9, 12] : [5, 9]); } }
     if (e.t === 'bossdown' && !quiet) { burst(e.x, e.y, 'boss', 90); banner('击败', '', 1600); $('hint').textContent = ''; shake = .5; chord([0, 4, 7, 10, 14], .2); }
     if (quiet) continue;
-    if (e.t === 'brk') { burst(e.x, e.y, e.k, e.k === 'chest' ? 12 : 6); pop(e.combo, e.k); if (e.k === 'chest' || e.k === 'gold') { text(e.x, e.y - 14, (e.k === 'gold' ? '金鱼 +' : '+') + f(e.v), '#ffe680', e.k === 'gold' ? 25 : 21); if (e.k === 'gold') chord([7, 9, 12], .13); } }
+    if (e.t === 'brk') { burst(e.x, e.y, e.k, e.k === 'chest' ? 12 : 6); pop(e.combo, e.k); if (e.k === 'chest' || e.k === 'gold') { text(e.x, e.y - 14, (e.k === 'gold' && S.st.gold < 4 ? '金鱼 +' : '+') + f(e.v), '#ffe680', e.k === 'gold' ? 25 : 21); if (e.k === 'gold') chord([7, 9, 12], .13); } }
     else if (e.t === 'hit') { if (e.src === 'weak') { if (Math.random() < .5) text(e.x + (Math.random() - .5) * 90, e.y - 30, f(e.d), '#ffe680', 22); } else if (e.src === 'crit') text(e.x, e.y - 12, f(e.d), '#ffd0c8', 17); else if (e.src === 'lamp' && d.n < 40 && Math.random() < .4) text(e.x, e.y - 12, f(e.d), '#fff', 14); }
     else if (e.t === 'pulse') { if (e.src === 'lamp') lampFlash = 1; if (rings.length < 20) rings.push({ x: e.x, y: e.y, R: e.R, l: 1, k: e.src }); }
     else if (e.t === 'boom') { rings.push({ x: e.x, y: e.y, R: e.R, l: 1, k: 'boom' }); burst(e.x, e.y, 'hot', 8); if (S.opt.fx) shake = Math.max(shake, .16); beep(120, .2, .13, 'square', 45); }
     else if (e.t === 'zap') { if (zaps.length < 12) zaps.push({ p: e.pts, l: .25 }); beep(900 + Math.random() * 500, .08, .05, 'sawtooth', 300); }
     else if (e.t === 'air') text(e.x, e.y, '+氧气', '#bff8ff', 16);
-    else if (e.t === 'heat') text(e.x, e.y - 10, '过热！', '#ffb070', 20);
+    else if (e.t === 'heat') { if (heatN++ < 3) text(e.x, e.y - 10, '灯光加速', '#ffb070', 20); }
     else if (e.t === 'rune') { text(e.x, e.y - 20, '三石同色 +' + f(e.v), A.RUNE[e.c], 26); chord([4, 7, 9, 14]); }
-    else if (e.t === 'goldin') text(W / 2, 90, '金鱼出现，用提灯照它', '#ffe680', 22);
-    else if (e.t === 'ready') { chord([5, 7, 9], .12); if (S.st.nova < 1 && !S.opt.nv) banner('大闪光就绪', mouse ? '点击鼠标左键或按空格释放' : '点击左下角的按钮释放'); }
+    else if (e.t === 'goldin') { chord([9, 12], .1); if (S.st.gold < 3) text(W / 2, 90, '金鱼出现，用提灯照它', '#ffe680', 22); }
+    else if (e.t === 'ready') { chord([5, 7, 9], .12); if (S.st.nvc < 1 && !S.opt.nv) banner('大闪光就绪', mouse ? '点击鼠标左键或按空格释放' : '点击左下角的按钮释放'); }
     else if (e.t === 'nova') { novaFx = { x: e.x, y: e.y, R: e.R, l: 1 }; if (S.opt.fx) shake = .3; noise(.5, .6, 'lowpass', 1800); beep(1400, .5, .16, 'sine', 180); beep(90, .4, .4, 'sine', 40); }
     else if (e.t === 'event') { banner(e.n, ''); chord([2, 4, 7], .12); }
     else if (e.t === 'move') { if (d.boss && !d.boss.told) { d.boss.told = 1; $('hint').textContent = ''; banner(G.MOVES[e.m].n, G.MOVES[e.m].t, 3600); } beep(200, .3, .16, 'sawtooth', 90); }
@@ -121,6 +121,7 @@ function draw(d, dt) {
   if (d.boss && !d.boss.dead) { g.strokeStyle = '#a9c2cf'; g.lineWidth = 5; g.setLineDash([9, 6]); for (const e of d.e) if (e.k === 'link') { g.beginPath(); g.moveTo(d.boss.x, d.boss.y); g.lineTo(e.x, e.y); g.stroke(); } g.setLineDash([]); }
   for (const e of d.e) {
     const v = e.k === 'shell' || e.k === 'fish' || e.k === 'rune' ? e.c : 0, s = sprite(e.k, v), a = e.age, bob = Math.sin(d.t * 1.6 + e.a) * 3, q = (1 + e.hit * .16) * (.4 + .6 * a), w = s.w * q;
+    if (e.k === 'gold') { const R = 40 + Math.sin(d.t * 8) * 7, l = g.createRadialGradient(e.x, e.y, 6, e.x, e.y, R); l.addColorStop(0, '#ffe27aaa'); l.addColorStop(1, '#ffe27a00'); g.fillStyle = l; g.beginPath(); g.arc(e.x, e.y, R, 0, 6.3); g.fill(); }
     const flip = (e.k === 'fish' || e.k === 'gold') && e.vx < 0; g.save(); g.translate(e.x, e.y + bob); if (flip) g.scale(-1, 1); if (e.k === 'crate' || e.k === 'shell') g.rotate(Math.sin(d.t * .5 + e.a) * .3); if (e.hit > .1) g.rotate(Math.sin(e.hit * 20) * .1); g.globalAlpha = a; g.drawImage(s.c, -w / 2, -w / 2, w, w); g.restore();
     if (live && e.hp < e.mx) { g.fillStyle = '#0006'; g.fillRect(e.x - 15, e.y + e.r + 5, 30, 4); g.fillStyle = '#fff'; g.fillRect(e.x - 15, e.y + e.r + 5, 30 * Math.max(0, e.hp / e.mx), 4); }
   }
@@ -130,7 +131,9 @@ function draw(d, dt) {
     if (b.sh) for (let i = b.need; i < 3; i++) { const p = d.stone(i), on = i === b.need; g.fillStyle = on ? '#ffd257' : '#5b5340'; g.strokeStyle = '#fff'; g.lineWidth = on ? 4 : 2; g.beginPath(); g.arc(p.x, p.y, on ? 25 + Math.sin(d.t * 8) * 2 : 20, 0, 6.3); g.fill(); g.stroke(); g.fillStyle = on ? '#3a2600' : '#fff'; g.font = '700 22px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(i + 1, p.x, p.y + 8); }
     if (!b.guard) { const p = 1 + Math.sin(d.t * 8) * .12; g.strokeStyle = '#ffe680'; g.lineWidth = 4; g.beginPath(); g.arc(b.x + b.wx, b.y + b.wy, 21 * p, 0, 6.3); g.stroke(); g.fillStyle = b.stun > 0 ? '#ffe680cc' : '#ffe68066'; g.fill(); }
   }
-  for (const o of d.dr) { g.save(); g.translate(o.x, o.y + Math.sin(d.t * 3 + o.t) * 2); g.scale((o.f || 1) * .8, .8); g.fillStyle = '#e0a800'; g.fillRect(-23, -5, 7, 11); g.fillStyle = '#ffcf3f'; g.beginPath(); g.ellipse(0, 0, 18, 11, 0, 0, 6.3); g.fill(); g.fillRect(-5, -17, 11, 9); g.fillStyle = '#bfeef5'; g.beginPath(); g.arc(8, -1, 5, 0, 6.3); g.fill(); g.restore(); }
+  for (const o of d.dr) { const t = d.t * 16 + o.t * 9; g.save(); g.translate(o.x, o.y + Math.sin(d.t * 3 + o.t) * 2); g.scale(o.f || 1, 1); { const l = g.createLinearGradient(16, 0, 66, 0); l.addColorStop(0, '#fff3b088'); l.addColorStop(1, '#fff3b000'); g.fillStyle = l; g.beginPath(); g.moveTo(16, -2); g.lineTo(66, -17); g.lineTo(66, 19); g.lineTo(16, 5); g.fill(); }
+    g.fillStyle = '#9fb4bd'; g.fillRect(-23, -1.5, 6, 3); g.fillStyle = '#d5e2e7'; g.beginPath(); g.ellipse(-24, 0, 2.2, 3 + 7 * Math.abs(Math.sin(t)), 0, 0, 6.3); g.fill(); g.fillStyle = '#c9371f'; g.beginPath(); g.moveTo(-10, -7); g.lineTo(-19, -13); g.lineTo(-18, 0); g.fill(); g.fillRect(-5, -16, 10, 8); g.fillRect(1, -21, 2.5, 6); g.fillRect(1, -21, 6, 2.5);
+    g.fillStyle = '#f4f8f9'; g.beginPath(); g.ellipse(0, 0, 18.5, 9.5, 0, 0, 6.3); g.fill(); g.save(); g.clip(); g.fillStyle = '#e8432e'; g.fillRect(-20, 2, 40, 9); g.restore(); g.fillStyle = '#07363f'; for (const x of [-7, 1, 9]) { g.beginPath(); g.arc(x, -2, 2.6, 0, 6.3); g.fill(); } g.fillStyle = '#ffe27a'; g.beginPath(); g.arc(17, 1, 2.6, 0, 6.3); g.fill(); g.restore(); }
   if (live) {
     const R = d.rad, dk = Math.max(A.PAL[z].dark, d.dark ? .93 : 0, d.R.dark ? .9 : 0); lampFlash = Math.max(0, lampFlash - dt * 5);
     if (d.dark && d.boss) { g.fillStyle = '#ffe680'; g.globalAlpha = .25; g.beginPath(); g.arc(d.boss.x + d.boss.wx, d.boss.y + d.boss.wy, 40, 0, 6.3); g.fill(); g.globalAlpha = 1; }
@@ -138,7 +141,7 @@ function draw(d, dt) {
     const LC = (A.SKIN[S.skin] || A.SKIN.base).l; const lampAt = (x, y, r, al) => { const gr = g.createRadialGradient(x, y, 4, x, y, r); gr.addColorStop(0, `rgba(${LC},${(.42 + lampFlash * .3) * al})`); gr.addColorStop(.8, `rgba(${LC},${(.16 + lampFlash * .16) * al})`); gr.addColorStop(1, `rgba(${LC},0)`); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); g.strokeStyle = d.heat > 0 ? '#ff9a4a' : `rgba(255,255,255,${.55 * al + lampFlash * .4})`; g.lineWidth = d.heat > 0 ? 4 : 2; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.stroke(); };
     g.strokeStyle = '#07363f'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(W / 2, -4); g.quadraticCurveTo(W / 2 + (d.lx - W / 2) * .2, d.ly * .6, d.lx, d.ly - 17); g.stroke();
     lampAt(d.lx, d.ly, R, 1); if (d.s.lamp2) lampAt(W - d.lx, H - d.ly, R * .8, .6);
-    g.save(); g.translate(d.lx, d.ly); A.lamp(g, S.skin); g.restore(); if (live && d.s.nova) novaRing(g, d);
+    if (live && d.s.nova) novaRing(g, d); g.save(); g.translate(d.lx, d.ly); A.lamp(g, S.skin); g.restore();
   }
   if (novaFx) { novaFx.l -= dt * 2.2; const n = novaFx; if (n.l <= 0) novaFx = null; else { const q = 1 - n.l, rr = n.R * Math.min(1, .25 + q * 1.5); g.globalAlpha = n.l * .75; const gr = g.createRadialGradient(n.x, n.y, rr * .2, n.x, n.y, rr); gr.addColorStop(0, '#fffbe0'); gr.addColorStop(.8, '#ffe98a99'); gr.addColorStop(1, '#ffe98a00'); g.fillStyle = gr; g.beginPath(); g.arc(n.x, n.y, rr, 0, 6.3); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 10 * n.l; g.beginPath(); g.arc(n.x, n.y, rr, 0, 6.3); g.stroke(); g.globalAlpha = 1; } }
   if (live && d.danger() > 1) { const u = d.danger() - 1, gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .42, W / 2, H / 2, Math.max(W, H) * .68); gr.addColorStop(0, '#c4200000'); gr.addColorStop(1, `rgba(196,32,0,${.2 + u * .22 + Math.sin(d.t * (5 + u * 4)) * .07})`); g.fillStyle = gr; g.fillRect(-20, -20, W + 40, H + 40); beat -= dt; if (beat <= 0) { beat = 1.05 - u * .3; beep(62, .14, .5, 'sine', 40); setTimeout(() => beep(56, .12, .32, 'sine', 38), 150); } }
@@ -151,9 +154,13 @@ function draw(d, dt) {
 function banner(a, b, ms) { const n = $('ban'); n.textContent = a; if (b) { const m = document.createElement('small'); m.textContent = b; n.append(m); } clearTimeout(banner.h); banner.h = setTimeout(() => { n.textContent = ''; }, ms || 1900); }
 /* ---------- 下潜流程 ---------- */
 let ptr = 0, px = 0, py = 0;
+let readyT = -9, heatN = 0;
 /* 大闪光的充能圈跟着提灯走，眼睛和鼠标都不用离开灯 */
 let mouse = matchMedia('(hover:hover) and (pointer:fine)').matches; const inp = t => { const m = t === 'mouse'; if (m !== mouse) { mouse = m; document.body.classList.toggle('ms', m); } }; document.body.classList.toggle('ms', mouse);
-function novaRing(g, d) { const q = Math.min(1, d.ch / d.chN), ok = q >= 1, r = 33 + (ok ? Math.sin(d.t * 7) * 2.5 : 0); g.save(); g.lineCap = 'round'; g.beginPath(); g.arc(d.lx, d.ly, r, 0, 6.2832); g.strokeStyle = '#052a3299'; g.lineWidth = 7; g.stroke(); if (q > .01) { g.beginPath(); g.arc(d.lx, d.ly, r, -1.5708, -1.5708 + q * 6.2832); g.strokeStyle = ok ? '#ffd257' : '#ffd257b0'; g.lineWidth = ok ? 5 : 4; g.stroke(); } if (ok && mouse && !S.opt.nv && d.man) { const y = d.ly + (d.ly > H - 80 ? -48 : 60); g.font = '700 15px system-ui,sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = '#052a32'; g.lineWidth = 4; g.strokeText('点击释放', d.lx, y); g.fillStyle = '#ffd257'; g.fillText('点击释放', d.lx, y); } g.restore(); }
+function novaRing(g, d) { const q = Math.min(1, d.ch / d.chN), ok = q >= 1, x = d.lx, y = d.ly, p = .5 + .5 * Math.sin(d.t * 6), r = 33 + (ok ? p * 3 : 0); if (!ok) readyT = -9; else if (readyT < 0) readyT = d.t; g.save(); g.lineCap = 'round';
+  if (ok) { const R = 78 + p * 16, l = g.createRadialGradient(x, y, 14, x, y, R); l.addColorStop(0, '#ffe27acc'); l.addColorStop(.45, '#ffd25755'); l.addColorStop(1, '#ffd25700'); g.fillStyle = l; g.beginPath(); g.arc(x, y, R, 0, 6.2832); g.fill(); g.strokeStyle = '#fff2b8'; g.lineWidth = 3; for (let i = 0; i < 8; i++) { const a = i * .7854 + d.t * .8, k = i % 2 ? 6 : 12; g.globalAlpha = .45 + .5 * p; g.beginPath(); g.moveTo(x + Math.cos(a) * (r + 7), y + Math.sin(a) * (r + 7)); g.lineTo(x + Math.cos(a) * (r + 7 + k), y + Math.sin(a) * (r + 7 + k)); g.stroke(); } const e = (d.t - readyT) / .5; if (e < 1) { g.globalAlpha = 1 - e; g.lineWidth = 6; g.strokeStyle = '#ffd257'; g.beginPath(); g.arc(x, y, 33 + e * 95, 0, 6.2832); g.stroke(); } g.globalAlpha = 1; }
+  g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.strokeStyle = '#052a3299'; g.lineWidth = 7; g.stroke(); if (q > .01) { g.beginPath(); g.arc(x, y, r, -1.5708, -1.5708 + q * 6.2832); g.strokeStyle = ok ? '#ffd257' : '#ffd257b0'; g.lineWidth = ok ? 5 : 4; g.stroke(); }
+  if (ok && mouse && !S.opt.nv && d.man && S.st.nvc < 2) { const v = y + (y > H - 80 ? -48 : 66); g.font = '700 15px system-ui,sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = '#052a32'; g.lineWidth = 4; g.strokeText('点击释放', x, v); g.fillStyle = '#ffd257'; g.fillText('点击释放', x, v); } g.restore(); }
 function begin(d) { dive = d; dive.isBoss = !!d.boss; parts = []; texts = []; rings = []; zaps = []; lastRes = null; px = W / 2; py = H * .5; ptr = 0; novaFx = null; $('ban').textContent = ''; $('air').lastChild.hidden = !d.risk; $('nova').hidden = !d.s.nova; }
 function startChal() { audio(); const c = G.challenge(G.today()); if (S.day.d !== c.day) S.day = { d: c.day, best: 0, medal: 0, tries: 0, fd: 0, fg: 0 }; tab = 'sea'; for (const p of ['up', 'mus', 'tide', 'pier', 'more']) $('p-' + p).hidden = true; begin(c.make({ W, H })); $('hint').textContent = '今日海况'; clearTimeout(start.h); start.h = setTimeout(() => { $('hint').textContent = ''; }, 4000); $('bossb').hidden = true; refresh(); }
 function start(boss) {
