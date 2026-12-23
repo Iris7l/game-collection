@@ -5,6 +5,7 @@
 | 静默六十秒：黑潮 (Silent 60: Black Tide) | 60 秒搜刮 + 海上生存恐怖 | [网页在线玩](https://iris7l.github.io/game-collection/silent60/) | [silent60](silent60/) |
 | 打烊之后 (After Closing) | 二次元卡牌爬塔 | [网页在线玩](https://iris7l.github.io/game-collection/after-closing/) | [after-closing](after-closing/) |
 | 深海拾遗馆 (Deep Sea Museum) | 增量游戏 | [网页在线玩](https://iris7l.github.io/game-collection/deep-sea-museum/) | [deep-sea-museum](deep-sea-museum/) |
+| 一呼百应 (Hundred Echoes) | 横版动作肉鸽，类似霓虹深渊 | [网页在线玩](https://iris7l.github.io/game-collection/hundred-echoes/) | [hundred-echoes](hundred-echoes/) |
 | 锅气 (Wok Hei) | 卡牌构筑，类似小丑牌 | [网页在线玩](https://iris7l.github.io/game-collection/wok-hei/) | [wok-hei](wok-hei/) |
 | 一笔封妖 (One Stroke) | 幸存者类，画圈封印 | [网页在线玩](https://iris7l.github.io/game-collection/one-stroke/) | [one-stroke](one-stroke/) |
 | 梯潮港夜班当铺 (NOCTURNE) 1.3.0 | 夜班当铺经营 | [下载 Mac 版](https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip) | [nocturne](nocturne/) |

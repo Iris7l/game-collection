@@ -1,0 +1,3 @@
+const fs=require('fs');const src=fs.readFileSync(__dirname+'/../js/data.js','utf8')+fs.readFileSync(__dirname+'/../js/core.js','utf8');
+new Function(src+`for(let f=0;f<3;f++){const xs=[];for(const spot of ['p0','p1','p2','左墙角','右墙角','地面中间']){let h=0,first=99;for(let rep=0;rep<4;rep++){newRun(0,0);G.fl=f;G.rm=5;enter({k:'boss'});const p=G.p,W=G.r.W;if(spot[0]=='p'){const S=G.r.pl[+spot[1]];p.x=S.x+S.w/2;p.y=S.y-25.5}else{p.x=spot=='左墙角'?48:spot=='右墙角'?W-48:W/2;p.y=13*T-26}p.vx=0;const px=p.x;
+ for(let i=0;i<60*40;i++){G.boss.hp=rep%2?G.boss.mx*.4:G.boss.mx;const a=G.hp;p.vx=0;p.x=px;step(1/60,{x:0});if(G.hp<a){h++;first=Math.min(first,i/60)}G.hp=G.s.hp;G.over=0}}xs.push(spot+' '+(h/4).toFixed(1)+'次/首次'+first.toFixed(1)+'s')}console.log(BOSS[f].n,xs.join('  '))}`)();
