@@ -10,7 +10,7 @@ const agg={};for(let s=1;s<=N;s++){let R=(q=>()=>{q=(q*1664525+1013904223)>>>0;r
   for(const c of cells()){if(c[1]>0&&!near(c))continue;if(c[1]===0&&!near(c))continue;
    for(const t of G.ROOMS){const w=1+(R()*3|0);const cs=G.span(c,[c[0]+w-1,0],t);if(cs.length<1)continue;if(R()>.35)continue;const k=G.check(S,t,cs);if(!k.ok||k.c>S.money-40)continue;
     if(MODE==='dumb'){if(!best||R()<.1)best={t,cs,v:1};continue}
-    const q=G.fx(S,t,cs),need=G.B[t].need,dem={thirst:10,hunger:10,fun:6.4,opera:4,sleep:4.4,bath:2.8,pray:4}[need]*(1+S.rep/30),same=S.rooms.filter(r=>G.B[r.t].need===need).reduce((a,r)=>a+G.B[r.t].cap*r.n*(need==='sleep'?1:5),0),add=G.B[t].cap*cs.length*(need==='sleep'?1:5);const use=Math.min(add,dem*add/(same+add));const v=use*Math.min(G.B[t].p*q.q,260)/k.c;if(!best||v>best.v)best={t,cs,v}}}
+    const q=G.fx(S,t,cs),need=G.B[t].need,dem={thirst:10,hunger:10,fun:6.4,opera:9,sleep:4.4,bath:4,pray:6}[need]*(1+S.rep/30),same=S.rooms.filter(r=>G.B[r.t].need===need).reduce((a,r)=>a+G.B[r.t].cap*r.n*(need==='sleep'?1:5),0),add=G.B[t].cap*cs.length*(need==='sleep'?1:5);const use=Math.min(add,dem*add/(same+add));const v=use*Math.min(G.B[t].p*q.q,260)/k.c;if(!best||v>best.v)best={t,cs,v}}}
   const inc=S.hist.length?S.hist.at(-1).inc:300;
   if(best&&(best.v>(S.cnt.top<S.day/3?.16:.06)||MODE==='dumb')){G.build(S,best.t,best.cs);return 1}
   // 开路：从最高的能到的格子搭楼梯再搭木台

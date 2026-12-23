@@ -12,9 +12,9 @@ export const B = {
   tea: { n: '茶楼', c: 240, need: 'thirst', p: 17, cap: 3, stay: 50, loud: .12, rest: 38, d: '供客人休息饮茶。视野越开阔、环境越安静，茶价越高。' },
   food: { n: '面馆', c: 270, need: 'hunger', p: 16, cap: 4, stay: 40, loud: .35, smoke: 1, rest: 16, d: '周围越热闹，生意越好。油烟会影响正上方的三层楼。' },
   shop: { n: '杂货铺', c: 300, need: 'fun', p: 20, cap: 3, stay: 20, loud: .2, rest: 0, d: '出售灯笼和土产。相邻的店铺种类越多，收入越高。' },
-  inn: { n: '客房', c: 420, need: 'sleep', p: 88, cap: 1, stay: 540, loud: 0, rest: 100, d: '供客人过夜。看重窗外的景色，会受噪音、油烟和潮气影响。' },
+  inn: { n: '客房', c: 320, need: 'sleep', p: 98, cap: 1, stay: 540, loud: 0, rest: 100, d: '供客人过夜。看重窗外的景色，会受噪音、油烟和潮气影响。' },
   bath: { n: '汤池', c: 560, need: 'bath', p: 44, cap: 3, stay: 70, loud: .1, damp: .25, rest: 55, d: '离瀑布越近，价格越高。会使相邻的房间受潮。' },
-  stage: { n: '戏台', c: 700, need: 'opera', p: 25, cap: 7, stay: 90, loud: 1, rest: 10, d: '噪音很大，但能带动相邻的茶楼和面馆，台前的木台可供观众站立。' },
+  stage: { n: '戏台', c: 700, need: 'opera', p: 19, cap: 7, stay: 90, loud: 1, rest: 10, d: '噪音很大，但能带动相邻的茶楼和面馆，台前的木台可供观众站立。' },
   shrine: { n: '山神庙', c: 620, need: 'pray', p: 26, cap: 4, stay: 30, loud: .05, rest: 5, d: '位置越高，香火越旺，需要安静的环境。' }
 };
 export const KEYS = Object.keys(B), ROOMS = KEYS.filter(k => !B[k].open);
@@ -36,12 +36,22 @@ export const PLAN = {
   p_fame: { n: '游记', d: '客人数量增加三成', on: S => S.mod.flow *= 1.3 }, p_view: { n: '望云亭', d: '景色带来的加成提高四成', on: S => S.mod.view *= 1.4 }, p_incense: { n: '开光', d: '山神庙每高一层，价格再提高一成', on: S => S.mod.shrine += .1 }
 };
 export const PK = Object.keys(PLAN);
+/* 天时：每天一种，前一天就能知道。f 客人多少，m 各类房间的价格，g 哪类客人变多 */
+export const WX = {
+  sun: { n: '晴', w: 5, f: 1, m: {}, d: '' },
+  sea: { n: '云海', w: 2, f: 1.1, m: { tea: 1.3, inn: 1.25 }, d: '云海漫上山腰，来看景的客人增多，茶楼和客房的价格上涨。' },
+  rain: { n: '雨', w: 2.2, f: .75, m: { tea: 1.3, bath: 1.4, inn: 1.2 }, d: '山路湿滑，客人减少，但茶楼、汤池和客房的价格上涨。' },
+  fair: { n: '庙会', w: 1.4, f: 1.35, m: { shrine: 1.4, shop: 1.3, stage: 1.2 }, g: { pilgrim: 3, fan: 2 }, d: '香客和戏迷纷纷上山，山神庙、杂货铺和戏台的价格上涨。' },
+  caravan: { n: '商队', w: 1.4, f: 1.05, m: { inn: 1.15 }, g: { merchant: 5 }, d: '有商队途经此地，出手阔绰的商人增多。' }
+};
+export const wx = S => WX[S.wx] || WX.sun;
+const rollWx = (S, day) => { if (day < 3) return 'sun'; const L = Object.keys(WX).filter(k => k === 'sun' || k !== S.nx); let s = rnd(S) * L.reduce((a, k) => a + WX[k].w, 0); for (const k of L) if ((s -= WX[k].w) <= 0) return k; return 'sun'; };
 export const GOALS = [
   { d: '修建楼梯，让客人到达第二层', t: S => S.cnt.top >= 1, m: 240 }, { d: '单日接待四十位客人', t: S => S.today.guests >= 40, m: 420 }, { d: '让一位客人在客房过夜', t: S => S.cnt.sleep >= 1, m: 520 },
   { d: '让客人到达第五层', t: S => S.cnt.top >= 4, m: 760 }, { d: '单日收入达到四千文', t: S => S.today.inc >= 4000, m: 1300 }, { d: '在第八层或更高处修建山神庙', t: S => S.rooms.some(r => r.t === 'shrine' && r.y >= 7), m: 2000 }, { d: '名声达到七十五', t: S => S.rep >= 75, m: 3000 }, { d: '单日收入达到一万二千文', t: S => S.today.inc >= 12000, m: 5000 }];
 const rnd = S => { S.rs = (S.rs + 0x6D2B79F5) | 0; let t = Math.imul(S.rs ^ S.rs >>> 15, 1 | S.rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export function fresh(seed = 1, free = false) {
-  const S = { v: 1, rs: seed | 0, free, day: 1, min: 8 * 60, money: free ? 999999 : 1400, rep: 10, rooms: [], nid: 1, guests: [], gid: 1, spawn: 0, mul: Object.fromEntries(ROOMS.map(k => [k, 1])), mod: { loud: 0, spring: 0, smoke: 3, quiet: 1, adj: 0, climb: 1, reach: 0, cost: 1, flow: 1, view: 1, shrine: 0 }, plans: [], offer: null, goal: 0, cnt: { top: 0, sleep: 0, all: 0 }, today: { inc: 0, guests: 0, up: 0 }, hist: [] };
+  const S = { v: 1, rs: seed | 0, free, wx: 'sun', nx: 'sun', day: 1, min: 8 * 60, money: free ? 999999 : 1400, rep: 10, rooms: [], nid: 1, guests: [], gid: 1, spawn: 0, mul: Object.fromEntries(ROOMS.map(k => [k, 1])), mod: { loud: 0, spring: 0, smoke: 3, quiet: 1, adj: 0, climb: 1, reach: 0, cost: 1, flow: 1, view: 1, shrine: 0 }, plans: [], offer: null, goal: 0, cnt: { top: 0, sleep: 0, all: 0 }, today: { inc: 0, guests: 0, up: 0 }, hist: [] };
   relink(S); return S;
 }
 export function relink(S) { Object.defineProperty(S, 'grid', { value: new Map(), enumerable: false, writable: true, configurable: true }); for (const r of S.rooms) for (const k of r.cells) S.grid.set(k, r); dirty(S); }
@@ -104,7 +114,7 @@ export function fx(S, t, cs, self) { // 返回 {q:总倍数, list:[[名称,倍�
   let q = S.mul[t]; if (S.mul[t] !== 1) L.push(['图纸', S.mul[t]]); for (const l of L) if (l[0] !== '图纸') q *= l[1]; return { q: cl(q, .2, 9), list: L, view, noise, smoke, damp };
 }
 export function rfx(S, r) { const e = E.get(S); let v = e.fx.get(r.id); if (!v) { v = fx(S, r.t, r.cells.map(un), r); e.fx.set(r.id, v); } return v; }
-export const price = (S, r) => Math.max(1, Math.round(B[r.t].p * rfx(S, r).q));
+export const price = (S, r) => Math.max(1, Math.round(B[r.t].p * rfx(S, r).q * (wx(S).m[r.t] || 1)));
 /* ---------- 走路 ---------- */
 export function nbr(S, x, y, z) { const o = []; for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (walk(S, x + a, y, z + c)) o.push([x + a, y, z + c, 1]); const h = at(S, x, y, z); if (h && h.t === 'stair' && walk(S, x, y + 1, z)) o.push([x, y + 1, z, 7]); const l = at(S, x, y - 1, z); if (l && l.t === 'stair') o.push([x, y - 1, z, 3]); return o; }
 export function flood(S, from) { const d = new Map([[key(...from), 0]]), p = new Map(), Q = [[0, from]]; while (Q.length) { let i = 0; for (let j = 1; j < Q.length; j++) if (Q[j][0] < Q[i][0]) i = j; const [c, n] = Q.splice(i, 1)[0], k = key(...n); if (c > d.get(k)) continue; for (const [a, b, e, w] of nbr(S, ...n)) { const q = key(a, b, e), nc = c + (w === 7 ? 7 * S.mod.climb : w); if (!(d.get(q) <= nc)) { d.set(q, nc); p.set(q, k); Q.push([nc, [a, b, e]]); } } } return { d, p }; }
@@ -113,7 +123,7 @@ export const linked = (S, r) => { const m = reach(S).d; return r.cells.some(k =>
 const route = (f, k) => { const o = [k]; let c = k, n = 0; while (f.p.has(c) && n++ < 400) { c = f.p.get(c); o.push(c); } return o.reverse(); };
 /* ---------- 客人 ---------- */
 export const inside = (S, r) => S.guests.reduce((a, g) => a + (g.in === r.id || g.go === r.id ? 1 : 0), 0);
-function newGuest(S) { let t = 0; const w = FOLK.map(f => f.w * (f.k === 'merchant' ? .4 + S.rep / 50 : f.k === 'pilgrim' ? (S.rooms.some(r => r.t === 'shrine') ? 1.6 : .7) : 1)); let s = rnd(S) * w.reduce((a, b) => a + b); while (t < w.length - 1 && (s -= w[t]) > 0) t++; const f = FOLK[t], need = {}; for (const k in f.need) if (rnd(S) < Math.min(1, f.need[k] + .1)) need[k] = .6 + rnd(S) * .6; const g = { id: S.gid++, f: t, at: key(...GATE), need, purse: Math.round(f.purse * (.75 + rnd(S) * .6)), st: f.st, joy: 0, spent: 0, top: 0, in: 0, go: 0, path: null, i: 0, u: 0, wait: 0, seed: rnd(S), out: 0, n: 0 }; S.guests.push(g); S.today.guests++; S.cnt.all++; return g; }
+function newGuest(S) { let t = 0; const w = FOLK.map(f => f.w * ((wx(S).g || {})[f.k] || 1) * (f.k === 'merchant' ? .4 + S.rep / 50 : f.k === 'pilgrim' ? (S.rooms.some(r => r.t === 'shrine') ? 1.6 : .7) : 1)); let s = rnd(S) * w.reduce((a, b) => a + b); while (t < w.length - 1 && (s -= w[t]) > 0) t++; const f = FOLK[t], need = {}; for (const k in f.need) if (rnd(S) < Math.min(1, f.need[k] + .1)) need[k] = .6 + rnd(S) * .6; const g = { id: S.gid++, f: t, at: key(...GATE), need, purse: Math.round(f.purse * (.75 + rnd(S) * .6)), st: f.st, joy: 0, spent: 0, top: 0, in: 0, go: 0, path: null, i: 0, u: 0, wait: 0, seed: rnd(S), out: 0, n: 0 }; S.guests.push(g); S.today.guests++; S.cnt.all++; return g; }
 function decide(S, g) {
   const f = flood(S, un(g.at)); let b = null, night = S.min > 18 * 60; const F = FOLK[g.f];
   if (g.st > 6) for (const r of S.rooms) { const q = B[r.t]; if (q.open || !g.need[q.need] || (q.need === 'sleep' && !night)) continue; const p = price(S, r); if (p > g.purse || inside(S, r) >= q.cap * r.n) continue; for (const k of r.cells) { const d = f.d.get(k); if (d == null || d > g.st * 1.05) continue; const v = g.need[q.need] * (1.1 + Math.log2(1 + rfx(S, r).q)) + rfx(S, r).view * F.view * .15 - d * .028 + rnd(S) * .25; if (!b || v > b.v) b = { v, r, k, d }; } }
@@ -127,7 +137,7 @@ function finish(S, g, ev) { const r = S.rooms.find(q => q.id === g.in); g.in = 0
 /* 往前走 dt 分钟 */
 export function tick(S, dt, ev) {
   const p0 = S.min; S.min += dt; const open = S.min > 7 * 60 && S.min < 21 * 60;
-  if (open) { const hr = S.min / 60, peak = .55 + Math.exp(-((hr - 11) ** 2) / 6) + .7 * Math.exp(-((hr - 18) ** 2) / 4); S.spawn += dt * (.026 + S.rep * .0015) * S.mod.flow * peak; while (S.spawn >= 1) { S.spawn--; if (S.guests.length < 220) newGuest(S); } }
+  if (open) { const hr = S.min / 60, peak = .55 + Math.exp(-((hr - 11) ** 2) / 6) + .7 * Math.exp(-((hr - 18) ** 2) / 4); S.spawn += dt * (.026 + S.rep * .0015) * S.mod.flow * wx(S).f * peak; while (S.spawn >= 1) { S.spawn--; if (S.guests.length < 220) newGuest(S); } }
   for (const g of S.guests) {
     if (g.wait > 0) { g.wait -= dt; if (g.wait <= 0) { if (g.in > 0) finish(S, g, ev); g.go = 0; g.path = null; } continue; }
     if (!g.path) { decide(S, g); if (!g.path) continue; }
@@ -138,6 +148,6 @@ export function tick(S, dt, ev) {
   }
   if (S.guests.some(g => g.dead)) S.guests = S.guests.filter(g => !g.dead);
   const G = GOALS[S.goal]; if (G && !S.free && G.t(S)) { S.money += G.m; S.goal++; if (ev) ev.push({ k: 'goal', G }); }
-  if (S.min >= 24 * 60) { const wage = S.free ? 0 : Math.round(S.rooms.reduce((a, r) => a + (B[r.t].open ? 1 : B[r.t].c * .045 * (1 + r.y * .04)) * r.n, 0)); S.money = Math.max(0, S.money - wage); S.hist.push({ d: S.day, inc: S.today.inc, g: S.today.guests, w: wage }); if (S.hist.length > 30) S.hist.shift(); const t = S.today; S.day++; S.min = 6 * 60; for (const g of S.guests) if (g.in > 0) { const r = S.rooms.find(q => q.id === g.in); if (r && r.t === 'inn') g.wait = Math.max(20, g.wait - 360) > 300 ? 90 : Math.min(150, g.wait); } S.today = { inc: 0, guests: 0, up: 0 }; for (const r of S.rooms) { r.yes = r.last || 0; r.last = 0; } if (S.day % 3 === 1 && !S.free) { const o = PK.filter(k => !S.plans.includes(k)); S.offer = []; while (S.offer.length < 3 && o.length) S.offer.push(o.splice(Math.floor(rnd(S) * o.length), 1)[0]); if (!S.offer.length) S.offer = null; } if (ev) ev.push({ k: 'day', inc: t.inc, g: t.guests, w: wage }); }
+  if (S.min >= 24 * 60) { const wage = S.free ? 0 : Math.round(S.rooms.reduce((a, r) => a + (B[r.t].open ? 1 : B[r.t].c * .045 * (1 + r.y * .04)) * r.n, 0)); S.money = Math.max(0, S.money - wage); S.hist.push({ d: S.day, inc: S.today.inc, g: S.today.guests, w: wage }); if (S.hist.length > 30) S.hist.shift(); const t = S.today; S.day++; S.min = 6 * 60; S.wx = S.nx || 'sun'; S.nx = rollWx(S, S.day + 1); for (const g of S.guests) if (g.in > 0) { const r = S.rooms.find(q => q.id === g.in); if (r && r.t === 'inn') g.wait = Math.max(20, g.wait - 360) > 300 ? 90 : Math.min(150, g.wait); } S.today = { inc: 0, guests: 0, up: 0 }; for (const r of S.rooms) { r.yes = r.last || 0; r.last = 0; } if (S.day % 3 === 1 && !S.free) { const o = PK.filter(k => !S.plans.includes(k)); S.offer = []; while (S.offer.length < 3 && o.length) S.offer.push(o.splice(Math.floor(rnd(S) * o.length), 1)[0]); if (!S.offer.length) S.offer = null; } if (ev) ev.push({ k: 'day', inc: t.inc, g: t.guests, w: wage }); }
 }
 export function pick(S, k) { if (!S.offer || !S.offer.includes(k)) return; S.offer = null; S.plans.push(k); PLAN[k].on(S); dirty(S); }
