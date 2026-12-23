@@ -88,7 +88,7 @@ function events(d, quiet) {
     if (e.t === 'relic' && d.chal) continue; if (e.t === 'relic') { relicToast(e.g); if (!quiet) { burst(e.x, e.y, 'gold', 22); chord(e.g.isNew ? [5, 7, 9, 12] : [5, 9]); } }
     if (e.t === 'bossdown' && !quiet) { burst(e.x, e.y, 'boss', 90); banner('击败', '', 1600); $('hint').textContent = ''; shake = .5; chord([0, 4, 7, 10, 14], .2); }
     if (quiet) continue;
-    if (e.t === 'brk') { burst(e.x, e.y, e.k, e.k === 'chest' ? 12 : 6); pop(e.combo, e.k); if (e.k === 'chest' || e.k === 'gold') { text(e.x, e.y - 14, '+' + f(e.v), '#ffe680', 21); if (e.k === 'gold') chord([7, 9, 12], .13); } }
+    if (e.t === 'brk') { burst(e.x, e.y, e.k, e.k === 'chest' ? 12 : 6); pop(e.combo, e.k); if (e.k === 'chest' || e.k === 'gold') { text(e.x, e.y - 14, (e.k === 'gold' ? '金鱼 +' : '+') + f(e.v), '#ffe680', e.k === 'gold' ? 25 : 21); if (e.k === 'gold') chord([7, 9, 12], .13); } }
     else if (e.t === 'hit') { if (e.src === 'weak') { if (Math.random() < .5) text(e.x + (Math.random() - .5) * 90, e.y - 30, f(e.d), '#ffe680', 22); } else if (e.src === 'crit') text(e.x, e.y - 12, f(e.d), '#ffd0c8', 17); else if (e.src === 'lamp' && d.n < 40 && Math.random() < .4) text(e.x, e.y - 12, f(e.d), '#fff', 14); }
     else if (e.t === 'pulse') { if (e.src === 'lamp') lampFlash = 1; if (rings.length < 20) rings.push({ x: e.x, y: e.y, R: e.R, l: 1, k: e.src }); }
     else if (e.t === 'boom') { rings.push({ x: e.x, y: e.y, R: e.R, l: 1, k: 'boom' }); burst(e.x, e.y, 'hot', 8); if (S.opt.fx) shake = Math.max(shake, .16); beep(120, .2, .13, 'square', 45); }
@@ -96,7 +96,7 @@ function events(d, quiet) {
     else if (e.t === 'air') text(e.x, e.y, '+氧气', '#bff8ff', 16);
     else if (e.t === 'heat') text(e.x, e.y - 10, '过热！', '#ffb070', 20);
     else if (e.t === 'rune') { text(e.x, e.y - 20, '三石同色 +' + f(e.v), A.RUNE[e.c], 26); chord([4, 7, 9, 14]); }
-    else if (e.t === 'goldin') text(W / 2, 90, '金鱼来了！', '#ffe680', 22);
+    else if (e.t === 'goldin') text(W / 2, 90, '金鱼出现，用提灯照它', '#ffe680', 22);
     else if (e.t === 'ready') { chord([5, 7, 9], .12); if (S.st.nova < 1 && !S.opt.nv) banner('大闪光就绪', mouse ? '点击鼠标左键或按空格释放' : '点击左下角的按钮释放'); }
     else if (e.t === 'nova') { novaFx = { x: e.x, y: e.y, R: e.R, l: 1 }; if (S.opt.fx) shake = .3; noise(.5, .6, 'lowpass', 1800); beep(1400, .5, .16, 'sine', 180); beep(90, .4, .4, 'sine', 40); }
     else if (e.t === 'event') { banner(e.n, ''); chord([2, 4, 7], .12); }

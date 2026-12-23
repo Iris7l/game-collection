@@ -377,7 +377,7 @@ class Dive {
   spawn(init) {
     const r = this.rnd, zt = ZONES[this.z].types; let k;
     const wt = a => TYPES[a].w * (this.R.w && this.R.w[a] || 1) * (a === 'chest' || a === 'crate' ? this.s.box : 1);
-    if (!init && r() < .006 * this.s.gold * (this.R.gold || 1)) k = 'gold';
+    if (!init && !this.demo && r() < .006 * this.s.gold * (this.R.gold || 1)) k = 'gold';
     else { let t = 0; for (const a of zt) t += wt(a); let x = r() * t; for (const a of zt) { x -= wt(a); if (x <= 0) { k = a; break; } } }
     const T = TYPES[k], m = 34, side = r() < .5 ? -1 : 1, hp = this.hpB * T.hp * (.85 + r() * .3);
     const mov = k === 'fish' || k === 'gold';
