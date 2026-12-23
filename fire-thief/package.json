@@ -1,0 +1,16 @@
+{
+ "name": "fire-thief",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "bash tools/build.sh",
+  "bot": "node src/bot.mjs 10"
+ },
+ "dependencies": {
+  "three": "0.180.0"
+ },
+ "devDependencies": {
+  "esbuild": "0.28.2",
+  "@iconify-json/game-icons": "1.2.4"
+ }
+}
