@@ -1,0 +1,5 @@
+import {build as es} from 'esbuild';await es({entryPoints:['src/core.js'],bundle:true,format:'esm',outfile:'/tmp/core3.mjs',logLevel:'error'});const G=await import('/tmp/core3.mjs');
+let R=(q=>()=>{q=(q*1664525+1013904223)>>>0;return q/4294967296})(7);let n=0,ok=0,no=0,bad=0,mx=0,cs=0;
+for(let i=0;i<60;i++){const S=G.fresh(i,true);for(let j=0;j<26;j++){const c=[R()*G.NX|0,R()*Math.min(G.NY,3+j/2)|0,R()*G.NZ|0],t=G.ROOMS[R()*7|0];const r=G.build(S,t,G.span(c,[c[0]+(R()*3|0),0],t));if(!r.ok||G.linked(S,r.room))continue;n++;const T=Date.now(),p=G.plan(S,r.room);mx=Math.max(mx,Date.now()-T);if(!p||!p.ok){no++;continue}const q=G.connect(S,r.room);if(q.ok&&G.linked(S,r.room))ok++;else bad++;cs+=p.steps.length}}
+console.log('未连通',n,'自动接通',ok,'找不到路',no,'出错',bad,'平均补',(cs/ok).toFixed(1),'块，最慢',mx,'ms');
+const S=G.fresh(1);S.money=5000;G.build(S,'tea',G.span([3,0,2],[4,0,2],'tea'));G.build(S,'stair',[[5,0,2]]);const a=G.build(S,'inn',G.span([3,1,2],[4,1,2],'inn'));console.log('楼梯旁直接盖客房，连通：',G.linked(S,a.room));const st=S.rooms.find(r=>r.t==='stair');console.log('拆楼梯',G.remove(S,st)||'可以',S.rooms.map(r=>r.t).join());
