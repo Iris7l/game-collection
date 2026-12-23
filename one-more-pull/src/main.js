@@ -1,5 +1,6 @@
 import {T,A,M,load,makeStage,fitCam,buildZone,ZONES,buildMachine,setSlot,makeChar,play,wx,wz,CZ,iconRenderer,symModel,partModel} from './gfx.js';
 import {FX} from './fx.js';import {snd,initAudio,vol,setVol,mood} from './audio.js';import {Run,LINES,unitStats,BENCH} from './core.js';import {CLASSES,CK,PATHS,SYMS,PARTS,MACHINES,DIFFS,FOES,TRAITS,XP,lvOf} from './data.js';
+addEventListener('unhandledrejection',e=>{const l=document.querySelector('#load');if(!l)return;const m=String(e.reason&&e.reason.message||e.reason);l.innerHTML=`<b>无法启动游戏</b><p>${/WebGL/i.test(m)?'当前浏览器不支持 3D 画面，或硬件加速已关闭。<br>请使用最新版 Chrome、Edge 或 Safari，并在浏览器设置中开启硬件加速。':'游戏文件加载失败，请检查网络后刷新页面。'}</p>`});
 const $=s=>document.querySelector(s),V=(x,y,z)=>new T.Vector3(x,y,z),KEY='layiba-1',el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
 let meta={best:{},un:{old:1},diff:0,s:.8,m:.5,q:2,tut:0,wins:0,auto:0,sp:1,book:{}};try{Object.assign(meta,JSON.parse(localStorage.getItem(KEY+'m')||'{}'))}catch(e){}const saveMeta=()=>{try{localStorage.setItem(KEY+'m',JSON.stringify(meta))}catch(e){}};
 vol.s=meta.s;vol.m=meta.m;const mobile=matchMedia('(pointer:coarse)').matches;if(mobile&&meta.q==2&&!meta.qset)meta.q=1;

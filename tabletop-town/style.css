@@ -36,3 +36,4 @@ aside{position:absolute;right:16px;top:78px;width:178px;display:grid;gap:10px}as
 @media (max-height:520px){body:not(.port) aside{top:60px;gap:5px;width:190px}body:not(.port) #packs{grid-template-columns:1fr 1fr;gap:5px}body:not(.port) .pk{grid-template-columns:30px 1fr;padding:2px 5px}body:not(.port) .pk img{width:30px;height:30px}body:not(.port) .pk b{font-size:16px}body:not(.port) .pk i{font-size:13px}body:not(.port) #bookB{height:38px;font-size:20px}body:not(.port) #sell{height:62px}#info{max-height:calc(100vh - 80px);overflow:auto}}
 
 #hint.act{display:flex;align-items:center;gap:14px;padding:8px 10px 11px 18px;pointer-events:auto}.port #hint.act{white-space:normal;width:94vw;justify-content:space-between}#hint .btn{flex:none}
+#load p{color:#e6d0a1;font-size:16px;line-height:1.8;padding:0 20px}
