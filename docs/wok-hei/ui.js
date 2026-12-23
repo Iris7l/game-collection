@@ -56,7 +56,7 @@ function hand() {
 }
 function hint() { const on = {}; if (M.opt.hint && sel.length && sel.length < 5 && !using) { const hs = new Set(S.hand.map(c => c.i)), ss = new Set(sel.map(q => S.hand.find(c => c.id === q)).filter(Boolean).map(c => c.i)); for (const d of G.DISH) if (M.found[d.i] && d.k.every(i => hs.has(i)) && [...ss].every(i => d.k.includes(i))) d.k.forEach(i => { if (!ss.has(i)) on[i] = 1; }); } $('hd').querySelectorAll('.cd').forEach(e => { const c = S.hand.find(q => q.id === +e.dataset.c); e.classList.toggle('hint', !!(c && on[c.i] && !sel.includes(c.id))); }); }
 const guess = cs => { const q = S.rs, v = G.cook(S, cs).v; S.rs = q; return v; };
-const COACH = ['点几样食材，凑成一道菜，比如番茄配鸡蛋。最多用五份。', '用料乘火候，就是这道菜的锅气。趁上菜的次数还没用完，把锅气攒到目标，这一场就能收工。', '凑不出好菜，就选几张不要的，点「换菜」重新拿。', '摊前的客人是来添彩头的，头上打勾就是合他心意，锅气会再翻高一点。没哄好也不耽误收工。'];
+const COACH = ['点几样食材，凑成一道菜，比如番茄配鸡蛋。最多用五份。', '用料乘火候，就是这道菜的锅气。趁上菜的次数还没用完，把锅气攒到目标，这一场就能收工。', '凑不出好菜，就选几张不要的，点「换菜」重新拿。', '摊前的客人是来添彩头的，合了他心意就会打勾，锅气再翻高一点，哄不好也能收工。'];
 function btns() { const a = $('bpl'), b = $('bsw'); a.innerHTML = `上菜<small>${S.plays > 1 ? '还剩 ' + S.plays + ' 次' : S.plays === 1 ? '最后一次' : '次数用完了'}</small>`; b.innerHTML = `换菜<small>${S.swaps > 0 ? '还剩 ' + S.swaps + ' 次' : '次数用完了'}</small>`; $('np').parentNode.classList.toggle('lo', S.phase === 'play' && S.plays <= 1); }
 const need = () => S.plays === 1 ? `这是最后一次上菜，还差 ${f(Math.max(0, S.target - S.score))} 才能收工` : `再攒 ${f(Math.max(0, S.target - S.score))} 就收工，还能上 ${S.plays} 次菜`;
 function preview() {
