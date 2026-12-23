@@ -201,7 +201,7 @@ const COLS = 4;
 function fresh() {
   return { v: 1, coins: 0, run: 0, life: 0, pearls: 0, ptot: 0, up: {}, pu: {}, rel: {}, hall: [], deep: 0, best: 0,
     kills: [0,0,0,0,0,0,0], abyss: 0, abBest: 0, tide: 'calm', tides: 0, pity: 0, ach: {}, letters: 0, zone: 0, fk: {}, q: [], qn: 0, name: '', pub: 1, title: '', skin: 'base', wall: 'base', day: { d: 0, best: 0, medal: 0, tries: 0, fd: 0, fg: 0 }, likes: [], fl: 0, got: 0, rt: 0, shown: 0,
-    sold: {}, st: { dives: 0, breaks: 0, combo: 0, time: 0, gold: 0, rune: 0, boss: 0, chain: 0, best: 0, nova: 0, quest: 0, clutch: 0, day: 0, silver: 0, goldm: 0 }, last: 0, opt: { snd: 1, mus: 0, fx: 1, auto: 0, buy: 1, song: 1 } };
+    sold: {}, st: { dives: 0, breaks: 0, combo: 0, time: 0, gold: 0, rune: 0, boss: 0, chain: 0, best: 0, nova: 0, quest: 0, clutch: 0, day: 0, silver: 0, goldm: 0 }, last: 0, opt: { snd: 1, mus: 0, fx: 1, auto: 0, buy: 1, song: 1, nv: 0 } };
 }
 function hallInfo(S, slots) {
   const cnt = { bio:0, tool:0, mech:0, myst:0 }, adj = [], h = S.hall;
@@ -542,9 +542,10 @@ class Dive {
     S.avg = (S.avg || 0) * .7 + .3 * this.coins / (this.t + 4);
   }
   // 自动驾驶：找一团最值得照的
+  novaTime() { const b = this.boss; return this.s.nova && this.ch >= this.chN && (!b || b.guard || this.dark > 0 || b.stun > 0 || b.pt > 3); }
   pilot(dt, sp) {
     if (this.risk && this.o2 < this.line + 1 && !this.up && !this.noSurf) this.surface();
-    let bx = this.lx, by = this.ly, bs = -1; const b = this.boss; if (this.s.nova && this.ch >= this.chN && (!b || b.guard || this.dark > 0 || b.stun > 0 || b.pt > 3)) this.nova(.7);
+    let bx = this.lx, by = this.ly, bs = -1; const b = this.boss; if (this.novaTime()) this.nova(.7);
     if (b && !b.dead) { bx = b.x + b.wx; by = b.y + b.wy; if (b.sh) { const p = this.stone(b.need); bx = p.x; by = p.y; } else if (b.mv === 2 && b.guard) { let bd = 1e9; for (const e of this.e) if (e.k === 'link' && !e.dead) { const q = (e.x - this.lx) ** 2 + (e.y - this.ly) ** 2; if (q < bd) { bd = q; bx = e.x; by = e.y; } } }
       for (const h of this.hz) { const q = Math.hypot(this.lx - h.x, this.ly - h.y); if (q < h.R * 1.2) { const u = q > 1 ? [(this.lx - h.x) / q, (this.ly - h.y) / q] : [1, 0]; bx = this.lx + u[0] * 120; by = this.ly + u[1] * 120; if (bx < 20 || bx > this.W - 20) bx = this.lx - u[0] * 200; break; } } bx = Math.max(10, Math.min(this.W - 10, bx)); by = Math.max(50, Math.min(this.H - 10, by)); }
     else { if (this.tx == null || (this.tk = (this.tk || 0) - dt) <= 0) { this.tk = .35; const R = this.rad;
