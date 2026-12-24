@@ -2,6 +2,7 @@
 
 | 游戏 | 类型 | 怎么玩 | 文件夹 |
 |---|---|---|---|
+| 长明 (Everlit) | 二维沙盒冒险，类似泰拉瑞亚 | [网页在线玩](https://iris7l.github.io/game-collection/everlit/) | [everlit](everlit/) |
 | 静默六十秒：黑潮 (Silent 60: Black Tide) | 60 秒搜刮 + 海上生存恐怖 | [网页在线玩](https://iris7l.github.io/game-collection/silent60/) | [silent60](silent60/) |
 | 供暖期 (Heating Season) | 第一人称生存恐怖 | [网页在线玩](https://iris7l.github.io/game-collection/heating-season/) | [heating-season](heating-season/) |
 | 打烊之后 (After Closing) | 二次元卡牌爬塔 | [网页在线玩](https://iris7l.github.io/game-collection/after-closing/) | [after-closing](after-closing/) |

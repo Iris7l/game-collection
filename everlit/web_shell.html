@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>长明</title>
+<meta name="claude:search" content="长明，一款二维像素沙盒冒险游戏，在浏览器里直接玩。挖矿、砍树、盖屋、打造装备，击败六位头目，把五枚火种带回长明塔。横版方块世界，黄昏色调，带动态光照，类似泰拉瑞亚。键盘和鼠标操作。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#0d0a18;color:#f3e6cf;overflow:hidden;font:16px/1.7 "Noto Serif SC","Songti SC",serif}
+#canvas{position:fixed;inset:0;width:100%;height:100%;outline:none;display:block}
+#load{position:fixed;inset:0;background:#1a1230 url(poster.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:opacity .8s;image-rendering:pixelated}
+#load.gone{opacity:0;pointer-events:none}
+.box{width:min(520px,88vw);padding:0 0 8vh;text-align:center;text-shadow:0 1px 4px #000}
+progress{appearance:none;width:100%;height:8px;border:1px solid #d98a3a;background:#0d0a18}
+progress::-webkit-progress-bar{background:#0d0a18}progress::-webkit-progress-value{background:#f0b45a}progress::-moz-progress-bar{background:#f0b45a}
+p{margin:10px 0 0}
+</style></head><body>
+<canvas id="canvas" tabindex="0">你的浏览器不支持画布。</canvas>
+<div id="load"><div class="box"><progress id="bar" max="1" value="0"></progress><p id="msg">正在点灯</p></div></div>
+<script src="index.js"></script>
+<script>
+{
+const SIZE={'index.wasm':__WASM__,'index.pck':__PCK__},FILE={'index.wasm':'engine.wasm.gz','index.pck':'game.pck.gz'},got={};
+const CFG={args:[],canvasResizePolicy:2,ensureCrossOriginIsolationHeaders:false,executable:'index',experimentalVK:false,fileSizes:{'index.pck':__PCKRAW__,'index.wasm':__WASMRAW__},focusCanvas:true,gdextensionLibs:[],serviceWorker:''};
+const bar=document.getElementById('bar'),msg=document.getElementById('msg'),load=document.getElementById('load');
+const fail=t=>{msg.textContent=t};
+// 引擎和资源包以 gzip 存放，取回来后在这里解开，进度按下载量计算
+const raw=window.fetch.bind(window),total=SIZE['index.wasm']+SIZE['index.pck'];
+const show=()=>{const n=Object.values(got).reduce((x,y)=>x+y,0);bar.value=n/total;msg.textContent=n<total?`正在点灯，已载入 ${(n/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB`:'正在唤醒山谷，请稍候'};
+window.fetch=async(u,o)=>{
+  const name=String(u.url||u).split('/').pop().split('?')[0]; if(!FILE[name]) return raw(u,o);
+  const r=await raw(FILE[name]); if(!r.ok) throw new Error(FILE[name]+' '+r.status);
+  got[name]=0; const rd=r.body.getReader(); let first=null;
+  const next=async()=>{const q=await rd.read(); if(!q.done){got[name]+=q.value.length;show()} return q};
+  first=await next(); const z=first.value[0]===0x1f&&first.value[1]===0x8b; // 有的服务器会先替我们解压
+  const s=new ReadableStream({async pull(c){const q=first||await next(); first=null; if(q.done)c.close(); else c.enqueue(q.value)}});
+  return new Response(z?s.pipeThrough(new DecompressionStream('gzip')):s,{status:200,headers:{'Content-Type':name.endsWith('.wasm')?'application/wasm':'application/octet-stream'}});
+};
+const miss=Engine.getMissingFeatures({threads:false});
+if(miss.length) fail('这个浏览器缺少运行游戏所需的功能：'+miss.join('、'));
+else new Engine({...CFG,canvas:document.getElementById('canvas')}).startGame()
+  .then(()=>{load.classList.add('gone');document.getElementById('canvas').focus()},e=>fail('没能启动：'+(e.message||e)));
+}
+</script></body></html>
