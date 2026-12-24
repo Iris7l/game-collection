@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>炊烟又起</title>
+<meta name="claude:search" content="炊烟又起：三维农场与小镇生活游戏。种地、浇水、钓鱼、下矿、养牲口，和十一位街坊慢慢熟起来，替外婆把九封没有寄出的信一封一封寄出去，等镇上的烟囱重新冒烟。四季、天气、节日、做饭、家具、画馆、自动存档。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./a/lib/three.module.js","three/addons/loaders/GLTFLoader.js":"./a/lib/GLTFLoader.js","three/addons/libs/meshopt_decoder.module.js":"./a/lib/meshopt_decoder.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="task"></div>
+  <button id="mail" hidden aria-label="有新信">有新信</button>
+  <div id="info"><div id="date"></div><div id="clock"></div><div id="coin"></div></div>
+  <div id="low"><div id="cname"></div><div id="wt" hidden><i class="f"></i></div><div id="bar"></div></div>
+  <div id="en"><span>精力</span><div><i class="f"></i></div><b></b></div>
+  <button id="mn" aria-label="菜单"></button>
+</div>
+<div id="tip" hidden></div><div id="pr" hidden></div><div id="got"></div><div id="toast"></div><div id="ban"></div><div id="timer" hidden></div>
+<div id="bite" hidden>！</div>
+<div id="fish" hidden><div class="ft"><i id="fb"></i><i id="ff"></i></div><div class="fg"><i id="fp"></i></div><p>按住上浮，松开下沉</p></div>
+<div id="cat" hidden></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="act">动作</button></div>
+<div id="say" hidden><div id="sf"></div><div id="sw"><b id="sn"></b><p id="st"></p><i id="sm">▼</i></div></div>
+<div id="ch" hidden></div>
+<div id="panel" hidden></div><div id="paper" hidden></div><div id="sum" hidden></div>
+<div id="title" hidden><div class="tl"><h1>炊烟又起</h1><p>雁回镇的烟囱，大半已经冷了很久</p><div id="tm"></div></div></div>
+<div id="fade"></div><div id="htip" hidden></div>
+<div id="load"><h1>炊烟又起</h1><div class="lbk"><i></i></div><p>正在收拾屋子</p></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

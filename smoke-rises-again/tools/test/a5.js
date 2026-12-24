@@ -1,0 +1,4 @@
+console.log(await p.evaluate(async()=>{const o=[];const S=M.S;S.inv[7]={id:'sword',n:1,q:0};S.day=6;const B=(async()=>{await M.mineGo(1)})();await new Promise(r=>setTimeout(r,250));await B;o.push('mine '+G.area.fl+' rocks '+G.area.rocks.length+' mobs '+G.area.mobs.length);
+let fl=0;for(let f=1;f<=3;f++){const A=G.area;let g=0;S.e=120;for(const r of A.rocks){if(A.lad||g++>40)break;for(let h=0;h<8&&!r.dead;h++){G.lock=0;G.me.place(r.x,0,r.z+.95);G.me.ty=G.me.yaw=Math.PI;G.aim=[r.x,r.z];M.act();await new Promise(q=>setTimeout(q,360));step(.4)}}o.push('floor '+A.fl+' lad '+!!A.lad+' e '+S.e.toFixed(0)+' broken '+S.st.rock);if(!A.lad)break;M.mineGo(A.fl+1);await new Promise(r=>setTimeout(r,250))}
+for(const f of[12,24,36]){M.mineGo(f);await new Promise(r=>setTimeout(r,250));o.push('fl '+G.area.fl+' '+G.area.rocks.map(r=>r.t).join(' '))}
+return o.join('\n')}));

@@ -1,0 +1,8 @@
+const sf = (n, a) => `${n}，作者 ${a}（Sketchfab，CC BY 4.0），有修改`;
+export const CREDITS = [
+  ['模型', ['自然、道具、村庄贴图：Quaternius 的 Stylized Nature、Fantasy Props、Medieval Village MegaKit（CC0）', '家具：Kay Lousberg 的 KayKit Furniture Bits（CC0）', sf('Cottage House', 'Batuhan13'), sf('Stylized House', 'FireWolf'), sf('Hand-Painted Fish Market Stall', 'duckcracker02'), sf('Stylized Low Poly Rowboat with Paddles', 'Muyaya Concept'), sf('Stylized farm objects 与 Farm plants models', 'LOLIPOP'), sf('Free Pack：Fruits、Stylized Hay Bale', 'PolyOne Studio'), sf('Stylized fountain', 'Hermi Marske'), 'Beehive、Scarecrow，作者 Avramania（Sketchfab，CC0）', '人物原画与物品图标用 Astrocade 生成，人物模型用 Tripo 生成；动物、镇上的房屋、水井、风车、灯塔和部分作物由程序建模']],
+  ['动作', ['Universal Animation Library 一、二，作者 Quaternius（CC0）']],
+  ['音乐', ['春：Town Theme RPG，cynicmusic（CC0，OpenGameArt）', '夏：Fields of Cabbage，ARoachIFoundOnMyPillow（CC0，OpenGameArt）', '秋：Farm Music，migfus20（OGA-BY 4.0，OpenGameArt）', '冬与夜：Snowy Cozyness，MouthlessGames（CC BY 3.0，OpenGameArt）', '小镇：Hot Springs Town，Kistol（CC0，OpenGameArt）', '节日：Homely Arcade，Spring Spring（OGA-BY 3.0，OpenGameArt）', '标题：At Home Orchestral，Wolfgang_（CC0，OpenGameArt）', '矿洞：RPG The Cave Ambient，Hitctrl（CC BY 3.0，OpenGameArt）']],
+  ['音效', ['Kenney Interface Sounds（CC0）', 'Freesound 上的 CC0 录音：DSPena、JoMungus、michaelperfect、ldezem、CamoMano、1bob、swordofkings128、gis_sweden、Brett+Butter、SomeoneCool15、deadrobotmusic、Nox_Sound、florianreichelt、D4XX、thaighaudio、msx2plus、kkenny101、The_Isot_is_Back、mitchanary、C-V、Kastenfrosch、EpicWizard、hannagreen、Nimlos、randbsoundbites、spurioustransients、dr19、Mikes-MultiMedia', 'Fisheefects，You\'re Perfect Studio（CC BY 4.0，OpenGameArt）']],
+  ['字体与引擎', ['霞鹜文楷（SIL OFL 1.1）', '马善政毛笔楷书（SIL OFL 1.1）', 'three.js（MIT）']]
+];
