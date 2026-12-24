@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>机关匣</title>
+<meta name="claude:search" content="机关匣，一款物理沙盒与创造游戏。玩家在工作台上的木匣世界里拼装机关，攻城、渡海、飞行、送货，也可以自由摆放城堡与小人。画面为移轴微缩模型风格。">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>html,body{margin:0;height:100%;background:#1c110a;overflow:hidden;color:#ffe9c4;font:18px/1.6 "Noto Serif SC","Songti SC",serif}
+canvas{display:block;outline:0;position:absolute;inset:0}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#5b3317,#1c110a 70%);transition:opacity .6s;z-index:2;text-align:center;padding:20px}
+#load h1{font-size:64px;margin:0;font-weight:600;letter-spacing:.12em}#bar{width:min(420px,80vw);height:12px;border:2px solid #c79345;border-radius:8px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#e9b55a}#msg{min-height:1.6em;margin:0}</style></head>
+<body><canvas id="canvas" tabindex="0"></canvas>
+<div id="load"><h1>机关匣</h1><p>外公留下的铺子重新开了门。</p><div id="bar"><i></i></div><p id="msg">正在把工具摆上工作台</p></div>
+<script src="index.js"></script>
+<script>{
+const PARTS=$PARTS$;
+const msg=document.getElementById('msg'),bar=document.querySelector('#bar i'),total=PARTS.total;let got=0;
+const real=window.fetch.bind(window);
+// 引擎与资源分块压缩存放，载入时合并并解压
+function joined(list,type){let i=0,r=null;const s=new ReadableStream({async pull(c){for(;;){if(!r){if(i>=list.length){c.close();return}const q=await real(list[i++]);if(!q.ok)throw new Error('读取失败 '+q.status);r=q.body.getReader()}const {done,value}=await r.read();if(done){r=null;continue}got+=value.length;const p=Math.min(1,got/total);bar.style.width=p*100+'%';msg.textContent=p<1?`正在搬运 ${(got/1048576).toFixed(0)} / ${(total/1048576).toFixed(0)} MB`:'正在上发条';c.enqueue(value);return}}});return new Response(s.pipeThrough(new DecompressionStream('gzip')),{headers:{'content-type':type}})}
+window.fetch=(u,o)=>{const s=String(u.url||u);if(/index\.wasm$/.test(s))return Promise.resolve(joined(PARTS.wasm,'application/wasm'));if(/index\.pck$/.test(s))return Promise.resolve(joined(PARTS.pck,'application/octet-stream'));return real(u,o)};
+const fail=e=>{msg.textContent='没能打开匣子：'+(e&&e.message||e)};
+const miss=Engine.getMissingFeatures({threads:false});
+if(miss.length)fail('浏览器缺少 '+miss.join('、'));
+else new Engine($GODOT_CONFIG).startGame().then(()=>{const l=document.getElementById('load');l.style.opacity=0;setTimeout(()=>l.remove(),700);document.getElementById('canvas').focus()},fail);
+addEventListener('contextmenu',e=>e.preventDefault());
+}</script></body></html>

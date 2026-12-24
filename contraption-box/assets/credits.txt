@@ -1,0 +1,62 @@
+《机关匣》素材与授权
+
+三维模型
+城堡小人、骷髅、树木、村屋、云朵：KayKit（Kay Lousberg），CC0。Adventurers、Skeletons、Medieval Hexagon 三套，来自作者的 GitHub 仓库。
+工作台上的书、油灯、橡皮鸭、工具箱、怀表、钟、手钻、锯子等二十余件摆设，木纹与环境光：Poly Haven，CC0。
+绵羊 Sheep：Poly by Google，CC-BY 3.0，poly.pizza/m/dXBMV4AY2DL
+铁砧 Anvil：Poly by Google，CC-BY 3.0，poly.pizza/m/aTcKrofhCXS
+玩具机器人 toy robot：Tiff Eidmann，CC-BY 3.0，poly.pizza/m/5tzTpu3fNHs
+魔方 Rubik's cube：Poly by Google，CC-BY 3.0，poly.pizza/m/fOzaoeVGlG9
+以上四件玩具为配合画面调整过比例、材质与面数。
+全部机关零件、城堡砖块、巨人、匣子：本作自制（Blender）。
+
+图像与字体
+信纸、牛皮纸：ambientCG，Paper001 / 003 / 006，CC0。
+烟、火、火花粒子：Kenney，Particle Pack，CC0。
+五幅匣盖风景：由 Astrocade 的 AI 绘图工具生成。
+霞鹜文楷（LXGW）、站酷小薇体、马善政毛笔楷书：SIL Open Font License 1.1，按用字裁剪。
+
+声音
+三首配乐：由 Astrocade 的 AI 作曲工具生成。
+音效均来自 Freesound，CC0，经过剪辑与响度统一：
+toy_cannon_shot.wav　ReadeOnly　freesound.org/people/ReadeOnly/sounds/186950/
+Musket Explosion　Willlewis　freesound.org/people/Willlewis/sounds/244345/
+Explosion_01.wav　tommccann　freesound.org/people/tommccann/sounds/235968/
+Crate Break 4.wav　kevinkace　freesound.org/people/kevinkace/sounds/66780/
+Crack of branch 3.wav　deleted_user_2104797　freesound.org/people/deleted_user_2104797/sounds/164472/
+Smash.ogg　egomassive　freesound.org/people/egomassive/sounds/536777/
+Hit Impact　Mrguff　freesound.org/people/Mrguff/sounds/369711/
+Thud / Falling on wooden floor / Snapping, breaking neck　Breviceps　freesound.org/people/Breviceps/sounds/447922/
+Concrete SMASH 2　magnuswaker　freesound.org/people/magnuswaker/sounds/522099/
+Rocks.wav　adamgryu　freesound.org/people/adamgryu/sounds/336023/
+Stone hit　CamoMano　freesound.org/people/CamoMano/sounds/431019/
+Clank Car Crash Collision　qubodup　freesound.org/people/qubodup/sounds/151624/
+Bow Release (Bow and Arrow)　Ali_6868　freesound.org/people/Ali_6868/sounds/384915/
+fire crackling loop.wav　soundofsong　freesound.org/people/soundofsong/sounds/650574/
+Steam.wav　SukritSen　freesound.org/people/SukritSen/sounds/398077/
+Revolver Chamber Spin (Ratchet Sound)　jhka　freesound.org/people/jhka/sounds/139001/
+Wind-up sound　Breviceps　freesound.org/people/Breviceps/sounds/445966/
+Big Water Splash　qubodup　freesound.org/people/qubodup/sounds/442773/
+Cartoon Propeller (Loop) Medium　Mish7913　freesound.org/people/Mish7913/sounds/741359/
+motor.wav　fellur　freesound.org/people/fellur/sounds/429713/
+Short Crowd Cheer.flac　qubodup　freesound.org/people/qubodup/sounds/182571/
+Foley_Mechanism_Wheel_Small_Rusty_Loop_Mono.wav　Nox_Sound　freesound.org/people/Nox_Sound/sounds/559469/
+Rocket Launch　Jarusca　freesound.org/people/Jarusca/sounds/521377/
+Wooden Chest Open.wav　The_Frisbee_of_Peace　freesound.org/people/The_Frisbee_of_Peace/sounds/573654/
+Coin dropping.wav　Jace　freesound.org/people/Jace/sounds/17502/
+bell ding 1.wav　5ro4　freesound.org/people/5ro4/sounds/611113/
+Page Turn 01　LilMati　freesound.org/people/LilMati/sounds/397548/
+Basic Click Wooden　GameAudio　freesound.org/people/GameAudio/sounds/220200/
+Click - Wooden 2　GameAudio　freesound.org/people/GameAudio/sounds/220196/
+UI Click Wooden　Qvantor　freesound.org/people/Qvantor/sounds/878238/
+Stamp　kermite607　freesound.org/people/kermite607/sounds/362624/
+Success Fanfare Trumpets.mp3　FunWithSound　freesound.org/people/FunWithSound/sounds/456966/
+Short Success Sound Glockenspiel Treasure Video Game.mp3　FunWithSound　freesound.org/people/FunWithSound/sounds/456965/
+Wooden Creak　Mafon2　freesound.org/people/Mafon2/sounds/377552/
+Balloon Pop / Christmas cracker / Confetti Cannon　Breviceps　freesound.org/people/Breviceps/sounds/458398/
+Door_Open_02.wav　skyumori　freesound.org/people/skyumori/sounds/104533/
+whislingwind.WAV　stomachache　freesound.org/people/stomachache/sounds/45642/
+Plop!　Breviceps　freesound.org/people/Breviceps/sounds/447910/
+
+引擎：Godot Engine 4.6，MIT 许可。
+Godot Engine 版权归 Juan Linietsky、Ariel Manzur 及全体贡献者所有。
