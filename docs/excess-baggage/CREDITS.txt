@@ -1,0 +1,6 @@
+超重行李 素材来源
+- 图标：game-icons.net，作者 Lorc、Delapouite 等，CC BY 3.0
+- 三维模型：Tripo 生成；部分设定图由 Z-Image-Turbo 生成
+- 音乐与音效：ElevenLabs（免费版，仅限非商业用途，需注明 elevenlabs.io）
+- 字体：思源宋体、思源黑体（SIL OFL 1.1）
+- 引擎：three.js（MIT）

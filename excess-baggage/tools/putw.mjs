@@ -1,0 +1,2 @@
+import fs from'fs';const G=JSON.parse(fs.readFileSync('../docs/excess-baggage/a/ghosts.json'));const W=Object.assign({},...process.argv.slice(2).map(f=>JSON.parse(fs.readFileSync(f))));for(const s in W)G[s-1].forEach((g,i)=>g.w=W[s][i]);fs.writeFileSync('../docs/excess-baggage/a/ghosts.json',JSON.stringify(G));
+G.forEach((l,i)=>{const w=l.map(g=>g.w[0]).sort((a,b)=>b-a);console.log(i+1,'让胜率 最高/中位/最低',w[0],w[w.length>>1],w.at(-1),' ≥85:',w.filter(x=>x>=85).length,'≤35:',w.filter(x=>x<=35).length)});

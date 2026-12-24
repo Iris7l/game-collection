@@ -10,6 +10,7 @@
 | 一呼百应 (Hundred Echoes) | 横版动作肉鸽，类似霓虹深渊 | [网页在线玩](https://iris7l.github.io/game-collection/hundred-echoes/) | [hundred-echoes](hundred-echoes/) |
 | 窃火 (Fire Thief) | 3D 俯视角动作肉鸽，类似哈迪斯加挺进地牢 | [网页在线玩](https://iris7l.github.io/game-collection/fire-thief/) | [fire-thief](fire-thief/) |
 | 巷口小馆 (Alley Bistro) | 3D 餐厅经营，类似胡闹厨房加 PlateUp! | [网页在线玩](https://iris7l.github.io/game-collection/alley-bistro/) | [alley-bistro](alley-bistro/) |
+| 超重行李 (Excess Baggage) | 3D 背包构筑，类似 Backpack Battles 和背包英雄 | [网页在线玩](https://iris7l.github.io/game-collection/excess-baggage/) | [excess-baggage](excess-baggage/) |
 | 锅气 (Wok Hei) | 卡牌构筑，类似小丑牌 | [网页在线玩](https://iris7l.github.io/game-collection/wok-hei/) | [wok-hei](wok-hei/) |
 | 崖上人家 (Cliffside Town) | 3D 建造经营，制作中 | [网页在线玩](https://iris7l.github.io/game-collection/cliffside-town/) | [cliffside-town](cliffside-town/) |
 | 一笔封妖 (One Stroke) | 幸存者类，画圈封印 | [网页在线玩](https://iris7l.github.io/game-collection/one-stroke/) | [one-stroke](one-stroke/) |
