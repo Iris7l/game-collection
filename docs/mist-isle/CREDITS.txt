@@ -1,0 +1,97 @@
+雾屿　素材来源与许可
+
+一、角色与动物
+Emma – Stylized Adventure Character　sanaullahrais　Sketchfab　CC BY 4.0
+Forest Spirit　magiccc　Sketchfab　CC BY 4.0
+Drugdör The Golem Animated　Phons　Sketchfab　CC BY 4.0
+Stylized Wolf　ESOOOO　Sketchfab　CC BY 4.0
+Elk、Doe、Deer、Bear、Bighorn　WildMesh_3D　Sketchfab　CC BY 4.0
+Hare　bluekiwi.dog　Sketchfab　CC BY 4.0
+Fox　Quaternius　CC0
+Mallard Duck (Male)　ucdavisterc　Sketchfab　CC BY 4.0
+Koi Fish　7plus　Sketchfab　CC BY 4.0
+Crow　alexanders823　Sketchfab　CC BY 4.0
+Flying gull、Butterfly、Crab、Frog　Poly by Google　Poly Pizza　CC BY 3.0
+Flying Raven　Google Data Arts Team　Poly Pizza　CC BY 3.0
+角色动作　Quaternius Universal Animation Library 1、2　CC0
+跑步动作　CMU Graphics Lab Motion Capture Database（mocap.cs.cmu.edu，BVH 转换 Bruce Hahne）　可自由使用
+以上模型都做过减面、重新调色和统一比例。
+
+二、植物与地面
+Stylized Nature MegaKit、Stylized Nature Pack　Quaternius　CC0
+地面与屋顶纹理　ambientCG（Ground037、Ground003、Ground048、Ground054、Rock030、Snow006、ThatchedRoof001A）　CC0
+地面纹理　Poly Haven（leafy_grass、forest_leaves_02）　CC0
+木石墙面纹理　Quaternius Medieval Village　CC0
+
+三、岛上的物件
+Stylized Well　misiek13　Sketchfab　CC BY 4.0
+Stylized Tent　taczi.csaba　Sketchfab　CC BY 4.0
+Low Poly Stylized Cart with Wooden Barrels　unalaltindag　Sketchfab　CC BY 4.0
+Medieval Anchor (Free)　wolfgar74　Sketchfab　CC BY 4.0
+Ribcage　Kay Lousberg　Poly Pizza　CC0
+Skull　Quaternius　Poly Pizza　CC0
+房屋构件、家具、工具、武器、食物、烽台、灯塔、沉船和遗迹共 162 件，为本作自行建模，贴图取自上面的 CC0 纹理。
+
+四、声音
+六段音乐由 Astrocade 的音乐工具为本作生成。
+音效与环境声全部来自 Freesound，均为 CC0。作者与编号如下：
+petebuchwald　288899
+Danjocross　503206、507466
+Garuda1982　692048
+kkenny101　872936
+kyles　452554、453859
+jackmichaelking　518637
+lwdickens　259968
+michorvath　270589
+Twisted_Euphoria　205938
+Noxdl　204912
+colorsCrimsonTears　641896
+Ali_6868　384918
+loganzsound　843338
+paulprit　507097
+WakuWakuWakuWaku　422975
+Qvantor　878598、878614、878615
+Matislav　521399
+CastIronCarousel　216878
+EchoCinematics　133977
+cognito perceptu　723851
+Nox_Sound　533044、558967
+NickTayloe　813328
+odditonic　388833
+L.i.Z.e.L.l.E_+　707864
+Abacagi　494476
+mmasonghi　321810
+khenshom　539163
+JohnBuhr　326844、326846、326848
+kasparsj　513694
+adharca　539956
+Legnalegna55　547344
+CamoMano　431019
+NoisyRedFox　760566、760567
+Beussa　749880
+Sadiquecat　824189
+PhilllChabbb　238431
+timgormly　152721
+titsher　204963
+tonsil5　555421
+swordofkings128　398032、398036
+Fission9　521587、521590、581124
+Cornwallis89　244597
+MarcMatthewsMusic　420546
+GaussTheWizard　367182
+mikala_oidua　347562
+ecfike　139952
+BenjaminNelan　321082、321083
+Christopherderp　342204
+BrainClaim　267179
+egomassive　536777
+gristi　562189
+
+五、字体与程序
+霞鹜文楷 Lite　LXGW　SIL Open Font License 1.1
+three.js　MIT License
+
+许可全文
+CC BY 4.0　https://creativecommons.org/licenses/by/4.0/
+CC BY 3.0　https://creativecommons.org/licenses/by/3.0/
+CC0　https://creativecommons.org/publicdomain/zero/1.0/
