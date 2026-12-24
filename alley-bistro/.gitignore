@@ -1,0 +1,7 @@
+.godot/
+build/
+fonts_src/
+external/
+tmp/
+__pycache__/
+art_src/out/

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>巷口小馆</title>
+<meta name="claude:search" content="A cozy 3D cooking and restaurant game in Chinese. The player runs a small alley eatery from the start of the festive season to New Year's Eve: take orders, chop, cook on wok, pot and steamer, plate, serve and wash up, then upgrade between nights. Low-poly, warm lantern-lit look, similar in genre to PlateUp and Overcooked. Keyboard, gamepad and touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#241722;overflow:hidden;touch-action:none;font-family:"Kaiti SC","KaiTi","STKaiti",serif}
+canvas{display:block;outline:none;position:absolute;inset:0;width:100%;height:100%}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(circle at 50% 42%,#7a2f26 0,#3a1a22 48%,#1d1220 100%);color:#ffe9b8;transition:opacity .6s}
+#sign{display:flex;gap:clamp(8px,2vw,20px)}
+#sign b{width:clamp(58px,13vw,118px);aspect-ratio:1;border-radius:50%;background:#d23b2d;border:4px solid #ffcf6e;box-shadow:0 0 44px #ff7a3a88;display:grid;place-items:center;font-size:clamp(32px,7.4vw,68px);font-weight:400;animation:s 3s ease-in-out infinite alternate}
+#sign b:nth-child(2n){animation-delay:-1.5s}
+@keyframes s{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+#bar{width:min(420px,72vw);height:12px;border-radius:9px;background:#0005;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#ffc24d;border-radius:9px}
+#msg{font-size:18px;max-width:80vw;text-align:center;line-height:1.6}
+@media(prefers-reduced-motion:reduce){#sign b{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">这个浏览器不能显示游戏画面。</canvas>
+<div id="load"><div id="sign"><b>巷</b><b>口</b><b>小</b><b>馆</b></div><div id="bar"><i></i></div><div id="msg">正在生火，请稍等</div></div>
+<script src="index.js"></script>
+<script>
+{
+const bar=document.querySelector('#bar i'),msg=document.querySelector('#msg'),load=document.querySelector('#load');
+const SIZE={wasm:__WASM__,pck:__PCK__},got={wasm:0,pck:0};
+const show=()=>bar.style.width=Math.min(100,100*(got.wasm+got.pck)/(SIZE.wasm+SIZE.pck))+'%';
+const raw=window.fetch.bind(window);
+// 引擎和资源包以 gzip 存放，取回来后在这里解开
+async function get(name,key,type){
+  const r=await raw(name); if(!r.ok) throw new Error('文件没有取到：'+name);
+  const rd=r.body.getReader(),src=new ReadableStream({async pull(c){const{done,value}=await rd.read();if(done)return c.close();got[key]+=value.length;show();c.enqueue(value)}});
+  const [a,b]=src.tee(),h=await a.getReader().read(),z=h.value[0]===0x1f&&h.value[1]===0x8b;
+  return new Response(z?b.pipeThrough(new DecompressionStream('gzip')):b,{headers:{'Content-Type':type}});
+}
+window.fetch=(u,o)=>{const s=String(u.url||u);if(s.endsWith('index.wasm'))return get('engine.wasm.gz','wasm','application/wasm');if(s.endsWith('index.pck'))return get('game.pck.gz','pck','application/octet-stream');return raw(u,o)};
+const fail=e=>{msg.textContent='没能打开游戏：'+(e&&e.message||e)+'。换用新版的 Chrome、Edge 或 Safari 再试一次。'};
+const miss=Engine.getMissingFeatures({threads:false});
+if(miss.length) fail(miss.join('，'));
+else new Engine({args:[],canvasResizePolicy:2,ensureCrossOriginIsolationHeaders:false,executable:'index',experimentalVK:false,fileSizes:{'index.pck':__PCKRAW__,'index.wasm':__WASMRAW__},focusCanvas:true,gdextensionLibs:[],serviceWorker:'',canvas:document.querySelector('#canvas')}).startGame()
+  .then(()=>{load.style.opacity=0;setTimeout(()=>load.remove(),700);document.querySelector('#canvas').focus()},fail);
+}
+</script>
+</body>
+</html>
