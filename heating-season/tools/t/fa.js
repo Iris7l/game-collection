@@ -1,0 +1,7 @@
+// father after wandering through other rooms: looks for a wrong texture / tint
+const fs=require('fs');module.exports=async({ev,wait,p})=>{await ev(fs.readFileSync('tools/bot.js','utf8'));await ev(()=>S.start({diff:'normal',skip:1}));await wait(700);
+ const r=await ev(tour=>{const G=S.G,P=G.P,W=S.W,R=S.R;B.god=1;for(const e of G.en)if(!e.npc)e.st='off';for(const k in W.zones){const Z=W.zones[k];Z.on=Z.pw=1;Z.temp=22}G.f.lit=1;const cv=R.r.domElement,o=document.createElement('canvas');o.width=1600;o.height=500;const c=o.getContext('2d');const info=[];let n=0;
+  const go=(room,x,z,yaw)=>{const y=W.floor(x,z,room);const f=()=>{P.x=x;P.z=z;P.y=y;P.room=room;P.yaw=yaw;P.pitch=-.1;P.hp=100;P.warm=100;P.fl=1};f();G.visT=0;B.run(.6,f);W.env(room,S.cam,1);R.frame(W.scene,S.cam,null)};
+  const snap=()=>{go('ward17',60.3,-1.7,-Math.PI/2);c.drawImage(cv,n++*800,0,798,500);const F=G.father,m=F.A.mesh.material;info.push({map:m.map?.image?.src||m.map?.name||m.map?.image?.width+'x'+m.map?.image?.height,frost:F.A.dz.frost.value,ver:m.map.version,col:m.color.getHexString(),tint:F.A.u.uTint.value.toArray(),spr:F.A.u.uSprout.value,amb:F.A.u.uAmb.value.map(v=>v.toArray().map(q=>+q.toFixed(3))),st:F.st,tex:R.r.info.memory.textures})};
+  snap();if(tour)for(const id in W.rooms){const q=W.rooms[id];go(id,(q.x0+q.x1)/2,(q.z0+q.z1)/2,0)}snap();return{info,img:o.toDataURL('image/jpeg',.9)}},+(process.env.TOUR||1));
+ console.log(JSON.stringify(r.info,null,0));fs.writeFileSync(process.argv[3]+'.jpg',Buffer.from(r.img.split(',')[1],'base64'))};

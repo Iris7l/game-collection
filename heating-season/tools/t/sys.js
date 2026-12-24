@@ -1,0 +1,18 @@
+// rules that must hold: head nurse, save and load, re-rising, burning, escape with the father
+const fs=require('fs');module.exports=async({ev,wait,shot})=>{await ev(fs.readFileSync('tools/bot.js','utf8'));await ev(()=>S.start({diff:'normal',skip:1}));await wait(700);
+ const r=await ev(()=>{const G=S.G,W=S.W,o=[];const heat=z=>{G.f.lit=1;W.zones.hub.on=1;W.zones.hub.temp=20;G.setZone(z,1);W.zones[z].temp=20};const put=(r,x,z)=>{const P=G.P;P.room=r;P.x=x;P.z=z;P.y=W.floor(x,z,r)};
+  // nurse
+  const only=id=>{for(const e of G.en)if(e.id!=id&&!e.npc&&!e.prop)e.st='off'};only('nurse');heat('E');G.f.keys=1;G.f.visited=[];G.trigger('nurse');put('ecorr',20,.3);B.god=1;const n=G.nurse;let t=0,rooms={},safe=0,ch=0,hits=0;const hp0=()=>G.P.hp;for(let i=0;i<30*90;i++){B.tick();rooms[n.room]=(rooms[n.room]||0)+1;if(W.rooms[n.room].safe)safe++;if(n.st=='chase')ch++;}
+  o.push('nurse 90s rooms '+JSON.stringify(rooms)+' chaseframes '+ch+' safe '+safe+' dmg '+G.stat.dmg.toFixed(0));
+  put('pharm',26,4);let c=0;for(let i=0;i<30*60;i++){B.tick();if(n.room=='pharm')c++}o.push('hide in pharmacy 60s: nurse there '+c+' state '+n.st+' room '+n.room);
+  put('ecorr',n.x+2,.2);G.P.k={};n.hit(130,'body',null,'shot');o.push('after 130 dmg '+n.st);B.run(9.5);o.push('9.5 s later '+n.st);
+  G.setZone('W',1);W.zones.E.temp=-5;n.room='ecorr';n.x=20;n.z=0;put('lobby',0,0);B.run(3);o.push('cold: '+n.st);
+  // re-rise and burn
+  G.reset('normal');only('m_w1a');heat('E');put('ward1',10,-4);const e=G.en.find(e=>e.id=='m_w1a');B.god=1;B.run(14);o.push('patient after heat: '+e.st);e.hp=1;e.hit(50,'body',{x:0,y:0,z:1},'shot');e.rt=5;{const P=G.P;P.x=14.5;P.z=-6.6}B.run(8);o.push('5 s re-rise: '+e.st+' sprout '+e.sprout+' hp '+e.hp);e.hp=1;e.hit(50,'body',{x:0,y:0,z:1},'shot');B.run(2);G.give('kero',2);const P=G.P;P.x=e.x+.9;P.z=e.z;const q={x:P.x,z:P.z};W.collide(q,.26,'ward1',0,1.6);P.x=q.x;P.z=q.z;B.tick();B.face(e.x,.2,e.z);B.tick();o.push('target '+G.tgt?.kind+' '+(G.tgt?G.prompt(G.tgt):''));G.use();B.run(6);o.push('burnt '+e.st+' kero '+G.count('kero'));
+  // save / load
+  G.give('pistol');P.owned.push('pistol');P.equip('pistol');P.mag.pistol=5;G.give('ammo9',11);G.f.docs=['doc_boil'];const a=JSON.stringify(G.pack());G.save('1');G.reset('hard');const ok=G.load('1');const b=JSON.stringify(G.pack());const A=JSON.parse(a),Bb=JSON.parse(b);const df=[];for(const k in A)if(JSON.stringify(A[k])!=JSON.stringify(Bb[k]))df.push(k);o.push('load '+ok+' differs: '+df+' '+(df.includes('en')?A.en.map((x,i)=>JSON.stringify(x)==JSON.stringify(Bb.en[i])?'':JSON.stringify(x)+' vs '+JSON.stringify(Bb.en[i])).filter(Boolean)[0]:'')+(df.includes('its')?JSON.stringify(A.its).length+' '+JSON.stringify(Bb.its).length:''));B.run(3);
+  // shuffle: every critical item still present
+  for(let i=0;i<20;i++){G.reset('normal',1);const its=G.acts.filter(a=>a.it).map(a=>a.it.id);for(const k of['bulb','film','cutter','k_seal','k_pharm'])if(!its.includes(k))o.push('shuffle lost '+k)}
+  // escape
+  G.reset('normal');for(const e of G.en)if(!e.npc&&!e.prop)e.st='off';heat('B');G.f.boss=1;G.f.bossDead=1;for(const d of G.doors)if(['d_eh','d_es','d_e'].includes(d.id))d.un=true;put('ward17',60.3,-1);G.f.f6=1;G.f.lit=1;G.choose('b');B.t=0;for(let i=0;i<30*14&&!G.f.escape;i++)B.tick();if(!G.f.escape){o.push('waiting voice')}return o});console.log('LOG\n'+r.join('\n'));
+ console.log('LOG',await ev(()=>{const G=S.G;B.slay=0;const o=[];B.run(9,()=>G.f.escape);o.push('escape '+G.f.escape+' esc '+G.esc);let L=0;const _f=G.finish.bind(G);G.finish=()=>{L=G.esc;_f()};const r=B.use('front');o.push(r+' left '+L.toFixed(0)+' s, father in '+G.father.room+' '+G.father.pd.toFixed(1)+'m, hit '+G.stat.dmg.toFixed(0));return o.join('\n')}))}

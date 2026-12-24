@@ -1,0 +1,3 @@
+// boss stays down whatever noise follows; look up does not pick up
+const fs=require('fs');module.exports=async({ev,wait})=>{await ev(fs.readFileSync('tools/bot.js','utf8'));await ev(()=>S.start({diff:'normal',skip:1}));await wait(900);
+console.log('LOG',JSON.stringify(await ev(()=>{const G=S.G,P=G.P;B.god=1;G.f.lit=1;B.run(1);P.room='hib';P.x=44;P.z=-2;P.y=S.W.floor(44,-2,'hib');if(!G.f.boss)G.enter('hib');B.run(10);const b=G.boss,o=[b.st];for(let i=0;i<300&&!G.f.bossDead;i++){b.hit(80,'body',{x:0,y:0,z:1},'shot');B.run(.1)}o.push(b.st);for(let i=0;i<8;i++){b.hear(P.x,P.z,'hib',40);b.alert(1);b.hit(30,'body',{x:0,y:0,z:1},'shot');B.run(.5)}o.push(b.st);for(let i=0;i<20;i++){b.hear(P.x,P.z,'hib',40);B.run(.5)}o.push(b.st,b.hp|0);return o})))};
