@@ -4,14 +4,18 @@ func _ready() -> void:
 	m = Main.new()
 	add_child(m)
 	m.set_process(false)
-	var x := a(0)
-	tele(x, Region.GATES[1] + Vector3(-4, 0, 8))
-	var g: Actor
-	for o in G.actors.values(): if o.p.squad == "西门": g = o
-	x.brain.command({"k": "打", "t": g.p.id})
-	await run(90, func(): return x.p.down)
+	var c := Vector3(238, 0, 196)
+	for i in G.us().size(): tele(a(i), c + Vector3(i, 0, 0))
+	G.stock = {"木料": 200, "废铁": 120, "口粮": 60, "绷带": 20}
+	var k := 0
+	for n in ["仓棚", "卤井", "盐池", "苗圃", "灶房", "织棚", "冶炉"]:
+		m.world_api.put(n, World.on_ground(c + Vector3((k % 3) * 13 - 13, 0, (k / 3) * 13 - 13)), 0.0, true)
+		k += 1
+	G.store = {}
 	for i in 8:
-		await run(4)
-		print(x.p.note, " ", x.brain.robbed, x.brain.claimed.keys(), x.p.wanted, " carrier ", x.carrier)
-		for o in Actor.near(x.position, 16.0): if o != x: print("   ", o.p.name, o.p.role, o.p.squad, " ", Actor.S.keys()[o.st], " ", o.brain.act.get("k"), " foe ", o.foe.p.name if o.foe else "", " ", o.brain.hates(x) if o.brain.has_method("hates") else o.hates(x))
+		await run(12)
+		print("—— ", G.store, " 口粮", G.count("口粮"))
+		for p in G.us():
+			var x := G.act(p.id)
+			print("   ", p.name, " ", p.note, " ", Actor.S.keys()[x.st], " ", x.position.round(), " act ", x.brain.act.get("k"), "/", x.brain.act.get("job"), " at ", x.brain.act.get("at"), " t ", x.brain.act.get("t"), "/", x.brain.act.get("need"), " 令 ", x.brain.order)
 	get_tree().quit()

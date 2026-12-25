@@ -16,7 +16,7 @@ var now := 0.0
 var cur := ""
 
 func _ready() -> void:
-	quiet = DisplayServer.get_name() == "headless"
+	quiet = DisplayServer.get_name() == "headless" or OS.has_environment("SEA_MUTE")
 	if quiet: return
 	for f in DirAccess.get_files_at("res://audio") if DirAccess.dir_exists_absolute("res://audio") else PackedStringArray():
 		f = f.trim_suffix(".import").trim_suffix(".remap")

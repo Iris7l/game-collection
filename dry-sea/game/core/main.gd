@@ -667,7 +667,7 @@ func _roofs() -> void:
 				cut = e
 		if e.roof.visible == hide: e.roof.visible = not hide
 	if cut:
-		RenderingServer.global_shader_parameter_set("cut_box", Vector4(cut.pos.x, cut.pos.z, cut.rot, Vector2(cut.size[0], cut.size[1]).length() * 0.5 + 0.8))
+		RenderingServer.global_shader_parameter_set("cut_box", Vector4(cut.pos.x, cut.pos.z, cam.yaw, Vector2(cut.size[0], cut.size[1]).length() * 0.5 + 0.8))
 		RenderingServer.global_shader_parameter_set("cut_at", Vector4(cut.pos.x, cut.pos.y, cut.pos.z, 1.0))
 	else: RenderingServer.global_shader_parameter_set("cut_at", Vector4.ZERO)
 func _inside(e: Dictionary, q: Vector3, m: float) -> bool:
@@ -699,11 +699,11 @@ static func write_save(f: String, d: Dictionary) -> bool:
 	h.flush()
 	h.close()
 	if read_save(f + ".tmp").is_empty(): return false
-	var dir := DirAccess.open("user://")
-	var n1 := f.get_file()
-	if dir.file_exists(n1 + ".bak1"): dir.rename(n1 + ".bak1", n1 + ".bak2")
-	if dir.file_exists(n1): dir.copy(n1, n1 + ".bak1")
-	return dir.rename(n1 + ".tmp", n1) == OK
+	# 旧档本身完好才退为备份，免得坏档把好备份顶掉
+	if not read_save(f).is_empty():
+		if FileAccess.file_exists(f + ".bak1"): DirAccess.rename_absolute(f + ".bak1", f + ".bak2")
+		if DirAccess.copy_absolute(f, f + ".bak1") != OK: push_warning("备份没写成")
+	return DirAccess.rename_absolute(f + ".tmp", f) == OK
 static func read_save(f: String) -> Dictionary:
 	if not FileAccess.file_exists(f): return {}
 	var h := FileAccess.open(f, FileAccess.READ)

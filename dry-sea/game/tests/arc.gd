@@ -130,3 +130,98 @@ func raid() -> void:
 	ok(await run(300, func(): return G.base.raid.is_empty()), "来袭有结果")
 	for l in G.history: print("记 ", l)
 	for p in G.us(): print(p.name, " ", int(p.blood), " ", p.note, " ", "倒" if p.down else "")
+func save() -> void:
+	await run(60)
+	var c := Vector3(238, 0, 196)
+	for n in [["仓棚", 0, 0], ["灶房", 14, 0]]: m.world_api.put(n[0], World.on_ground(c + Vector3(n[1], 0, n[2])), 0.0, true)
+	a(1).p.hurt("左臂", 60, 0)
+	var f := "user://save_测试.sea"
+	var d := m.pack()
+	ok(Main.write_save(f, d), "写入 %d KB" % (var_to_bytes(d).size() / 1024))
+	var before := var_to_str(m.pack().people)
+	var g0 := [G.money, G.day, G.wells.duplicate(), G.base.pos, G.people.size(), G.town_owner]
+	await run(30)
+	m.unpack(Main.best_save(f))
+	ok(g0 == [G.money, G.day, G.wells, G.base.pos, G.people.size(), G.town_owner], "读回后局面一致")
+	var after := var_to_str(m.pack().people)
+	ok(before == after, "每个人的状态一致")
+	if before != after:
+		var x := before.split("\n")
+		var y := after.split("\n")
+		var k := 0
+		for i in mini(x.size(), y.size()):
+			if x[i] != y[i] and k < 6:
+				k += 1
+				print("   ", x[i], " ≠ ", y[i])
+	ok(m.world_api.sites.size() == 2, "据点建筑 %d" % m.world_api.sites.size())
+	var t := Time.get_ticks_usec()
+	for i in 5: Main.write_save(f, m.pack())
+	print("存一次 %.1f 毫秒" % ((Time.get_ticks_usec() - t) / 5000.0))
+	for cut in [0, 5, 400, 9000]:
+		var h := FileAccess.open(f, FileAccess.READ_WRITE)
+		h.resize(cut)
+		h.close()
+		ok(not Main.best_save(f).is_empty(), "主档截断到%d字节，备份还能读" % cut)
+	await run(60)
+	ok(G.us().size() == 3, "读档后世界继续运转")
+func siege() -> void:
+	G.day = 6.0
+	var lead: Person = G.people[G.facs["盐政司"]["首领"]]
+	for x in G.people.values():
+		if x.faction == "盐政司" and x != lead and G.rng.randf() < 0.85: G.act(x.id).p.hurt("头", 200, 0)
+	G.act(lead.id).p.hurt("头", 300, 0)
+	ok(await run(60, func(): return lead.dead), "提举死了")
+	for n in ["拆船队", "剥皮队", "营地"]:
+		if m.director.squads.has(n): print("  ", n, " ", m.director.fit(n).size())
+	m.director._town()
+	ok(G.flags.get("攻城", 0.0) > 0.0, "拆船帮趁虚攻城")
+	ok(await run(700, func(): return G.town_owner == "拆船帮"), "城破易主，现归" + G.town_owner)
+	G.facs["盐政司"]["乱"] = 1.0
+	ok(await run(1250, func(): return G.facs["盐政司"]["首领"] != lead.id), "有人接任")
+	for l in G.history: print("记 ", l)
+	for n in m.director.squads: print("  ", n, " ", m.director.squads[n].fac, " ", m.director.members(n).size())
+func flood() -> void:
+	G.flood.next = G.day + 0.02
+	var low := 0
+	ok(await run(300, func(): return Mover.water_y > G.flood.peak - 0.1), "水涨到%.1f" % Mover.water_y)
+	var wet := G.actors.values().filter(func(x): return x.position.y < Mover.water_y - 1.0)
+	print("  水下的人 ", wet.size(), wet.map(func(x): return x.p.role))
+	ok(await run(1500, func(): return G.flood.state == "静"), "水退了 %.1f" % Mover.water_y)
+	print("  盐蓬子加倍到 ", G.flags.get("潮盐"))
+	ok(G.people.values().filter(func(x): return not x.dead).size() > 60, "世上还有%d人" % G.people.values().filter(func(x): return not x.dead).size())
+	for l in G.history: print("记 ", l)
+func big() -> void:
+	var c := Vector3(-60, 0, 200)
+	for i in 36:
+		var x := m.director.soldier("盐政司", i % 3, World.on_ground(c + Vector3(i % 9 * 1.6, 0, i / 9 * 1.6)), "巡盐队")
+		m.spawn(x)
+		x = m.director.soldier("拆船帮", i % 3, World.on_ground(c + Vector3(i % 9 * 1.6, 0, 16 + i / 9 * 1.6)), "拆船队")
+		m.spawn(x)
+	print("总人数 ", G.actors.size())
+	var ts: Array[float] = []
+	for i in 900:
+		var t := Time.get_ticks_usec()
+		m.n += 1
+		Actor.frame = m.n
+		m.advance(0.033)
+		m.fx.tick(0.033, 0.033)
+		Nav.pump()
+		ts.append((Time.get_ticks_usec() - t) / 1000.0)
+		if i % 20 == 0: await get_tree().process_frame
+	ts.sort()
+	var s := 0.0
+	for t in ts: s += t
+	print("每步 平均%.2f 毫秒　九成五%.2f　最差%.2f" % [s / ts.size(), ts[int(ts.size() * 0.95)], ts[-1]])
+	var near := Actor.near(c + Vector3(6, 0, 8), 40.0)
+	print("倒下 ", near.filter(func(x): return x.p.down).size(), " 死 ", near.filter(func(x): return x.p.dead).size(), " 还站着 ", near.filter(func(x): return x.up()).size())
+	ok(s / ts.size() < 8.0, "七十二人混战时的规则与寻路开销")
+func loop() -> void:   # 不停存档，等着被外面强行杀掉
+	var f := "user://save_强杀.sea"
+	while true:
+		G.money += 1
+		Main.write_save(f, m.pack())
+		await get_tree().process_frame
+func after() -> void:
+	var f := "user://save_强杀.sea"
+	var d := Main.best_save(f)
+	ok(not d.is_empty(), "强杀后能读档，盐票 %s，主档%s" % [d.get("g", {}).get("money"), "完好" if Main.read_save(f) else "损坏，用了备份"])

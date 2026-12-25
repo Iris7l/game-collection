@@ -7,7 +7,7 @@ L = {
  '砍甲': ([733887, 616492, 505669, 96132], 1.0, 'lowpass=f=7000', 1), '弩': ([163453, 384906, 384915], .8, '', 1), '箭落': ([384914, 384913, 205938], .7, '', 1),
  '痛_男': ([547209, 547208, 413175, 413173, 257709], .9, '', 1), '痛_女': ([547344], .8, '', 1), '踏': ([319229, 332058, 385938], 1.2, 'lowpass=f=900,volume=4dB', 1), '吼': ([204912, 398908, 85568], 4.0, 'asetrate=44100*0.72,aresample=44100,lowpass=f=2600', 1),
  '钱': ([163451, 163452, 350872], .7, '', 1), '点': ([878238], .3, '', 1), '记': ([882366], 1.5, 'lowpass=f=3000', 1), '建': ([342542, 707864, 202231], 1.6, '', 1), '铁砧': ([270588, 270589, 13118], 1.4, '', 1),
- '风': ([104320], 48, '', 2), '城': ([23244], 60, 'lowpass=f=3800', 2), '乐日': ([397091], 60, '', 2), '乐夜': ([164272], 100, '', 2), '乐战': ([609034], 60, '', 2)}
+ '风': ([104320], 48, '', 2), '城': ([23244], 60, 'lowpass=f=3800', 2)}
 def get(u, raw=False):
     for k in range(5):
         try: r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read(); return r if raw else json.loads(r)
@@ -29,8 +29,11 @@ for name, (ids, mx, fl, ch) in L.items():
         o = f'{out}/{name}{n}.ogg'; r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', ','.join(f), '-ac', str(ch), '-ar', '44100', '-c:a', 'libvorbis', '-q:a', '4' if ch == 1 else '3', o], capture_output=True, text=True)
         if r.returncode: print(name, i, r.stderr[:200]); continue
         if long:   # 首尾相接：把结尾叠进开头
-            du = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', o], capture_output=True, text=True).stdout); x = 4; t = o + '.t.ogg'
-            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', o, '-filter_complex', f'[0]atrim=0:{du - x},asetpts=N/SR/TB[a];[0]atrim={du - x}:{du},asetpts=N/SR/TB,afade=t=out:d={x}[b];[a]afade=t=in:d={x}[a2];[a2][b]amix=inputs=2:normalize=0', '-c:a', 'libvorbis', '-q:a', '3', t]); os.replace(t, o)
+            import numpy as np
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-t', str(mx), '-af', fl or 'anull', '-ac', '2', '-ar', '44100', '-f', 'f32le', '-'], capture_output=True).stdout
+            w = np.frombuffer(raw, 'f4').reshape(-1, 2).copy(); x = 4 * 44100; k = np.sqrt(np.linspace(0, 1, x))[:, None]
+            w[:x] = w[:x] * k + w[-x:] * k[::-1]; w = w[:-x]; w *= .1 / (np.sqrt((w ** 2).mean()) + 1e-9); w = np.tanh(w * 1.1)
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', '44100', '-ac', '2', '-i', '-', '-c:a', 'libvorbis', '-q:a', '3', o], input=w.astype('f4').tobytes())
         else:
             pk = subprocess.run(['ffmpeg', '-i', o, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr; m = re.search(r'max_volume: (-?[\d.]+)', pk); g = -2 - float(m[1]); t = o + '.t.ogg'; subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', o, '-af', f'volume={g}dB', '-c:a', 'libvorbis', '-q:a', '4', t]); os.replace(t, o)
         C.append(f'- {name}{n}：“{d["name"]}”，{d["username"]}，https://freesound.org/s/{d["id"]}/，CC0')

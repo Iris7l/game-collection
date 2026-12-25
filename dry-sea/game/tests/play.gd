@@ -98,3 +98,64 @@ func night() -> void:
 	await snap("n1", 9)
 ## 一条完整流程：打输、被关、越狱、招人、建据点、守一次（无画面）
 func say(s: String) -> void: print("〔%.2f天〕%s" % [G.day, s])
+## 直接发真实的鼠标键盘事件，走玩家会走的路
+func click(q: Vector2, b := MOUSE_BUTTON_LEFT) -> void:
+	for d in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = b
+		e.pressed = d
+		e.position = q
+		e.global_position = q
+		get_viewport().push_input(e, true)
+func key(k: int) -> void:
+	for d in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = k
+		e.physical_keycode = k
+		e.pressed = d
+		get_viewport().push_input(e, true)
+func input() -> void:
+	run(0.5)
+	var x: Actor = us()[0]
+	at(x.position, 16.0, 0.6)
+	await snap("i0", 4)
+	var cam3 := get_viewport().get_camera_3d()
+	click(cam3.unproject_position(us()[1].position + Vector3(0, 1, 0)))
+	await get_tree().process_frame
+	print("图 左键选中 ", m.hud.sel.map(func(a): return a.p.name))
+	var y: Actor = us()[1]
+	var from := y.position
+	click(cam3.unproject_position(from + Vector3(6, 0, 4)), MOUSE_BUTTON_RIGHT)
+	await get_tree().process_frame
+	run(4.0)
+	print("图 右键走了 %.1f 米" % y.position.distance_to(from))
+	key(KEY_SPACE)
+	await get_tree().process_frame
+	print("图 空格暂停 ", G.paused)
+	m.hud.open("建造")
+	m.hud.shut() if m.hud.has_method("shut") else null
+	await snap("i1", 3)
+func title() -> void: pass
+func base() -> void:
+	var c := Vector3(238, 0, 196)
+	for i in us().size(): us()[i].position = World.on_ground(c + Vector3(i * 1.5, 0, 9))
+	var k := 0
+	for n in ["仓棚", "卤井", "盐池", "苗圃", "灶房", "织棚", "冶炉", "铁匠铺", "通铺屋", "弩塔", "帐篷", "木桩"]:
+		m.world_api.put(n, World.on_ground(c + Vector3((k % 4) * 13 - 20, 0, (k / 4) * 13 - 16)), 0.0, true)
+		k += 1
+	run(14.0)
+	at(c, 42.0, 0.7)
+	await snap("h1", 7)
+	at(c + Vector3(4, 0, 0), 16.0, 0.4)
+	await snap("h2", 5)
+func indoor() -> void:
+	for x in G.actors.values():
+		if x.p.role == "掌柜":
+			us()[0].position = x.position + Vector3(1.4, 0, 0.6)
+			at(x.position, 13.0, 0.8)
+			await snap("r1", 7)
+			break
+func jail() -> void:
+	at(Vector3(-124, 4, 1), 14.0, 0.7)
+	run(1.0)
+	await snap("j1", 6)

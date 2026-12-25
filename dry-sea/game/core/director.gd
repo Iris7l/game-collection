@@ -337,7 +337,7 @@ func _daily() -> void:
 			x.look = {}
 			for q in x.hp:
 				x.hp[q] = 40.0
-				G.root.spawn(x)
+			G.root.spawn(x)
 ## 缺了人就从后备里补，补光了就是真没人了
 func _refill() -> void:
 	for n in squads.keys():
@@ -389,7 +389,7 @@ func _town() -> void:
 		for a: Actor in G.actors.values():
 			if a.up() and a.st != Actor.S.CAGED and Region.in_town(a.position):
 				if a.p.faction == foe and a.brain.fighter(): inside += 1
-			elif a.p.faction == G.town_owner and a.brain.fighter(): hold += 1
+				elif a.p.faction == G.town_owner and a.brain.fighter(): hold += 1
 		if inside >= 3 and hold <= 1: _fall(foe)
 		elif G.day > G.flags["攻城"]:
 			G.flags["攻城"] = 0.0
@@ -460,7 +460,7 @@ func _base_raid() -> void:
 		var x := soldier("拆船帮", members("讨债队").size(), Region.CAMP, "讨债队", "匪")
 		for s in ["攻击", "防御"]:
 			x.skill[s] = minf(x.skill[s] + v * 0.5, d["来袭技能上限"])
-			G.root.spawn(x)
+		G.root.spawn(x)
 	G.base.raid = {"tier": tier, "men": men, "asked": tier != 0, "pay": roundi(60 + v * d["勒索每点注意"]), "sent": G.day}
 	send("讨债队", G.base.pos, "袭", "冲着据点去", 0.8)
 	G.chronicle(["拆船帮派了%d个人往我们这边来，像是来要钱的。", "拆船帮凑了%d个人，正朝据点过来。", "拆船帮倾巢出动，%d个人正往据点压过来。"][tier] % men)

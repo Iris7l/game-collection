@@ -108,9 +108,9 @@ func find_job(a: Actor, n: String) -> Variant:
 						var c := int(G.stock.get(i, 0))
 						if G.items[i]["类"] in ["食", "药"]:
 							c = maxi(0, c - 12)
-							if c > 0:
-								G.add(i, -c)
-								G.add(i, c, true)
+						if c > 0:
+							G.add(i, -c)
+							G.add(i, c, true)
 					}
 		"拆铁", "采集":
 			var kd := "废铁堆" if n == "拆铁" else "海蓬子丛"

@@ -288,11 +288,11 @@ func _swing() -> void:
 	var I := Rules.interval(p)
 	swing = 0.0
 	swing_done = false
-	if look is BeastLook:
+	if look is BeastLook or not HITS.has(a):
 		swing_hit = 0.75 if radius > 1.0 else 0.3
 		swing_len = 1.5 if radius > 1.0 else 0.7
 		swing_rate = 1.0
-		look.strike()
+		if look is BeastLook: look.strike()
 	else:
 		swing_hit = HITS[a]
 		var full: float = Look.anims.get_animation(a).length
