@@ -73,9 +73,13 @@ export class Sim{
   // —— 过山车 ——
   buildCoaster(ds,name,pal){const tr=TK.assemble(ds),chk=this.checkTrack(ds,tr);if(chk.err)return{err:chk.err};const cost=TK.costOf(tr);if(this.cash<cost)return{err:'资金不够'};const L=TK.TYPES[ds.type].station,def={n:TK.TYPES[ds.type].name,w:3,d:L,coaster:ds.type,cost,cap:TK.TYPES[ds.type].car*TK.TYPES[ds.type].cars,up:D.COASTERS[ds.type].up,dur:tr.sim.time,desc:TK.TYPES[ds.type].desc};
     const o={id:this.uid++,cat:'ride',key:'coaster',def,n:name||def.n,x:ds.sx,z:ds.sz,rot:ds.rot,w:ds.rot%2?L:3,d:ds.rot%2?3:L,y:ds.sy,open:true,built:this.day,tot:0,today:0,inc:0,incT:0,hap:.7,q:[],st:'load',t:0,on:[],rel:1,insp:this.day,cyc:0,scenS:0,qmood:0,pal:pal??-1,ds,tr};
-    for(let b=o.z;b<o.z+o.d;b++)for(let a=o.x;a<o.x+o.w;a++)this.clearScen(a,b);this.flat(o.x,o.z,o.w,o.d,o.y);for(let b=o.z;b<o.z+o.d;b++)for(let a=o.x;a<o.x+o.w;a++){this.kind[ix(a,b)]=BLD;this.obj[ix(a,b)]=o.id}
+    for(let b=o.z;b<o.z+o.d;b++)for(let a=o.x;a<o.x+o.w;a++)this.clearScen(a,b);this.flat(o.x,o.z,o.w,o.d,o.y);this.ramp(o);for(let b=o.z;b<o.z+o.d;b++)for(let a=o.x;a<o.x+o.w;a++){this.kind[ix(a,b)]=BLD;this.obj[ix(a,b)]=o.id}
     this.fell(tr);this.markTrack(o);const r=TK.rate(tr,0,this.near(tr));Object.assign(o,{exc:r.exc,int:r.int,nau:r.nau,notes:r.notes});o.price=Math.round(this.worth(o)*.8);o.trains=[{s:0,st:'load',t:0,on:[]}];this.earn(-cost,'build');this.rides.push(o);this.pathChanged();
     for(const g of Object.values(this.gates(def))){const c=this.lcell(o,...g);if(this.kind[ix(...c)]!=PATH){const rr=this.route(...c,45);if(rr)for(const i of rr)this.setPath(i%N,i/N|0)}}this.pathChanged();this.scenDirty=true;this.emit('built',{o});return{o}}
+  // 图纸要抬高多少，整条轨道才不会碰到地面；差得太多就不抬
+  lift(tr){let up=0;for(const q of tr.S){if(q.f=='station')continue;const x=Math.floor(q.p[0]/T),z=Math.floor(q.p[2]/T);if(!inb(x,z))continue;up=Math.max(up,Math.max(this.hAt(q.p[0],q.p[2]),WL)+.5-q.p[1])}return up<=0?0:up>9?0:Math.ceil(up*4)/4}
+  // 站台比周围高时，四周堆成缓坡，客人可以走上去；土坡不会埋住轨道
+  ramp(o){const y=o.y,S=o.tr.S,n=N+1,R=10;for(let z=Math.max(0,o.z-R);z<=Math.min(N,o.z+o.d+R);z++)for(let x=Math.max(0,o.x-R);x<=Math.min(N,o.x+o.w+R);x++){const dx=Math.max(o.x-x,0,x-o.x-o.w),dz=Math.max(o.z-z,0,z-o.z-o.d),d=hyp(dx,dz);if(!d||!this.canSculpt(x,z))continue;const k=z*n+x;let h=y-Math.max(0,d-1)*.95;if(h<=this.H[k]+.05||y-this.H[k]<.4)continue;for(let b=-1;b<1;b++)for(let a=-1;a<1;a++){const l=this.low[ix(x+a,z+b)];if(l<900)h=Math.min(h,l-.4)}for(const q of S)if(hyp(q.p[0]-x*T,q.p[2]-z*T)<5.8)h=Math.min(h,q.p[1]-.9);if(h>this.H[k])this.H[k]=h}}
   // 轨道穿过的树要移走
   inTrack(tr,q){const h=(D.SCEN[q.key].h||0)*q.s;if(h<1.5)return false;const y=this.hAt(q.x,q.z),R=h>3?2.6:1.5;for(let i=0;i<tr.S.length;i+=2){const p=tr.S[i].p;if((p[0]-q.x)**2+(p[2]-q.z)**2<R*R&&p[1]<y+h+.6)return true}return false}
   fell(tr){const n=this.scen.length;this.scen=this.scen.filter(q=>!this.inTrack(tr,q));if(n!=this.scen.length){this.scenDirty=true;this.emit('scen',{})}}
