@@ -168,7 +168,7 @@ BV = BVHTree.FromPolygons([tuple(p) for p in h.v], [q for g, q, _ in h.faces if 
 tights = 'helper-tights'
 emit('短衫', cloth(tights, lambda p: p[2] > Zp - .04 and abs(p[0]) < Sx + .16, .010, .007, 1), 'cloth')
 emit('长衫', cloth(tights, lambda p: p[2] > Zp - .04 and abs(p[0]) < Wr - .03, .010, .008, 2, loose=lambda p: .012 * max(0, min(1, (abs(p[0]) - Sx - .05) / .3))), 'cloth')
-bag = lambda p: .026 * max(0, 1 - abs((p[2] - (Zk + .02)) / .22)) + .022 * max(0, min(1, (Zk - .02 - p[2]) / .1)) * (p[2] > Za + .09) + .010
+bag = lambda p: .026 * max(0, 1 - abs((p[2] - (Zk + .02)) / .22)) + .022 * max(0, min(1, (Zk - .02 - p[2]) / .1)) * (p[2] > Za + .09) + .010 * max(0, min(1, (Zp - .06 - p[2]) / .12)) - .003
 emit('裤子', cloth(tights, lambda p: Za + .05 < p[2] < Zp + .10 and abs(p[0]) < .3, .008, .010, 3, loose=bag), 'cloth')
 emit('短裤', cloth(tights, lambda p: Zk + .03 < p[2] < Zp + .10 and abs(p[0]) < .3, .008, .009, 4, loose=lambda p: .014), 'cloth')
 def skirt(z0, z1, flare, slit, n=56, m=16, seed=1, rag=.05, gap=0.0, off=.022):
@@ -181,7 +181,7 @@ def skirt(z0, z1, flare, slit, n=56, m=16, seed=1, rag=.05, gap=0.0, off=.022):
         u = i / m; row = []
         for j, (a, d, rad) in enumerate(base):
             z = z0 + (z1 - z0) * u + (hem[j] + cut[j]) * u ** 3; q = min(1, (z0 - z) / (z0 - (Zp - .10))) * 6; k = int(min(5, q)); r0 = max(np.interp(q, range(7), rad), max(rad[:k + 1]) * .97) if z > Zp - .10 else max(rad)
-            fo = math.sin(a * 9 + 1.7 * math.sin(a * 2 + seed) + seed) * .5 + math.sin(a * 17 + seed * 2) * .3 + mn.noise(Vector((a * 3, u * 2, seed))) * .5; r = r0 + off + flare * u + fo * .034 * u ** .8; row.append((c[0] + d.x * r * 1.02, c[1] + d.y * r, z))
+            fo = math.sin(a * 9 + 1.7 * math.sin(a * 2 + seed) + seed) * .5 + math.sin(a * 17 + seed * 2) * .3 + mn.noise(Vector((a * 3, u * 2, seed))) * .5; r = r0 + off + .010 * min(1, u * 5) + flare * u + fo * .034 * u ** .8; row.append((c[0] + d.x * r * 1.02, c[1] + d.y * r, z))
         A.append(row)
     P = np.array(A); v = P.reshape(-1, 3); ix = {b: OR.index(b) for b in OR}; w = np.zeros((len(v), len(OR)))
     for t, p in enumerate(v):
@@ -194,19 +194,29 @@ emit('油布大衣', coat(Wr - .10) + skirt(Zw + .02, Zk - .10, .15, 0, seed=2, 
 emit('短褂', coat(El - .06) + skirt(Zw + .02, Zp - .20, .06, 0, seed=4, rag=.05, gap=.14, m=9), 'cloth')
 emit('罩袍', cloth(tights, lambda p: p[2] > Zw - .02 and abs(p[0]) < Sx - .005, .020, .006, 7) + skirt(Zw + .02, Zk - .02, .07, 0, seed=7, rag=.02, gap=.012, off=.026), 'cloth')
 emit('破袍', cloth(tights, lambda p: p[2] > Zw - .02 and abs(p[0]) < Wr - .06, .018, .011, 8, loose=lambda p: .035 * max(0, min(1, (abs(p[0]) - Sx - .1) / .3)) * (1 if p[2] < Zs else .3)) + skirt(Zw + .02, Za + .12, .10, 0, seed=9, rag=.22, gap=.02), 'cloth')
-def boot(top, name, thick=.012):
-    g = cloth('body', lambda p: p[2] < top and abs(p[0]) < .3, thick, .003, 11, sub=0, loose=lambda p: .007 * (p[2] > Za + .05) + (.006 if p[2] < .03 else 0)); q = np.nonzero(g.v[:, 2] < .012)[0]; g.v[q, 2] = np.minimum(g.v[q, 2], .002)
-    toes = g.v[:, 1] < J['ball_l'][1] + .02; c = np.where(g.v[:, 0:1] > 0, 1, -1) * J['ball_l'][0]; g.v[toes, 0] = (c[toes, 0] + (g.v[toes, 0] - c[toes, 0]) * .97); 
-    for _ in range(9):   # 抹平脚趾
-        s = np.zeros_like(g.v); n = np.zeros(len(g.v))
-        for f in g.f:
-            for i in range(len(f)): a, b = f[i], f[(i + 1) % len(f)]; s[a] += g.v[b]; s[b] += g.v[a]; n[a] += 1; n[b] += 1
-        m = (g.v[:, 1] < J['foot_l'][1] - .03) & (n > 0); g.v[m] = g.v[m] * .4 + s[m] / n[m, None] * .6
-    ex = []
+def boot(top, name, thick=.011):
+    """靴：脚面按截面放样成鞋楦，靴筒沿小腿收放，另加鞋底和绑带"""
+    g = None; fv = h.v[body_i]
     for sd in (1, -1):
-        b = 'calf_l' if sd > 0 else 'calf_r'
-        for z in np.linspace(Za + .09, top - .03, 3 if top > .2 else 1): ex.append(strap(b, z, .012, .02, sd))
-    for x in ex: g = g + x
+        b = 'calf_l' if sd > 0 else 'calf_r'; fb = 'foot_l' if sd > 0 else 'foot_r'; bb = 'ball_l' if sd > 0 else 'ball_r'; q = fv[(fv[:, 0] * sd > 0) & (fv[:, 2] < Za + .035)]; y0, y1 = q[:, 1].min(), q[:, 1].max(); R = []; S = []; Y = np.linspace(y0 - .012, y1 + .012, 17); prof = []
+        for y in Y:
+            m = q[np.abs(q[:, 1] - np.clip(y, y0 + .02, y1 - .012)) < .016]; prof.append((m[:, 0].min(), m[:, 0].max(), m[:, 2].max()))
+        P = np.array(prof)
+        for _ in range(3): P[1:-1] = P[1:-1] * .5 + (P[2:] + P[:-2]) * .25
+        P[:4, 2] = np.maximum(P[:4, 2], [.040, .046, .052, .058])
+        for i, (y, (xa, xb, zt)) in enumerate(zip(Y, P)):
+            e = [.52, .84, .97][i] if i < 3 else [.62, .88][16 - i] if i > 14 else 1; cx = (xa + xb) / 2; w = (xb - xa) / 2 * e + thick * .8 * e; zt = (zt + thick) * (.72 + .28 * e); row = []; so = []
+            for k in range(16):
+                t = k / 16 * math.tau; cs, sn = math.cos(t), math.sin(t); X = cx + w * math.copysign(abs(cs) ** .75, cs); z = .012 + (zt - .012) * (max(0, sn) ** .8) if sn > 0 else .012 * (1 + sn) ; row.append((X, y, z)); so.append((cx + (w + .006) * math.copysign(abs(cs) ** .6, cs), y + (-.006 if i < 2 else .006 if i > 14 else 0), .020 if sn > 0 else 0.0))
+            R.append(row); S.append(so)
+        ft = rings(R, uvr=.05); toe = np.clip((J['ball_l'][1] + .015 - ft.v[:, 1]) / .03, 0, 1); ft.w = np.zeros_like(ft.w); ft.w[:, OR.index(bb)] = toe; ft.w[:, OR.index(fb)] = 1 - toe; ft.k = {k_: np.zeros_like(ft.v) for k_ in KN}
+        sl = rings(S, uvr=.05); sl.w = ft.w.copy(); sl.k = ft.k; sl.ao = np.full(len(sl.v), .45); T = []; wr = []; n = 9 if top > .2 else 5
+        for i in range(n + 1):
+            u = i / n; z = Za - .030 + (top - Za + .030) * u; o = thick + .004 * math.sin(i * 2.3) * (1 - u) + (.012 * u if top > .2 else .004); T.append([tuple(p + Vector((0, 0, .008 * mn.noise(p * 12) * u))) for p in limb_ring(b, z, o, sd, 20)]); wr += [u ** 4] * 20
+        T.append([tuple(Vector(p) + (Vector((J[b][0], J[b][1] + .012, p[2])) - Vector(p)) * .16) for p in T[-1]]); wr += [.4] * 20; sh = rings(T, uvr=.06, wear=np.array(wr)); lo = np.clip((Za + .05 - sh.v[:, 2]) / .07, 0, 1); sh.w = np.zeros_like(sh.w); sh.w[:, OR.index(fb)] = lo; sh.w[:, OR.index(b)] = 1 - lo
+        x = ft + sl + sh
+        for z in np.linspace(Za + .06, top - .045, 3 if top > .2 else 1): x = x + strap(b, z, thick + .008, .022, sd)
+        g = x if g is None else g + x
     return emit(name, g, 'leather')
 def limb_ring(bone, t, off, sd, n=18):
     """绕小腿或手臂一圈的外径。腿用高度 t，手臂用 |x|=t"""
@@ -273,7 +283,7 @@ em('围巾', scarf(), 'cloth')
 def hood(z_off=0):
     c = Vector((0, J['Head'][1] - .005, Ze + .02)); R = []; n = 22; m = 12
     for i in range(m + 1):   # 从额前向后包到颈
-        th = -.55 + (2.55 + .55) * i / m; row = []
+        th = .60 + (2.62 - .60) * i / m; row = []
         for j in range(n + 1):
             ph = (j / n * 2 - 1) * 1.62; d = Vector((math.sin(ph) * .86, -math.cos(ph) * math.cos(th), math.cos(ph) * math.sin(th + .35) + (-.55 if abs(ph) > 1.2 else 0) * (abs(ph) - 1.2)));
             r = .128 + .010 * mn.noise(Vector((ph * 3, th * 3, 1))) + (.012 if i == 0 else 0); y = -math.cos(th) * math.cos(ph * .55) * .118; z = math.sin(th) * math.cos(ph * .62) * .132; x = math.sin(ph) * .104; k = max(0, abs(ph) - .9) / .72; z -= k * .15 * (1 - .15 * abs(th)); x *= 1 + .12 * k; row.append(tuple(c + Vector((x, y + .012, z)) + Vector((x, y, z)).normalized() * .012 * mn.noise(Vector((ph * 4, th * 5, 2)))))
@@ -299,7 +309,7 @@ def cuirass(rows, z0, z1, off, seg, bone_soft=True, lam=True):
                 a = j / seg * math.tau; d = Vector((math.sin(a), -math.cos(a), 0)); q = Vector((0, c, min(z, Zs - .10))); hit = BV.ray_cast(q + d * .3, -d, .3); r = min((hit[0] - q).length if hit[0] else .15, .185) + o; row.append((d.x * r, c + d.y * r * (1.03 if d.y < 0 else 1), z))
             R.append(row)
         x = rings(R, uvr=.17); x.wear = np.repeat([1, 1, .1, .3], seg); g = x if g is None else g + x
-        for j in range(0, seg, 5): a = j / seg * math.tau; p = Vector(R[2][j]); g = g + boxg(p, (.012, .012, .012), 'spine_02' if za > Zw + .1 else 'spine_01')
+        for j in range(0, seg, 5): a = j / seg * math.tau; p = Vector(R[2][j]); rv = boxg(p, (.012, .012, .012), 'spine_02'); fw, fk = follow(np.array([p])); rv.w = np.repeat(fw, 8, 0); rv.k = {q: np.repeat(fk[q], 8, 0) for q in KN}; g = g + rv
     return g
 def shoulder(sd, w=.17, hh=.15, mat=0, n=3):
     b = 'upperarm_l' if sd > 0 else 'upperarm_r'; g = None
@@ -350,7 +360,7 @@ for nm, sd, fn in (('左臂', 1, iron_arm), ('右臂', -1, iron_arm), ('左腿',
     for kd, m in ((0, 'wood'), (1, 'metal')): g = fn(sd, kd); g.sec = np.full(len(g.v), 15); em(f'义肢_{nm}_{("木", "铁")[kd]}', g, m)
 # 头发、胡须、珊瑚
 def hair(test, L, name, clump=.5, layers=1, seed=1, droop=0, back=0):
-    v, f, w, k = fromskin('body', test, 0); n = norms(v, f); rr = random.Random(seed); bd = border(f, len(v)); d = np.array([L * (.55 + .75 * abs(mn.noise(Vector(p) * 38 + Vector((seed, 0, 0)))) + clump * mn.noise(Vector((p[0] * 90, p[1] * 25, p[2] * 25)))) for p in v]); d[bd] = .0015; low = np.clip((Ze + .06 - v[:, 2]) / .12, 0, 1); p = v + n * np.maximum(d, .0015)[:, None]; p[:, 2] -= droop * low * d / L; p[:, 1] += back * d / L
+    v, f, w, k = fromskin('body', test, 0); n = norms(v, f); rr = random.Random(seed); bd = border(f, len(v)); d = np.array([L * (.55 + .75 * abs(mn.noise(Vector(p) * 20 + Vector((seed, 0, 0)))) + clump * .6 * mn.noise(Vector((p[0] * 90, p[1] * 25, p[2] * 25)))) for p in v]); d[bd] = .0015; low = np.clip((Ze + .06 - v[:, 2]) / .12, 0, 1); p = v + n * np.maximum(d, .0015)[:, None]; p[:, 2] -= droop * low * d / L; p[:, 1] += back * d / L
     uv = [[(math.atan2(v[i][0], -(v[i][1] - J['Head'][1])) * .1, v[i][2] + v[i][1]) for i in q] for q in f]; g = G(p, f, uv, w, {q: k[q] for q in KN}, bd * 1., np.clip(.55 + d / L * .4, .3, 1)); return g
 C = {tuple(i): 0 for i in ()}; hdv = np.array(bpy.data.objects['身体'].data.color_attributes['Color'].data[0].color) is None
 def scalp(p):

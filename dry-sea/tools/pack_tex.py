@@ -18,3 +18,5 @@ def pack(name, rows, n=1024):
 pack('ground', [('mud_cracked_dry_03', (.70, .675, .62), .35, .75), ('coast_sand_01', (.56, .49, .39), .7, .9), ('coral_gravel', (.60, .55, .47), .55, 1.), ('cliff_side', (.47, .43, .37), .5, 1.05), ('coral_mud_01', (.30, .285, .25), .6, 1.), ('dry_ground_rocks', (.50, .44, .355), .6, .9)])
 pack('build', [('rusty_painted_metal', (.40, .40, .385), .55, .9), ('rusty_metal_02', (.33, .20, .115), .8, 1.), ('rust_coarse_01', (.34, .215, .13), .8, 1.), ('rusty_corrugated_iron', (.36, .27, .21), .8, 1.),
                ('old_planks_02', (.33, .275, .21), .7, 1.), ('rusty_metal_sheet', (.29, .235, .185), .7, 1.), ('dark_wooden_planks', (.17, .13, .10), .7, 1.), ('coral_mud_01', (.56, .52, .46), .5, .8)])
+G = (.5, .5, .5)
+pack('wear', [('rough_linen', G, .15, .9), ('hessian_230', G, .15, .9), ('brown_leather', G, .25, 1.2), ('rusty_painted_metal', G, .8, 1.1), ('riet_01', G, .3, 1.), ('waffle_pique_cotton', G, .1, 1.)], 512)
