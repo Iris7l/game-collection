@@ -59,7 +59,30 @@ func open(a: Actor, t: Actor) -> void:
 	npc = t
 	if G.root.hud == null: return
 	a.turn(atan2(t.position.x - a.position.x, t.position.z - a.position.z), 1.0)
-	_main(_greet())
+	if npc.p.squad == "讨债队" and G.base.raid.get("talk", "") == "来":
+		G.root.director.parley_start(a)
+		return
+	if npc.p.squad == "讨债队" and G.base.raid.get("talk", "") == "等": _demand()
+	else: _main(_greet())
+func _demand() -> void:
+	var n: int = G.base.raid.pay
+	var d: Director = G.root.director
+	var war := func():
+		G.root.hud.close_dialog()
+		d.parley_break("话谈崩了，拆船帮的人拔出了兵器。")
+	var half := func():
+		if not d.parley_half():
+			say("你们这几个人，也配跟我讲价？%d张，一张都不能少。" % n, [["给你。", func(): _paid(n)], ["那就没什么好谈的了。", war]])
+		elif G.money < n / 2: say("一半也拿不出来，那你还谈什么？", [["那就没什么好谈的了。", war]])
+		else: say("看你们人手不少，今天就当交个朋友。一半就一半，下回可没有这个价。", [["拿去吧。（%d张盐票）" % (n / 2), func(): _paid(n / 2)], ["我改主意了，一张也不给。", war]])
+	say("这一带的地，向来是拆船帮说了算。你们在这里盖房子、支炉灶，事先也没有打过招呼。拿%d张盐票出来，我们马上就走，往后几天不会有人来打扰你们。" % n, [["钱给你们，请回吧。（%d张盐票）" % n, func(): _paid(n)], ["我们刚落脚，最多只能给一半。", half], ["我们不欠谁的钱。要动手就来。", war], bye("让我们商量一下。")])
+func _paid(n: int) -> void:
+	if G.money < n:
+		say("钱不够。你们有什么可以变卖的，赶紧去凑，我等不了多久。", [bye("我去想想办法。")])
+		return
+	if G.base.raid.get("talk", "") != "等": return
+	G.root.director.parley_pay(n)
+	say("数目对了。你们是明白人，好好过日子吧。", [bye("慢走。")])
 func say(text: String, opts: Array) -> void: G.root.hud.dialog(npc, text, opts)
 func bye(t := "没别的事了。") -> Array: return [t, func(): G.root.hud.close_dialog()]
 func pick(a: Array) -> String: return a[G.rng.randi() % a.size()]
@@ -240,9 +263,9 @@ func fine_or(v: int) -> int: return v
 func _labour() -> void:
 	var l := G.us().filter(func(x):
 		var a := G.act(x.id)
-		return a and a.up() and a.flat(npc.position) < 60.0 and x.can_walk()
+		return a and a.up() and a.flat(npc.position) < 160.0 and x.can_walk() and x.total_bleed() < 0.004
 	)
-	say("码头那边有货要扛，一趟四张盐票，扛多少算多少，扛不动了随时可以走。你们来几个人？", [["附近的%d个人都去。" % l.size(), func():
+	say("码头那边有货要扛，一趟四张盐票，扛多少算多少，扛不动了随时可以走。天黑收工，第二天早上再来接着扛。你们来几个人？", [["附近的%d个人都去。" % l.size(), func():
 		for x in l: haul(G.act(x.id))
 		G.root.hud.close_dialog()
 	], ["我一个人去。", func():
@@ -252,7 +275,7 @@ func _labour() -> void:
 static func haul(a: Actor) -> void:
 	var from := Nav.snap(Vector3(-69.8, 0, -29.0))
 	var to := Nav.snap(Vector3(-109, 0, 4.5))
-	a.p.look.haul = false
+	if from.distance_to(a.position) > 260.0: return
 	a.brain.command({"k": "做", "t": {"k": "工", "say": "扛货", "pos": from + Vector3(a.p.id % 3 - 1, 0, 0), "near": 1.6, "anim": "PickUp_Table", "need": 1.5, "done": func(x: Actor) -> void:
 		x.brain.order = {"k": "做", "t": {"k": "工", "say": "扛货", "pos": to + Vector3(0, 0, x.p.id % 3 - 1), "near": 1.6, "anim": "PickUp_Table", "need": 1.5, "done": func(y: Actor) -> void:
 			var pay := 4
@@ -260,11 +283,12 @@ static func haul(a: Actor) -> void:
 			G.money += pay
 			y.p.learn("力量", Rules.gain(y.p.skill["力量"], y.p.skill["力量"] + 8.0, 0.05))
 			y.p.learn("劳作", 0.03)
-			if G.clock() < 21.0 and y.p.worst_wound() == "": haul(y)
+			if G.clock() < 21.0 and y.p.total_bleed() < 0.004 and y.p.can_walk(): haul(y)
 			else:
 				G.say("%s收了工。" % y.p.name, "事", y.p.id)
 		}}
 	}})
+	a.p.look.haul = true   # 记着这份短工，天亮了自己接着去；玩家另下命令就算辞了
 func _contract() -> void:
 	if G.contract:
 		say("手上那件还没办完，一件一件来。", [["那件我不做了。", func():

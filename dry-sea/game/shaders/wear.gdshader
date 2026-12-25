@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley;
 // 衣料、皮革、铁甲共用。uv 以米为单位，所以各件衣物的纹理密度一致
 uniform sampler2DArray wa : filter_linear_mipmap_anisotropic; uniform sampler2DArray wn : filter_linear_mipmap_anisotropic, hint_normal;
-uniform float layer = 0.0; uniform float scale = 5.0; uniform vec3 col = vec3(0.4); uniform vec3 trim = vec3(0.040, 0.075, 0.080); uniform float stripe = 0.0; uniform float metal = 0.0; uniform float rough = 0.0; uniform float salt = 0.6; uniform float fray = 0.0; uniform float patches = 0.0; uniform float seed = 0.0;
+uniform float layer = 0.0; uniform float scale = 5.0; uniform vec3 col = vec3(0.4); uniform vec3 trim = vec3(0.040, 0.075, 0.080); uniform float stripe = 0.0; uniform float metal = 0.0; uniform float rough = 0.0; uniform float salt = 0.6; uniform float fray = 0.0; uniform float patches = 0.0; uniform float seed = 0.0; uniform float lying = 0.0;
 uniform float wound[16]; uniform float lost[16]; uniform float bump = 1.0; uniform float rust = 0.0; uniform float nk = 1.0;
 varying flat int sec; varying vec3 lp;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -18,7 +18,7 @@ void fragment() {
 	float r = mix(n.b, 0.9, 0.3) + rough; float me = metal;
 	if (metal > 0.0) { float ru = smoothstep(0.62 - rust * 0.5, 0.80 - rust * 0.4, big * 0.7 + ed * 0.38 + (0.5 - t.a) * 0.3); vec3 rc = mix(vec3(0.20, 0.09, 0.045), vec3(0.34, 0.17, 0.08), t.a); c = mix(c, rc, ru); me = mix(metal, 0.0, ru); r = mix(0.42 + 0.25 * big, 0.92, ru); c = mix(c, vec3(0.62, 0.60, 0.56), ed * (1.0 - ru) * 0.5); }
 	else c = mix(c, c * 1.5 + 0.03, ed * 0.45);
-	float low = smoothstep(0.65, 0.05, lp.y); float gr = vn(u * 23.0 + 5.0) * 0.40 + vn(u * 61.0) * 0.35 + vn(u * 160.0) * 0.25; float s = smoothstep(0.46, 0.74, gr * 0.75 + (t.a - 0.5) * 0.5 + low * 0.26 + vn(u * 4.0 + seed) * 0.16) * salt * (0.12 + 0.75 * low); c = mix(c, vec3(0.50, 0.47, 0.41), s * 0.7); me *= 1.0 - s; r = mix(r, 0.95, s);
+	float low = smoothstep(0.65, 0.05, lp.y) * (1.0 - lying * 0.8); float gr = vn(u * 23.0 + 5.0) * 0.40 + vn(u * 61.0) * 0.35 + vn(u * 160.0) * 0.25; float s = smoothstep(0.46, 0.74, gr * 0.75 + (t.a - 0.5) * 0.5 + low * 0.26 + vn(u * 4.0 + seed) * 0.16) * salt * (0.12 + 0.75 * low); c = mix(c, vec3(0.50, 0.47, 0.41), s * 0.7); me *= 1.0 - s; r = mix(r, 0.95, s);
 	float w = sec < 15 ? wound[sec] : 0.0; if (w > 0.0) { float q = vn(u * 6.0 + seed) * 0.7 + vn(u * 26.0) * 0.3; float b = smoothstep(0.95 - w * 0.7, 1.02 - w * 0.7, q); c = mix(c, vec3(0.105, 0.012, 0.010), b * 0.92); r = mix(r, 0.55, b * 0.6); me *= 1.0 - b; }
 	ALBEDO = c; ROUGHNESS = clamp(r, 0.2, 1.0); METALLIC = me; SPECULAR = metal > 0.0 ? 0.5 : 0.22; NORMAL_MAP = vec3(n.rg, 1.0); NORMAL_MAP_DEPTH = nk * smoothstep(25.0, 4.0, length(VERTEX)); AO = mix(0.6, 1.0, COLOR.g);
 }

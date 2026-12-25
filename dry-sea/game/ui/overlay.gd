@@ -37,13 +37,16 @@ func _draw() -> void:
 		var p := c.unproject_position(w)
 		if not vr.has_point(p): continue
 		if show or talk:
-			var r := Rect2(p - Vector2(34, 14), Vector2(68, 17))
+			var r := Rect2(p - Vector2(34, 14), Vector2(68, 30 if a.mine() else 17))
 			for k in 4:
 				if not used.any(func(u): return u.intersects(r)): break
 				r.position.y -= 17
 			used.append(r)
 			p = r.position + Vector2(34, 14)
 		if show: _text(p, a.p.name, 13, Color(0.93, 0.88, 0.74) if a.mine() else (Color(0.93, 0.50, 0.40) if hud.sel and hud.sel[0].hates(a) else Color(0.80, 0.82, 0.80)))
+		if show and a.mine() and not a.p.dead:   # 重一点的伤直接写在名字下面
+			var ws := a.p.wounds_said()
+			if ws and ws[0][1] > 0: _text(p + Vector2(0, 14), ws[0][0], 11, Color(0.95, 0.42, 0.34) if ws[0][1] > 1 else Color(0.90, 0.72, 0.42))
 		if talk: _text(p - Vector2(0, 18), a.speech, 14, Color(0.96, 0.94, 0.88, minf(1.0, a.speech_t * 2.0)))
 	if hud.hover_spot and not hud.place: _text(get_local_mouse_position() - Vector2(0, 14), hud.hover_spot.say, 13, Color(0.75, 0.86, 0.84))
 	if hud.box_on:

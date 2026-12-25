@@ -21,6 +21,7 @@ func note(t: String) -> void: a.p.note = t
 
 func command(o: Dictionary) -> void:
 	order = o
+	a.p.look.erase("haul")
 	drop()
 	a.play_dead = false
 	wait = 0.0
@@ -47,6 +48,7 @@ func blocked() -> void:
 func attacked(by: Actor, _r: Dictionary) -> void:
 	grudge[by.p.id] = G.day + 1.0
 	fear += 0.12
+	if a.p.squad == "讨债队" and by.mine() or a.mine() and by.p.squad == "讨债队": G.root.director.parley_break("")
 	if a.p.race == "盐虱":
 		flee(by)
 		return
@@ -64,6 +66,7 @@ func on_down(by: Actor) -> void:
 	drop()
 	robbed = false
 	claimed = {}
+	if by and by.mine() and a.p.squad == "讨债队" and G.base.raid: G.base.raid.fought = true
 	if a.mine():
 		G.stats["败"] += 1
 		G.say("%s倒下了%s。" % [a.p.name, "，伤口还在流血" if a.p.total_bleed() > 0.01 else ""], "危", a.p.id)
@@ -90,6 +93,7 @@ func foe_near(r: float) -> Actor:
 	var bd := r * (0.62 if G.night() else 1.0) if not a.foe else r
 	for o in Actor.near(a.position, bd):
 		if o.up() and o.st != Actor.S.CAGED and not o.play_dead and a.hates(o):
+			if a.mine() and o.p.race == "背船蟹" and not (o.foe and o.foe.mine()): continue   # 没人下令，自己人不去招惹大蟹
 			var d := a.flat(o.position) + (6.0 if o.on_me.size() >= o.slots() else 0.0)
 			if o.sneak and d > 5.0 and G.rng.randf() < 0.5 + o.p.skill["潜行"] * 0.006: continue
 			if d < bd:
@@ -126,8 +130,23 @@ func _swap_foe() -> void:   # 有更近、没被围满的就换
 		if n and n != a.foe and n.on_me.size() < n.slots(): a.fight(n)
 
 # —— 自己人 ——
+## 大蟹追过来，而在场的人又打不过，就先跑开
+func _dodge() -> bool:
+	for o in Actor.near(a.position, 18.0):
+		if o.p.race != "背船蟹" or not o.up() or o.foe == null or not o.foe.mine(): continue
+		var s := 0.0
+		for x in Actor.near(a.position, 30.0): if x.mine() and x.up(): s += x.p.skill["攻击"] * (1.3 if x.p.weapon != "徒手" else 0.6)
+		if s > 170.0 * clampf(o.p.health(), 0.3, 1.0): return false
+		drop()
+		flee(o)
+		if G.day > G.root.crab_said:
+			G.root.crab_said = G.day + 0.1
+			G.say("背船蟹追过来了，眼下人手不够，大家先跑开躲避。", "危")
+		return true
+	return false
 func _mine(dt: float) -> void:
 	var k: String = order.get("k", "")
+	if not k in ["打", "去", "撤"] and not a.carrying and _dodge(): return
 	if a.foe:
 		note("正和%s交手" % a.foe.p.name)
 		_swap_foe()
@@ -200,7 +219,7 @@ func _mine(dt: float) -> void:
 				s.user = a
 				a.halt()
 				a.position = s.pos
-				a.yaw = s.rot + PI
+				a.yaw = s.rot
 				a.rotation.y = a.yaw
 				a.st = Actor.S.REST
 				a.work_anim = "Death01"
@@ -213,9 +232,7 @@ func _mine(dt: float) -> void:
 				a.go(s.pos)
 			return
 		"躺":
-			if a.st == Actor.S.REST:
-				note("躺着养伤")
-				return
+			if a.st == Actor.S.REST: return
 		"关":   # 把扛着的人放进牢笼或床上
 			if a.carrying == null: order = {}
 			elif a.flat(order.t.pos) < 2.2:
@@ -279,6 +296,9 @@ func _jobs() -> void:
 	list.sort_custom(func(x, y): return int(j[x]) * 100 + JOBS.find(x) < int(j[y]) * 100 + JOBS.find(y))
 	if a.p.bleed and a.p.total_bleed() > 0.004:
 		_treat(a)
+		return
+	if a.p.look.get("haul", false) and G.clock() > 6.0 and G.clock() < 20.0 and a.p.can_walk():
+		Talk.haul(a)
 		return
 	for n in list:
 		match n:
@@ -357,7 +377,7 @@ func _do(dt: float) -> void:
 	if act.is_empty(): return
 	if act.t < act.get("need", 1e9): return
 	var d := act
-	var o: Actor = d.get("who")
+	var o: Actor = d.who if is_instance_valid(d.get("who")) else null   # 伤员可能已经离开这片地方
 	if order.get("k", "") == "做": order = {}
 	match d.k:
 		"包扎":
@@ -464,7 +484,7 @@ func _louse() -> void:
 	a.go(Nav.snap(World.on_ground(a.p.home + Vector3(G.rng.randf_range(-22, 22), 0, G.rng.randf_range(-22, 22)))))
 func _crab() -> void:
 	if a.foe:
-		if a.flat(a.p.home) > 90.0:
+		if a.flat(a.p.home) > 90.0 or a.foe.run and a.flat(a.foe.position) > 14.0:   # 追远了，或者人已经跑开，就回窝
 			a.calm()
 			grudge.clear()
 			wait = 12.0

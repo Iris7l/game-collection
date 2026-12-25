@@ -50,6 +50,11 @@
 - 痛_男3：“male_hurt12.ogg”，micahlg，https://freesound.org/s/413173/，CC0
 - 痛_男4：“GRUNT 2.wav”，vmgraw，https://freesound.org/s/257709/，CC0
 - 痛_女0：“Ouch !”，Legnalegna55，https://freesound.org/s/547344/，CC0
+- 痛_女1：“female-hurt.wav”，birdOfTheNorth，https://freesound.org/s/577968/，CC0
+- 痛_女2：“female_hurt.wav”，thatbennyguy，https://freesound.org/s/203976/，CC0
+- 痛_女3：“FemaleGrunt3.wav”，BranndyBottle，https://freesound.org/s/464673/，CC0
+- 痛_女4：“Eris, Pain, Scream Short_3.wav”，hisoul，https://freesound.org/s/520268/，CC0
+- 痛_女5：“Zisa, Pain, Shout Short, Impact_6.wav”，hisoul，https://freesound.org/s/520275/，CC0
 - 踏0：“Single Rock hit dirt 2.wav”，worthahep88，https://freesound.org/s/319229/，CC0
 - 踏1：“Collision”，qubodup，https://freesound.org/s/332058/，CC0
 - 踏2：“S020_Rock_Impact_Mono.wav”，Pól，https://freesound.org/s/385938/，CC0

@@ -213,3 +213,66 @@ func back() -> void:
 		u[i].rotation.y = u[i].yaw
 	at(c, 3.4, 0.3)
 	await snap("k1", 7)
+func bed() -> void:   # 重伤的人躺床上，隔一阵拍一张，姿势应该不动
+	var x: Actor = us()[0]
+	var y: Actor = us()[1]
+	var b: Array = m.world_api.spots("底舱旅店", "bed")
+	for t in [[x, b[0]], [y, b[1]]]:
+		var a: Actor = t[0]
+		a.p.hp["腹"] = 20.0
+		a.p.hp["左臂"] = -5.0
+		a.p.hp["右臂"] = 8.0
+		a.p.hp["左腿"] = 12.0
+		for q in ["腹", "左臂", "左腿"]: a.p.bandage(q, 30.0)
+		a.position = t[1].pos
+		a.brain.command({"k": "歇", "t": t[1]})
+	run(4.0)
+	at(x.position, 4.2, 0.8 + PI, 0.5)
+	m.hud.select([x])
+	await snap("d1", 10)
+	var q0 := x.look.sk.get_bone_pose_rotation(x.look.bones["spine_01"]) as Quaternion
+	run(30.0)
+	var hd: Vector3 = x.look.sk.get_bone_global_pose(x.look.bones["Head"]).origin
+	var ft: Vector3 = x.look.sk.get_bone_global_pose(x.look.bones["foot_l"]).origin
+	print("头 %s 脚 %s 床位 %s 朝 %.2f 床朝 %.2f" % [hd, ft, b[0].pos, x.yaw, b[0].rot])
+	if hd.y > 0.5: print("SCRIPT ERROR 没躺下")
+	print("躺床三十秒，脊骨转了 %.3f 弧度，站位 %s" % [q0.angle_to(x.look.sk.get_bone_pose_rotation(x.look.bones["spine_01"])), Actor.S.keys()[x.st]])
+	await snap("d2", 6)
+func street() -> void:
+	run(6.0)
+	var i := 0
+	for a in G.actors.values():   # 把城里的平民拢到一处看长相
+		if a.p.faction == "平民" and i < 16:
+			a.brain.drop()
+			a.position = World.on_ground(Region.SQUARE + Vector3(i % 8 * 1.3 - 4.5, 0, 6 + i / 8 * 1.7))
+			a.yaw = 0.5
+			a.rotation.y = 0.5
+			a.st = Actor.S.WORK
+			a.work_anim = "Idle_Loop"
+			a.brain.wait = 99.0
+			i += 1
+	at(Region.SQUARE + Vector3(0, 0, 7), 8.0, 0.5, 0.0)
+	m.hud.root.visible = false
+	await snap("s1", 12)
+func toll() -> void:   ## 有人上门要钱
+	var c := Vector3(238, 0, 196)
+	for i in us().size(): us()[i].position = World.on_ground(c + Vector3(i * 1.5, 0, 0))
+	for n in [["仓棚", 0, 10], ["灶房", 14, 8], ["帐篷", 0, 24], ["盐池", -14, 12]]: m.world_api.put(n[0], World.on_ground(c + Vector3(n[1], 0, n[2])), 0.0, true)
+	G.store = {"口粮": 40}
+	G.money = 900
+	run(2.0)
+	for i in 4000:
+		if G.base.raid: break
+		m.director._base_raid()
+	var l: Array = m.director.members("讨债队")
+	for i in l.size(): G.act(l[i].id).position = World.on_ground(c + Vector3(24 + i % 3 * 1.4, 0, -6 + i / 3 * 1.5))
+	for i in 900:
+		if G.base.raid.get("talk", "") == "等": break
+		m.advance(0.1)
+	var o: Actor = G.act(l[0].id)
+	us()[0].brain.command({"k": "谈", "t": o.p.id})
+	for i in 600:
+		if m.hud.dlg: break
+		m.advance(0.1)
+	at(o.position, 9.0, 0.6, 0.3)
+	await snap("t1", 7)

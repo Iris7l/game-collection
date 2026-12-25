@@ -3,7 +3,12 @@ class_name Look extends Node3D
 const SECS := {"头": [0], "胸": [1], "腹": [2], "左臂": [3, 4], "右臂": [5, 6], "左腿": [7, 8], "右腿": [9, 10]}
 const FORE := {"左臂": 4, "右臂": 6, "左腿": 8, "右腿": 10}
 const COLS := {"盐白": Color(0.74, 0.71, 0.63), "麻": Color(0.60, 0.53, 0.42), "灰麻": Color(0.45, 0.42, 0.37), "赭": Color(0.60, 0.42, 0.20), "锈红": Color(0.47, 0.25, 0.18), "褪蓝": Color(0.32, 0.36, 0.37), "泥褐": Color(0.35, 0.28, 0.215), "炭": Color(0.235, 0.225, 0.215), "藻绿": Color(0.35, 0.37, 0.27), "土黄": Color(0.57, 0.47, 0.31)}
-const SKINS: Array[Color] = [Color(0.78, 0.62, 0.51), Color(0.71, 0.54, 0.43), Color(0.82, 0.68, 0.58), Color(0.58, 0.42, 0.32), Color(0.66, 0.49, 0.38), Color(0.44, 0.31, 0.24)]
+const SKINS: Array[Color] = [Color(0.69, 0.53, 0.42), Color(0.62, 0.46, 0.35), Color(0.74, 0.59, 0.49), Color(0.50, 0.35, 0.26), Color(0.57, 0.41, 0.31), Color(0.36, 0.25, 0.19)]
+const FACES := 14
+const HAIR_M: Array[String] = ["短发", "寸头", "", "束发", "披发", "蓬发", "背头", "顶发", "马尾", "单辫"]
+const HAIR_MW: Array[float] = [3.0, 2.4, 1.6, 1.8, 0.9, 1.4, 1.8, 1.1, 1.2, 0.6]
+const HAIR_F: Array[String] = ["披发", "束发", "马尾", "单辫", "双辫", "蓬发", "短发", "背头", "寸头"]
+const HAIR_FW: Array[float] = [2.6, 2.2, 2.4, 2.2, 1.8, 1.3, 1.4, 0.8, 0.5]
 static var parts := {}   ## 男/女 -> {件名: [Mesh, Skin, 材质名]}
 static var skel := {}
 static var anims: AnimationLibrary
@@ -17,6 +22,7 @@ var pieces := {}
 var hand: Node3D
 var back: Node3D
 var held := ""
+var arm: MeshInstance3D   ## 手里或背上的那件
 var drawn := false
 var bones := {}
 var phase := 0.0
@@ -24,6 +30,11 @@ var limp := 0.0
 var tall := 1.0
 var skin_mat: ShaderMaterial
 var hold_t := 0.0
+var posed := {}   ## 叠加伤势姿态之前，各骨头原来的朝向
+var sunk := false
+var lain := false
+var bed := false   ## 躺在床上：四肢放平，只有呼吸
+var sunk_at := Vector3.ZERO
 
 static func prepare() -> void:
 	if anims: return
@@ -37,7 +48,18 @@ static func prepare() -> void:
 ## 给 p.look 补全外貌。look 随人物存档，读回后样子不变。
 static func roll(p: Person, r: RandomNumberGenerator) -> void:
 	var l := p.look
-	l.merge({"skin": r.randi() % SKINS.size(), "hair": ["短发", "束发", "披发", ""][r.rand_weighted([4, 3, 2 if p.sex == "男" else 5, 1.5 if p.sex == "男" else 0.0])], "beard": p.sex == "男" and r.randf() < 0.4, "stub": r.randf() * 0.8 if p.sex == "男" else 0.0, "age": r.randf(), "壮": r.randf_range(0.0, 0.7), "瘦": r.randf_range(0.0, 0.5), "胖": maxf(0.0, r.randf_range(-0.8, 0.5)), "tall": r.randf_range(0.95, 1.05), "face": r.randi() % 5, "hc": r.randf(), "seed": r.randf() * 50.0})
+	l.merge({"skin": r.randi() % SKINS.size(), "age": pow(r.randf(), 1.4), "hc": r.randf(), "seed": r.randf() * 50.0})
+	var man := p.sex == "男"
+	# 老存档里的人没有新脸，也在这里补上
+	if not l.has("face2"):
+		var f := r.randi() % FACES; l.face = f; l.face2 = (f + 1 + r.randi() % (FACES - 1)) % FACES; l.mix = r.randf_range(0.0, 0.42)
+		l.hair = (HAIR_M if man else HAIR_F)[r.rand_weighted(HAIR_MW if man else HAIR_FW)]
+		l.beard = ["", "短须", "长须", "山羊胡"][r.rand_weighted([5.0, 2.0, 1.2 + l.age, 1.0])] if man else ""
+		l.stub = (r.randf() if l.beard == "" else r.randf_range(0.6, 1.0)) if man else 0.0
+		l.brow = r.randf_range(0.6, 1.0); l.freck = maxf(0.0, r.randf_range(-1.0, 0.9)); l.ruddy = r.randf()
+		var b := r.rand_weighted([3.0, 2.4, 2.4, 1.6])   # 匀称、壮、瘦、胖
+		l["壮"] = r.randf_range(0.55, 1.0) if b == 1 else r.randf_range(0.0, 0.3); l["瘦"] = r.randf_range(0.6, 1.0) if b == 2 else 0.0; l["胖"] = r.randf_range(0.4, 0.95) if b == 3 else 0.0
+		l.tall = clampf(r.randfn(1.0, 0.045), 0.90, 1.10)
 	if not l.has("dress"): l.dress = dress(p, r)
 
 ## 按势力、职务和护甲搭一身衣服：[[件名, 颜色名, 附加]]
@@ -61,13 +83,14 @@ static func dress(p: Person, r: RandomNumberGenerator) -> Array:
 		else: o.append(["油布大衣", pick.call(["赭", "赭", "土黄"]), "p"])
 		if p.armor in ["皮", "甲片"]: o.append(["单肩铁", "", ""])
 		if p.armor == "甲片": o += [["甲片", "", "r"], ["铁皮盔", "", "r"]]
-		elif r.randf() < 0.35: o.append(["兜帽", "泥褐", ""])
+		elif r.randf() < 0.6: o.append([pick.call(["兜帽", "头巾"]), pick.call(["泥褐", "锈红", "灰麻", "赭"]), ""])
 	else:
 		o = [[pick.call(["长衫", "短衫", "长衫"]), pick.call(["麻", "灰麻", "泥褐", "褪蓝", "土黄"]), "p"], [pick.call(["裤子", "裤子", "短裤"]), pick.call(["泥褐", "灰麻", "炭", "藻绿"]), "p"], [pick.call(["短靴", "短靴", "长靴"]), "泥褐", ""], [pick.call(["绳带", "皮带"]), "泥褐", ""]]
 		if r.randf() < 0.45: o.append([pick.call(["短褂", "破袍", "油布大衣", "罩袍"]), pick.call(["灰麻", "褪蓝", "泥褐", "藻绿", "锈红"]), "p"])
 		if r.randf() < 0.35: o.append(["围巾", pick.call(["麻", "锈红", "褪蓝"]), ""])
 		var hat := r.randf(); if hat < 0.2: o.append(["草帽", "", ""]) 
-		elif hat < 0.35: o.append(["兜帽", pick.call(["灰麻", "泥褐"]), ""])
+		elif hat < 0.34: o.append(["头巾", pick.call(["麻", "褪蓝", "锈红", "赭", "盐白"]), ""])
+		elif hat < 0.42: o.append(["兜帽", pick.call(["灰麻", "泥褐", "藻绿"]), ""])
 		if o[2][0] == "短靴" and r.randf() < 0.4: o.append(["绑腿", "麻", ""])
 		match p.armor:
 			"皮": o += [["皮甲", "泥褐", ""], ["缠臂", "泥褐", ""]]
@@ -96,16 +119,20 @@ func _piece(n: String, c := "", ex := "") -> void:
 	var d: Array = parts[p.sex][n]; var m := MeshInstance3D.new(); m.mesh = d[0]; m.skin = d[1]; sk.add_child(m); m.skeleton = NodePath("..")
 	for k in ["壮", "瘦", "胖"]:
 		var i := m.find_blend_shape_by_name(k); if i >= 0: m.set_blend_shape_value(i, p.look.get(k, 0.0))
+	var l := p.look; var mix_: float = l.get("mix", 0.0)
+	for k in [["脸%d" % int(l.get("face", 0)), 1.0 - mix_], ["脸%d" % int(l.get("face2", 1)), mix_], ["老", smoothstep(0.35, 1.0, l.get("age", 0.0)) * 0.9], ["渊", 1.0 if p.race == "渊民" else 0.0]]:
+		var i := m.find_blend_shape_by_name(k[0]); if i >= 0: m.set_blend_shape_value(i, k[1])
 	m.material_override = _mat(d[2], c, ex, n); pieces[n] = m
-	if n in ["眼睛", "胡须", "皮带", "绳带", "背带", "缠臂", "礁角"]: m.visibility_range_end = 45.0; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if n in ["眼睛", "短须", "山羊胡", "皮带", "绳带", "背带", "缠臂", "礁角"]: m.visibility_range_end = 45.0; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _mat(kind: String, c: String, ex: String, n := "") -> ShaderMaterial:
 	var m := ShaderMaterial.new(); var l := p.look; var sd: float = l.get("seed", 0.0); var hc: float = l.get("hc", 0.2); var grey: float = smoothstep(0.65, 1.0, l.get("age", 0.0))
-	var hair := Color(0.13, 0.11, 0.10).lerp(Color(0.34, 0.23, 0.15), maxf(0.0, hc - 0.5) * 2.0)
+	var hair := Color(0.10, 0.085, 0.08).lerp(Color(0.27, 0.18, 0.12), clampf((hc - 0.35) * 2.5, 0.0, 1.0)).lerp(Color(0.45, 0.31, 0.18) if fmod(sd, 2.0) < 1.0 else Color(0.40, 0.19, 0.10), clampf((hc - 0.8) * 5.0, 0.0, 1.0))
 	match kind:
 		"skin":
-			m.shader = load("res://shaders/skin.gdshader"); m.set_shader_parameter("tone", _v(SKINS[int(l.get("skin", 0))])); m.set_shader_parameter("hair", _v(hair.lerp(Color(0.4, 0.38, 0.35), grey * 0.6))); m.set_shader_parameter("beard", l.get("stub", 0.0)); m.set_shader_parameter("age", l.get("age", 0.2)); m.set_shader_parameter("seed", sd)
+			m.shader = load("res://shaders/skin.gdshader"); m.set_shader_parameter("tone", _v(SKINS[int(l.get("skin", 0))].lerp(SKINS[int(sd * 7.0) % SKINS.size()], fmod(sd, 1.0) * 0.45))); m.set_shader_parameter("hair", _v(hair.lerp(Color(0.4, 0.38, 0.35), grey * 0.6))); m.set_shader_parameter("beard", l.get("stub", 0.0)); m.set_shader_parameter("age", l.get("age", 0.2)); m.set_shader_parameter("seed", sd)
 			m.set_shader_parameter("shaved", 1.0 if l.get("hair", "") == "" else 0.0); m.set_shader_parameter("reef", 1.0 if p.race == "礁裔" else 0.0); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0); skin_mat = m
+			var t := "f" if p.sex == "女" else "m"; m.set_shader_parameter("fa", load("res://tex/face_%sa.png" % t)); m.set_shader_parameter("fb", load("res://tex/face_%sb.png" % t)); m.set_shader_parameter("brows", l.get("brow", 0.8)); m.set_shader_parameter("freck", l.get("freck", 0.0)); m.set_shader_parameter("ruddy", l.get("ruddy", 0.4))
 		"eye": m.shader = load("res://shaders/eye.gdshader"); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0)
 		"hair": m.shader = load("res://shaders/hair.gdshader"); m.set_shader_parameter("hair", _v(hair)); m.set_shader_parameter("grey", grey)
 		_:
@@ -129,7 +156,7 @@ static func _v(q: Color) -> Vector3: var c := q.srgb_to_linear(); return Vector3
 ## 衣着、义肢或伤势有变时调用
 func refresh() -> void:
 	for n in pieces: pieces[n].queue_free()
-	pieces.clear(); mats.clear(); var l := p.look
+	pieces.clear(); mats.clear(); lain = false; var l := p.look
 	_piece("身体"); _piece("眼睛")
 	var shrink := PackedFloat32Array(); shrink.resize(16); var names := []
 	for d in l.get("dress", []): names.append(d[0])
@@ -137,9 +164,9 @@ func refresh() -> void:
 	for d in l.get("dress", []):
 		if d[0] in ["甲片", "皮甲", "板甲"] and "罩袍" in names and p.faction != "盐政司": continue
 		_piece(d[0], d[1], d[2])
-	if not ("草帽" in names or "宽檐盔" in names or "铁皮盔" in names or "兜帽" in names) and l.get("hair", "") != "": _piece(l.hair)
-	elif l.get("hair", "") != "" : _piece("短发")
-	if l.get("beard", false): _piece("胡须")
+	if not ("草帽" in names or "宽檐盔" in names or "铁皮盔" in names or "兜帽" in names or "头巾" in names) and l.get("hair", "") != "": _piece(l.hair)
+	elif l.get("hair", "") in ["马尾", "单辫", "双辫", "披发"] and not "兜帽" in names: _piece(l.hair)   # 长发从帽子底下露出来
+	if l.get("beard", "") is String and l.get("beard", "") != "": _piece(l.beard)
 	if p.race == "礁裔": _piece("礁角")
 	if l.get("pack", false): _piece("背包", "麻"); _piece("背带", "泥褐")
 	if coat or "长衫" in names or "短衫" in names: shrink[2] = 0.008
@@ -148,6 +175,7 @@ func refresh() -> void:
 	for q in p.lost:
 		var kind: String = p.lost[q]; if kind != "": _piece("义肢_%s_%s" % [q, "木" if kind == "木制" else "铁"], "")
 	for m in mats: m.set_shader_parameter("shrink", shrink)
+	skin_mat.set_shader_parameter("shod", 1.0 if "长靴" in names or "短靴" in names else 0.0)
 	wounds(); weapon(p.weapon, drawn)
 
 func wounds() -> void:
@@ -169,33 +197,56 @@ func wounds() -> void:
 
 ## 拿在手里或背在背上。n 可以是武器，也可以是工具
 func weapon(n: String, out: bool) -> void:
+	var to: Node3D = hand if out else back
+	if held == n and arm:   # 还是这件，只在手和背之间挪
+		if drawn != out: arm.reparent(to, false)
+	else:
+		if arm:
+			for i in arm.mesh.get_surface_count(): arm.set_surface_override_material(i, null)   # 先摘材质再释放，引擎才不会找不到它
+			arm.free()
+			arm = null
+		var src := gear.find_child(n, true, false) as MeshInstance3D
+		if src:
+			arm = MeshInstance3D.new(); arm.mesh = src.mesh; to.add_child(arm); arm.visibility_range_end = 160.0
+			for i in arm.mesh.get_surface_count():
+				var k := arm.mesh.surface_get_material(i).resource_name; var mt := _mat(k, "泥褐", ""); mats.erase(mt)
+				if k == "metal": mt.set_shader_parameter("rust", 0.22); mt.set_shader_parameter("scale", 0.7)
+				mt.set_shader_parameter("salt", 0.0); arm.set_surface_override_material(i, mt)
 	drawn = out; held = n
-	for s in [hand, back]: for c in s.get_children(): c.queue_free()
-	var src := gear.find_child(n, true, false) as MeshInstance3D
-	if src == null: return
-	var m := MeshInstance3D.new(); m.mesh = src.mesh; (hand if out else back).add_child(m); m.visibility_range_end = 160.0
-	for i in m.mesh.get_surface_count():
-		var k := m.mesh.surface_get_material(i).resource_name; var mt := _mat(k, "泥褐", ""); mats.erase(mt)
-		if k == "metal": mt.set_shader_parameter("rust", 0.22); mt.set_shader_parameter("scale", 0.7)
-		mt.set_shader_parameter("salt", 0.0); m.set_surface_override_material(i, mt)
-	if not out and n != "弩": m.rotation.y = PI / 2   # 刀面贴着背
-	if not out and p.look.get("pack", false): m.position.z -= 0.17
-	if not out and n == "长柄": m.position = Vector3(0, 0.30, 0)
-	if not out and n in ["短刃"]: m.position = Vector3(-0.05, -0.35, 0.02)
+	if arm == null: return
+	arm.position = Vector3.ZERO; arm.rotation = Vector3.ZERO
+	if out: return
+	if n != "弩": arm.rotation.y = PI / 2   # 刀面贴着背
+	if n == "长柄": arm.position = Vector3(0, 0.30, 0)
+	if n == "短刃": arm.position = Vector3(-0.05, -0.35, 0.02)
+	if p.look.get("pack", false): arm.position.z -= 0.17
 
 func play(n: String, speed := 1.0, blend := -1.0, from := -1.0) -> void:
+	if n == "Death01" and ap.assigned_animation == n and from < 0.0: return   # 躺下就一直躺着。动作播完后引擎报“没在播”，再放一遍人就会站起来重新倒下
 	if ap.current_animation != n or from >= 0.0: ap.play(n, blend); if from >= 0.0: ap.seek(from, false)
 	ap.speed_scale = speed
 func playing(n: String) -> bool: return ap.current_animation == n and ap.is_playing()
 
 ## 每帧由角色按自己的更新频率推进；跛行、垂臂、捂腹是叠加在动作上的
 func tick(dt: float, moving := false) -> void:
+	# 上一帧叠加的姿态先撤掉。动作播完以后引擎不再改写骨头，不撤就会一帧一帧越转越多
+	for i in posed: sk.set_bone_pose_rotation(i, posed[i])
+	if sunk: sk.set_bone_pose_position(bones["pelvis"], sunk_at)
+	posed.clear(); sunk = false
 	ap.advance(dt)
-	if p.dead or p.down: return
+	var flat := bed or p.down or p.dead   # 盐尘按离地高低撒，人躺平时整身都算低处，要收一收
+	if flat != lain:
+		lain = flat
+		for m in mats: m.set_shader_parameter("lying", 1.0 if flat else 0.0)
+	if bed and not p.dead:
+		_lie(dt)
+		return
+	if p.dead or p.down or ap.assigned_animation in ["Death01", "LayToIdle"]: return
 	var ll := p.limb("左腿"); var rl := p.limb("右腿"); var bad := maxf(clampf(0.75 - ll, 0, 1), clampf(0.75 - rl, 0, 1))
 	if bad > 0.05 and moving:
 		var sd := 1.0 if ll < rl else -1.0; phase += dt * TAU * 0.75 * ap.speed_scale; var q := maxf(0.0, sin(phase)) * bad
 		_add("pelvis", Vector3.BACK, -sd * q * 0.22); _add("spine_01", Vector3.BACK, sd * q * 0.30); _add("spine_02", Vector3.RIGHT, bad * 0.16)
+		sunk = true; sunk_at = sk.get_bone_pose_position(bones["pelvis"])
 		sk.set_bone_pose_position(bones["pelvis"], sk.get_bone_pose_position(bones["pelvis"]) - sk.get_bone_global_rest(bones["root"]).basis.inverse() * Vector3(0, q * 0.07, 0) if bones.has("root") else sk.get_bone_pose_position(bones["pelvis"]))
 	if p.hp["腹"] < 40.0: _add("spine_01", Vector3.RIGHT, 0.22)
 	if p.limb("左臂") < 0.25 and not p.lost.has("左臂"): _hang("l")
@@ -203,7 +254,15 @@ func tick(dt: float, moving := false) -> void:
 
 ## 在骨架空间绕 ax 轴转
 func _add(b: String, ax: Vector3, a: float) -> void:
-	var i: int = bones[b]; var g := sk.get_bone_global_pose(i).basis.get_rotation_quaternion(); sk.set_bone_pose_rotation(i, sk.get_bone_pose_rotation(i) * (g.inverse() * Quaternion(ax, a) * g))
+	var i: int = bones[b]; _keep(i); var g := sk.get_bone_global_pose(i).basis.get_rotation_quaternion(); sk.set_bone_pose_rotation(i, sk.get_bone_pose_rotation(i) * (g.inverse() * Quaternion(ax, a) * g))
+func _lie(dt: float) -> void:
+	phase += dt * TAU * 0.24
+	for b in ["spine_01", "spine_02", "spine_03", "neck_01", "Head", "clavicle_l", "clavicle_r", "thigh_l", "thigh_r", "calf_l", "calf_r", "foot_l", "foot_r"]:
+		var i: int = bones[b]; _keep(i); sk.set_bone_pose_rotation(i, sk.get_bone_pose_rotation(i).slerp(sk.get_bone_rest(i).basis.get_rotation_quaternion(), 0.92))
+	_hang("l"); _hang("r")
+	_add("spine_02", Vector3.RIGHT, sin(phase) * 0.018)
+func _keep(i: int) -> void:
+	if not posed.has(i): posed[i] = sk.get_bone_pose_rotation(i)
 func _hang(s: String) -> void:
-	var i: int = bones["upperarm_" + s]; var pg := sk.get_bone_global_pose(sk.get_bone_parent(i)).basis.get_rotation_quaternion(); var rg := sk.get_bone_global_rest(i).basis.get_rotation_quaternion(); var sd := 1.0 if s == "l" else -1.0
+	var i: int = bones["upperarm_" + s]; _keep(i); _keep(bones["lowerarm_" + s]); var pg := sk.get_bone_global_pose(sk.get_bone_parent(i)).basis.get_rotation_quaternion(); var rg := sk.get_bone_global_rest(i).basis.get_rotation_quaternion(); var sd := 1.0 if s == "l" else -1.0
 	sk.set_bone_pose_rotation(i, sk.get_bone_pose_rotation(i).slerp(pg.inverse() * Quaternion(Vector3.BACK, -sd * 1.32) * rg, 0.92)); var j: int = bones["lowerarm_" + s]; sk.set_bone_pose_rotation(j, sk.get_bone_pose_rotation(j).slerp(sk.get_bone_rest(j).basis.get_rotation_quaternion(), 0.8))

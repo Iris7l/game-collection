@@ -10,7 +10,7 @@ from scipy.spatial import cKDTree
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sex, out = sys.argv[1], sys.argv[2]; F = sex == 'female'
 arm, UH, UT = rig.ual_rig(); arm.name = 'Rig'; h = mh.Human(sex, UH, UT); rig.fit(arm, h.heads); J = h.heads; OR = mh.ORDER
-body_i = np.array(sorted(h.groups['body'])); BK = cKDTree(h.v[body_i]); KN = ['壮', '瘦', '胖']; rnd = random.Random(3)
+body_i = np.array(sorted(h.groups['body'])); BK = cKDTree(h.v[body_i]); FN = ['老', '渊'] + ['脸%d' % i for i in range(len(mh.FACES))]; KN = ['壮', '瘦', '胖'] + FN; rnd = random.Random(3)
 SEC = {'Head': 0, 'neck_01': 0, 'spine_03': 1, 'spine_02': 1, 'spine_01': 2, 'pelvis': 2, 'clavicle_l': 1, 'clavicle_r': 1, 'upperarm_l': 3, 'lowerarm_l': 4, 'upperarm_r': 5, 'lowerarm_r': 6, 'thigh_l': 7, 'calf_l': 8, 'foot_l': 8, 'ball_l': 8, 'thigh_r': 9, 'calf_r': 10, 'foot_r': 10, 'ball_r': 10}
 for b in OR:
     if b not in SEC: SEC[b] = 4 if b.endswith('_l') else 6
@@ -143,21 +143,15 @@ def emit(name, g, mat, keys=True):
         w = g.w[:, bi]; nz = np.nonzero(w > .01)[0]
         if len(nz): vg = ob.vertex_groups.new(name=b); [vg.add([int(i)], float(w[i]), 'REPLACE') for i in nz]
     ob.shape_key_add(name='Basis')
-    for q in KN if keys else (): k = ob.shape_key_add(name=q); k.value = 0; k.data.foreach_set('co', (g.v + g.k[q]).ravel())
+    for q in KN if keys else ():
+        if q in FN and np.abs(g.k[q]).max() < .004: continue   # 只差几毫米的件不带脸型，省下一半体积
+        k = ob.shape_key_add(name=q); k.value = 0; k.data.foreach_set('co', (g.v + g.k[q]).ravel())
     me.shade_smooth(); ob.parent = arm; m = ob.modifiers.new('A', 'ARMATURE'); m.object = arm; return ob
 # —— 身体 ——
 def skin():
     ob = rig.mesh('身体', h, [(f, u) for g, f, u in h.faces if g == 'body'], arm); me = ob.data; src = np.array(ob['src']); v = h.v[src]; s = secs(h.w[src]); e = np.array([0, 0, 0.])
     c = np.stack([(s + .5) / 16, np.ones(len(src)), np.zeros(len(src)), np.ones(len(src))], 1); ey = h.v[sorted(h.groups['helper-l-eye'])].mean(0); hd = J['Head']
-    # B 通道写五官：眉 .2，唇 .4，眼窝 .6，头皮 .8，胡茬 1.0
-    for i, p in enumerate(v):
-        if s[i]: continue
-        ax = abs(p[0]); dz = p[2] - ey[2]; fr = p[1] < ey[1] + .035
-        if fr and .012 < ax < .052 and .017 + .10 * abs(ax - .032) * -1 < dz < .027 - .12 * abs(ax - .036) + .001: c[i, 2] = .2
-        elif fr and ax < .025 and -.076 < dz < -.060 and p[1] < ey[1] + .012: c[i, 2] = .4
-        elif fr and math.hypot(ax - ey[0], dz * 1.4) < .019: c[i, 2] = .6
-        elif dz > .055 + (0 if p[1] < ey[1] + .06 else -min(.11, (p[1] - ey[1] - .06) * 1.3)) and (p[1] > ey[1] + .012 or dz > .07): c[i, 2] = .8
-        elif fr and (dz < -.052 and p[2] > hd[2] - .01 or dz < -.045 and ax < .03): c[i, 2] = 1.0
+    c[:, 1] = v[:, 2] < J['foot_l'][2] + .02   # G：脚，穿了鞋就不画
     ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', c.astype('f').ravel()); me.materials.append(bpy.data.materials.new('skin')); return ey
 ey = skin()
 eyes = rig.mesh('眼睛', h, [(f, u) for g, f, u in h.faces if g in ('helper-l-eye', 'helper-r-eye')], arm); eyes.data.materials.append(bpy.data.materials.new('eye')); ca = eyes.data.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
@@ -209,8 +203,9 @@ def boot(top, name, thick=.011):
             for k in range(16):
                 t = k / 16 * math.tau; cs, sn = math.cos(t), math.sin(t); X = cx + w * math.copysign(abs(cs) ** .75, cs); z = .012 + (zt - .012) * (max(0, sn) ** .8) if sn > 0 else .012 * (1 + sn) ; row.append((X, y, z)); so.append((cx + (w + .006) * math.copysign(abs(cs) ** .6, cs), y + (-.006 if i < 2 else .006 if i > 14 else 0), .020 if sn > 0 else 0.0))
             R.append(row); S.append(so)
-        ft = rings(R, uvr=.05); toe = np.clip((J['ball_l'][1] + .015 - ft.v[:, 1]) / .03, 0, 1); ft.w = np.zeros_like(ft.w); ft.w[:, OR.index(bb)] = toe; ft.w[:, OR.index(fb)] = 1 - toe; ft.k = {k_: np.zeros_like(ft.v) for k_ in KN}
-        sl = rings(S, uvr=.05); sl.w = ft.w.copy(); sl.k = ft.k; sl.ao = np.full(len(sl.v), .45); T = []; wr = []; n = 9 if top > .2 else 5
+        ft = rings(R, uvr=.05); nn = len(ft.v) - 16; ft.f += [list(range(16))[::-1], [nn + j for j in range(16)]]; ft.uv += [[(.02 * math.cos(j * math.tau / 16), .02 * math.sin(j * math.tau / 16)) for j in range(16)]] * 2   # 鞋头鞋跟封口
+        toe = np.clip((J['ball_l'][1] + .015 - ft.v[:, 1]) / .03, 0, 1); ft.w = np.zeros_like(ft.w); ft.w[:, OR.index(bb)] = toe; ft.w[:, OR.index(fb)] = 1 - toe; ft.k = {k_: np.zeros_like(ft.v) for k_ in KN}
+        sl = rings(S, uvr=.05); sl.f += [ft.f[-2], ft.f[-1]]; sl.uv += ft.uv[-2:]; sl.w = ft.w.copy(); sl.k = ft.k; sl.ao = np.full(len(sl.v), .45); T = []; wr = []; n = 9 if top > .2 else 5
         for i in range(n + 1):
             u = i / n; z = Za - .030 + (top - Za + .030) * u; o = thick + .004 * math.sin(i * 2.3) * (1 - u) + (.012 * u if top > .2 else .004); T.append([tuple(p + Vector((0, 0, .008 * mn.noise(p * 12) * u))) for p in limb_ring(b, z, o, sd, 20)]); wr += [u ** 4] * 20
         T.append([tuple(Vector(p) + (Vector((J[b][0], J[b][1] + .012, p[2])) - Vector(p)) * .16) for p in T[-1]]); wr += [.4] * 20; sh = rings(T, uvr=.06, wear=np.array(wr)); lo = np.clip((Za + .05 - sh.v[:, 2]) / .07, 0, 1); sh.w = np.zeros_like(sh.w); sh.w[:, OR.index(fb)] = lo; sh.w[:, OR.index(b)] = 1 - lo
@@ -289,7 +284,9 @@ def hood(z_off=0):
             r = .128 + .010 * mn.noise(Vector((ph * 3, th * 3, 1))) + (.012 if i == 0 else 0); y = -math.cos(th) * math.cos(ph * .55) * .118; z = math.sin(th) * math.cos(ph * .62) * .132; x = math.sin(ph) * .104; k = max(0, abs(ph) - .9) / .72; z -= k * .15 * (1 - .15 * abs(th)); x *= 1 + .12 * k; row.append(tuple(c + Vector((x, y + .012, z)) + Vector((x, y, z)).normalized() * .012 * mn.noise(Vector((ph * 4, th * 5, 2)))))
         R.append(row)
     wr = np.zeros((m + 1, n + 1)); wr[0] = 1; g = rings(R, close=False, uvr=.09, wear=wr.ravel()); w = np.zeros((len(g.v), len(OR))); lo = np.clip((Zn + .03 - g.v[:, 2]) / .06, 0, 1); w[:, OR.index('Head')] = 1 - lo; w[:, OR.index('neck_01')] = lo; g.w = w; g.sec = np.zeros(len(g.v), int); g.k = {q: np.zeros_like(g.v) for q in KN}; return g
-em('兜帽', hood(), 'cloth')
+em('兜帽', cloth('body', lambda p: p[2] > Zn - .02 and abs(p[0]) < .13 and not (p[1] < ey[1] + .062 - .25 * max(0, -.05 - p[2] + ey[2]) and -.105 < p[2] - ey[2] < .054 and abs(p[0]) < .078), .017, .010, 12, loose=lambda p: .010 * max(0, min(1, (p[1] - ey[1] - .06) / .08))), 'cloth')
+wrapt = cloth('body', lambda p: p[2] - ey[2] > .040 - (0 if p[1] < ey[1] + .05 else min(.085, (p[1] - ey[1] - .05) * .9)) and abs(p[0]) < .13, .013, .012, 14)
+em('头巾', wrapt + boxg((.012, J['Head'][1] + .118, Ze + .0), (.045, .022, .030), 'Head') + boxg((.02, J['Head'][1] + .125, Ze - .07), (.050, .008, .12), 'Head') + boxg((-.018, J['Head'][1] + .122, Ze - .055), (.038, .008, .09), 'Head'), 'cloth')
 # 帽与盔
 def lathe(prof, c, bone, sy=1.12, n=28, dent=.0):
     R = [[tuple(Vector(c) + Vector((math.sin(a) * r * (1 + dent * mn.noise(Vector((a * 2, z * 20, 1)))), -math.cos(a) * r * sy, z))) for a in [j / n * math.tau for j in range(n)]] for r, z in prof]; g = rings(R, uvr=.1); w = np.zeros((len(g.v), len(OR))); w[:, OR.index(bone)] = 1; g.w = w; g.k = {q: np.zeros_like(g.v) for q in KN}; g.sec = np.full(len(g.v), SEC[bone]); return g
@@ -364,19 +361,37 @@ def hair(test, L, name, clump=.5, layers=1, seed=1, droop=0, back=0):
     uv = [[(math.atan2(v[i][0], -(v[i][1] - J['Head'][1])) * .1, v[i][2] + v[i][1]) for i in q] for q in f]; g = G(p, f, uv, w, {q: k[q] for q in KN}, bd * 1., np.clip(.55 + d / L * .4, .3, 1)); return g
 C = {tuple(i): 0 for i in ()}; hdv = np.array(bpy.data.objects['身体'].data.color_attributes['Color'].data[0].color) is None
 def scalp(p):
-    dz = p[2] - ey[2]; return p[2] > Zn + .02 and dz > .058 + (0 if p[1] < ey[1] + .06 else -min(.13, (p[1] - ey[1] - .06) * 1.35)) and (p[1] > ey[1] + .012 or dz > .072) and abs(p[0]) < .095
+    dz = p[2] - ey[2]; return p[2] > Zn + .02 and dz > .052 + (0 if p[1] < ey[1] + .055 else -min(.13, (p[1] - ey[1] - .055) * 1.35)) and (p[1] > ey[1] + .008 or dz > .060) and abs(p[0]) < .095
 em('短发', hair(scalp, .012, '短发', .5, seed=1), 'hair')
+em('蓬发', hair(scalp, .042, '蓬发', .45, seed=6, droop=.012), 'hair')
+em('背头', hair(scalp, .019, '背头', .3, seed=7, back=.022), 'hair')
+em('顶发', hair(lambda p: scalp(p) and abs(p[0]) < .050 and p[2] - ey[2] > .075, .026, '顶发', .6, seed=8, back=.008), 'hair')
+def tail(x0, z0, y0, L, r, n=9, side=0, knot=0):   # 一束头发垂下去；knot 为辫子的节数
+    P = [Vector((x0 + side * .03 * (i / n), y0 + .022 * math.sin(min(1, i / n * 2.2) * math.pi * .5) + .010 * i / n, z0 - L * i / n)) for i in range(n + 1)]
+    R = []
+    for i, p in enumerate(P):
+        u = i / n; q = r * (.75 + .5 * math.sin(math.pi * min(1, u * 1.25))) * (1 - .55 * u) * (1 + .28 * math.sin(u * knot * math.tau) if knot else 1 + .1 * mn.noise(Vector((u * 5, side, 1)))); R.append([(p.x + math.cos(a) * q * 1.15, p.y + math.sin(a) * q * .85, p.z) for a in [j * math.tau / 10 for j in range(10)]])
+    g = rings(R, uvr=.03); w = np.zeros((len(g.v), len(OR))); lo = np.clip((Zn + .05 - g.v[:, 2]) / .14, 0, 1); w[:, OR.index('Head')] = 1 - lo; w[:, OR.index('neck_01')] = lo * .55; w[:, OR.index('spine_03')] = lo * .45; g.w = w; g.sec = np.zeros(len(g.v), int); g.k = {q: np.zeros_like(g.v) for q in KN}; g.wear = np.repeat(np.linspace(0, 1, n + 1) ** 4, 10); return g
+em('马尾', hair(scalp, .008, '马尾', .3, seed=9, back=.006) + tail(0, Ze + .055, J['Head'][1] + .085, .24, .026), 'hair')
+em('单辫', hair(scalp, .008, '单辫', .3, seed=10, back=.006) + tail(0, Ze + .000, J['Head'][1] + .078, .34, .021, 24, 0, 8), 'hair')
+em('双辫', hair(scalp, .009, '双辫', .35, seed=11) + tail(.075, Ze - .03, J['Head'][1] + .030, .25, .016, 20, 1, 7) + tail(-.075, Ze - .03, J['Head'][1] + .030, .25, .016, 20, -1, 7), 'hair')
 bun = lathe([(.004, -.034), (.020, -.026), (.030, -.004), (.028, .016), (.014, .030), (.003, .034)], (0, J['Head'][1] + .045, top - .005), 'Head', 1.0, 14, .25); em('束发', hair(scalp, .008, '束发', .35, seed=2, back=.004) + bun + tubeg([(0, J['Head'][1] + .045, top - .034), (0, J['Head'][1] + .045, top - .020)], .014, 'Head', 10), 'hair')
 def longhair():
     g = hair(scalp, .016, '', .5, seed=4); R = []; n = 26
     for i in range(9):
         u = i / 8; row = []
         for j in range(n + 1):
-            a = math.pi * (.42 + 1.16 * j / n); d = Vector((math.sin(a), -math.cos(a), 0)); z = Ze + .045 - u * (.19 + .03 * mn.noise(Vector((a * 9, 1, 2)))); r = .093 + .020 * u + .010 * mn.noise(Vector((a * 14, u * 1.5, 4))); row.append((d.x * r, J['Head'][1] - .004 + d.y * r * 1.12, z))
+            a = math.pi * (.42 + 1.16 * j / n); d = Vector((math.sin(a), -math.cos(a), 0)); z = Ze + .088 - u * (.235 + .03 * mn.noise(Vector((a * 9, 1, 2)))); r = .070 + .040 * min(1, u * 3) ** .6 + .010 * mn.noise(Vector((a * 14, u * 1.5, 4))); row.append((d.x * r, J['Head'][1] - .004 + d.y * r * 1.12, z))
         R.append(row)
     x = rings(R, close=False, uvr=.1); w = np.zeros((len(x.v), len(OR))); lo = np.clip((Zn + .06 - x.v[:, 2]) / .12, 0, .8); w[:, OR.index('Head')] = 1 - lo; w[:, OR.index('neck_01')] = lo; x.w = w; x.sec = np.zeros(len(x.v), int); x.k = {q: np.zeros_like(x.v) for q in KN}; x.wear = np.repeat(np.linspace(0, 1, 9) ** 3, n + 1); return g + x
 em('披发', longhair(), 'hair')
-if not F: em('胡须', hair(lambda p: p[2] < Ze - .052 and p[2] > J['Head'][2] - .028 and p[1] < ey[1] + .058 and not (abs(p[0]) < .024 and Ze - .0745 < p[2] < Ze - .060) and p[2] < Ze - .052 - .0 * abs(p[0]), .016, '胡须', .5, seed=5, droop=.012), 'hair')
+def beard(test, L, seed, droop):
+    g = hair(test, L, '', .25, seed=seed, droop=0); d = np.clip((ey[2] - .078 - g.v[:, 2]) / .030, 0, 1) * np.clip(1 - np.abs(g.v[:, 0]) / .075, 0, 1); g.v[:, 2] -= droop * d; g.v[:, 1] -= droop * .10 * d; g.wear *= 0; return g
+print('头关节比眼低', Ze - J['Head'][2], '颈', Ze - Zn, 'Ze', Ze, ey); jaw = lambda p: ey[2] - .135 < p[2] < ey[2] - .078 and p[1] < ey[1] + .050
+if not F:
+    em('短须', beard(jaw, .010, 5, .006), 'hair')
+    em('长须', beard(jaw, .017, 6, .095), 'hair')
+    em('山羊胡', beard(lambda p: jaw(p) and abs(p[0]) < .026 and p[1] < ey[1] + .03, .012, 7, .055), 'hair')
 def coral():
     g = None; pts = []
     for i in body_i[::7]:

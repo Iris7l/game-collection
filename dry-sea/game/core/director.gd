@@ -169,7 +169,7 @@ func routine(a: Actor) -> void:
 			var t: Dictionary = beds[x.id * 5 % beds.size()]
 			a.brain.spot = t
 			t.user = a
-			a.brain.act = {"k": "睡", "at": t.pos, "rot": t.rot + PI, "anim": "Death01", "t": 0.0, "need": 120.0, "near": 1.4}
+			a.brain.act = {"k": "睡", "at": t.pos, "rot": t.rot, "anim": "Death01", "t": 0.0, "need": 120.0, "near": 1.4}
 		return
 	var pool := []
 	match x.work:
@@ -222,6 +222,7 @@ func fighters(f: String, at: Vector3, r: float) -> int:
 
 func tick(_dt: float) -> void:
 	_flood()
+	_parley()
 	var h := int(G.day * 24.0)
 	if h == hour: return
 	hour = h
@@ -245,7 +246,9 @@ func _hourly() -> void:
 		if s == 0 and b > 0: n = "拆船帮"
 		elif b == 0 and s > 0: n = "盐政司"
 		elif s == 0 and b == 0 and u > 0 and o != "无主": n = "无主"
+		if n != o and u == 0 and G.day - squads[t[0]].get("held", -9.0) < 1.5: continue   # 刚换过手的井，双方都要缓一缓，记事也不至于被刷满
 		if n != o:
+			squads[t[0]].held = G.day
 			G.wells[t[0]] = n
 			squads[t[0]].fac = n
 			G.chronicle("%s落到了%s手里。" % [t[0], n] if n != "无主" else "%s的守军没了，井边暂时没有主人。" % t[0])
@@ -270,7 +273,7 @@ func _patrol() -> void:
 	if G.facs["盐政司"]["乱"] > 0.0 and G.rng.randf() < 0.6: return
 	var pick: Array = Region.WELLS[G.rng.randi() % 3]
 	for t in Region.WELLS:
-		if G.wells[t[0]] != "盐政司" and fit("巡盐队").size() >= 5 and G.rng.randf() < 0.55: pick = t
+		if G.wells[t[0]] != "盐政司" and G.day - squads[t[0]].get("held", -9.0) > 1.5 and fit("巡盐队").size() >= 5 and G.rng.randf() < 0.55: pick = t
 	send("巡盐队", Vector3(pick[1] + 6, 0, pick[2] + 6), "巡", "去%s巡查" % pick[0], 0.35)
 func _raids() -> void:
 	if G.facs["拆船帮"]["乱"] > 0.0: return
@@ -279,7 +282,7 @@ func _raids() -> void:
 		var road := [Vector3(118, 0, -62), Vector3(60, 0, 62), Vector3(238, 0, -152), Vector3(-200, 0, 92), Vector3(150, 0, 84)]
 		var g: Vector3 = road[G.rng.randi() % road.size()]
 		var s := "去路上碰碰运气"
-		var tg := Region.WELLS.filter(func(t): return G.wells[t[0]] != "拆船帮")
+		var tg := Region.WELLS.filter(func(t): return G.wells[t[0]] != "拆船帮" and G.day - squads[t[0]].get("held", -9.0) > 2.5)
 		if tg and G.rng.randf() < 0.5:
 			var t: Array = tg[G.rng.randi() % tg.size()]
 			g = Vector3(t[1] + 4, 0, t[2] + 4)
@@ -461,9 +464,59 @@ func _base_raid() -> void:
 		for s in ["攻击", "防御"]:
 			x.skill[s] = minf(x.skill[s] + v * 0.5, d["来袭技能上限"])
 		G.root.spawn(x)
-	G.base.raid = {"tier": tier, "men": men, "asked": tier != 0, "pay": roundi(60 + v * d["勒索每点注意"]), "sent": G.day}
-	send("讨债队", G.base.pos, "袭", "冲着据点去", 0.8)
+	G.base.raid = {"tier": tier, "men": men, "pay": roundi(60 + v * d["勒索每点注意"]), "sent": G.day, "talk": "来" if tier == 0 else ""}
+	send("讨债队", G.base.pos, "袭", "来讨月钱" if tier == 0 else "冲着据点去", 0.8)
 	G.chronicle(["拆船帮派了%d个人往我们这边来，像是来要钱的。", "拆船帮凑了%d个人，正朝据点过来。", "拆船帮倾巢出动，%d个人正往据点压过来。"][tier] % men)
+## 最小的一档先开口要钱：走到跟前停下来谈，付了就走，谈崩、拖太久或者先动手才打
+func _parley() -> void:
+	var r: Dictionary = G.base.raid
+	if r.get("talk", "") == "" or G.root.n % 12: return
+	var l := fit("讨债队").map(func(x): return G.act(x.id)).filter(func(x): return x != null and x.up())
+	if l.is_empty() or not G.base.on: return
+	if r.talk == "来":
+		var c := where("讨债队")
+		var host: Actor
+		for a in Actor.near(c, 45.0):
+			if a.mine() and a.up() and a.st != Actor.S.CAGED and (host == null or a.flat(c) < host.flat(c)): host = a
+		if c.distance_to(G.base.pos) > 30.0 and (host == null or host.flat(c) > 16.0): return
+		if host == null:
+			parley_break("据点里没有人出来说话，来讨钱的人自己动手搬了。")
+			return
+		parley_start(host)
+	elif G.day > r.until: parley_break("讨债的人等得不耐烦，动手了。")
+## 停下来开口。走到据点跟前，或者我们先迎上去搭话，都从这里开始
+func parley_start(host: Actor) -> void:
+	var r: Dictionary = G.base.raid
+	var c := where("讨债队")
+	var l := fit("讨债队").map(func(x): return G.act(x.id)).filter(func(x): return x != null and x.up())
+	if l.is_empty(): return
+	l.sort_custom(func(a, b): return a.p.power() > b.p.power())
+	r.talk = "等"
+	r.who = l[0].p.id
+	r.until = G.day + 0.12
+	send("讨债队", Nav.snap(World.on_ground(c)), "谈", "等着我们回话", 0.8)
+	l[0].turn(atan2(host.position.x - l[0].position.x, host.position.z - l[0].position.z), 1.0)
+	l[0].speak("管事的出来说句话！")
+	G.say("%s带人停在据点外面，开口要%d张盐票。" % [l[0].p.name, r.pay], "危", host.p.id)
+	if G.root.hud: G.root.talker.open(host, l[0])
+func parley_break(t: String) -> void:
+	if G.base.raid.get("talk", "") == "": return
+	G.base.raid.talk = ""
+	if t != "": G.say(t, "危")
+	send("讨债队", G.base.pos, "袭", "冲着据点去", 0.8)
+func parley_pay(n: int) -> void:
+	G.money -= n
+	G.chronicle("我们给了拆船帮%d张盐票，来讨钱的人当天就走了。" % n)
+	_raid_close(5.0)
+## 他们掂量过双方人手以后，肯不肯少要一半
+func parley_half() -> bool:
+	var mine := 0.0
+	var theirs := 0.0
+	for a in Actor.near(where("讨债队"), 60.0):
+		if not a.up(): continue
+		if a.mine(): mine += a.p.power()
+		elif a.p.squad == "讨债队": theirs += a.p.power()
+	return mine >= theirs * 0.8
 func _raid_step() -> void:
 	if G.base.raid.is_empty(): return
 	var r: Dictionary = G.base.raid
@@ -481,14 +534,15 @@ func _raid_step() -> void:
 		if r.loot >= Rules.B["据点"]["战败掠夺"]:
 			G.chronicle("据点没人守着，库里的东西被拿走了三成。")
 			_raid_end(false)
-func _raid_end(won: bool) -> void:
-	if won:
-		G.chronicle("来犯的人被打退了。拆船帮短时间里凑不出这么多人。")
-		G.base.quiet = G.day + 4.0
-	else: G.base.quiet = G.day + 2.5
+func _raid_close(rest: float) -> void:
+	G.base.quiet = G.day + rest
 	G.base.raid = {}
 	for x in members("讨债队"): x.squad = "拆船队" if members("拆船队").size() < 7 else "营地"
 	home("讨债队")
+func _raid_end(won: bool) -> void:
+	if won:
+		G.chronicle("来犯的人被打退了。拆船帮短时间里凑不出这么多人。" if G.base.raid.get("fought", false) else "冲我们来的那伙人在半路上折了大半，没有走到据点就散了。")
+	_raid_close(4.0 if won else 2.5)
 
 # —— 回潮 ——
 func _flood() -> void:

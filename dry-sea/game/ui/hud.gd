@@ -274,6 +274,15 @@ func _fresh(o: PanelContainer) -> PanelContainer:
 	o.queue_free()
 	o.visible = false
 	return q
+func _wounds(box: Container, p: Person) -> void:
+	var l := p.wounds_said().slice(0, 4)
+	if p.blood < 70.0: l.append(["失血很多，脸色发白" if p.blood > 45.0 else "失血过多，随时会倒下", 2])
+	while box.get_child_count() > l.size(): box.get_child(-1).free()
+	while box.get_child_count() < l.size(): box.add_child(Ui.label("", 12))
+	for i in l.size():
+		var t: Label = box.get_child(i)
+		t.text = l[i][0]
+		t.add_theme_color_override("font_color", [Ui.DIM, Ui.OCHRE, Ui.RED][l[i][1]])
 func _info() -> void:
 	info = _fresh(info)
 	if sel.is_empty(): return
@@ -294,6 +303,10 @@ func _info() -> void:
 		nt.name = "Note"
 		c.add_child(nt)
 		nt.text = p.note
+		var wl := Ui.col(0)
+		wl.name = "Wounds"
+		c.add_child(wl)
+		_wounds(wl, p)
 		var g := GridContainer.new()
 		g.columns = 4
 		g.add_theme_constant_override("h_separation", 8)
@@ -715,17 +728,24 @@ func _process(dt: float) -> void:
 		var a := G.act(p.id)
 		var k: Array = cards[p.id]
 		if a == null: continue
-		var s: String = "倒在地上" if p.down and p.caged == "" else p.note
+		var s: String = "倒在地上" if p.down and p.caged == "" else p.note.get_slice("，", 0)
 		if a.st == Actor.S.CARRIED: s = "被%s扛着" % (a.carrier.p.name if a.carrier else "人")
 		k[1].text = s
 		k[1].add_theme_color_override("font_color", Ui.RED if p.down or a.foe else Ui.DIM)
 		k[0].self_modulate = Color(1.7, 1.45, 1.0) if sel.has(a) else Color.WHITE
+	var up := -maxf(292.0 * Ui.k(), info.size.y + 24.0) if info.visible else -24.0   # 日志始终浮在人物面板上面
+	if absf(logbox.offset_bottom - up) > 1.0:
+		logbox.offset_top = up
+		logbox.offset_bottom = up
 	if info.visible and sel.size() == 1:
 		var n := info.find_child("Note", true, false)
 		if n: n.text = sel[0].p.note if not sel[0].p.down else "昏迷不醒"
+		var wb := info.find_child("Wounds", true, false)
+		if wb and Engine.get_process_frames() % 10 == 0: _wounds(wb, sel[0].p)
 		for s in Person.SKILLS:
 			var l := info.find_child("S_" + s, true, false)
 			if l: l.text = "%d" % int(sel[0].p.skill[s])
+	if dlg and dlg_face and is_instance_valid(dlg_face[0]) and dlg_face[0].texture == null: dlg_face[0].texture = Face.shots.get(dlg_face[1])
 	if target and (not is_instance_valid(target)):
 		target = null
 		_target()
@@ -754,7 +774,7 @@ func _alerts(u: Array) -> void:
 			l.append([p, "%s被关着，还有大约%d天" % [p.name, ceili(maxf(1.5, 1.2 * p.wanted.get(p.captive_of, 1.0) if p.captive_of == "盐政司" else 5.0) - p.captive_days)], Ui.OCHRE])
 		if p.hunger > 1.4: l.append([p, "%s饿着肚子" % p.name, Ui.OCHRE])
 		if a.st == Actor.S.CARRIED and a.carrier and not a.carrier.mine(): l.append([p, "%s正被%s扛走" % [p.name, a.carrier.p.faction], Ui.RED])
-	if not G.base.raid.is_empty(): l.append([null, "%d个拆船帮的人正往据点来" % G.base.raid.men, Ui.RED])
+	if not G.base.raid.is_empty(): l.append([null, ("拆船帮的人在据点外等着回话" if G.base.raid.get("talk", "") == "等" else "%d个拆船帮的人正往据点来" % G.base.raid.men), Ui.RED])
 	if G.contract:
 		l.append([null, "委托：%s　%s" % [G.contract.name, "%d/%d" % [mini(G.count(G.contract.item), G.contract.n), G.contract.n] if G.contract.kind == "收" else "交给%s" % G.contract.to], Ui.TEAL])
 	while alerts.get_child_count() > mini(l.size(), 7): alerts.get_child(-1).free()
@@ -902,6 +922,7 @@ func open(kd: String, keep := false) -> void:
 		if win:
 			var q := win.find_child("Scroll", true, false)
 			if q: q.scroll_vertical = sc
+var dlg_face := []   ## 对话框里的头像还没拍好时，等拍好再补上
 func dialog(o: Actor, text: String, opts: Array) -> void:
 	close_dialog()
 	dlg = PanelContainer.new()
@@ -916,12 +937,7 @@ func dialog(o: Actor, text: String, opts: Array) -> void:
 	im.texture = face.want(o.p)
 	im.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	h.add_child(im)
-	var pid := o.p.id
-	if im.texture == null:
-		G.squad_changed.connect(func():
-			if is_instance_valid(im):
-				im.texture = Face.shots.get(pid)
-		, CONNECT_ONE_SHOT)
+	dlg_face = [im, o.p.id]
 	var v := Ui.col(7)
 	h.add_child(v)
 	var nm := Ui.row(8)

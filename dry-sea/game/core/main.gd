@@ -152,6 +152,7 @@ func advance(dt: float, first := true) -> void:
 	cost["路"] += t3 - t2
 
 ## 流血、恢复、饥饿、囚禁，每半秒算一次
+var crab_said := -1.0
 func _bodies(dt: float) -> void:
 	var days := dt / Rules.DAY
 	slow_t += dt
@@ -177,6 +178,9 @@ func _bodies(dt: float) -> void:
 			continue
 		if p.down and not was and a.up() == false and a.st != Actor.S.DOWN and a.st != Actor.S.CARRIED and a.st != Actor.S.CAGED and a.st != Actor.S.REST: a.collapse()
 		if a.mine(): _mine(a, days, dt)
+		if a.mine() and a.st == Actor.S.REST and a.work_anim == "Death01" and not p.down:
+			var left := p.days_to_heal("卧床", a.brain.spot.get("med", 15.0) if a.brain.spot else 5.0)
+			p.note = "躺着养伤，" + ("还有伤口没有包扎，好得很慢" if p.wounds_said().any(func(w): return "还没有包扎" in w[0]) else "今天就能下床" if left < 0.6 else "大约还要%d天" % ceili(left))
 	for p in G.people.values():   # 关着的人不会饿
 		if p.caged != "" and p.faction != G.US: p.captive_days += days
 	if slow_t > 6.0:
@@ -253,7 +257,7 @@ func put_in(a: Actor, s: Dictionary) -> void:
 	if s.user != null: return
 	s.user = o
 	o.position = s.pos
-	o.yaw = s.rot + PI
+	o.yaw = s.rot
 	o.rotation = Vector3(0, o.yaw, 0)
 	o.halt()
 	o.brain.drop()

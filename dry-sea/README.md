@@ -6,12 +6,21 @@
 
 ## 下载
 
-- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.0-macOS-AppleSilicon.tar.xz)
-- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.0-macOS-Intel.tar.xz)
+- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.1-macOS-AppleSilicon.tar.xz)
+- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.1-macOS-Intel.tar.xz)
 
 双击压缩包解开，得到「枯海」。这个版本没有经过 Apple 公证，第一次打开会被拦下。到「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」。
 
 第一次进游戏要准备画面，会比之后慢。存档在 `~/Library/Application Support/Godot/app_userdata/枯海/`。
+
+## 0.1.1 改了什么
+
+- 受伤的人会好好躺在床上，头枕着枕头，不再四肢乱飞。
+- 每个人的脸、发型、胡须、体型和衣着各不相同。旧存档里的人读进来后也会换上新长相。
+- 伤情直接写在名字下面和人物面板里：伤在哪里，有没有包扎，大约还要养几天。
+- 拆船帮上门要钱时会先开口谈，可以给钱、还价，也可以拒绝。
+- 短工会记着自己的活，第二天早上接着去扛货。
+- 人手不够时，队员不会主动招惹背船蟹，被追就跑开。
 
 ## 操作
 

@@ -151,7 +151,9 @@ func find_job(a: Actor, n: String) -> Variant:
 						x.p.learn("力量", 0.004)
 					}
 	return null
-func foe_ground(q: Vector3) -> bool: return G.rel(G.US, "拆船帮") < 0.0 and q.distance_to(Region.CAMP) < 75.0
+func foe_ground(q: Vector3) -> bool:
+	for o in Actor.near(q, 32.0): if o.p.race == "背船蟹" and o.up(): return true
+	return G.rel(G.US, "拆船帮") < 0.0 and q.distance_to(Region.CAMP) < 75.0
 func gather(_a: Actor, t: Dictionary) -> Dictionary:
 	var iron: bool = t.kind == "废铁堆"
 	var ang := G.rng.randf() * TAU
@@ -217,7 +219,9 @@ func put(n: String, q: Vector3, rot: float, done := false, data := {}) -> Dictio
 	if not G.base.on:
 		G.base.on = true
 		G.base.pos = e.pos
-		if not done: G.chronicle("我们在这里立了第一根桩。")
+		if not done: 
+			G.chronicle("我们在这里立了第一根桩。")
+			if G.actors.values().any(func(o): return o.p.race == "背船蟹" and o.up() and o.p.home.distance_to(e.pos) < 130.0): G.say("这附近有背船蟹的窝。它平时不会过来，但外出采集的人要绕着走。", "危")
 	if b.done: _finish(b, true)
 	else:
 		for s in e.solids: Region.solids.erase(s)
@@ -266,7 +270,7 @@ func tick(dt: float) -> void:   # 弩塔
 		var best: Actor
 		var bd := 38.0
 		for o in Actor.near(b.pos, 38.0):
-			if o.up() and not o.mine() and (G.rel(G.US, o.p.faction) <= -40.0 or not o.brain.grudge.is_empty() and o.foe and o.foe.mine()):
+			if o.up() and not o.mine() and not (o.p.squad == "讨债队" and G.base.raid.get("talk", "") != "") and (G.rel(G.US, o.p.faction) <= -40.0 or not o.brain.grudge.is_empty() and o.foe and o.foe.mine()):
 				var d := o.flat(b.pos)
 				if d < bd:
 					bd = d

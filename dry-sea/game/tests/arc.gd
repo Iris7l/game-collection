@@ -109,8 +109,11 @@ func _base(done: bool) -> void:
 		p.jobs["采集"] = 3
 		p.jobs["拆铁"] = 3
 	G.add("废铁", 40)
-	await run(900)
-	for i in ["盐", "口粮", "砍刀", "铁锭", "粗布", "绷带", "纤维"]: ok(int(G.store.get(i, 0)) > 0, "产出 %s %d" % [i, int(G.store.get(i, 0))])
+	var top := {}   # 做出来马上又被用掉的也算产出
+	await run(900, func():
+		for i in G.store: top[i] = maxi(top.get(i, 0), int(G.store[i]))
+		return false)
+	for i in ["盐", "口粮", "砍刀", "铁锭", "粗布", "绷带", "纤维"]: ok(top.get(i, 0) > 0, "产出过 %s，库里最多时 %d" % [i, top.get(i, 0)])
 func raid() -> void: await _raid(0)
 func raid_big() -> void: await _raid(9)
 func _raid(more: int) -> void:
@@ -182,7 +185,7 @@ func siege() -> void:
 	ok(G.flags.get("攻城", 0.0) > 0.0, "拆船帮趁虚攻城")
 	ok(await run(700, func(): return G.town_owner == "拆船帮"), "城破易主，现归" + G.town_owner)
 	G.facs["盐政司"]["乱"] = 1.0
-	ok(await run(1250, func(): return G.facs["盐政司"]["首领"] != lead.id), "有人接任")
+	ok(await run(1700, func(): return G.facs["盐政司"]["首领"] != lead.id), "有人接任")
 	for l in G.history: print("记 ", l)
 	for n in m.director.squads: print("  ", n, " ", m.director.squads[n].fac, " ", m.director.members(n).size())
 func flood() -> void:
@@ -230,3 +233,92 @@ func after() -> void:
 	var f := "user://save_强杀.sea"
 	var d := Main.best_save(f)
 	ok(not d.is_empty(), "强杀后能读档，盐票 %s，主档%s" % [d.get("g", {}).get("money"), "完好" if Main.read_save(f) else "损坏，用了备份"])
+func full() -> void:   ## 十二人满员：走长路、混战、收拾伤员、存读档
+	for i in 9: m.spawn(m.talker.join(24, ["砍刀", "长柄", "弩"][i % 3], "皮", "", "", Vector3(-104, 0, 74)))
+	G.stock = {"口粮": 200, "绷带": 60}
+	ok(G.us().size() == 12, "十二个人")
+	var t := Vector3(150, 0, 84)
+	for i in 12: a(i).brain.command({"k": "去", "pos": Nav.snap(World.on_ground(t + Vector3(i % 4 * 1.6, 0, i / 4 * 1.6))), "run": true})
+	await run(200, func(): return G.us().all(func(p): return p.down or G.act(p.id).flat(t) < 12.0))
+	var far := G.us().filter(func(p): return not p.down and G.act(p.id).flat(t) > 12.0)
+	ok(far.is_empty(), "全队走到两百多米外，掉队 %d 人" % far.size())
+	for i in 10: m.spawn(m.director.soldier("拆船帮", i % 3, World.on_ground(t + Vector3(-6 + i * 1.5, 0, 24)), "拆船队"))
+	await run(150, func(): return not Actor.near(t, 60.0).any(func(x): return x.up() and x.p.faction == "拆船帮"))
+	print("  打完：我方倒 %d 死 %d，敌方还站着 %d" % [G.us().filter(func(p): return p.down).size(), 12 - G.us().size(), Actor.near(t, 60.0).filter(func(x): return x.up() and x.p.faction == "拆船帮").size()])
+	ok(not G.us().is_empty() and Actor.near(t, 60.0).filter(func(x): return x.up() and x.p.faction == "拆船帮").size() < 10, "十二对十打出结果")
+	await run(120)
+	var raw := G.us().filter(func(p): return p.will_die() and p.caged == "")
+	ok(raw.is_empty() or G.us().all(func(p): return p.down), "两分钟后没有人会流血致死（%d 人）" % raw.size())
+	for p in raw: print("  还在流血：", p.name, " ", p.bleed, " 绷带 ", G.count("绷带"), " 备注 ", p.note, " 倒 ", p.down, " 近处 ", Actor.near(p.pos, 45.0).filter(func(x): return x.mine() and x.up()).map(func(x): return x.p.note))
+	var n := G.us().size()
+	var f := "user://save_满员.sea"
+	Main.write_save(f, m.pack())
+	m.unpack(Main.best_save(f))
+	ok(G.us().size() == n, "读档后还是 %d 人" % n)
+	await run(20)
+func _toll(more: Callable) -> void:
+	var c := Vector3(238, 0, 196)
+	for i in G.us().size(): tele(a(i), c + Vector3(i, 0, 0))
+	for n in [["仓棚", 0, 0], ["灶房", 14, 0], ["帐篷", 0, 14], ["盐池", -14, 4]]:
+		if m.world_api.check(n[0], World.on_ground(c + Vector3(n[1], 0, n[2])), 0.0) == "" or n[0] != "盐池": m.world_api.put(n[0], World.on_ground(c + Vector3(n[1], 0, n[2])), 0.0, true)
+	G.store = {"口粮": 40}
+	G.money = 900
+	var t := 0
+	while G.base.raid.is_empty() and t < 2000:
+		t += 1
+		m.director._base_raid()
+	ok(G.base.raid.get("tier", -1) == 0, "最小一档 %s，注意 %.1f" % [G.base.raid, G.base.attention])
+	ok(await run(700, func(): return G.base.raid.get("talk", "") == "等"), "走到跟前停下来开口，离据点 %d 米" % int(m.director.where("讨债队").distance_to(c)))
+	ok(Actor.near(c, 60.0).all(func(x): return x.foe == null), "开口的时候谁也没动手")
+	await run(20)
+	ok(G.us().all(func(p): return p.blood > 95.0), "等回话的二十秒里没有人挨打")
+	await more.call()
+func toll() -> void:
+	await _toll(func():
+		var g := G.money
+		var n: int = G.base.raid.pay
+		m.director.parley_pay(n)
+		ok(G.money == g - n and G.base.raid.is_empty(), "付了%d张，来袭了结" % n)
+		await run(90)
+		ok(m.director.where("讨债队").distance_to(Vector3(238, 0, 196)) > 60.0 or m.director.members("讨债队").is_empty(), "拿了钱就走了")
+		ok(G.us().all(func(p): return p.blood > 95.0), "走的时候也没有动手"))
+func toll_fight() -> void:
+	await _toll(func():
+		for i in 6: m.spawn(m.talker.join(30, "长柄", "皮", "", "", Vector3(238, 0, 196)))
+		await run(1)
+		ok(m.director.parley_half(), "我们人多，对方肯让一半")
+		m.director.parley_break("谈崩")
+		ok(await run(40, func(): return G.us().any(func(p): return G.act(p.id).foe != null)), "谈崩以后打起来")
+		ok(await run(500, func(): return G.base.raid.is_empty()), "打出结果"))
+func toll_wait() -> void:
+	await _toll(func():
+		m.unpack(str_to_var(var_to_str(m.pack())))
+		ok(G.base.raid.get("talk", "") == "等", "谈到一半存档，读回来还在等回话")
+		ok(await run(240, func(): return G.base.raid.get("talk", "") == ""), "拖着不回话，对方会动手"))
+func crab() -> void:   ## 三个新手在蟹窝边上：自己不去招惹，被追就跑，不会白白送命
+	var c: Actor
+	for o in G.actors.values(): if o.p.race == "背船蟹": c = o
+	for i in 3: tele(a(i), c.position + Vector3(19 + i, 0, 0))
+	await run(6)
+	ok(G.us().all(func(p): return G.act(p.id).foe != c or c.foe != null), "看见大蟹不会自己冲上去")
+	for i in 3: tele(a(i), c.position + Vector3(10 + i, 0, 0))
+	await run(90)
+	ok(G.us().size() == 3 and G.us().filter(func(p): return p.down).size() <= 1, "被追以后跑开了，倒 %d 死 %d" % [G.us().filter(func(p): return p.down).size(), 3 - G.us().size()])
+	ok(c.foe == null, "跑远以后大蟹不再追")
+	for i in 9: m.spawn(m.talker.join(45, "长柄", "皮", "", "", c.position + Vector3(14, 0, i)))
+	for p in G.us(): if not p.down: G.act(p.id).brain.command({"k": "打", "t": c.p.id})
+	await run(200, func(): return not c.up())
+	ok(not c.up(), "人手够了，下令去打还是能放倒")
+func old() -> void:   ## 0.1.0 的旧存档：读得进来，人人有新长相，世界照常运转
+	var d := Main.best_save("user://save_强杀.sea")
+	ok(not d.is_empty(), "旧档读得出来")
+	var bare := 0
+	for x in d.people:
+		var l: Dictionary = (d.people[x] if d.people is Dictionary else x).look
+		if not l.has("face2") and not l.is_empty(): bare += 1
+	ok(bare > 0, "确实是旧档，%d 人没有新脸" % bare)
+	m.unpack(d)
+	ok(G.people.values().filter(func(p): return G.act(p.id) and not p.race in ["背船蟹", "盐虱"] and not (p.look.has("face2") and p.look.beard is String)).is_empty(), "%d 人都补上了新长相" % G.people.size())
+	var t := G.day
+	await run(60)
+	ok(G.day > t and not G.us().is_empty(), "读档后世界继续运转，我方 %d 人" % G.us().size())

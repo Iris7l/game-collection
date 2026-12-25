@@ -104,6 +104,7 @@ func hates(o: Actor) -> bool:
 	if o == self or not o.alive(): return false
 	if p.race == "盐虱" or o.p.race == "盐虱": return false
 	if p.faction == o.p.faction: return false
+	if G.base.raid.get("talk", "") != "" and (mine() and o.p.squad == "讨债队" or o.mine() and p.squad == "讨债队"): return false   # 来讨钱的，话没谈崩之前双方都不动手
 	if brain.grudge.has(o.p.id) or o.brain.grudge.has(p.id): return true
 	if o.mine() and p.faction == G.town_owner and o.p.wanted.get(p.faction, 0.0) >= 1.0: return true
 	if mine() and o.p.faction == G.town_owner and p.wanted.get(o.p.faction, 0.0) >= 1.0: return not p.can_act() == false and brain.order.get("k", "") == "打"
@@ -465,5 +466,9 @@ func _animate(dt: float) -> void:
 		elif sneak: a = "Crouch_Idle_Loop"
 		else: a = "Idle_FoldArms_Loop" if p.id % 7 == 3 else ("Idle_No_Loop" if false else "Idle_Loop")
 		if a != "": look.play(a, s)
-	look.position.y = -0.62 if st != S.DEAD and up() and not p.can_walk() and speed_now > 0.25 else (0.42 if st == S.REST and work_anim == "Death01" else 0.0)
+	if look is Look:
+		look.bed = work_anim == "Death01" and st in [S.REST, S.WORK]
+		look.position.z = 0.44 if look.bed else 0.0   # 倒地动作往后仰，挪回床中间，头正好在枕上
+		if look.arm: look.arm.visible = not look.bed
+	look.position.y = -0.62 if st != S.DEAD and up() and not p.can_walk() and speed_now > 0.25 else (0.53 if st in [S.REST, S.WORK] and work_anim == "Death01" else 0.0)
 	look.tick(dt, speed_now > 0.3)

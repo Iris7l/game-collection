@@ -152,6 +152,30 @@ func worst_wound() -> String:
 			best = p
 	return best
 
+## 伤情写成话，从重到轻：[说法, 轻重 0..2]
+func wounds_said() -> Array:
+	var l := []
+	for q in hp:
+		if lost.has(q):
+			if lost[q] == "": l.append([q + "断了，没有装义肢", 1, 40.0])
+			continue
+		if hp[q] >= 88.0 and not bleed.has(q): continue
+		var s: String = q + ("动不了" if hp[q] <= 5.0 and not q in Rules.VITAL else "重伤" if hp[q] < 40.0 else "有伤" if hp[q] < 75.0 else "有点擦伤")
+		var b: float = bleed.get(q, 0.0)
+		if b > 0.004: s += "，还在流血"
+		elif bandaged.has(q): s += "，已经包好"
+		elif hp[q] < 70.0: s += "，还没有包扎"
+		l.append([s, 2 if b > 0.004 or hp[q] < 20.0 and not bandaged.has(q) else (1 if hp[q] < 75.0 else 0), hp[q] - b * 4000.0])
+	l.sort_custom(func(x, y): return x[2] - x[1] * 1000.0 < y[2] - y[1] * 1000.0)
+	return l
+## 照现在的条件，还要养几天才能好得差不多
+func days_to_heal(rest: String, medic: float) -> float:
+	var h: Dictionary = Rules.B["恢复"]
+	var d := 0.0
+	for q in hp:
+		if not lost.has(q) and hp[q] < 90.0: d = maxf(d, (90.0 - hp[q]) / maxf(1.0, h["每日基础_已包扎"] * h[rest + "倍率"] * (1.0 + medic * h["每点医术"]) if bandaged.has(q) or hp[q] > 70.0 else h["每日基础_未包扎"]))
+	return d
+
 func bandage(p: String, medic: float) -> void:
 	bandaged[p] = clampf(0.5 + medic * 0.005, 0.0, 1.0)
 	if bleed.has(p): bleed[p] *= Rules.B["流血"]["队友包扎后剩余"] * (1.0 - medic * 0.005)
