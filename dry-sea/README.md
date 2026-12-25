@@ -13,6 +13,8 @@
 
 第一次进游戏要准备画面，会比之后慢。存档在 `~/Library/Application Support/Godot/app_userdata/枯海/`。
 
+![横舟的集市](shots/集市.jpg)
+
 ## 0.1.1 改了什么
 
 - 受伤的人会好好躺在床上，头枕着枕头，不再四肢乱飞。
