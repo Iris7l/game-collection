@@ -8,7 +8,7 @@ func _ready() -> void:
 	for b in ["pelvis", "thigh_l", "hand_r", "upperarm_l"]: var i := ms.find_bone(b); var j := sk.find_bone(b); print(b, " 静止朝向差 ", snappedf(rad_to_deg(ms.get_bone_global_rest(i).basis.get_rotation_quaternion().angle_to(sk.get_bone_global_rest(j).basis.get_rotation_quaternion())), 0.1), " ", ms.get_bone_global_rest(i).origin, sk.get_bone_global_rest(j).origin)
 	k = ms.get_bone_global_rest(ms.find_bone("pelvis")).origin.y / sk.get_bone_global_rest(sk.find_bone("pelvis")).origin.y
 	for a in ap.get_animation_list():
-		if a.ends_with(".001") or a == "RESET" or a.contains("Swim") or a.contains("Pistol") and not a.contains("Idle") and not a.contains("Aim_N") and not a.contains("Shoot") and not a.contains("Reload"): continue
+		if a.ends_with(".001") or a == "RESET" or a.contains("Swim_Idle") or a.contains("Pistol") and not a.contains("Idle") and not a.contains("Aim_N") and not a.contains("Shoot") and not a.contains("Reload"): continue
 		var o: Animation = ap.get_animation(a).duplicate(true)
 		for t in range(o.get_track_count() - 1, -1, -1):
 			var b := str(o.track_get_path(t)).get_slice(":", 1); var ty := o.track_get_type(t)

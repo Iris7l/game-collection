@@ -45,12 +45,14 @@ func set_hour(h: float) -> void:
 	sun.basis = Basis(Vector3.UP, -az * 1.15 + 0.12) * Basis(Vector3.RIGHT, -asin(clampf(el, 0.0, 0.98)))
 	var low := smoothstep(0.55, 0.05, up)
 	sun.light_color = Color(1.0, 0.92, 0.79).lerp(Color(1.0, 0.70, 0.42), low).lerp(Color(0.55, 0.66, 0.9), 1.0 - day)
-	sun.light_energy = lerpf(0.16, lerpf(2.7, 2.3, low), day) * (1.0 - storm * 0.6)
-	var hz := Color(0.80, 0.765, 0.69).lerp(Color(0.86, 0.66, 0.47), low).lerp(Color(0.055, 0.07, 0.10), 1.0 - day)
-	var zn := Color(0.44, 0.53, 0.60).lerp(Color(0.36, 0.41, 0.50), low).lerp(Color(0.018, 0.026, 0.05), 1.0 - day)
+	sun.light_energy = lerpf(0.62, lerpf(2.7, 2.3, low), day) * (1.0 - storm * 0.6)
+	var hz := Color(0.80, 0.765, 0.69).lerp(Color(0.86, 0.66, 0.47), low).lerp(Color(0.085, 0.11, 0.155), 1.0 - day)
+	var zn := Color(0.44, 0.53, 0.60).lerp(Color(0.36, 0.41, 0.50), low).lerp(Color(0.03, 0.045, 0.085), 1.0 - day)
 	hz = hz.lerp(Color(0.42, 0.44, 0.43) * (0.15 + 0.85 * day), storm * 0.8); zn = zn.lerp(Color(0.27, 0.30, 0.32) * (0.15 + 0.85 * day), storm * 0.8)
 	sky_mat.set_shader_parameter("zenith", zn); sky_mat.set_shader_parameter("horizon", hz); sky_mat.set_shader_parameter("night", 1.0 - day); sky_mat.set_shader_parameter("storm", storm)
-	env.fog_light_color = hz; env.fog_density = 0.0007 + storm * 0.004; env.ambient_light_energy = lerpf(1.6, 0.42, day)
+	env.fog_light_color = hz; env.fog_density = 0.0007 + storm * 0.004; env.ambient_light_energy = lerpf(0.62, 0.42, day)
+	env.ambient_light_color = Color(0.36, 0.45, 0.62)
+	env.ambient_light_sky_contribution = lerpf(0.15, 1.0, day)
 	(Mats.get_mat("glow") as StandardMaterial3D).emission_energy_multiplier = lerpf(3.0, 0.25, smoothstep(0.1, 0.4, up))
 
 func _tex(path: String, n: int) -> ImageTexture:

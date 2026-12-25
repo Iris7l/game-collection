@@ -59,6 +59,9 @@ class Kit:
         me = bpy.data.meshes.new(name); me.from_pydata(s.v, [], s.f); names = sorted(set(s.m)); [me.materials.append(mat(n)) for n in names]
         me.polygons.foreach_set('material_index', [names.index(m) for m in s.m]); me.uv_layers.new(name='UVMap').data.foreach_set('uv', np.array([x for u in s.uv for p in u for x in p], 'f'))
         ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'CORNER'); ca.data.foreach_set('color', np.array([x for c in s.c for p in c for x in (*p, 1)], 'f'))
+        if smooth != ('hull',):   # 有机形体：合并接缝，平滑着色
+            import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0008); bm.to_mesh(me); bm.free()
+            for q in me.polygons: q.use_smooth = names[q.material_index] in smooth
         me.validate(); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); return ob
 def reset(): bpy.ops.wm.read_factory_settings(use_empty=True); MATS.clear()
 def export(path, objs=None):

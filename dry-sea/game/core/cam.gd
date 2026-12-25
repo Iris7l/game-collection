@@ -1,0 +1,83 @@
+class_name Cam extends Node3D
+## 从肩后到高空的镜头。键鼠和触控板都能用。
+var cam: Camera3D
+var target := Vector3.ZERO
+var yaw := 0.6
+var dist := 26.0
+var want := 26.0
+var pitch := 0.0
+var tilt := 0.0
+var follow: Actor
+var fresh := true
+var amp := 0.0
+var drag := false
+var vel := Vector3.ZERO
+var locked := false
+func _ready() -> void:
+	cam = Camera3D.new()
+	cam.fov = 48
+	cam.near = 0.15
+	cam.far = 7000
+	add_child(cam)
+	cam.make_current()
+	process_priority = 5
+func jump(q: Vector3) -> void:
+	target = q
+	fresh = true
+func shake(at: Vector3, k: float) -> void: amp = maxf(amp, k * clampf(1.0 - at.distance_to(target) / 45.0, 0.0, 1.0) * float(Opt.v.get("震动", 1.0)))
+func _process(dt: float) -> void:
+	dt = minf(dt, 0.1)
+	var i := Vector3.ZERO
+	if not locked and get_viewport().gui_get_focus_owner() == null:
+		i = Vector3(int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A)), 0, int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W))) + Vector3(int(Input.is_key_pressed(KEY_RIGHT)) - int(Input.is_key_pressed(KEY_LEFT)), 0, int(Input.is_key_pressed(KEY_DOWN)) - int(Input.is_key_pressed(KEY_UP)))
+		if float(Opt.v.get("贴边", 0.0)) > 0.5 and get_window().has_focus():
+			var m := get_viewport().get_mouse_position()
+			var s := get_viewport().get_visible_rect().size
+			i += Vector3(int(m.x > s.x - 4) - int(m.x < 4), 0, int(m.y > s.y - 4) - int(m.y < 4))
+		yaw += (int(Input.is_physical_key_pressed(KEY_Q)) - int(Input.is_physical_key_pressed(KEY_E))) * dt * 1.7
+	if i != Vector3.ZERO: follow = null
+	vel = vel.lerp(i.limit_length(1.0) * (6.0 + dist * 0.85) * (2.2 if Input.is_key_pressed(KEY_SHIFT) else 1.0), 1.0 - exp(-dt * 9.0))
+	target += vel.rotated(Vector3.UP, yaw) * dt
+	if follow:
+		if is_instance_valid(follow): target = target.lerp(follow.position, 1.0 - exp(-dt * 5.0))
+		else: follow = null
+	target.x = clampf(target.x, -630, 630)
+	target.z = clampf(target.z, -630, 630)
+	target.y = lerpf(target.y, maxf(World.height(target.x, target.z), Mover.water_y), 1.0 - exp(-dt * 6.0))
+	dist = lerpf(dist, want, 1.0 - exp(-dt * 8.0))
+	pitch = clampf(lerpf(0.16, 0.98, smoothstep(3.0, 95.0, dist)) + tilt, 0.04, 1.45)
+	var off := Vector3(0, sin(pitch), cos(pitch)).rotated(Vector3.UP, yaw) * dist
+	var at := target + Vector3(0, 1.45, 0)
+	var q := at + off
+	q.y = maxf(q.y, World.height(q.x, q.z) + 0.7)
+	amp = maxf(0.0, amp - dt * 0.9)
+	cam.position = q
+	cam.look_at(at + Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * amp * 0.6)
+func input(e: InputEvent) -> bool:
+	if e is InputEventMouseButton:
+		if e.button_index == MOUSE_BUTTON_WHEEL_UP and e.pressed:
+			zoom(0.88)
+			return true
+		if e.button_index == MOUSE_BUTTON_WHEEL_DOWN and e.pressed:
+			zoom(1.14)
+			return true
+		if e.button_index == MOUSE_BUTTON_MIDDLE:
+			drag = e.pressed
+			return true
+	elif e is InputEventMouseMotion and (drag or e.alt_pressed and e.button_mask & MOUSE_BUTTON_MASK_LEFT):
+		yaw -= e.relative.x * 0.005
+		tilt = clampf(tilt + e.relative.y * 0.004, -0.8, 0.8)
+		return true
+	elif e is InputEventMagnifyGesture:
+		zoom(1.0 / e.factor)
+		return true
+	elif e is InputEventPanGesture:
+		if e.is_command_or_control_pressed() or e.alt_pressed:
+			yaw -= e.delta.x * 0.03
+			tilt = clampf(tilt + e.delta.y * 0.02, -0.8, 0.8)
+		else:
+			zoom(1.0 + e.delta.y * 0.04)
+			yaw -= e.delta.x * 0.02
+		return true
+	return false
+func zoom(k: float) -> void: want = clampf(want * k, 3.2, 170.0)

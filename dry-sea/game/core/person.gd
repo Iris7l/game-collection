@@ -1,7 +1,7 @@
 class_name Person extends RefCounted
 ## 一个人的全部规则数据。与画面无关，可整体存档。
 const SKILLS: Array[String] = ["攻击", "防御", "坚韧", "力量", "灵巧", "医术", "劳作", "潜行", "建造", "耕作", "锻造"]
-const SAVE: Array[String] = ["id", "name", "sex", "race", "look", "skill", "hp", "blood", "bleed", "bandaged", "lost", "scars", "history", "weapon", "armor", "faction", "wage", "unpaid", "hunger", "down", "dead", "captive_of", "captive_days", "traits", "role", "jobs", "stance"]
+const SAVE: Array[String] = ["id", "name", "sex", "race", "look", "skill", "hp", "blood", "bleed", "bandaged", "lost", "scars", "history", "weapon", "armor", "faction", "wage", "unpaid", "hunger", "down", "dead", "captive_of", "captive_days", "traits", "role", "jobs", "stance", "pos", "squad", "home", "work", "caged", "bag", "money", "wanted", "bounty", "leader", "note", "joined", "hp_max", "origin"]
 signal hurt_at(part: String, amount: float)
 var id := 0
 var name := ""
@@ -11,17 +11,17 @@ var look := {}
 var skill := {}
 var hp := {}
 var blood := 100.0
-var bleed := {}      ## 部位 -> 每秒失血
+var bleed := {}   ## 部位 -> 每秒失血
 var bandaged := {}   ## 部位 -> 包扎质量 0..1
-var lost := {}       ## 部位 -> 义肢名，空串为没装
-var scars := []      ## [{part, by, day, kind}]
+var lost := {}   ## 部位 -> 义肢名，空串为没装
+var scars := []   ## [{part, by, day, kind}]
 var history := []
 var weapon := "徒手"
 var armor := "布"
 var faction := ""
 var wage := 0
 var unpaid := 0
-var hunger := 0.0    ## 0 饱，1 该吃了，3 以上开始饿坏身体
+var hunger := 0.0   ## 0 饱，1 该吃了，3 以上开始饿坏身体
 var down := false
 var dead := false
 var captive_of := ""
@@ -30,23 +30,38 @@ var traits := []
 var role := ""
 var jobs := {}
 var stance := "放手去打"
+var pos := Vector3.ZERO
+var squad := ""   ## 同一队的人共享目标
+var home := Vector3.ZERO
+var work := ""   ## 固定岗位的名字
+var caged := ""   ## 关在哪处牢笼
+var bag := {}   ## 随身物品，倒下会被搜走
+var money := 0
+var wanted := {}   ## 势力 -> 罪名分量，关满才清
+var bounty := 0
+var leader := false
+var note := ""   ## 此刻在做什么，给界面看
+var joined := 0
+var hp_max := 100.0
+var origin := ""
 var today := 0
 static var next_id := 1
 
 static func make(lv: float, r: RandomNumberGenerator, wp := "徒手", ar := "布") -> Person:
 	var p := Person.new()
-	p.id = next_id; next_id += 1
+	p.id = next_id
+	next_id += 1
 	for s in SKILLS: p.skill[s] = 5.0
 	for s in ["攻击", "防御", "坚韧", "力量", "灵巧"]: p.skill[s] = maxf(1.0, lv + r.randf_range(-4, 4))
-	for q in Rules.PARTS: p.hp[q] = 100.0
-	p.weapon = wp; p.armor = ar
+	for q in Rules.PARTS: p.hp[q] = p.hp_max
+	p.weapon = wp
+	p.armor = ar
 	return p
 
 func learn(s: String, v: float) -> void: skill[s] = minf(100.0, skill[s] + v)
 func can_act() -> bool: return not (down or dead)
 func power() -> float: return (skill["攻击"] + skill["防御"]) * 0.3 + skill["坚韧"] * 0.25 + skill["力量"] * 0.15
-func effective() -> float:
-	return power() * (1.0 + 0.25 * {"无": 0.0, "布": 0.4, "皮": 1.0, "甲片": 1.7, "板甲": 2.3}[armor]) * (0.6 if weapon == "徒手" else 1.0) * health()
+func effective() -> float: return power() * (1.0 + 0.25 * {"无": 0.0, "布": 0.4, "皮": 1.0, "甲片": 1.7, "板甲": 2.3}[armor]) * (0.6 if weapon == "徒手" else 1.0) * health()
 func health() -> float:
 	var s := 0.0
 	for p in hp: s += maxf(0.0, hp[p])
@@ -79,7 +94,9 @@ func hurt(p: String, cut: float, blunt: float, by := "") -> void:
 	hurt_at.emit(p, cut + blunt)
 
 func sever(p: String) -> void:
-	lost[p] = ""; bleed[p] = bleed.get(p, 0.0) * 0.5; blood -= Rules.B["身体"]["断肢额外出血"]
+	lost[p] = ""
+	bleed[p] = bleed.get(p, 0.0) * 0.5
+	blood -= Rules.B["身体"]["断肢额外出血"]
 	scars.append({"part": p, "by": scars[-1].by if scars else "", "day": today, "kind": "断"})
 
 func check() -> void:
@@ -87,7 +104,9 @@ func check() -> void:
 	for v in Rules.VITAL:
 		if hp[v] <= Rules.B["身体"]["要害死亡线"]: dead = true
 	if blood <= 0.0: dead = true
-	if dead: down = true; return
+	if dead:
+		down = true
+		return
 	if blood < Rules.B["身体"]["昏迷血量"]: down = true
 	for v in Rules.VITAL:
 		if hp[v] <= ko_line(): down = true
@@ -105,28 +124,32 @@ func tick_bleed(dt: float) -> void:
 ## 恢复按天推进。rest: 行动/休息/卧床
 func tick_heal(days: float, rest: String, medic := 5.0, r: RandomNumberGenerator = null) -> void:
 	if dead: return
-	var h: Dictionary = Rules.B["恢复"]; var bl: Dictionary = Rules.B["流血"]
+	var h: Dictionary = Rules.B["恢复"]
+	var bl: Dictionary = Rules.B["流血"]
 	if hunger < 3.0: blood = minf(100.0, blood + (bl["卧床每日回血"] if rest == "卧床" else bl["每日回血"]) * days)
 	else: blood -= 6.0 * days
 	var mul: float = h[rest + "倍率"] * (1.0 + medic * h["每点医术"])
 	for p in hp:
 		if hp[p] >= 100.0 or lost.has(p): continue
 		var care: bool = bandaged.has(p) or hp[p] > 70.0
-		if not care and hp[p] < 20.0 and r and r.randf() < h["感染每日概率_未处理重伤"] * days:
-			hp[p] -= h["感染每日恶化"]
+		if not care and hp[p] < 20.0 and r and r.randf() < h["感染每日概率_未处理重伤"] * days: hp[p] -= h["感染每日恶化"]
 		hp[p] = minf(100.0, hp[p] + (h["每日基础_已包扎"] * mul if care else h["每日基础_未包扎"]) * days)
 		if hp[p] >= 95.0: bandaged.erase(p)
 	if down and blood > Rules.B["身体"]["昏迷血量"] + 5.0:
 		var ok := true
-		for v in Rules.VITAL: if hp[v] <= ko_line() + 5.0: ok = false
+		for v in Rules.VITAL:
+			if hp[v] <= ko_line() + 5.0: ok = false
 		if ok: down = false
 	check()
 
 func worst_wound() -> String:
-	var best := ""; var s := 0.0
+	var best := ""
+	var s := 0.0
 	for p in hp:
 		var need: float = bleed.get(p, 0.0) * 4000.0 + (0.0 if bandaged.has(p) or lost.has(p) else maxf(0.0, 70.0 - hp[p]))
-		if need > s: s = need; best = p
+		if need > s:
+			s = need
+			best = p
 	return best
 
 func bandage(p: String, medic: float) -> void:

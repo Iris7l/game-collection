@@ -48,7 +48,7 @@ def claw(sc):
             blob(k, f, 'chitin', 12, 11, 1)
         for i in range(6): z = (.45 + i * .13) * sc; k.tube([(0, -.06 * sc, z), (0, .05 * sc, z)], .045 * sc, 'chitin', n=5, r1=.01, col=S)
     return fn
-def go(n, fn, seed=1): k = Kit(seed); fn(k); o = k.obj(n); return o
+def go(n, fn, seed=1): k = Kit(seed); fn(k); o = k.obj(n, ('hull', 'chitin', 'eye_black')); return o
 go('蟹身', carapace); go('蟹壳', house); go('蟹腿一', leg(1.25, .24, .15, 3)); go('蟹腿二', leg(1.75, .16, .025, 4)); go('蟹臂', leg(1.05, .24, .22)); go('大螯', claw(1.25)); go('小螯', claw(.85))
 def seg(i):
     def fn(k):

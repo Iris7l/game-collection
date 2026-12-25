@@ -1,0 +1,100 @@
+extends Node
+## 按剧本玩并截图。参数：输出目录 剧本名
+var m: Main
+var out := ""
+func _ready() -> void:
+	var a := OS.get_cmdline_user_args()
+	out = a[0]
+	Opt.v["提示"] = 0.0
+	Main.boot = {"seed": 5, "start": 1, "demo": true}
+	m = Main.new()
+	add_child(m)
+	await get_tree().process_frame
+	await call(a[1])
+	get_tree().quit()
+func run(sec: float) -> void:   ## 不画，只推进
+	m.set_process(false)
+	var n := int(sec / 0.05)
+	for i in n:
+		m.n += 1
+		Actor.frame = m.n
+		m.advance(0.05)
+		m.fx.tick(0.05, 0.05)
+		Nav.pump()
+	m.set_process(true)
+func at(q: Vector3, dist: float, yaw := 0.6, tilt := 0.0) -> void:
+	m.cam.follow = null
+	m.cam.jump(World.on_ground(q))
+	m.cam.dist = dist
+	m.cam.want = dist
+	m.cam.yaw = yaw
+	m.cam.tilt = tilt
+func snap(n: String, k := 5) -> void:
+	for i in k: await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(out + "/" + n + ".jpg", 0.9)
+	print("图 ", n, " ", Time.get_ticks_msec())
+func us() -> Array: return G.us().map(func(p): return G.act(p.id))
+func first() -> void:
+	run(8.0)
+	at(Vector3(-104, 0, 74), 14.0, 0.5)
+	await snap("a1", 9)
+	at(Region.SQUARE, 48.0, 0.3)
+	await snap("a2", 8)
+func beast() -> void:
+	at(Vector3(330, 0, 175), 16.0, 0.4)
+	run(1.0)
+	for x in G.actors.values():
+		if x.p.race == "背船蟹":
+			at(x.position, 15.0, x.yaw + 0.6)
+			break
+	await snap("b1", 8)
+	var q := Vector3(330, 0, 178)
+	for x in G.actors.values():
+		if x.p.race == "盐虱":
+			q = x.position
+			break
+	at(q, 5.0, 0.4)
+	await snap("b2", 7)
+func fight() -> void:
+	var c := Vector3(60, 0, 62)
+	var i := 0
+	var cnt := 0
+	for x: Actor in G.actors.values():
+		if x.p.faction in ["盐政司", "拆船帮"] and x.p.squad in ["巡盐队", "拆船队"]:
+			x.position = Nav.snap(World.on_ground(c + Vector3(3.5 if x.p.faction == "盐政司" else -3.5, 0, cnt % 7 * 1.6 - 4)))
+			cnt += 1
+	at(c, 11.0, 0.2)
+	await snap("_", 5)
+	run(4.0)
+	await snap("f1", 4)
+	run(5.0)
+	await snap("f2", 4)
+	at(c, 26.0, 0.9)
+	await snap("f3", 4)
+func ui() -> void:
+	run(1.0)
+	at(Vector3(-104, 0, 74), 12.0, 0.5)
+	await snap("u1", 6)
+	for k in ["工作", "行囊", "建造", "地图", "势力"]:
+		m.hud.open(k)
+		await snap("u_" + k, 2)
+func talk() -> void:
+	var o: Array = us()
+	for x in G.actors.values():
+		if x.p.role == "掌柜":
+			o[0].position = x.position + Vector3(1.4, 0, 0.6)
+			m.hud.target = x
+			m.hud._target()
+			at(x.position, 9.0, 0.8)
+			m.cam.fresh = true
+			await snap("t0", 6)
+			m.talk(o[0], x)
+			await snap("t1", 5)
+			return
+func night() -> void:
+	G.day = 0.88
+	run(3.0)
+	at(Region.SQUARE, 26.0, 0.4)
+	await snap("n1", 9)
+## 一条完整流程：打输、被关、越狱、招人、建据点、守一次（无画面）
+func say(s: String) -> void: print("〔%.2f天〕%s" % [G.day, s])

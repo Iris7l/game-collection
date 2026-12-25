@@ -5,11 +5,16 @@ uniform sampler2DArray ba : source_color, filter_linear_mipmap_anisotropic, repe
 uniform sampler2DArray bn : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float layer = 1.0; uniform float layer2 = -1.0; uniform float scale = 0.4; uniform vec3 tint = vec3(1.0);
 uniform float metal = 0.0; uniform float salt = 0.6; uniform float streak = 0.0; uniform float rough_add = 0.0;
+global uniform vec4 cut_box; global uniform vec4 cut_at;   // 进屋时削去朝镜头一侧的墙
 varying vec3 wp; varying vec3 wn; varying vec3 op;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; op = VERTEX; wn = normalize(MODEL_NORMAL_MATRIX * NORMAL); }
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 void fragment() {
+	if (cut_at.w > 0.5) {
+		vec2 q = wp.xz - cut_box.xy; float ca = cos(cut_box.z), sa = sin(cut_box.z); vec3 cp = CAMERA_POSITION_WORLD; vec2 e = normalize(cp.xz - cut_at.xz);
+		if (length(q) < cut_box.w && wp.y > cut_at.y + 0.9 && dot(q, e) > 0.6) discard;
+	}
 	vec2 uv = UV * scale; vec4 a = texture(ba, vec3(uv, layer)), n = texture(bn, vec3(uv, layer));
 	vec3 c = a.rgb * tint; float rust = 0.0; float dist = length(VERTEX);
 	if (layer2 >= 0.0) {

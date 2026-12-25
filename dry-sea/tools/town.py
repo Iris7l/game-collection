@@ -213,4 +213,8 @@ def cage(b): b.fu('cage', 0, 0)
 prop('牢笼', 80, cage)
 def stall(b): b.push(b.at(0, 0)); b.fu('counter', 0, 0); b.pop(); [(b.beam((x, y, 0), (x, y, 2.4), .09, 'plank')) for x in (-1.9, 1.9) for y in (-1.3, 1.5)]; b.cloth((-2.1, -1.6, 2.4), (2.1, -1.6, 2.4), (2.1, 1.7, 2.8), (-2.1, 1.7, 2.8), 'canvas_teal', sag=.4)
 prop('货摊', 81, stall)
+def tuft(b):
+    for q in range(60): a = b.r.uniform(0, 6.3); d = b.r.random() ** .6 * 1.6; x, y = math.cos(a) * d, math.sin(a) * d; [b.tube([(x, y, -.05), (x + b.r.uniform(-.1, .1), y + b.r.uniform(-.1, .1), b.r.uniform(.12, .36))], .026, 'plant', n=4, r1=.012) for _ in range(3)]
+prop('海蓬子丛', 82, tuft)
+b = go('通铺屋', 83, 8.5, 6, 2.8, 'plank', door=(2.6, 1.4), win=(-1.5,), back=(-2, 2), roof='gable'); [b.fu('bed', -3.6 + i * 1.5, 1.8) for i in range(5)]; b.fu('stove', 3.5, 2.4); b.fu('table', -1.6, -1.4); b.chimney(3.75, 2.6, 1.5); b.lamp(3.6); b.done()
 json.dump(INFO, open(sys.argv[2], 'w'), ensure_ascii=False, separators=(',', ':')); print('件数', len(INFO), '面数', sum(len(o.data.polygons) for o in bpy.data.objects)); export(sys.argv[1])
