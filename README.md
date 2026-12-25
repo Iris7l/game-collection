@@ -6,6 +6,7 @@
 | 静默六十秒：黑潮 (Silent 60: Black Tide) | 60 秒搜刮 + 海上生存恐怖 | [网页在线玩](https://iris7l.github.io/game-collection/silent60/) | [silent60](silent60/) |
 | 机关匣 (Contraption Box) | 物理沙盒与创造，类似 Besiege | [网页在线玩](https://iris7l.github.io/game-collection/contraption-box/) | [contraption-box](contraption-box/) |
 | 雾屿 (Mist Isle) | 3D 开放世界生存建造，类似英灵神殿 | [网页在线玩](https://iris7l.github.io/game-collection/mist-isle/) | [mist-isle](mist-isle/) |
+| 重新开园 (Reopen Park) | 3D 游乐园经营，类似过山车之星 | [网页在线玩](https://iris7l.github.io/game-collection/reopen-park/) | [reopen-park](reopen-park/) |
 | 供暖期 (Heating Season) | 第一人称生存恐怖 | [网页在线玩](https://iris7l.github.io/game-collection/heating-season/) | [heating-season](heating-season/) |
 | 炊烟又起 (Smoke Rises Again) | 3D 农场与小镇生活，类似星露谷物语 | [网页在线玩](https://iris7l.github.io/game-collection/smoke-rises-again/) | [smoke-rises-again](smoke-rises-again/) |
 | 打烊之后 (After Closing) | 二次元卡牌爬塔 | [网页在线玩](https://iris7l.github.io/game-collection/after-closing/) | [after-closing](after-closing/) |

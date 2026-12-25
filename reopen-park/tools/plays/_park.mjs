@@ -1,0 +1,2 @@
+// 用示范园区直接开始，省去建设过程
+export const park=async(k,h=14,o={})=>{await k.ev(async([h,o])=>{const{Sim}=await import('./src/sim.js');const s=Sim.load(await(await fetch('./assets/demo.json')).text());s.min=h*60;s.cash=2e5;s.know=300;s.parts=30;s.star=o.star??3;s.weather=o.wea||'sun';s.letters=[0,1,4];G.begin(s);G.intro();G.world.cam.slow=0},[h,o]);await k.run(900);await k.ev(([h,o])=>{G.sim.min=h*60;G.sim.weather=o.wea||'sun'},[h,o]);await k.wait(900)};
