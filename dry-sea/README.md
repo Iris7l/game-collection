@@ -6,14 +6,18 @@
 
 ## 下载
 
-- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.1-macOS-AppleSilicon.tar.xz)
-- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.1-macOS-Intel.tar.xz)
+- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.2-macOS-AppleSilicon.tar.xz)
+- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/claude/dry-sea/dry-sea/KuHai-0.1.2-macOS-Intel.tar.xz)
 
 双击压缩包解开，得到「枯海」。这个版本没有经过 Apple 公证，第一次打开会被拦下。到「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」。
 
 第一次进游戏要准备画面，会比之后慢。存档在 `~/Library/Application Support/Godot/app_userdata/枯海/`。
 
 ![横舟的集市](shots/集市.jpg)
+
+## 0.1.2 改了什么
+
+- 人物换上真人皮肤贴图，肤色、年纪、雀斑和皱纹各不相同，眉毛、发际线和眼睛也重新调过。
 
 ## 0.1.1 改了什么
 

@@ -39,7 +39,7 @@ for sex, tag in (('male', 'm'), ('female', 'f')):
     nl = .0165 + (-.034 - dz) * .52; wr = np.maximum(wr, ss(.0030, .0004, abs(ax - nl)) * ss(-.030, -.040, dz) * ss(-.082, -.070, dz)); wr = np.maximum(wr, .8 * ss(.0018, .0003, abs(dz + .0165 - 14 * (ax - ey[0]) ** 2)) * ss(.015, .010, abs(ax - ey[0]))) * front
     flush = front * np.maximum(np.exp(-(((ax - .040) / .017) ** 2 + ((dz + .034) / .017) ** 2)), np.exp(-((ax / .012) ** 2 + ((dz + .036) / .012) ** 2)))
     A = np.stack([brow, lip, scalp, stub], 2); B = np.stack([np.maximum(lash, 0), sock, wr, flush], 2)
-    for k, M in (('a', A), ('b', B)):
+    for k, M in (('a', A),):   # 眼窝、皱纹、血色现在由真人皮肤贴图提供
         M = np.nan_to_num(M); M = np.stack([gaussian_filter(M[..., i], .8) for i in range(4)], 2); q8 = (np.clip(M, 0, 1) * 255).astype('u1'); im = Image.merge('RGBA', [Image.fromarray(q8[..., i]).crop([int(q * N) for q in BOX]).resize((1024, 2048), Image.LANCZOS) for i in range(4)])   # 分通道缩小，不然透明处颜色会被清掉
         im.save(f'{sys.argv[1]}/face_{tag}{k}.png', optimize=True)
     print(sex, int(ok.sum()), ey, r0, os.path.getsize(f'{sys.argv[1]}/face_{tag}a.png'))

@@ -254,6 +254,8 @@ func street() -> void:
 	at(Region.SQUARE + Vector3(0, 0, 7), 8.0, 0.5, 0.0)
 	m.hud.root.visible = false
 	await snap("s1", 12)
+	at(Region.SQUARE + Vector3(1.2, 0.0, 6.6), 3.4, 0.5, 0.0)
+	await snap("s2", 8)
 func toll() -> void:   ## 有人上门要钱
 	var c := Vector3(238, 0, 196)
 	for i in us().size(): us()[i].position = World.on_ground(c + Vector3(i * 1.5, 0, 0))

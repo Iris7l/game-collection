@@ -7,6 +7,7 @@
 - 基础动作：Quaternius，Universal Animation Library 1 与 2，CC0，https://quaternius.com
 
 ## 贴图
+- 人物皮肤：MakeHuman system assets，CC0，https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html 。裁切、调色后使用。
 - 岩石、沙土、锈铁、木板、布料等扫描贴图的底料：Poly Haven，CC0，https://polyhaven.com 。经过重新调色、混合与重绘。
 
 ## 字体

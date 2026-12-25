@@ -22,7 +22,7 @@ try:
                 w.writestr(i, d)
         s = keep.replace('custom_template/release=""', f'custom_template/release="{t}"')
         open(cfg, 'w').write(s)
-        f = os.path.join(out, 'KuHai-0.1.1-macOS-' + ('AppleSilicon' if arch == 'arm64' else 'Intel') + '.zip')
+        f = os.path.join(out, 'KuHai-0.1.2-macOS-' + ('AppleSilicon' if arch == 'arm64' else 'Intel') + '.zip')
         r = subprocess.run(['godot', '--headless', '--path', game, '--export-release', 'macOS', f], capture_output=True, text=True)
         print('\n'.join(l for l in (r.stdout + r.stderr).split('\n') if 'ERROR' in l)[:800]); 
         # 转成 tar.xz：仓库单个文件上限 100 MB，zip 超了；保留可执行权限

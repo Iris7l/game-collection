@@ -3,7 +3,13 @@ class_name Look extends Node3D
 const SECS := {"头": [0], "胸": [1], "腹": [2], "左臂": [3, 4], "右臂": [5, 6], "左腿": [7, 8], "右腿": [9, 10]}
 const FORE := {"左臂": 4, "右臂": 6, "左腿": 8, "右腿": 10}
 const COLS := {"盐白": Color(0.74, 0.71, 0.63), "麻": Color(0.60, 0.53, 0.42), "灰麻": Color(0.45, 0.42, 0.37), "赭": Color(0.60, 0.42, 0.20), "锈红": Color(0.47, 0.25, 0.18), "褪蓝": Color(0.32, 0.36, 0.37), "泥褐": Color(0.35, 0.28, 0.215), "炭": Color(0.235, 0.225, 0.215), "藻绿": Color(0.35, 0.37, 0.27), "土黄": Color(0.57, 0.47, 0.31)}
-const SKINS: Array[Color] = [Color(0.69, 0.53, 0.42), Color(0.62, 0.46, 0.35), Color(0.74, 0.59, 0.49), Color(0.50, 0.35, 0.26), Color(0.57, 0.41, 0.31), Color(0.36, 0.25, 0.19)]
+const SKIN_AVG := {
+	"SKIN_m": [Vector3(0.815, 0.440, 0.266), Vector3(0.631, 0.356, 0.231), Vector3(0.665, 0.366, 0.223), Vector3(0.680, 0.371, 0.220), Vector3(0.784, 0.407, 0.220), Vector3(0.546, 0.195, 0.084), Vector3(0.093, 0.037, 0.019), Vector3(0.122, 0.041, 0.019), Vector3(0.136, 0.034, 0.012)],
+	"BODY_m": [Vector3(0.745, 0.402, 0.250), Vector3(0.847, 0.515, 0.309), Vector3(0.153, 0.054, 0.025)],
+	"SKIN_f": [Vector3(0.761, 0.485, 0.342), Vector3(0.761, 0.456, 0.301), Vector3(0.687, 0.407, 0.266), Vector3(0.738, 0.445, 0.292), Vector3(0.680, 0.402, 0.275), Vector3(0.672, 0.328, 0.181), Vector3(0.136, 0.044, 0.021), Vector3(0.136, 0.040, 0.019), Vector3(0.122, 0.021, 0.007)],
+	"BODY_f": [Vector3(0.687, 0.429, 0.292), Vector3(0.716, 0.474, 0.337), Vector3(0.150, 0.047, 0.023)],
+}
+const SKINS: Array[Color] = [Color(0.61, 0.45, 0.34), Color(0.56, 0.405, 0.30), Color(0.65, 0.495, 0.385), Color(0.48, 0.33, 0.24), Color(0.54, 0.385, 0.285), Color(0.37, 0.25, 0.185)]
 const FACES := 14
 const HAIR_M: Array[String] = ["短发", "寸头", "", "束发", "披发", "蓬发", "背头", "顶发", "马尾", "单辫"]
 const HAIR_MW: Array[float] = [3.0, 2.4, 1.6, 1.8, 0.9, 1.4, 1.8, 1.1, 1.2, 0.6]
@@ -132,7 +138,8 @@ func _mat(kind: String, c: String, ex: String, n := "") -> ShaderMaterial:
 		"skin":
 			m.shader = load("res://shaders/skin.gdshader"); m.set_shader_parameter("tone", _v(SKINS[int(l.get("skin", 0))].lerp(SKINS[int(sd * 7.0) % SKINS.size()], fmod(sd, 1.0) * 0.45))); m.set_shader_parameter("hair", _v(hair.lerp(Color(0.4, 0.38, 0.35), grey * 0.6))); m.set_shader_parameter("beard", l.get("stub", 0.0)); m.set_shader_parameter("age", l.get("age", 0.2)); m.set_shader_parameter("seed", sd)
 			m.set_shader_parameter("shaved", 1.0 if l.get("hair", "") == "" else 0.0); m.set_shader_parameter("reef", 1.0 if p.race == "礁裔" else 0.0); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0); skin_mat = m
-			var t := "f" if p.sex == "女" else "m"; m.set_shader_parameter("fa", load("res://tex/face_%sa.png" % t)); m.set_shader_parameter("fb", load("res://tex/face_%sb.png" % t)); m.set_shader_parameter("brows", l.get("brow", 0.8)); m.set_shader_parameter("freck", l.get("freck", 0.0)); m.set_shader_parameter("ruddy", l.get("ruddy", 0.4))
+			var t := "f" if p.sex == "女" else "m"; m.set_shader_parameter("fa", load("res://tex/face_%sa.png" % t)); m.set_shader_parameter("brows", l.get("brow", 0.8)); m.set_shader_parameter("freck", l.get("freck", 0.0)); m.set_shader_parameter("ruddy", l.get("ruddy", 0.4))
+			_skin_tex(m, t, m.get_shader_parameter("tone"), l.get("age", 0.2), sd)
 		"eye": m.shader = load("res://shaders/eye.gdshader"); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0)
 		"hair": m.shader = load("res://shaders/hair.gdshader"); m.set_shader_parameter("hair", _v(hair)); m.set_shader_parameter("grey", grey)
 		_:
@@ -151,6 +158,20 @@ func _mat(kind: String, c: String, ex: String, n := "") -> ShaderMaterial:
 			if "p" in ex: m.set_shader_parameter("patches", 0.6 + fmod(sd * 3.0, 0.8)); m.set_shader_parameter("trim", _v(COLS["泥褐"]))
 			m.set_shader_parameter("seed", sd)
 	mats.append(m); return m
+## 按肤色深浅和年纪挑一张真人皮肤。各层顺序与平均肤色由 tools/skin_tex.py 给出
+func _skin_tex(m: ShaderMaterial, t: String, tone: Vector3, age: float, sd: float) -> void:
+	var old := 2 if age > 0.72 else (1 if age > 0.38 else 0)
+	var dark := tone.y < 0.115
+	var pick: Array = [6 + old] if dark else [[0, 1], [2, 3], [4, 5]][old]
+	var h: int = pick[int(sd * 13.0) % pick.size()]
+	var b := 2 if dark else (1 if old == 2 else 0)
+	m.set_shader_parameter("head", load("res://tex/skin_%s.webp" % t))
+	m.set_shader_parameter("body", load("res://tex/body_%s.webp" % t))
+	m.set_shader_parameter("hl", float(h))
+	m.set_shader_parameter("bl", float(b))
+	m.set_shader_parameter("havg", SKIN_AVG["SKIN_" + t][h])
+	m.set_shader_parameter("bavg", SKIN_AVG["BODY_" + t][b])
+	m.set_shader_parameter("keep", 0.42 if dark else 0.15)
 static func _v(q: Color) -> Vector3: var c := q.srgb_to_linear(); return Vector3(c.r, c.g, c.b)
 
 ## 衣着、义肢或伤势有变时调用
