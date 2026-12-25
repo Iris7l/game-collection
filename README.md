@@ -22,6 +22,7 @@
 | 锅气 (Wok Hei) | 卡牌构筑，类似小丑牌 | [网页在线玩](https://iris7l.github.io/game-collection/wok-hei/) | [wok-hei](wok-hei/) |
 | 崖上人家 (Cliffside Town) | 3D 建造经营，制作中 | [网页在线玩](https://iris7l.github.io/game-collection/cliffside-town/) | [cliffside-town](cliffside-town/) |
 | 一笔封妖 (One Stroke) | 幸存者类，画圈封印 | [网页在线玩](https://iris7l.github.io/game-collection/one-stroke/) | [one-stroke](one-stroke/) |
+| 岚道 (Landao) 1.0.1 | 3D 写实赛车，类似极限竞速：地平线 | [下载 Mac 版](https://iris7l.github.io/game-collection/landao/) | [landao](landao/) |
 | 梯潮港夜班当铺 (NOCTURNE) 1.3.0 | 夜班当铺经营 | [下载 Mac 版](https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip) | [nocturne](nocturne/) |
 | 网吧模拟器 (Internet Cafe Sim) | 3D 第一人称经营 | [网页在线玩](https://iris7l.github.io/game-collection/internet-cafe-sim/) | [internet-cafe-sim](internet-cafe-sim/) |
 | 跑酷冲刺 (Runner Game) | 跑酷 | [网页在线玩](https://iris7l.github.io/game-collection/runner-game/) | [runner-game](runner-game/) |

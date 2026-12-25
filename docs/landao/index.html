@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岚道 · 下载 Mac 版</title>
+<style>
+body{margin:0;background:#0d1214;color:#e6e2d8;font:17px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:880px;margin:0 auto;padding:40px 20px 72px}a{color:#e0a458}h1{font-size:38px;margin:24px 0 4px}h2{font-size:21px;margin:40px 0 8px;color:#e0a458}
+img{display:block;width:100%;height:auto}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+button{font:inherit;font-size:19px;font-weight:600;padding:14px 30px;margin-top:20px;border:0;background:#e0a458;color:#0d1214;cursor:pointer}button:hover{background:#efb870}button:focus-visible{outline:3px solid #e6e2d8;outline-offset:3px}button:disabled{background:#344044;color:#b4bab6;cursor:default}
+progress{display:block;width:100%;height:10px;margin-top:18px;accent-color:#e0a458}progress[hidden]{display:none}#msg{min-height:1.7em;margin:8px 0 0;color:#b4bab6}
+code{background:#1b2326;padding:2px 6px;overflow-wrap:anywhere}pre{background:#1b2326;padding:14px;overflow-x:auto}pre code{padding:0;overflow-wrap:normal}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid #344044}@media(max-width:560px){.g{grid-template-columns:1fr}}
+</style></head><body><main>
+<a href="../">游戏合集</a>
+<h1>岚道</h1>
+<p>写实风格的赛车游戏。山路、海岸和小镇连成一条九公里多的环线，可以在白天、黄昏、夜晚和雨天自由驾驶，也可以参加比赛、买车和改车。</p>
+<img src="dusk.webp" width="1600" height="900" alt="黄昏山路上的银色跑车">
+<button id="dl">下载 Mac 版（390 MB）</button>
+<progress id="bar" max="1" value="0" hidden></progress>
+<p id="msg" role="status">Apple 芯片和 Intel 的 Mac 都能运行。</p>
+<h2>第一次打开</h2>
+<ol><li>双击下载好的文件解压，把“岚道”拖进“应用程序”，再双击打开。</li>
+<li>游戏没有经过苹果公证，系统会拦一次。打开“系统设置 → 隐私与安全性”，在页面下方点“仍要打开”。</li>
+<li>如果提示文件已损坏，在“终端”里运行下面这行，再重新打开。</li></ol>
+<pre><code>xattr -dr com.apple.quarantine /Applications/岚道.app</code></pre>
+<h2>按键</h2>
+<table><tr><th>操作</th><th>键盘</th><th>手柄（Xbox）</th></tr>
+<tr><td>油门、刹车</td><td>W、S</td><td>RT、LT</td></tr><tr><td>转向</td><td>A、D</td><td>左摇杆</td></tr><tr><td>手刹</td><td>空格</td><td>A</td></tr><tr><td>切换视角</td><td>C</td><td>RB</td></tr><tr><td>倒带</td><td>R</td><td>Y</td></tr><tr><td>闪灯挑战</td><td>F</td><td>方向键左</td></tr><tr><td>进入比赛或车库</td><td>回车</td><td>方向键下</td></tr><tr><td>地图</td><td>M</td><td>方向键右</td></tr><tr><td>暂停</td><td>Esc</td><td>菜单键</td></tr></table>
+<h2>截图</h2>
+<div class="g"><img src="rain.webp" width="1600" height="900" loading="lazy" alt="雨中的 AE86"><img src="day.webp" width="1600" height="900" loading="lazy" alt="白天林间的美式跑车"><img src="coast.webp" width="1600" height="900" loading="lazy" alt="黄昏海岸公路上的概念车"><img src="night.webp" width="1600" height="900" loading="lazy" alt="夜晚车灯照亮的山路"><img src="cockpit.webp" width="1600" height="900" loading="lazy" alt="驾驶座视角"></div>
+<p><a href="https://github.com/Iris7l/game-collection/blob/main/landao/CREDITS.md">素材署名</a></p>
+</main><script>
+const base = "https://raw.githubusercontent.com/Iris7l/game-collection/main/landao/", parts = [{"n": "landao-1.0.1-mac.tar.xz.part1", "s": 90000000, "h": "e1d57307791b2a0444e2fde2f84cda9d22a34e0fa927aa1431c2c2446466fe15"}, {"n": "landao-1.0.1-mac.tar.xz.part2", "s": 90000000, "h": "6744d66efc31b511a3cd65940d6d13978697d3fb19b904695e8991d83bc45181"}, {"n": "landao-1.0.1-mac.tar.xz.part3", "s": 90000000, "h": "52425f5b3a4dc362df86eeedfb79b0cb6f558f1e5512f1c6c8258e00c2b9380c"}, {"n": "landao-1.0.1-mac.tar.xz.part4", "s": 90000000, "h": "f9f4181b91bcabbc26c852ce2ac008b92f7ed3e478134f28b02b997913d63234"}, {"n": "landao-1.0.1-mac.tar.xz.part5", "s": 49046400, "h": "a89c87231559d6555cdb393e485d9f082634c06d5071fd59d6f18f75dd2f8644"}];
+const total = parts.reduce((a, p) => a + p.s, 0), $ = i => document.getElementById(i);
+async function part(p, tick) {
+  for (let t = 0; ; t++) {
+    let got = 0;
+    try {
+      const r = await fetch(base + p.n); if (!r.ok) throw Error(r.status);
+      const buf = new Uint8Array(p.s), rd = r.body.getReader();
+      for (;;) { const { done, value } = await rd.read(); if (done) break; buf.set(value, got); got += value.length; tick(value.length); }
+      const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(x => x.toString(16).padStart(2, "0")).join("");
+      if (h !== p.h) throw Error("hash"); return new Blob([buf]);
+    } catch (e) { tick(-got); if (t == 2) throw e; }
+  }
+}
+$("dl").onclick = async () => {
+  $("dl").disabled = true; $("bar").hidden = false; let n = 0; const out = [];
+  const tick = d => { n += d; $("bar").value = n / total; $("msg").textContent = `正在下载，已完成 ${Math.floor(n / total * 100)}%。请不要关闭这个页面。`; };
+  try {
+    tick(0); for (const p of parts) out.push(await part(p, tick));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(out, { type: "application/x-xz" })); a.download = "landao-1.0.1-mac.tar.xz"; document.body.append(a); a.click(); a.remove();
+    $("msg").textContent = "下载完成，文件已经通过校验，可以在“下载”文件夹里找到。";
+  } catch (e) { $("msg").textContent = "下载没有完成，请检查网络后再试一次。"; }
+  $("dl").disabled = false;
+};
+</script></body></html>
