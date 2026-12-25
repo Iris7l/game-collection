@@ -23,6 +23,10 @@ func _ready() -> void:
 	l.add_child(ui)
 	_home()
 	_process(0.0)
+	if OS.get_cmdline_user_args().has("--selftest"):   # 打包后自检：开局、存、读，然后退出
+		await get_tree().process_frame
+		Main.boot = {"start": 1, "seed": 5, "selftest": true}
+		get_tree().change_scene_to_file("res://main.tscn")
 func _process(dt: float) -> void:
 	t += dt
 	var a := t * 0.012
@@ -65,7 +69,7 @@ func _home() -> void:
 			best = d.info.time
 			newest = k
 	if newest != "": v.add_child(_b("继续", func(): _go({"load": newest})))
-	v.add_child(_b("新的一趟", _new))
+	v.add_child(_b("新的旅程", _new))
 	if newest != "": v.add_child(_b("读档", _load))
 	v.add_child(_b("设置", func():
 		var q := _panel(460)

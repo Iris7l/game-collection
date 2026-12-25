@@ -28,6 +28,7 @@ void fragment() {
 	c *= 0.78 + 0.42 * COLOR.b; c = mix(c, vec3(dot(c, vec3(0.33))), 0.12);
 	vec3 gn = normalize(FRONT_FACING ? wn : -wn);
 	float dust = smoothstep(0.45, 0.95, gn.y) * 0.55 + smoothstep(7.0, 0.5, wp.y - 3.0 + vn(wp.xz * 0.4) * 4.0) * 0.45; dust *= salt * (0.35 + 0.9 * vn(wp.xz * 1.3 + wp.y) );
+	dust = clamp(dust * 1.7 * smoothstep(0.75, 0.25, a.a + (vn(wp.xz * 23.0 + wp.y * 19.0) - 0.5) * 0.7 - dust * 0.35), 0.0, 1.0);   // 盐只积在纹理的凹处，边缘有颗粒
 	c = mix(c, vec3(0.63, 0.60, 0.54), clamp(dust, 0.0, 0.85));
 	ALBEDO = c; ROUGHNESS = clamp(n.b + rough_add + dust * 0.3, 0.25, 1.0); METALLIC = metal * (1.0 - rust) * (1.0 - dust); AO = n.a * mix(0.35, 1.0, COLOR.g); AO_LIGHT_AFFECT = 0.55; SPECULAR = 0.4;
 	NORMAL_MAP = vec3(n.xy, 1.0); NORMAL_MAP_DEPTH = smoothstep(120.0, 15.0, dist) * 1.1;

@@ -3,6 +3,7 @@ config_version=5
 [application]
 config/name="枯海"
 config/version="0.1.0"
+config/icon="res://ui/icon.png"
 run/main_scene="res://title.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 

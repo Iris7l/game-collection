@@ -61,7 +61,7 @@ static func make(lv: float, r: RandomNumberGenerator, wp := "徒手", ar := "布
 func learn(s: String, v: float) -> void: skill[s] = minf(100.0, skill[s] + v)
 func can_act() -> bool: return not (down or dead)
 func power() -> float: return (skill["攻击"] + skill["防御"]) * 0.3 + skill["坚韧"] * 0.25 + skill["力量"] * 0.15
-func effective() -> float: return power() * (1.0 + 0.25 * {"无": 0.0, "布": 0.4, "皮": 1.0, "甲片": 1.7, "板甲": 2.3}[armor]) * (0.6 if weapon == "徒手" else 1.0) * health()
+func effective() -> float: return power() * (1.0 + 0.25 * {"无": 0.0, "布": 0.4, "皮": 1.0, "甲片": 1.7, "板甲": 2.3, "蟹壳": 2.0}.get(armor, 0.0)) * (0.6 if weapon == "徒手" else 1.0) * health()
 func health() -> float:
 	var s := 0.0
 	for p in hp: s += maxf(0.0, hp[p])

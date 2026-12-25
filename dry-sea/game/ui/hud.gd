@@ -12,6 +12,7 @@ var purse: Label
 var place_l: Label
 var alerts: VBoxContainer
 var logbox: RichTextLabel
+var log_t := 0.0   ## 多久没有新消息，久了就淡去
 var info: PanelContainer
 var tpanel: PanelContainer
 var speeds: Array[Button] = []
@@ -66,12 +67,24 @@ func _ready() -> void:
 	ghost_mat = StandardMaterial3D.new()
 	ghost_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ghost_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-func begin() -> void:
+## 换档之前放开所有还抓着的人
+func forget() -> void:
+	if dlg: close_dialog()
+	if win: close()
+	if place: _place_end()
+	sel.clear()
+	target = null
+	hover = null
+	inv_who = null
+	hover_spot = {}
+	_target()
+	_info()
+func begin(jump := true) -> void:
 	_bar()
 	var u := G.us()
 	if u:
 		select([G.act(u[0].id)])
-		G.root.cam.jump(G.act(u[0].id).position)
+		if jump: G.root.cam.jump(G.act(u[0].id).position)
 	logbox.clear()
 	for l in G.log_lines.slice(-6): _on_log(l[1], l[2])
 	tip("开头")
@@ -137,8 +150,11 @@ func _build() -> void:
 	logbox.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	logbox.offset_left = 16
 	logbox.offset_right = 16 + 400 * Ui.k()
-	logbox.offset_top = -420 * Ui.k()
-	logbox.offset_bottom = -250 * Ui.k()
+	logbox.offset_top = -292 * Ui.k()
+	logbox.offset_bottom = -292 * Ui.k()
+	logbox.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	logbox.fit_content = true
+	logbox.add_theme_stylebox_override("normal", Ui.box(Color(Ui.INK, 0.62), 8))
 	logbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	logbox.add_theme_font_size_override("normal_font_size", roundi(14 * Ui.k()))
 	logbox.add_theme_constant_override("outline_size", 5)
@@ -170,9 +186,10 @@ func flash(s: String) -> void:
 
 # —— 日志与提示 ——
 func _on_log(s: String, kind: String) -> void:
-	var c: String = {"危": "e2795f", "战": "c9a27a", "财": "c9b46a", "要事": "8fbcbc", "势力": "a7b0c4"}.get(kind, "cfcabd")
+	var c: String = {"危": "e2795f", "战": "c9a27a", "财": "c9b46a", "要事": "eadfc0", "势力": "a7b0c4"}.get(kind, "cfcabd")
 	logbox.append_text("[color=#%s]%s[/color]\n" % [c, s])
-	if logbox.get_paragraph_count() > 40: logbox.remove_paragraph(0)
+	while logbox.get_paragraph_count() > 6: logbox.remove_paragraph(0)
+	log_t = 0.0
 	if kind == "要事": G.root.fx.ui("记")
 func tip(key: String) -> void:
 	var seen: Dictionary = Opt.v["看过"]
@@ -667,6 +684,8 @@ static func _mine_node(a: Actor, n: Dictionary) -> void:
 func _process(dt: float) -> void:
 	t -= dt
 	toast_t -= dt
+	log_t += dt
+	logbox.modulate.a = move_toward(logbox.modulate.a, 0.0 if log_t > 16.0 else 1.0, dt * (0.6 if log_t > 16.0 else 6.0))
 	if toast_t < 0.6: toast.modulate.a = maxf(0.0, toast_t / 0.6)
 	_rings()
 	if place: _place_move()

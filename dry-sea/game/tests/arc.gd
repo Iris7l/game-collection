@@ -111,12 +111,17 @@ func _base(done: bool) -> void:
 	G.add("废铁", 40)
 	await run(900)
 	for i in ["盐", "口粮", "砍刀", "铁锭", "粗布", "绷带", "纤维"]: ok(int(G.store.get(i, 0)) > 0, "产出 %s %d" % [i, int(G.store.get(i, 0))])
-func raid() -> void:
+func raid() -> void: await _raid(0)
+func raid_big() -> void: await _raid(9)
+func _raid(more: int) -> void:
 	var c := Vector3(238, 0, 196)
 	for i in G.us().size(): tele(a(i), c + Vector3(i, 0, 0))
 	for i in 6: m.spawn(m.talker.join(26, "长柄", "皮", "", "", c))
 	for n in [["仓棚", 0, 0], ["灶房", 14, 0], ["帐篷", 0, 14], ["冶炉", -14, 4]]: m.world_api.put(n[0], World.on_ground(c + Vector3(n[1], 0, n[2])), 0.0, true)
-	G.store = {"盐": 200, "铁锭": 30, "口粮": 60}
+	for i in more: m.world_api.put("通铺屋" if i % 2 else "铁匠铺", World.on_ground(c + Vector3(-32 + (i % 3) * 13, 0, 18 + (i / 3) * 13)), 0.0, true)
+	G.store = {"盐": 200 + more * 150, "铁锭": 30 + more * 20, "口粮": 60}
+	if more: G.facs["拆船帮"]["人手"] = 60
+	if more: G.day = 12.0
 	G.stock["绷带"] = 30
 	var f0: int = G.facs["拆船帮"]["人手"]
 	m.director._base_raid()

@@ -354,6 +354,7 @@ func collapse(by: Actor = null) -> void:
 	put_down()
 	st = S.DOWN
 	p.down = true
+	p.note = "昏迷不醒"
 	look.play("Death01", 1.15, 0.12, 0.0)
 	drop_t = 0.0
 	brain.on_down(by)

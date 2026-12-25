@@ -6,6 +6,12 @@ func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	out = a[0]
 	Opt.v["提示"] = 0.0
+	if a[1] == "title":
+		add_child(load("res://title.tscn").instantiate())
+		if a.size() > 2: get_child(0).ui.visible = false
+		await snap("t", 8)
+		get_tree().quit()
+		return
 	Main.boot = {"seed": 5, "start": 1, "demo": true}
 	m = Main.new()
 	add_child(m)
@@ -135,7 +141,6 @@ func input() -> void:
 	m.hud.open("建造")
 	m.hud.shut() if m.hud.has_method("shut") else null
 	await snap("i1", 3)
-func title() -> void: pass
 func base() -> void:
 	var c := Vector3(238, 0, 196)
 	for i in us().size(): us()[i].position = World.on_ground(c + Vector3(i * 1.5, 0, 9))
@@ -159,3 +164,52 @@ func jail() -> void:
 	at(Vector3(-124, 4, 1), 14.0, 0.7)
 	run(1.0)
 	await snap("j1", 6)
+func body() -> void:
+	var u := us()
+	var c := World.on_ground(Vector3(-80, 0, 100))
+	for i in 3:
+		u[i].position = c + Vector3(i * 1.3 - 1.3, 0, 0)
+		u[i].brain.order = {"k": "守", "pos": u[i].position}
+		u[i].yaw = 0.3
+	u[0].p.lost["左臂"] = "铁制"
+	u[0].p.hp["胸"] = 20.0
+	u[0].p.bandaged["胸"] = true
+	u[1].p.lost["右臂"] = ""
+	u[1].p.hp["头"] = 10.0
+	u[1].p.bandaged["头"] = true
+	u[2].p.lost["右腿"] = "木制"
+	u[2].p.hp["左臂"] = -20.0
+	u[2].p.bleed["左臂"] = 0.5
+	for x in u:
+		if x.look is Look: x.look.refresh()
+	at(c, 5.0, 0.3)
+	await snap("w1", 7)
+func camp() -> void:
+	at(Region.CAMP, 40.0, 0.6)
+	run(4.0)
+	await snap("c1", 8)
+func water() -> void:
+	G.flood.state = "满"
+	G.flood.next = G.day - 0.3
+	G.flood.peak = 1.4
+	at(Vector3(100, 0, 90), 60.0, 0.4)
+	run(1.0)
+	await snap("f0", 8)
+func back() -> void:
+	var u := us()
+	var c := World.on_ground(Vector3(-80, 0, 100))
+	var w := ["砍刀", "长柄", "弩"]
+	for i in 3:
+		u[i].position = c + Vector3(i * 1.1 - 1.1, 0, 0)
+		u[i].yaw = 1.2 + i * 0.9
+		u[i].p.weapon = w[i]
+		u[i].look.weapon(w[i], false)
+	run(0.3)
+	G.paused = true
+	m.hud.root.visible = false
+	for i in 3:
+		u[i].position = c + Vector3(i * 1.1 - 1.1, 0, 0)
+		u[i].yaw = 1.2 + i * 0.9
+		u[i].rotation.y = u[i].yaw
+	at(c, 3.4, 0.3)
+	await snap("k1", 7)

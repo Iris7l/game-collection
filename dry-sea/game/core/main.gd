@@ -60,7 +60,17 @@ func _ready() -> void:
 	else: new_game(int(boot.get("start", 0)), int(boot.get("seed", 0)))
 	flags_up()
 	ready_done = true
-	if hud: hud.begin()
+	if hud: hud.begin(not boot.has("load"))
+	if boot.has("selftest"): _selftest()
+func _selftest() -> void:
+	for i in 12: await get_tree().process_frame
+	var n := G.people.size()
+	var ok := save_game("自检") and load_game("自检") and G.people.size() == n
+	for i in 6: await get_tree().process_frame
+	for s in ["", ".bak1", ".bak2"]:
+		if FileAccess.file_exists(path_of("自检") + s): DirAccess.remove_absolute(path_of("自检") + s)
+	print("自检", "通过" if ok else "失败", "　人数 ", n, "　声音 ", fx.bank.size(), " 组　用时 ", Time.get_ticks_msec(), " 毫秒")
+	get_tree().quit()
 func _exit_tree() -> void:
 	Nav.stop()
 	G.actors.clear()
@@ -725,6 +735,8 @@ func load_game(k: String) -> bool:
 	unpack(d)
 	return true
 func unpack(d: Dictionary) -> void:
+	if hud: hud.forget()
+	cam.follow = null
 	for a in G.actors.values(): a.queue_free()
 	for b in world_api.sites.duplicate(): world_api.demolish(b, false)
 	G.reset()
@@ -756,3 +768,4 @@ func unpack(d: Dictionary) -> void:
 	cam.yaw = d.cam[1]
 	cam.dist = d.cam[2]
 	cam.fresh = true
+	if hud and ready_done: hud.begin(false)

@@ -83,7 +83,7 @@ func setup(who: Person) -> void:
 	sk.reset_bone_poses(); tall = p.look.get("tall", 1.0); sk.scale = Vector3.ONE * tall
 	ap = AnimationPlayer.new(); ap.add_animation_library("", anims); ap.root_node = NodePath(".."); ap.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL; ap.playback_default_blend_time = 0.18; add_child(ap)
 	hand = _socket("hand_r", Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, -1, 0)).orthonormalized(), Vector3(-0.085, -0.035, 0.012)))
-	back = _socket("spine_03", Transform3D(Basis(Vector3.BACK, deg_to_rad(150)), Vector3(0.12, 0.10, -0.24)))
+	back = _socket("spine_03", Transform3D(Basis(Vector3.BACK, deg_to_rad(150)), Vector3(0.12, 0.10, -0.115)))
 	refresh()
 
 ## at: 骨架空间里静止姿势下的位置与朝向，换算到骨头局部
@@ -178,6 +178,8 @@ func weapon(n: String, out: bool) -> void:
 		var k := m.mesh.surface_get_material(i).resource_name; var mt := _mat(k, "泥褐", ""); mats.erase(mt)
 		if k == "metal": mt.set_shader_parameter("rust", 0.22); mt.set_shader_parameter("scale", 0.7)
 		mt.set_shader_parameter("salt", 0.0); m.set_surface_override_material(i, mt)
+	if not out and n != "弩": m.rotation.y = PI / 2   # 刀面贴着背
+	if not out and p.look.get("pack", false): m.position.z -= 0.17
 	if not out and n == "长柄": m.position = Vector3(0, 0.30, 0)
 	if not out and n in ["短刃"]: m.position = Vector3(-0.05, -0.35, 0.02)
 

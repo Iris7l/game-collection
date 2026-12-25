@@ -239,23 +239,37 @@ func tick(delta: float, dt: float) -> void:
 func smoke(at: Vector3) -> void:
 	var g := _burst("尘")
 	g.one_shot = false
-	g.emitting = true
-	g.amount = 14
-	g.lifetime = 7.0
+	g.amount = 26
+	g.lifetime = 9.0
 	g.explosiveness = 0.0
+	g.randomness = 0.4
 	g.position = at
 	var m: ParticleProcessMaterial = g.process_material
-	m.spread = 12.0
-	m.initial_velocity_min = 0.7
-	m.initial_velocity_max = 1.2
-	m.gravity = Vector3(0.22, 0.05, 0.1)
-	m.scale_min = 1.0
-	m.scale_max = 2.2
-	m.color_ramp.gradient.set_color(0, Color(0.45, 0.44, 0.42, 0.22))
-	g.visibility_range_end = 220.0
-	g.visibility_aabb = AABB(Vector3(-6, -1, -6), Vector3(14, 14, 14))
-	g.preprocess = 7.0
+	m.direction = Vector3(0.15, 1, 0.05)
+	m.spread = 7.0
+	m.initial_velocity_min = 0.75
+	m.initial_velocity_max = 1.15
+	m.damping_min = 0.0
+	m.damping_max = 0.03
+	m.gravity = Vector3(0.10, 0.0, 0.045)
+	m.scale_min = 1.6
+	m.scale_max = 2.8
+	var sc := CurveTexture.new()
+	sc.curve = Curve.new()
+	sc.curve.add_point(Vector2(0, 0.16))
+	sc.curve.add_point(Vector2(1, 1.0))
+	m.scale_curve = sc
+	var c := Gradient.new()
+	c.set_color(0, Color(0.30, 0.29, 0.27, 0.0))
+	c.set_color(1, Color(0.62, 0.60, 0.56, 0.0))
+	c.add_point(0.08, Color(0.32, 0.31, 0.29, 0.26))
+	c.add_point(0.45, Color(0.50, 0.48, 0.45, 0.12))
+	m.color_ramp.gradient = c
+	g.visibility_range_end = 260.0
+	g.visibility_aabb = AABB(Vector3(-6, -1, -6), Vector3(16, 18, 16))
+	g.preprocess = 9.0
 	add_child(g)
+	g.emitting = true
 func fire(at: Vector3) -> void:
 	var g := _burst("火花")
 	g.one_shot = false
