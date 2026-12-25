@@ -1,0 +1,20 @@
+import * as G from '../dist/js/sim.js';import {ROOMS,LAWS,TECH,ITEMS} from '../dist/js/data.js';import {SITES,EVENTS} from '../dist/js/events.js';
+const [a,b]=process.argv.slice(2).map(Number);const bug={};const add=(k,x)=>{(bug[k]||={n:0,x}).n++};const seenEv={},seenCh={};const overs={};
+for(let sd=a;sd<b;sd++){let z=sd*7919+1;const R=()=>{z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return((z^z>>>14)>>>0)/4294967296},pk=l=>l[R()*l.length|0];
+ G.newGame({seed:sd,mode:pk(['kind','steady','wild'])});const rich=sd%2;let lastCmd='';const still=new Map();let raidT=0;
+ for(let i=0;i<34*24/.05&&!G.S.over;i++){const S=G.S;
+  if(rich&&i%200===0)for(const k in S.res)S.res[k]=Math.max(S.res[k],G.cap(k)*.7);
+  if(sd%3===0&&i%3000===0&&i)S.pages=Math.min(12,S.pages+2);
+  if(R()<.02){const q=pk(S.people),r=pk(S.rooms);const c=R()*18|0;lastCmd=c;try{
+   if(c<2)G.markDig(R()*10|0,R()*13|0);else if(c===2||c===3){const k=pk(Object.keys(ROOMS));if(!ROOMS[k].fix)G.build(k,R()*G.depth()|0,R()*13|0)}else if(c===4)G.autoAssign();else if(c===5)G.assign(q.id,r.id);else if(c===6)G.unassign(q.id);else if(c===7&&R()<.15)G.demolish(r.id);else if(c===8){const k=pk(Object.keys(LAWS));if(G.canLaw(k)&&R()<.4)G.enact(k)}else if(c===9)G.research(pk(Object.keys(TECH)));else if(c===10)G.queue(pk(Object.keys(ITEMS)));else if(c===11&&R()<.5){const st=pk(Object.keys(SITES)),h=G.home().filter(p=>p.age>=16);if(G.day()>=SITES[st].day&&h.length)G.depart(st,[...new Set([pk(h).id,pk(h).id,pk(h).id])])}else if(c===12)G.ringBell();else if(c===13)q.duty=!q.duty;else if(c===14)G.unqueue(0);else if(c===15)G.markDig(G.depth(),6);else if(c===16){G.load(JSON.parse(G.save()))}else if(c===17){const f=S.rooms.find(R=>R.k==='furnace');if(f)f.on=f.on?0:1}
+  }catch(e){add('CMD'+c+' '+e.message+(e.stack.split('\n')[1]||''),sd)}}
+  try{G.step(.05)}catch(e){add('STEP '+e.message+(e.stack.split('\n').slice(1,3).join('')),sd+' ev');G.S.people.forEach(p=>p.act=null)}
+  if(G.errs.n){add('PERSON '+G.errs.last.message+(G.errs.last.stack.split('\n').slice(1,3).join('')),sd);G.errs.n=0}
+  let g=0;while(G.S.ev&&g++<20){const e=G.S.ev;seenEv[e.id]=1;if(/undefined|NaN|\[object|null/.test(e.title+e.text+e.ch.map(c=>c.n+c.d).join()))add('TXT '+e.id,sd);const o=e.ch.filter(h=>h.ok&&(!h.cost||G.can(h.cost)));if(!o.length){add('NOCHOICE '+e.id,sd);G.S.ev=null;break}const h=pk(o);seenCh[e.id+h.i]=1;try{const r=G.choose(h.i);if(G.S.ev===e){add('CHOICE_NOOP '+e.id+h.i,sd);G.S.ev=null}if(/undefined|NaN|\[object/.test(r))add('RTXT '+e.id+h.i,sd)}catch(x){add('CHOOSE '+e.id+h.i+' '+x.message+(x.stack.split('\n')[1]||''),sd);G.S.ev=null}}
+  G.outq.length=0;
+  if(i%20===0){const S=G.S;for(const k in S.res)if(!(S.res[k]>=-1e-6))add('RES '+k,sd);for(const p of G.home()){for(const k of['x','yy','r','food','rest','mood','hp','warm','fun','wet'])if(!Number.isFinite(p[k]))add('NAN '+k,sd);
+    const sg=[p.act?.k,p.x.toFixed(2),p.yy.toFixed(2)].join();const o=still.get(p.id);if(o&&o[0]===sg){const h=S.t-o[1];if(h>26&&!o[2]){o[2]=1;add('STILL '+(p.act?.k||'none')+(p.trap?' trap':'')+(p.brk?' brk'+p.brk.k:'')+(p.ill?' ill':'')+(p.inj>30?' inj':'')+(S.enemies.length?' raid':''),`${sd} d${G.day()} ${p.n} rest${p.rest|0} food${p.food|0}`)}}else still.set(p.id,[sg,S.t]);
+    if(p.food<=0&&S.res.meal>5&&!p.trap&&!S.enemies.length&&!p.brk){p._h=(p._h||0)+1;if(p._h===6)add('STARVE_WITH_MEAL '+p.act?.k,`${sd} d${G.day()} ${p.n}`)}else p._h=0;if(p.rest<=0&&!p.trap&&!p.brk&&!S.enemies.length){p._r=(p._r||0)+1;if(p._r===8)add('NOSLEEP '+p.act?.k,`${sd} d${G.day()} ${p.n} brk${p.brk?.k} food${p.food|0}`)}else p._r=0;if(p.r<0||p.r>9||p.x<-.5||p.x>13.5)add('OOB',sd)}
+   if(S.enemies.length){raidT++;if(raidT===30)add('LONGRAID '+S.enemies.map(e=>e.t+e.ph+e.climb),sd)}else raidT=0;for(const e of S.exp)if(e.ph==='at'&&!S.ev&&!S.evq.length)add('EXPSTUCK',sd)}
+ }overs[G.S.over||'run']=(overs[G.S.over||'run']||0)+1}
+const E=Object.keys(EVENTS);console.log(JSON.stringify({overs,unseen:E.filter(e=>!seenEv[e])}));for(const[k,v]of Object.entries(bug).sort((x,y)=>y[1].n-x[1].n).slice(0,22))console.log(v.n,k,'|',v.x)
