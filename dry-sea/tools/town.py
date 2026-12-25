@@ -110,14 +110,14 @@ b.wall((x, y), (-x, y), 3.3, 'plate'); b.wall((-x, y), (-x, -y), 3.3, 'plate', [
 [(b.box(px, -y, 0, .22, .22, 3.3, 'rust'), b.solid(px, -y, 0, .3, .3, 3)) for px in (-x, -1.8, 1.8, x)]; b.roofk.push(b.roofk.at(0, 0, 0)); [b.roofk.box(-x + .4 + i * 1.0, 0, 3.35 + (i % 2) * .03, 1.05, 10, .04, 'corrugated', rx=.07) for i in range(12)]; b.roofk.pop(); [b.roofk.beam((-x, q, 3.25), (x, q, 3.25), .16, 'rust') for q in (-4, 0, 4)]
 [b.fu(*q) for q in (('forge', -3.4, 2.8), ('anvil', -1.4, .6), ('anvil', -3.8, -.6), ('counter', 3.4, -1.2), ('shelf', 3.4, 3.5), ('barrel', .4, 3.4), ('crate', 1.4, 3.3), ('barrel', -5, -3))]; b.chimney(-3.4, 3.2, 3); b.lamp(1.8, y=-4); b.sign(4.6, 'red'); b.done()
 b = go('牢房', 4, 14, 8, 3.4, 'plate', door=(5, 1.4), back=(-4, 0), roof='flat'); [b.fu('cage', q, 2.4) for q in (-5.4, -2.8, -.2)]; b.fu('desk', 4.4, 1.8); b.fu('bed', 6.2, 2.6); b.fu('barrel', 6.3, -3.2); b.lamp(4); b.sign(6.2, 'red'); b.done()
-b = go('招工处', 5, 7.5, 6, 2.9, 'corrugated', win=(-2.4,), roof='shed'); b.fu('desk', 0, .9); b.fu('shelf', 2.4, 2.6); b.fu('crate', -3, 2.2); b.awning(-3.4, 3.4, 2.6, m='canvas'); b.lamp(1.2); b.sign(3, 'teal'); b.done()
+b = go('招工处', 5, 7.5, 6, 2.9, 'corrugated', win=(-2.4,), roof='shed'); b.fu('desk', .6, 1.2); b.fu('shelf', 2.4, 2.6); b.fu('crate', -3, 2.2); b.awning(-3.4, 3.4, 2.6, m='canvas'); b.lamp(1.2); b.sign(3, 'teal'); b.done()
 b = go('官署', 6, 15, 12, 4, 'painted', door=(0, 2.2), win=(-5, -2.8, 2.8, 5), back=(-4, 0, 4), left=(-3, 3), right=(-3, 3), roof='flat')
 b.roofk.box(0, 1, 4.1, 9, 7, 2.9, 'painted'); b.roofk.box(0, 1, 7, 10, 8, .16, 'plate'); [b.roofk.box(q, -2.52, 5.2, 1, .06, .9, 'dark') for q in (-3, -1, 1, 3)]; b.roofk.tube([(0, 1, 7), (0, 1, 13)], .12, 'rust'); b.roofk.drape((0, 1, 12.6), (3.4, 1, 12.6), 1.9, 'canvas_white', rag=.3)
 [b.fu(*q) for q in (('desk', 0, 3.4), ('desk', -4.8, 1.5, 1.57), ('shelf', -5.4, 5.5), ('shelf', 5.4, 5.5), ('shelf', 3, 5.5), ('crate', 6.4, 0), ('crate', 6.4, 1), ('table', 4.2, -2.6))]; b.lamp(-1.6, 2.7); b.lamp(1.6, 2.7); [b.drape((q - .6, -6.12, 3.6), (q + .6, -6.12, 3.6), 2.3, 'canvas_white', rag=.15) for q in (-6.6, 6.6)]; b.done()
 b = go('杂货', 7, 9, 7, 3, 'plank', door=(-2, 1.4), win=(1.5,), back=(0,), roof='shed'); [b.fu(*q) for q in (('counter', 1.6, .8), ('shelf', 1, 3.1), ('shelf', 3.2, 3.1), ('shelf', -3, 3.1), ('sack', 3.6, -2.6), ('crate', -4, .6), ('barrel', -4, -1))]; b.awning(-4, 4, 2.6, m='canvas_red'); b.lamp(-.8); b.sign(-3.6, 'red'); b.done()
 b = go('营房', 8, 14, 7, 3, 'painted', door=(0, 1.5), win=(-5, 5), back=(-5, 0, 5), roof='shed', rm='plate'); [b.fu('bed', -6 + i * 1.6, 2.3) for i in range(7)]; b.fu('table', -3.5, -1.6); b.fu('shelf', 6.6, 0, 1.57); b.lamp(1.4); b.done()
 for i, (w, d, h, m, rf) in enumerate(((7, 6, 2.8, 'corrugated', 'shed'), (6, 6.5, 2.9, 'plank', 'gable'), (8, 5.5, 2.7, 'plate', 'shed'), (6.5, 6, 2.8, 'plaster', 'flat'))):
-    b = go(f'民居{i}', 20 + i, w, d, h, m, door=(-1, 1.2), win=(1.6,), back=(0,), left=(0,) if i % 2 else (), roof=rf); b.fu('bed', w / 2 - .8, d / 2 - 1.4); b.fu('stove', -w / 2 + .9, d / 2 - .8); b.fu('table', .3, -.6); b.fu('crate', -w / 2 + .7, -.4); b.chimney(-w / 2 + 1.1, d / 2 - .6, 1.5)
+    b = go(f'民居{i}', 20 + i, w, d, h, m, door=(-1, 1.4), win=(1.6,), back=(0,), left=(0,) if i % 2 else (), roof=rf); b.fu('bed', w / 2 - .8, d / 2 - 1.4); b.fu('stove', -w / 2 + .9, d / 2 - .8); b.fu('table', .3, -.6); b.fu('crate', -w / 2 + .7, -.4); b.chimney(-w / 2 + 1.1, d / 2 - .6, 1.5)
     if i % 2 == 0: b.awning(-w / 2 + .3, w / 2 - .3, 2, 2.35, m=('canvas', 'canvas_teal')[i // 2])
     b.done()
 # 摊位
@@ -160,9 +160,10 @@ prop('营火', 56, fire)
 def tent(b): b.cloth((-2.2, -2, .1), (2.2, -2, .1), (2.2, 0, 2.3), (-2.2, 0, 2.3), 'canvas', sag=.18); b.cloth((2.2, 2, .1), (-2.2, 2, .1), (-2.2, 0, 2.3), (2.2, 0, 2.3), 'canvas', sag=.18); [b.beam((x, 0, 0), (x, 0, 2.45), .1, 'plank') for x in (-2.2, 2.2)]; b.push(b.at(-.5, .3, 0, 1.57)); b.fu('bed', 0, 0); b.pop(); b.solid(0, -1.7, 0, 4.4, .5, 1); b.solid(0, 1.7, 0, 4.4, .5, 1)
 prop('帐篷', 57, tent)
 def bridge(b):
-    for i in range(96): b.box(-24 + i * .5, 0, .2 - .8 * math.sin(math.pi * (i + .5) / 96) * .0, .46, 3.6 + b.r.uniform(-.3, .3), .1, b.r.choice(('plank', 'plank', 'plate')), ry=b.r.uniform(-.02, .02))
-    for y in (-1.6, 1.6): b.beam((-24, y, 0), (24, y, 0), .4, 'rust', d=.5); [b.beam((-24 + i * 3, y, .3), (-24 + i * 3, y, 1.4), .1, 'rust') for i in range(17)]; b.beam((-24, y, 1.35), (24, y, 1.35), .07, 'rust'); b.solid(0, y, .2, 48, .15, 1.2); [b.beam((q, y, 0), (q * .55, y * 1.3, -15), .4, 'rust') for q in (-14, 14)]
-    b.solid(0, 0, 0, 48, 3.6, .3)
+    H = 30
+    for i in range(H * 4): b.box(-H + i * .5, 0, .2, .46, 3.6 + b.r.uniform(-.3, .3), .1, b.r.choice(('plank', 'plank', 'plate')), ry=b.r.uniform(-.02, .02))
+    for y in (-1.6, 1.6): b.beam((-H, y, 0), (H, y, 0), .4, 'rust', d=.5); [b.beam((-H + 3 + i * 3, y, .3), (-H + 3 + i * 3, y, 1.4), .1, 'rust') for i in range(19)]; b.beam((-H + 3, y, 1.35), (H - 3, y, 1.35), .07, 'rust'); b.solid(0, y, .2, 2 * H - 8, .15, 1.2); [b.beam((q, y, 0), (q * .55, y * 1.3, -15), .4, 'rust') for q in (-14, 14)]
+    b.solid(0, 0, 0, 2 * H, 3.6, .3)
 prop('桥', 58, bridge)
 def lighthouse(b):
     b.tube([(0, 0, -1), (0, 0, 5), (.2, 0, 11), (.7, 0, 17)], 4.2, 'plaster', n=24, r1=2.9); b.tube([(.7, 0, 17), (.72, 0, 17.4)], 3.9, 'plate', n=24, cap=True); [b.beam((.7 + 3.6 * math.cos(a), 3.6 * math.sin(a), 17.4), (.7 + 3.6 * math.cos(a), 3.6 * math.sin(a), 18.5), .08, 'rust') for a in [i * .4 for i in range(12)]]; b.tube([(.75, 0, 17.4), (.8, 0, 19.6)], 1.7, 'painted', n=10); b.solid(0, 0, 0, 7.4, 7.4, 12)
@@ -170,4 +171,46 @@ def lighthouse(b):
 prop('灯塔', 59, lighthouse)
 def ruin(b): b.wall((-5, -4), (5, -4), 2.2, 'plaster', [(4, 1.6, 0, 2.1)]); b.wall((5, -4), (5, 1), 1.6, 'plaster'); b.wall((-5, 4), (-5, -4), 2.7, 'plaster', [(4, 1, 1.1, 1.9)]); [b.box(b.r.uniform(-4, 6), b.r.uniform(-3, 6), -.1, b.r.uniform(.4, 1.4), b.r.uniform(.4, 1), b.r.uniform(.2, .6), 'plaster', rz=b.r.uniform(0, 3), rx=b.r.uniform(-.4, .4)) for _ in range(16)]
 prop('残屋', 60, ruin)
+# —— 据点建筑 ——
+def well(b):
+    b.tube([(0, 0, -.3), (0, 0, .85)], 1.0, 'plaster', n=16); b.tube([(0, 0, .85), (0, 0, .95)], 1.1, 'plank', n=16, r1=1.1); b.tube([(0, 0, .5), (0, 0, .52)], .98, 'dark', n=16, cap=True)
+    for x in (-1.25, 1.25): b.beam((x, 0, 0), (x, 0, 2.6), .16, 'plank'); b.solid(x, 0, 0, .3, .3, 2)
+    b.tube([(-1.35, 0, 2.3), (1.35, 0, 2.3)], .15, 'plank', n=10, cap=True); b.beam((0, 0, 2.3), (0, 0, .9), .03, 'rope'); b.tube([(0, 0, .7), (0, 0, 1.0)], .2, 'rust', n=10); b.beam((1.45, 0, 2.3), (1.45, .4, 2.0), .05, 'rust'); b.box(0, 0, 2.75, 3.2, 1.8, .05, 'corrugated', rx=.1); b.solid(0, 0, 0, 1.9, 1.9, 1); b.spot('work', 1.6, -.6, 1.57); b.fu('barrel', -1.8, .8)
+prop('卤井', 70, well)
+def pans(b):
+    for i in range(2):
+        for j in range(2):
+            x, y = -2.1 + i * 4.2, -1.6 + j * 3.2; b.box(x, y, .02, 3.8, 2.8, .10, 'saltpan')
+            for q, w, d in (((x, y - 1.5), 4.2, .22), ((x, y + 1.5), 4.2, .22), ((x - 2.0, y), .22, 3.0), ((x + 2.0, y), .22, 3.0)): b.box(*q, 0, w, d, .26, 'plank')
+    [b.tube([(q, w, .1), (q, w, .28), (q, w, .5)], .42, 'salt', n=10, r1=.03) for q, w in ((-4.7, -1), (-4.8, .2), (-4.6, 1.3))]; b.beam((4.6, -1, .1), (4.6, 1.2, .1), .05, 'plank'); b.spot('work', 0, -3.6, 0); b.spot('work', 4.8, 0, 1.57)
+prop('盐池', 71, pans)
+def beds(b):
+    for i in range(4):
+        x = -3 + i * 2.0; b.box(x, 0, 0, 1.4, 6, .26, 'plank'); b.box(x, 0, .22, 1.24, 5.8, .08, 'dirt')
+        for q in range(44):
+            px, py = x + b.r.uniform(-.55, .55), b.r.uniform(-2.8, 2.8); [b.tube([(px, py, .28), (px + b.r.uniform(-.08, .08), py + b.r.uniform(-.08, .08), .28 + b.r.uniform(.16, .34))], .022, 'plant', n=4, r1=.010) for _ in range(3)]
+    b.spot('work', -2, 0, 0); b.spot('work', 2, 0, 0); b.fu('barrel', 4.4, -2)
+prop('苗圃', 72, beds)
+def shed(name, seed, w, d, h, fit, m='corrugated', wall='plank'):
+    b = B(name, seed); b.w, b.d, b.h = w, d, h; x, y = w / 2, d / 2; b.wall((x, y), (-x, y), h, wall); b.wall((-x, y), (-x, -y * .2), h, wall); [(b.box(q, -y, 0, .18, .18, h, 'plank'), b.solid(q, -y, 0, .25, .25, 2.5)) for q in (-x, 0, x)]; b.box(x, y, 0, .18, .18, h, 'plank'); R = b.roofk; q = -x - .4
+    while q < x + .3: R.box(q + .5, 0, h + .05 + R.r.uniform(0, .03), 1.04, d + 1.0, .035, m, rx=.07); q += 1.0
+    [R.beam((-x - .2, k, h - .02), (x + .2, k, h - .02), .12, 'plank') for k in (-y, 0, y)]; fit(b); b.done()
+shed('仓棚', 73, 7, 5, 2.8, lambda b: [b.fu('shelf', -2.4, 2.1), b.fu('shelf', -.4, 2.1), b.fu('shelf', 1.6, 2.1), b.fu('crate', -2.8, .3), b.fu('sack', -2.7, -.8), b.fu('barrel', 2.9, 1.9), b.spot('store', 0, .4, 0)])
+shed('灶房', 74, 6, 5, 2.7, lambda b: [b.fu('stove', -1.6, 1.9), b.fu('table', 1.4, .2), b.fu('sack', 2.2, 2), b.fu('barrel', .2, 2.1), b.chimney(-1.35, 2.1, 1.6)])
+def loom(b): b.fu('shelf', -1.6, 2.1); [b.beam((q, 0, 0), (q, 0, 1.8), .1, 'plank') for q in (.2, 1.8)]; [b.beam((.2, 0, z), (1.8, 0, z), .08, 'plank') for z in (.6, 1.75)]; b.drape((.3, .0, 1.72), (1.7, .0, 1.72), 1.1, 'canvas', rag=.02); b.solid(1, 0, 0, 1.8, .4, 1.8); b.spot('work', 1, -.8, math.pi); b.fu('sack', 2.2, 2)
+shed('织棚', 75, 5.5, 5, 2.7, loom, m='canvas')
+def ward(b): [b.fu('bed', q, 1.5) for q in (-2.4, -.9, .6)]; b.fu('shelf', 2.4, 2.2); b.spot('medic', 1.8, .4, 0)
+shed('医棚', 76, 6.5, 5.5, 2.7, ward, m='canvas_white')
+def smelter(b): b.tube([(0, 0, 0), (0, 0, 1.0), (0, 0, 2.0), (0, 0, 3.6)], 1.15, 'plaster', n=14, r1=.45); b.tube([(0, 0, 3.6), (0, 0, 3.75)], .5, 'rust', n=12); [b.tube([(0, 0, z), (0, 0, z + .08)], q, 'rust', n=14) for z, q in ((.9, 1.02), (2.1, .80))]; b.box(0, -1.05, .15, .6, .3, .55, 'glow'); b.box(0, -1.4, 0, .9, .7, .12, 'plate'); b.solid(0, 0, 0, 2.2, 2.2, 2); b.spot('work', 0, -2.2, math.pi); b.spot('smoke', 0, 0, 3.8); b.fu('crate', 1.8, .4); b.fu('crate', -1.9, .2)
+prop('冶炉', 77, smelter)
+def gate(b):
+    for sx in (-1, 1): b.box(sx * 2.4, 0, -.6, 1.0, .9, 4.4, 'hull'); b.solid(sx * 2.4, 0, 0, 1.2, .9, 4); b.box(sx * 3.4, 0, -.6, 1.2, .1, 3.9, 'plate'); b.solid(sx * 3.4, 0, 0, 1.2, .5, 3.6)
+    b.box(0, 0, 3.4, 5.4, .5, .4, 'rust')
+prop('寨门', 78, gate)
+def dummy(b): [(b.beam((x, 0, 0), (x, 0, 1.75), .14, 'plank'), b.beam((x - .5, 0, 1.35), (x + .5, 0, 1.35), .09, 'plank'), b.tube([(x, 0, .8), (x, 0, 1.2), (x, 0, 1.5)], .22, 'canvas', n=10, cap=True), b.tube([(x, 0, 1.6), (x, 0, 1.9)], .14, 'canvas', n=8, cap=True), b.solid(x, 0, 0, .5, .5, 1.5), b.spot('train', x, -1.1, math.pi)) for x in (-1.4, 1.4)]
+prop('木桩', 79, dummy)
+def cage(b): b.fu('cage', 0, 0)
+prop('牢笼', 80, cage)
+def stall(b): b.push(b.at(0, 0)); b.fu('counter', 0, 0); b.pop(); [(b.beam((x, y, 0), (x, y, 2.4), .09, 'plank')) for x in (-1.9, 1.9) for y in (-1.3, 1.5)]; b.cloth((-2.1, -1.6, 2.4), (2.1, -1.6, 2.4), (2.1, 1.7, 2.8), (-2.1, 1.7, 2.8), 'canvas_teal', sag=.4)
+prop('货摊', 81, stall)
 json.dump(INFO, open(sys.argv[2], 'w'), ensure_ascii=False, separators=(',', ':')); print('件数', len(INFO), '面数', sum(len(o.data.polygons) for o in bpy.data.objects)); export(sys.argv[1])

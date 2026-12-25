@@ -12,6 +12,9 @@ static func get_mat(n: String) -> Material:
 	if n.begins_with("canvas"):
 		m = ShaderMaterial.new(); m.shader = load("res://shaders/cloth.gdshader")
 		m.set_shader_parameter("col", {"canvas": Color(0.60, 0.53, 0.42), "canvas_teal": Color(0.27, 0.37, 0.36), "canvas_red": Color(0.42, 0.17, 0.11), "canvas_white": Color(0.74, 0.71, 0.63)}[n])
+	elif n in ["salt", "saltpan", "dirt", "plant", "eye_black"]:
+		m = StandardMaterial3D.new(); m.albedo_color = {"salt": Color(0.80, 0.78, 0.73), "saltpan": Color(0.55, 0.60, 0.58), "dirt": Color(0.26, 0.21, 0.165), "plant": Color(0.33, 0.35, 0.20), "eye_black": Color(0.02, 0.02, 0.02)}[n]; m.roughness = 0.12 if n in ["saltpan", "eye_black"] else 0.9
+	elif n in ["rock", "coral"]: m = Region.rock_mat(n)
 	elif n == "glow":
 		m = StandardMaterial3D.new(); m.albedo_color = Color(0.12, 0.09, 0.06); m.emission_enabled = true; m.emission = Color(1.0, 0.55, 0.22); m.emission_energy_multiplier = 0.25
 	else:

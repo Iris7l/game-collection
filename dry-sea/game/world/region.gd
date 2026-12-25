@@ -15,8 +15,10 @@ const TOWN := [
 	["民居1", -128, 14, 150, ""], ["民居2", -46, -49, -60, ""], ["民居3", -137, -8, 95, ""], ["民居0", -60, 31, 200, ""], ["民居2", -100, 30, 178, ""], ["民居1", -33, 0, -90, ""], ["民居3", -22, 27, 170, ""], ["民居0", -118, 29, 190, ""], ["摊位2", -104, -38, 150, ""], ["摊位0", -66, -38, -60, ""], ["桶堆", -55, 6, 0, ""], ["货堆", -112, 6, 30, ""], ["晾架", -88, 20, 90, ""], ["民居1", 0, -20, -100, ""], ["民居2", -5, -40, -70, ""]]
 const WALL := [Vector2(22, -44), Vector2(22, -10), Vector2(20, 22), Vector2(8, 46), Vector2(-40, 50), Vector2(-90, 50), Vector2(-134, 44), Vector2(-160, 18), Vector2(-166, -30), Vector2(-168, -76)]
 const GATES := [Vector3(17, 0, 34), Vector3(-112, 0, 47)]
-const OUT := [["桥", 208, 74, -39, "裂谷桥"], ["灯塔", 320, 350, 0, "哑灯塔"], ["残屋", 296, 332, 30, ""], ["残屋", 344, 372, 200, ""], ["残屋", 300, 376, 120, ""], ["营火", 312, 338, 0, ""],
+const OUT := [["桥", 157, 132, 96, "裂谷桥"], ["灯塔", 320, 350, 0, "哑灯塔"], ["残屋", 296, 332, 30, ""], ["残屋", 344, 372, 200, ""], ["残屋", 300, 376, 120, ""], ["营火", 312, 338, 0, ""],
 	["废铁堆", 385, -330, 0, ""], ["废铁堆", 432, -322, 90, ""], ["废铁堆", 444, -362, 30, ""], ["废铁堆", 380, -372, 60, ""], ["帐篷", 392, -346, 60, ""], ["帐篷", 396, -362, 100, ""], ["帐篷", 424, -376, 180, ""], ["帐篷", 438, -340, -60, ""], ["民居2", 412, -384, 0, "疤头的屋子"], ["营火", 412, -350, 0, ""], ["起重架", 428, -396, 30, ""], ["瞭望塔", 372, -318, 0, ""], ["瞭望塔", 452, -310, 0, ""], ["货堆", 402, -372, 0, ""], ["桶堆", 420, -334, 0, ""], ["晾架", 400, -326, 40, ""], ["雪橇", 388, -316, 60, ""]]
+const WELLS := [["东井", 112, -22, 15], ["中井", 262, -66, 60], ["旱井", 322, -196, -30]]
+const HULL := [[Vector2(-255, -120), Vector2(-196, -108), 16.0], [Vector2(-60, -82), Vector2(45, -60), 16.0]]
 static var kit := {}
 static var scenes := {}
 static var placed: Array[Dictionary] = []    ## {kit, label, pos, rot, node, roof, boxes, spots, doors}
@@ -38,7 +40,9 @@ static func place(w: Node3D, k: String, x: float, z: float, deg: float, label :=
 		var g := {"type": s[0], "pos": o.to_global(Vector3(s[1], s[3] if s[0] in ["lamp", "smoke", "fire"] else 0.05, -s[2])), "rot": o.rotation.y + (0.0 if s[0] in ["lamp", "smoke", "fire"] else s[3]), "user": null}
 		e.spots.append(g)
 	for d in kit[k].doors: e.doors.append(o.to_global(Vector3(d[0], 0, -d[1])))
-	for q in kit[k].boxes: solids.append([o.to_global(Vector3(q[0], q[2], -q[1])), o.rotation.y + q[6], q[3] * 0.5, q[4] * 0.5, q[5]])
+	e.solids = []
+	for q in kit[k].boxes: e.solids.append([o.to_global(Vector3(q[0], q[2], -q[1])), o.rotation.y + q[6], q[3] * 0.5, q[4] * 0.5, q[5]])
+	solids.append_array(e.solids)
 	placed.append(e); return e
 
 static func build(w: World) -> void:
@@ -48,8 +52,15 @@ static func build(w: World) -> void:
 	s.basis = Basis(dir, Vector3.UP, dir.cross(Vector3.UP)) * Basis(Vector3.RIGHT, 0.075) * Basis(Vector3.BACK, -0.035)
 	s.position = Vector3(SHIP_BOW.x, 1.0, SHIP_BOW.z)
 	for t in TOWN: place(w, t[0], t[1], t[2], t[3], t[4])
-	for t in OUT: place(w, t[0], t[1], t[2], t[3], t[4], 3.0 if t[0] == "桥" else INF)
+	for t in OUT: place(w, t[0], t[1], t[2], t[3], t[4], -0.25 if t[0] == "桥" else INF)
+	for t in WELLS:
+		place(w, "卤井", t[1], t[2], t[3], t[0]); var a := deg_to_rad(t[3]); var at := func(x: float, z: float) -> Vector2: return Vector2(t[1], t[2]) + Vector2(x, z).rotated(-a)
+		for q in [["帐篷", 7, -5, 40], ["货堆", -5, 3, 0], ["灯柱", 3, 4, 0], ["桶堆", 5, 2, 0], ["雪橇", -6, -4, 70]]: var v: Vector2 = at.call(q[1], q[2]); place(w, q[0], v.x, v.y, t[3] + q[3])
 	_walls(w); _nature(w); _water(w)
+	var d2 := Vector2(dir.x, dir.z); var ang := atan2(-dir.z, dir.x)
+	for i in 62:   # 船身：两舷各一排，中段朝城的一侧敞着
+		var c2 := Vector2(SHIP_BOW.x, SHIP_BOW.z) + d2 * (i * 5.0 + 2.5); var half := 17.0 * minf(1.0, (i * 5.0 + 6.0) / 70.0) ; var open_side := i > 16 and i < 38; var nr := d2.orthogonal() * -1.0 if d2.orthogonal().y < 0 else d2.orthogonal()
+		var lo := -half; var hi := half if not open_side else -half + 3.0; var m := c2 + nr * (lo + hi) * 0.5; solids.append([Vector3(m.x, 0, m.y), ang, 2.6, (hi - lo) * 0.5, 30.0])
 
 static func _walls(w: World) -> void:
 	for g in GATES:
