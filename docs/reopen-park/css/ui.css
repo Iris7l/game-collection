@@ -75,3 +75,4 @@ table.led{width:100%;border-collapse:collapse;font-size:13.5px}table.led td,tabl
 
 .letter .sig{text-align:right;margin-top:36px}#tconf{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;z-index:5}#tconf .btn{white-space:nowrap}
 @media(min-width:761px) and (max-width:1040px){#bar{gap:0}#bar button{width:50px;min-width:0}}
+.guide{display:flex;gap:7px;background:#e3efe9;color:#1d4f49;padding:8px 10px;border-radius:9px;font-size:13.5px;line-height:1.6;margin:0 0 8px}.guide svg,#coaster .warn svg{flex:none;margin-top:2px}#coaster .warn{margin:0 0 8px}
