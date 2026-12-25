@@ -1,0 +1,17 @@
+amb_river: "Small Brook Flowing Around Rocks" by pepasystem (freesound 819768) http://creativecommons.org/publicdomain/zero/1.0/
+amb_rain: "Soft Rain Loop" by _lynks (freesound 595717) http://creativecommons.org/publicdomain/zero/1.0/
+amb_market: "Market environment.wav" by Oscar de Ávila (freesound 139981) http://creativecommons.org/publicdomain/zero/1.0/
+amb_birds: "Bird song early morning.wav" by Rimmer (freesound 614404) http://creativecommons.org/publicdomain/zero/1.0/
+amb_night: "Frog and Insect Sounds" by Zeppo_Knight (freesound 380021) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_thunder: "Thunder 6" by LukaCafuka (freesound 750667) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_rooster: "Kukeleku" by cocoricosound (freesound 294464) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_hen: "Chicken Clucking" by Filmscore (freesound 823065) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_boat: "G27-08-Movie Boat Creak Scene.wav" by craigsmith (freesound 438354) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_bell: "BELLS 05" by ganapataye (freesound 390203) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_coin: "coin clatter 3.wav" by FenrirFangs (freesound 213979) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_scroll: "Parchment - Unroll" by Vrymaa (freesound 753282) http://creativecommons.org/publicdomain/zero/1.0/
+amb_wheel: "water wheel mill in the forest 2" by rozhkovkirill (freesound 724849) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_dig: "Shovel in dirt (calm).wav" by LiezelDippenaar (freesound 707536) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_saw: "Sawing wood 03" by xkeril (freesound 658876) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_firecracker: "firecracker tablet bass.aif" by ikbenraar (freesound 126565) http://creativecommons.org/publicdomain/zero/1.0/
+sfx_wood: "Wooden blocks falling 2.wav" by sophiehall3535 (freesound 245922) http://creativecommons.org/publicdomain/zero/1.0/

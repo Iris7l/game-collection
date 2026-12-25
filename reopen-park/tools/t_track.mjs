@@ -1,0 +1,4 @@
+import*as T from'../dist/src/track.js';
+for(const b of T.BLUEPRINTS){const d={type:b.type,station:{p:[0,1.2,0],yaw:0},pieces:T.parse(b.s)};let s=T.newState({p:[0,0,0],yaw:0});for(const p of d.pieces){if(!T.canPiece(s,p.c,b.type))console.log('  !! illegal',b.id,p.c);s=T.applyPiece(s,p.c).end}
+const t0=performance.now(),tr=T.assemble(d),m=tr.sim,r=T.rate(tr,.5,.3);const ys=tr.S.map(q=>q.p[1]),xs=tr.S.map(q=>q.p[0]),zs=tr.S.map(q=>q.p[2]);
+console.log(b.id,'lap',m.lap,'stall',m.stall&&m.stallAt|0,'len',tr.total|0,'t',m.time|0,'v',(m.maxV*3.6)|0,'drop',m.maxDrop|0,m.drops,'air',m.air.toFixed(1),'G',m.minG.toFixed(1),m.maxG.toFixed(1),'lat',m.latG.toFixed(1),'inv',m.inversions,'| y',Math.min(...ys).toFixed(1),Math.max(...ys).toFixed(1),'x',Math.min(...xs)|0,Math.max(...xs)|0,'z',Math.min(...zs)|0,Math.max(...zs)|0,'|',r.exc,r.int,r.nau,T.costOf(tr),r.notes.join(),(performance.now()-t0|0)+'ms')}

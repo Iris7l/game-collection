@@ -6,6 +6,10 @@
 | 静默六十秒：黑潮 (Silent 60: Black Tide) | 60 秒搜刮 + 海上生存恐怖 | [网页在线玩](https://iris7l.github.io/game-collection/silent60/) | [silent60](silent60/) |
 | 机关匣 (Contraption Box) | 物理沙盒与创造，类似 Besiege | [网页在线玩](https://iris7l.github.io/game-collection/contraption-box/) | [contraption-box](contraption-box/) |
 | 雾屿 (Mist Isle) | 3D 开放世界生存建造，类似英灵神殿 | [网页在线玩](https://iris7l.github.io/game-collection/mist-isle/) | [mist-isle](mist-isle/) |
+| 丹青渡 (Danqing Du) | 3D 水墨武侠修仙动作肉鸽，类似鬼谷八荒加哈迪斯 | [网页在线玩](https://iris7l.github.io/game-collection/danqingdu/) | [danqingdu](danqingdu/) |
+| 重新开园 (Reopen Park) | 3D 游乐园经营，类似过山车之星 | [网页在线玩](https://iris7l.github.io/game-collection/reopen-park/) | [reopen-park](reopen-park/) |
+| 千里上河 (Thousand-Li River) | 3D 宋代城池营造，类似纪元 1800 加海狸浮生记 | [网页在线玩](https://iris7l.github.io/game-collection/thousand-li-river/) | [thousand-li-river](thousand-li-river/) |
+| 听风井 (Listening Well) | 3D 殖民地与地下基地生存，类似辐射避难所加冰汽时代 | [网页在线玩](https://iris7l.github.io/game-collection/listening-well/) | [listening-well](listening-well/) |
 | 供暖期 (Heating Season) | 第一人称生存恐怖 | [网页在线玩](https://iris7l.github.io/game-collection/heating-season/) | [heating-season](heating-season/) |
 | 炊烟又起 (Smoke Rises Again) | 3D 农场与小镇生活，类似星露谷物语 | [网页在线玩](https://iris7l.github.io/game-collection/smoke-rises-again/) | [smoke-rises-again](smoke-rises-again/) |
 | 打烊之后 (After Closing) | 二次元卡牌爬塔 | [网页在线玩](https://iris7l.github.io/game-collection/after-closing/) | [after-closing](after-closing/) |
@@ -19,6 +23,7 @@
 | 锅气 (Wok Hei) | 卡牌构筑，类似小丑牌 | [网页在线玩](https://iris7l.github.io/game-collection/wok-hei/) | [wok-hei](wok-hei/) |
 | 崖上人家 (Cliffside Town) | 3D 建造经营，制作中 | [网页在线玩](https://iris7l.github.io/game-collection/cliffside-town/) | [cliffside-town](cliffside-town/) |
 | 一笔封妖 (One Stroke) | 幸存者类，画圈封印 | [网页在线玩](https://iris7l.github.io/game-collection/one-stroke/) | [one-stroke](one-stroke/) |
+| 岚道 (Landao) 1.0.1 | 3D 写实赛车，类似极限竞速：地平线 | [下载 Mac 版](https://iris7l.github.io/game-collection/landao/) | [landao](landao/) |
 | 梯潮港夜班当铺 (NOCTURNE) 1.3.0 | 夜班当铺经营 | [下载 Mac 版](https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip) | [nocturne](nocturne/) |
 | 枯海 (Dry Sea) 0.1.2 | 开放世界小队沙盒，类似 Kenshi，制作中 | [下载 Mac 版](https://github.com/Iris7l/game-collection/tree/main/dry-sea#下载) | [dry-sea](dry-sea/) |
 | 网吧模拟器 (Internet Cafe Sim) | 3D 第一人称经营 | [网页在线玩](https://iris7l.github.io/game-collection/internet-cafe-sim/) | [internet-cafe-sim](internet-cafe-sim/) |

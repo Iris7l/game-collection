@@ -1,0 +1,24 @@
+《听风井》素材与致谢
+
+图像
+剧情插画、壁画、手记插图与人物设定图用 Astrocade 图像生成制作，再经手工挑选、裁切与调色。
+人物模型由设定图经腾讯 Hunyuan3D-2mini-Turbo 生成形体，再用 Blender 减面、绑定骨骼、投射贴图。
+
+房间与物件
+房间在 Blender 中搭建并烘焙光照，其中的家具、工具、陶器、木箱等模型及岩石、沙土、木板、灰泥等材质来自 Poly Haven（polyhaven.com），许可为 CC0。
+
+动作
+Universal Animation Library 与 Universal Animation Library 2，作者 Quaternius，许可为 CC0。
+
+音乐与环境声
+主题曲、白昼、黑风、交战四段音乐，以及风声、洞窟、风管、沙蚕的声音，用 Astrocade 生成。
+
+音效
+其余音效来自 Freesound（freesound.org）与 Kenney（kenney.nl），许可均为 CC0。Freesound 作者：
+petebuchwald、Danjocross、Garuda1982、kkenny101、kyles、jackmichaelking、lwdickens、michorvath、Twisted_Euphoria、Noxdl、colorsCrimsonTears、Ali_6868、loganzsound、paulprit、WakuWakuWakuWaku、Qvantor、Matislav、CastIronCarousel、EchoCinematics、cognito perceptu、Nox_Sound、NickTayloe、odditonic、L.i.Z.e.L.l.E_+、Abacagi、mmasonghi、khenshom、JohnBuhr、kasparsj、adharca、Legnalegna55、CamoMano、NoisyRedFox、Beussa、Sadiquecat、PhilllChabbb、timgormly、titsher、tonsil5、swordofkings128、Fission9、Cornwallis89、MarcMatthewsMusic、Anthousai、pugger、deleted_user_2104797、janbezouska、Flem0527、SpaceJoe、florianreichelt。
+
+字体
+霞鹜文楷（LXGW）、站酷小薇体（站酷）、马善政毛笔楷书（马善政），许可均为 SIL Open Font License 1.1。
+
+程序
+three.js，MIT 许可；meshoptimizer，MIT 许可。

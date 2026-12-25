@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>千里上河</title>
+<meta name="claude:search" content="《千里上河》，宋代沿江城池营造游戏，在浏览器里直接玩。铺路、建屋、安排作坊，防汛交粮，把茅屋渡口建成市镇，绢本墨稿随人烟晕开青绿。A Song dynasty riverside city builder game, painted like a blue-green handscroll.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:T;src:url(t.woff2)}
+@font-face{font-family:B;src:url(b.woff2)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b1e13;color:#2c2118;font:18px/1.6 B,"Kaiti SC",KaiTi,serif}
+canvas{display:block;width:100%;height:100%;outline:none}
+#cover{position:fixed;inset:0;background:#d9bf88 url(key.jpg) center/cover;transition:opacity .8s}
+#cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e8cd92 0,#e8cd9200 62%)}
+#cover.off{opacity:0;pointer-events:none}
+main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 7vw;max-width:640px}
+h1{font:400 clamp(64px,10vw,128px)/1.1 T,B,serif;margin:0;white-space:nowrap}
+p{margin:.3em 0 1.6em}
+button{font:inherit;font-size:22px;align-self:flex-start;min-width:200px;min-height:52px;color:#f8ebc8;background:#a5361f;border:1px solid #5f1b0d;border-radius:4px;cursor:pointer}
+button:hover{background:#b8452c}
+button:focus-visible{outline:3px solid #2c2118;outline-offset:2px}
+#bar{height:8px;width:min(360px,80vw);background:#5b412944;border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#a5361f}
+#msg{margin:.6em 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="cover"><main>
+<h1>千里上河</h1>
+<p>沿一条江，建四座城，画成一幅长卷。</p>
+<button id="go">展开画卷</button>
+<div id="load" hidden><div id="bar"><i></i></div><div id="msg" role="status">正在铺绢研墨</div></div>
+<p style="margin-top:1.4em;font-size:16px">首次打开约需下载四十余兆，请用电脑浏览器，配鼠标游玩。</p>
+</main></div>
+<script src="index.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), N=@N, TOTAL=@TOTAL, SIZE={wasm:@W,pck:@K};
+let got=0;
+const say=t=>{$('#msg').textContent=t};
+const raw=window.fetch.bind(window);
+// 引擎请求 index.wasm / index.pck 时，改为依次取回压缩分块并边下边解
+function unpack(files,type){
+  let i=0,reader=null;
+  const src=new ReadableStream({async pull(c){
+    for(;;){
+      if(!reader){
+        if(i>=files.length){c.close();return}
+        const r=await raw(files[i++]); if(!r.ok) throw new Error('下载中断：'+r.status);
+        reader=r.body.getReader();
+      }
+      const {done,value}=await reader.read();
+      if(done){reader=null;continue}
+      got+=value.length; $('#bar i').style.width=Math.min(100,got/TOTAL*100)+'%';
+      say(got<TOTAL?'正在铺绢研墨，已取 '+(got/1048576).toFixed(0)+' 兆':'墨已研好，正在展卷');
+      c.enqueue(value); return;
+    }
+  }});
+  return new Response(src.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':type}});
+}
+window.fetch=(u,o)=>{
+  const s=String(u.url||u);
+  if(s.endsWith('index.wasm')) return Promise.resolve(unpack(['engine.bin'],'application/wasm'));
+  if(s.endsWith('index.pck')) return Promise.resolve(unpack([...Array(N).keys()].map(k=>'data'+k+'.bin'),'application/octet-stream'));
+  return raw(u,o);
+};
+$('#go').onclick=()=>{
+  $('#go').hidden=true; $('#load').hidden=false;
+  const miss=Engine.getMissingFeatures({threads:false});
+  if(miss.length||!window.DecompressionStream){say('这个浏览器缺少所需的图形功能，请换用新版的 Chrome、Edge 或 Firefox。');return}
+  new Engine({canvas:$('#canvas'),executable:'index',mainPack:'index.pck',canvasResizePolicy:2,experimentalVK:false,focusCanvas:true,gdextensionLibs:[],args:[],serviceWorker:'',ensureCrossOriginIsolationHeaders:false,fileSizes:{'index.wasm':SIZE.wasm,'index.pck':SIZE.pck}})
+    .startGame().then(()=>{$('#cover').classList.add('off');$('#canvas').focus()})
+    .catch(e=>{console.error(e);say('未能打开：'+(e.message||e)+'。请刷新页面再试一次。')});
+};
+}
+</script>
+</body>
+</html>

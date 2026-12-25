@@ -1,0 +1,5 @@
+// 站台对着小路，点两下直轨；再看速度着色
+export default async k=>{await k.click('text=自由建造');await k.wait(400);await k.click('.panel .btn.pri');await k.wait(2500);
+const c=await k.ev(()=>{const s=G.sim;for(let z=62;z>15;z--)for(let x=8;x<70;x++){if(s.canPlace({w:3,d:4,coaster:'mine'},x,z,0))continue;for(const a of[0,1,2])if(s.kind[(z+5)*80+x+a]==1)return[x,z]}return null});console.log('位置',c);
+await k.ev(c=>{Object.assign(G.world.cam,{tx:c[0]*4,tz:c[1]*4+22,td:75,x:c[0]*4,z:c[1]*4+22,tyaw:0,tpitch:.8,slow:0})},c);await k.wait(1500);await k.click('#bar [data-id=track]');await k.wait(500);await k.p.locator('.item:has-text("自己设计")').nth(0).click();const p=await k.at(c[0]+1,c[1]+1.5);await k.p.mouse.move(...p);await k.wait(500);await k.p.mouse.click(...p);await k.wait(1000);
+for(let i=1;i<4;i++){await k.p.locator('#coaster .pcs button',{hasText:/^\s*直轨$/}).click();await k.wait(1500);if(i>1)await k.shot('直轨'+i);console.log(await k.ev(()=>G.tools.B?.chk.err))}await k.click('#coaster >> text=速度');await k.wait(800);await k.shot('速度')}

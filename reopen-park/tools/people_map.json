@@ -1,0 +1,102 @@
+{
+ "qJ2gsTUBHL": {
+  "kind": "f",
+  "mat": {
+   "White": "top",
+   "Skin": "skin",
+   "Grey": "white",
+   "Hair_Blond": "hair",
+   "Hair_Brown": "hair",
+   "Brown": "shoe",
+   "Orange": "bottom"
+  }
+ },
+ "nIItLV9nxS": {
+  "kind": "f",
+  "mat": {
+   "Skin": "skin",
+   "Red": "hair",
+   "Brown": "dark",
+   "LimeGreen": "top",
+   "Gold": "shoe"
+  }
+ },
+ "djXoqejw6w": {
+  "kind": "f",
+  "mat": {
+   "Skin": "skin",
+   "Pink": "hair",
+   "Black": "top",
+   "Grey": "bottom",
+   "Hair_Brown": "hair",
+   "Brown": "shoe"
+  },
+  "eye": 0.265
+ },
+ "kZ3DmIoGip": {
+  "kind": "m",
+  "mat": {
+   "White": "white",
+   "Red_Dark": "shoe",
+   "LightBrown": "top",
+   "Skin": "skin",
+   "Skin_Darker": "skin",
+   "Eyebrows": "hair",
+   "Eye": "dark",
+   "Hair": "hair",
+   "LightBlue": "bottom"
+  }
+ },
+ "gKLBoRsyKe": {
+  "kind": "m",
+  "mat": {
+   "White": "white",
+   "Purple": "top",
+   "Skin": "skin",
+   "LightBlue": "bottom",
+   "Eyebrows": "hair",
+   "Eye": "dark",
+   "Hair": "hair"
+  }
+ },
+ "DojKLcO34E": {
+  "kind": "m",
+  "mat": {
+   "Skin": "skin",
+   "Red_Dark": "bottom",
+   "White": "white",
+   "LightBrown": "top",
+   "Eyebrows": "hair",
+   "Eye": "dark",
+   "Hair": "hair",
+   "Earrings": "white"
+  }
+ },
+ "JFrLIKqvCH": {
+  "kind": "m",
+  "mat": {
+   "Suit": "top",
+   "Black": "shoe",
+   "White": "white",
+   "Tie": "bottom",
+   "Skin": "skin",
+   "Hair": "hair",
+   "Eyebrows": "hair",
+   "Eye": "dark"
+  }
+ },
+ "E8079Ahx7k": {
+  "kind": "staff",
+  "mat": {
+   "Skin": "skin",
+   "Worker_Vest": "top",
+   "Worker_Yellow": "white",
+   "White": "white",
+   "Black": "dark",
+   "DarkBrown": "hair",
+   "Brown": "bottom",
+   "Brown_02": "shoe",
+   "Brown2": "shoe"
+  }
+ }
+}

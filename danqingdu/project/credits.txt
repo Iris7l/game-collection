@@ -1,0 +1,38 @@
+三维场景
+Pine bonsai tree　lannoo.niels（CC BY）
+bamboo　evolveduk（CC BY）
+Sakura Tree 01 - Low Poly Model　Jogoss（CC BY）
+GA Free_601_Ancient Lotus Garden Stone Gate _Ht　Galaxy Abundant（CC BY）
+Low Bridge　YanaBelaya（CC BY）
+chinese house　noyou（CC BY）
+Chinese pagoda　SibeYu（CC BY）
+stone_chinese_lion_small　Game industry veteran（CC BY）
+BiXi: A Mythological Tortoise　YunXi Zheng (SamMi)（CC BY）
+Bronze Incense Burner with Gold and Silver　KOREA HERITAGE SERVICE [KHS]（CC BY）
+Chinese Paper Lantern | Red　ItsKevin（CC BY）
+Japanese stone lanterns　patrakeevasveta（CC BY）
+Stone Pack　ashkan.fancy（CC BY）
+Chinese Sword - Han Jian　Zufa（CC BY）
+Jian Styled Sword　iceboxX708（CC BY）
+Wolf、Universal Animation Library　Quaternius（CC0）
+
+音效（Freesound）
+Sword Hit Heavy　EminYILDIRIM（CC BY）
+Thunder, Very Close, Rain, A.wav　InspectorJ（CC BY）
+wolf-growl.wav　newagesoup（CC BY）
+Cthulhu growl.wav　cylon8472（CC BY）
+Guqin-open-strings.wav　RafaelCaro（CC BY）
+Guqin-1.wav　xserra（CC BY）
+xiao-1.wav　xserra（CC BY）
+其余录音均为 CC0：Anthousai、Aurelon、BlueDelta、CVLTIV8R、CogFireStudios、EminYILDIRIM、Fenodyrie、Fission9、JoelAudio、Logicogonist、LookIMadeAThing、Sandhwani、airtaxi、deleted_user_2906614、hello_flowers、humanoide9000、jackthemurray、keweldog、nahmandub、neolein、nick121087、petebuchwald、qubodup、samararaine、sgossner、taure
+
+字体
+马善政毛笔楷书、霞鹜文楷（SIL OFL）
+
+人物形体由 Hunyuan3D-2mini 依设定图生成
+插画与配乐由 Astrocade 生成
+引擎　Godot Engine（MIT）
+【角色与器物的形体生成】
+人物、龙首、丹炉与大殿的形体，由 Tencent Hunyuan 3D 2.0 依据图像生成的设定图生成，再经自行编写的程序贴图、减面与绑定骨骼。
+Tencent Hunyuan 3D 2.0 is licensed under the Tencent Hunyuan 3D 2.0 Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of "Tencent Hunyuan" are owned by Tencent or its affiliate.
+该许可不适用于欧盟、英国与韩国。

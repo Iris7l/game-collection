@@ -1,0 +1,1 @@
+export default async k=>{await k.wait(800);await k.shot('标题');await k.click('text=自由建造');await k.wait(400);await k.click('.panel .btn.pri');await k.wait(3500);await k.click('#bar [data-id=shop]');await k.wait(3500);await k.shot('店铺')}

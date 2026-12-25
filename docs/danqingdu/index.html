@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>丹青渡</title>
+<meta name="claude:search" content="《丹青渡》，一款水墨风格的武侠修仙动作游戏。世间是一幅正在褪色的画，玩家仗剑下山，在分岔的山河舆图上历练、奇遇、修炼功法、渡劫突破，为画中山河寻回颜色。三维即时战斗，带有随机构筑与多种结局。">
+<style>
+html,body{margin:0;height:100%;background:#e9e0cd;color:#22222a;overflow:hidden;font-family:"Kaiti SC","KaiTi","STKaiti","Noto Serif SC",serif}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;outline:none}
+#s{position:absolute;inset:0;background:#e9e0cd url(cover.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7vh;transition:opacity 1s}
+#b{width:min(520px,70vw);height:6px;background:rgba(34,34,42,.18);border-radius:3px;overflow:hidden}#b i{display:block;height:100%;width:0;background:#b3261e;transition:width .2s}
+p{margin:14px 0 0;font-size:20px;letter-spacing:.06em;text-shadow:0 0 8px #f4eddd,0 0 8px #f4eddd}small{font-size:15px;opacity:.75;margin-top:6px;text-align:center;padding:0 16px;text-shadow:0 0 6px #f4eddd}
+</style></head><body><canvas id="canvas" tabindex="0">浏览器不支持画布。</canvas>
+<div id="s"><div id="b"><i></i></div><p id="m">正在铺纸研墨</p><small>建议用电脑游玩，键盘配合鼠标；也支持手柄。</small></div>
+<script src="index.js"></script><script>
+{
+const C={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.wasm": 39514754, "index.pck": 56306436}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4},P={"index.wasm": {"gz": true, "len": 10054758, "raw": 39514754, "parts": ["wasm0.bin", "wasm1.bin"]}, "index.pck": {"gz": false, "len": 56306436, "raw": 56306436, "parts": ["pck0.bin", "pck1.bin", "pck2.bin", "pck3.bin", "pck4.bin", "pck5.bin", "pck6.bin"]}},$=i=>document.getElementById(i),tot=Object.values(P).reduce((a,p)=>a+p.len,0);let got=0;
+const say=t=>{$('m').textContent=t};
+const real=window.fetch.bind(window);
+async function part(n){for(let k=0;;k++){let mine=0;try{const r=await real(n);if(!r.ok)throw Error(n+' '+r.status);const rd=r.body.getReader(),o=[];for(;;){const{done,value}=await rd.read();if(done)break;o.push(value);mine+=value.length;got+=value.length;$('b').firstChild.style.width=Math.min(100,got/tot*100)+'%'}return new Blob(o)}catch(e){got-=mine;if(k>3)throw e;await new Promise(r=>setTimeout(r,800*(k+1)))}}}
+async function get(f){const p=P[f],b=new Blob(await Promise.all(p.parts.map(part)));return p.gz?new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b.arrayBuffer()}
+const done={};
+window.fetch=(u,o)=>{const f=String(u.url||u).split('/').pop().split('?')[0];return P[f]?(done[f]??=get(f)).then(b=>new Response(b,{headers:{'Content-Type':f.endsWith('wasm')?'application/wasm':'application/octet-stream','Content-Length':b.byteLength}})):real(u,o)};
+const miss=Engine.getMissingFeatures({threads:false});
+if(miss.length)say('这个浏览器缺少运行游戏所需的功能：'+miss.join('、'));
+else{const e=new Engine(C);C.canvas=$('canvas');e.startGame({canvas:$('canvas'),onProgress(a,b){if(b&&a>=b)say('画卷正在展开')}}).then(()=>{$('s').style.opacity=0;setTimeout(()=>$('s').remove(),1000);$('canvas').focus()},x=>say('未能启动：'+(x?.message||x)))}
+$('canvas').addEventListener('contextmenu',e=>e.preventDefault());
+}
+</script></body></html>
