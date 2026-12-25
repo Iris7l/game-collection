@@ -9,10 +9,10 @@ function sweep(R,S,pr,col,kind='p',closed=true,skip,hc){const p=[],n=[],c=[],ix=
 const ring=(x,y,r,n=6)=>Array.from({length:n},(_,i)=>[x+Math.cos(-i/n*TAU)*r,y+Math.sin(-i/n*TAU)*r]);
 const frame=q=>{const t=V(...q.t),u=V(...q.u),s=u.clone().cross(t).normalize();return new T3.Matrix4().makeBasis(s,u,t).setPosition(...q.p)};
 export function colors(type,pal){const c={...TYPES[type].color};if(pal>=0&&PAL[pal]){const P=PAL[pal];c.car=P.d;if(type=='steel'){c.rail=P.c;c.spine=P.a;c.support=P.b}else if(type=='wood'){c.rail=P.b;c.car=P.a}else c.car=P.a}return c}
-// heat：可选，返回每个采样点的颜色（建造时显示速度或受力）
-export function trackMesh(tr,pal,gh,o={}){const R=new Part(),c=colors(tr.type,pal),S=tr.S,ty=tr.type,N=S.length,hc=o.heat;const g=ty=='flume'?1.35:.62;const lift=i=>S[i].f=='lift',boost=i=>S[i].f=='boost',brake=i=>S[i].f=='brake';
-  if(ty=='flume'){sweep(R,S,[[-g,.55],[-g+.12,.55],[-g+.3,-.15],[g-.3,-.15],[g-.12,.55],[g,.55],[g-.2,-.38],[-g+.2,-.38]],c.rail,'m',true,null,hc);const W=S.map(q=>q);sweep(R,W,[[-g+.24,.12],[g-.24,.12]],'#7fd3ea','x',false)}
-  else{for(const s of[-g,g])sweep(R,S,ring(s,0,ty=='steel'?.12:.09),c.rail,ty=='steel'?'p':'c',true,null,hc);if(ty=='steel')sweep(R,S,ring(0,-.62,.27,8),c.spine,'p');else for(const s of[-g*.95,g*.95])sweep(R,S,[[s-.13,-.1],[s+.13,-.1],[s+.13,-.36],[s-.13,-.36]],c.spine,'m')}
+// heat：可选，每个采样点一个颜色（建造时显示速度或受力）
+export function trackMesh(tr,pal,gh,o={}){const R=new Part(),c=colors(tr.type,pal),S=tr.S,ty=tr.type,N=S.length,hc=o.heat&&(i=>{const q=o.heat[i];return q&&[q.r,q.g,q.b]});const g=ty=='flume'?1.35:.62;const lift=i=>S[i].f=='lift',boost=i=>S[i].f=='boost',brake=i=>S[i].f=='brake';
+  if(ty=='flume'){sweep(R,S,[[-g,.55],[-g+.12,.55],[-g+.3,-.15],[g-.3,-.15],[g-.12,.55],[g,.55],[g-.2,-.38],[-g+.2,-.38]],c.rail,hc?'e':'m',true,null,hc);const W=S.map(q=>q);sweep(R,W,[[-g+.24,.12],[g-.24,.12]],'#7fd3ea','x',false)}
+  else{for(const s of[-g,g])sweep(R,S,ring(s,0,hc?.2:ty=='steel'?.12:.09),c.rail,hc?'e':ty=='steel'?'p':'c',true,null,hc);if(ty=='steel')sweep(R,S,ring(0,-.62,.27,8),c.spine,'p');else for(const s of[-g*.95,g*.95])sweep(R,S,[[s-.13,-.1],[s+.13,-.1],[s+.13,-.36],[s-.13,-.36]],c.spine,'m')}
   // 枕木与提升链
   const st=ty=='steel'?3:2;for(let i=0;i<N-1;i+=st){const F=frame(S[i]);if(ty=='steel'){for(const s of[-1,1])R.a(box(.13,.13,.88,.02),c.spine,'p',F.clone().multiply(mx(s*.31,-.3,0,0,0,s*.72).multiply(mx(0,0,0,0,PI/2,0))))}else if(ty!='flume')R.a(box(1.75,.13,.26,.02),shade(c.spine,ty=='mine'?1.1:1.25),'m',F.clone().multiply(mx(0,-.18,0)));if(boost(i))R.a(box(.55,.1,.55,.03),'#5fe0ff','e',F.clone().multiply(mx(0,-.12,0)));if(brake(i)&&i%2==0)R.a(box(.3,.16,.8,.03),'#c04040','p',F.clone().multiply(mx(0,-.08,0)))}
   let L=[];const fl=()=>{if(L.length>2)sweep(R,L,[[-.07,.02],[.07,.02],[.07,-.08],[-.07,-.08]],'#3a3f4a','c');L=[]};for(let i=0;i<N;i++)lift(i)?L.push(S[i]):fl();fl();
