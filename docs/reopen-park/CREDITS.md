@@ -16,7 +16,12 @@
 | 傍晚音乐 Jazz Background Music Loop | Migfus20，Freesound | CC BY 4.0 |
 | 傍晚音乐 Calming Piano Loop 60bpm | Seth_Makes_Sounds，Freesound | CC0 1.0 |
 | 旋转木马的风琴声 Carousel/Merry-go-round | neilraouf，Freesound | CC0 1.0 |
-| 人群声 LS_34260_HK_Playground | kevp888，Freesound | CC BY 4.0 |
+| 人群声 Outdoors Walla、Outdoors Walla、outdoor community festival crowd ext medium active | brunoboselli、IENBA、kyles，Freesound | CC0 1.0 |
+| 笑声 small group laugh、small group laugh 6 | tim.kahn，Freesound | CC BY 4.0 |
+| 笑声 Small group of people laughing 3 | jorickhoofd，Freesound | CC BY 4.0 |
+| 笑声和欢呼 Cheer 1 short、Cheer 2、Laugh Group of Children、Children Cheering Inside School、laughs | jayfrosting、FunWithSound、Moulaythami、wrc4all，Freesound | CC0 1.0 |
+| 过山车上的尖叫 funfair France people screaming | barkenov，Freesound | CC0 1.0 |
+| 过山车上的尖叫 Roller Coaster Screams、fair02 | Marcy13、WIM，Freesound | CC BY 4.0 |
 | 清晨鸟鸣 European city park | ValentinPetiteau，Freesound | CC0 1.0 |
 | 夜晚虫鸣 Night Crickets Back Porch | hdfreema，Freesound | CC0 1.0 |
 | 雨声 Rain From Under An Umbrella | jordanrainer325，Freesound | CC0 1.0 |
