@@ -1,0 +1,8 @@
+// 雇人后点“去看看”、跟着走走；地块面板重开后点同一块
+export default async k=>{await k.click('text=自由建造');await k.wait(400);await k.click('.panel .btn.pri');await k.wait(2500);
+const ok=l=>k.ev(l=>{const p=G.world.C.position;return l+' 镜头 '+p.toArray().map(v=>+v.toFixed(1))+' 员工 '+G.sim.staff.map(q=>[q.n,q.x|0,q.z|0].join(' ')).join('；')},l).then(q=>console.log(q));
+await k.click('#bar >> text=员工');await k.wait(400);for(let i=0;i<3;i++){await k.p.locator('.panel button:has-text("雇用")').first().click();await k.wait(300)}
+for(let i=0;i<3;i++){if(i){await k.click('#bar >> text=员工');await k.wait(400)}await k.p.locator('.panel button:has-text("去看看")').nth(i).click();await k.wait(2200);await ok('去看看'+i);if(i==2)await k.shot('去看看')}
+await k.p.locator('#side button:has-text("跟着走走")').click();await k.wait(2500);await ok('跟着走走');await k.shot('跟着');await k.p.locator('#mode button:has-text("返回")').click();await k.wait(400);
+await k.ev(()=>{const s=G.sim;s.owned.fill(1);s.owned[7]=s.owned[24]=0;G.ui.parcels()});const at=async i=>{const b=await k.p.locator('.panel canvas').boundingBox();await k.p.mouse.click(b.x+(i%5+.5)*b.width/5,b.y+((i/5|0)+.5)*b.height/5);await k.wait(200);return k.p.locator('.panel button:has-text("买下")').count()};
+console.log('第一次点',await at(7));await k.ev(()=>{G.ui.closeModal();G.ui.parcels()});console.log('重开后点同一块',await at(7));await k.p.locator('.panel button:has-text("买下")').click();await k.wait(300);await k.ev(()=>{G.ui.closeModal();G.ui.parcels()});console.log('最后一块',await at(24));await k.shot('地块');await k.p.locator('.panel button:has-text("买下")').click();await k.wait(300);console.log('全部买下',await k.ev(()=>G.sim.owned.every(Boolean)))}
