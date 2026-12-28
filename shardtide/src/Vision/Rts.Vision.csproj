@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Rts.Vision</RootNamespace>
+    <AssemblyName>Rts.Vision</AssemblyName>
+    <Nullable>disable</Nullable>
+    <LangVersion>12</LangVersion>
+    <Optimize>true</Optimize>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <ProjectReference Include="../Core/Rts.Core.csproj" />
+  </ItemGroup>
+</Project>

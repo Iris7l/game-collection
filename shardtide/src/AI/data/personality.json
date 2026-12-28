@@ -1,0 +1,101 @@
+[
+ {
+  "Id": "aggressive",
+  "Name": "爱进攻",
+  "Motto": "潮水一退就会打过来。",
+  "Expand": 0.9,
+  "Harass": 1.15,
+  "Assault": 1.3,
+  "Defend": 0.85,
+  "Tech": 0.85,
+  "AttackRatio": 1.05,
+  "RetreatRatio": 0.62,
+  "Risk": 0.8,
+  "FirstAttackArmy": 8,
+  "WorkerShare": 0.95,
+  "TowerWish": 0.3,
+  "Age2": "military",
+  "Age3": "military",
+  "Openings": {
+   "shore_rush": 3,
+   "two_barracks": 2,
+   "clay_first": 1
+  },
+  "UnitTaste": {
+   "xt_heron": 1.3,
+   "xt_spear": 1.15,
+   "js_rhino": 1.35,
+   "js_jar": 1.1
+  },
+  "Resign": [
+   "这一窑烧得太急，是我输了。改日潮退，再来领教。",
+   "能攻的我都攻过了，输得心服。"
+  ]
+ },
+ {
+  "Id": "steadfast",
+  "Name": "爱防守",
+  "Motto": "先把家守好，攒够兵再出来。",
+  "Expand": 1.2,
+  "Harass": 0.75,
+  "Assault": 0.9,
+  "Defend": 1.2,
+  "Tech": 1.15,
+  "AttackRatio": 1.35,
+  "RetreatRatio": 0.85,
+  "Risk": 0.25,
+  "FirstAttackArmy": 16,
+  "WorkerShare": 1.1,
+  "TowerWish": 1.6,
+  "Age2": "economy",
+  "Age3": "military",
+  "Openings": {
+   "clay_first": 3,
+   "early_age": 2,
+   "two_barracks": 1
+  },
+  "UnitTaste": {
+   "xt_lotus": 1.3,
+   "xt_urn": 1.15,
+   "js_dragon": 1.3,
+   "js_tile": 1.1
+  },
+  "Resign": [
+   "墙还在，人却守不住了。这一局，我认输。",
+   "潮水带走了我攒下的一切，到此为止吧。"
+  ]
+ },
+ {
+  "Id": "cunning",
+  "Name": "爱偷袭",
+  "Motto": "很少从正面来，总想绕到后面。",
+  "Expand": 1.0,
+  "Harass": 1.4,
+  "Assault": 1.0,
+  "Defend": 1.0,
+  "Tech": 1.05,
+  "AttackRatio": 1.2,
+  "RetreatRatio": 0.8,
+  "Risk": 0.5,
+  "FirstAttackArmy": 12,
+  "WorkerShare": 1.0,
+  "TowerWish": 0.6,
+  "Age2": "military",
+  "Age3": "economy",
+  "Openings": {
+   "early_age": 3,
+   "clay_first": 2,
+   "shore_rush": 1
+  },
+  "UnitTaste": {
+   "xt_heron": 1.4,
+   "xt_gourd": 1.3,
+   "js_ember": 1.15,
+   "js_tile": 1.15
+  },
+  "Resign": [
+   "我布的局都被你看穿了，再拖下去也没有意思。",
+   "这回是你骗过了我。后会有期。"
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+《碎潮》素材与授权
+
+地面、岩石与泥沙材质：Poly Haven（polyhaven.com），CC0 1.0，经本作重新调色与合成。
+字体：思源黑体、思源宋体（Noto Sans SC、Noto Serif SC），SIL Open Font License 1.1，全文见 fonts 目录内的 OFL 文件。
+引擎：Godot Engine 4.7，MIT License。Copyright (c) 2014-present Godot Engine contributors。Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur。
+.NET 运行时：.NET Foundation，MIT License。
+配乐：本作原创，由程序合成。
+人物配音：由语音合成模型 Kokoro-82M v1.1-zh 生成，模型采用 Apache License 2.0。
+其余模型、动作、音效、着色器、布景、图标、文字与规则均为本作原创。

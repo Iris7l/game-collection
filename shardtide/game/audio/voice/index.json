@@ -1,0 +1,510 @@
+{
+ "105fe75d434a": {
+  "speaker": "阿汀",
+  "seconds": 10.74
+ },
+ "fea92d1c323f": {
+  "speaker": "阿汀",
+  "seconds": 10.17
+ },
+ "a58b78897b45": {
+  "speaker": "青婆",
+  "seconds": 14.63
+ },
+ "1b3f762db666": {
+  "speaker": "阿汀",
+  "seconds": 10.68
+ },
+ "2438ef299664": {
+  "speaker": "青婆",
+  "seconds": 11.11
+ },
+ "2b6e47349087": {
+  "speaker": "阿汀",
+  "seconds": 11.16
+ },
+ "10e31aeb3741": {
+  "speaker": "阿汀",
+  "seconds": 12.08
+ },
+ "6663710e6871": {
+  "speaker": "烬山哨兵",
+  "seconds": 5.32
+ },
+ "19bf3e2957f7": {
+  "speaker": "青婆",
+  "seconds": 12.02
+ },
+ "ea14067a0384": {
+  "speaker": "阿汀",
+  "seconds": 11.82
+ },
+ "a08710e27223": {
+  "speaker": "阿汀",
+  "seconds": 11.27
+ },
+ "bdfa43a96ee0": {
+  "speaker": "青婆",
+  "seconds": 8.61
+ },
+ "f9a2c0e5a33c": {
+  "speaker": "阿汀",
+  "seconds": 5.61
+ },
+ "fe66dfa21ec8": {
+  "speaker": "青婆",
+  "seconds": 6.67
+ },
+ "c1fed9256d2e": {
+  "speaker": "阿汀",
+  "seconds": 10.87
+ },
+ "2404279cab94": {
+  "speaker": "石砚",
+  "seconds": 8.57
+ },
+ "ea111c7aa749": {
+  "speaker": "青婆",
+  "seconds": 12.42
+ },
+ "e20e53d3ae42": {
+  "speaker": "石砚",
+  "seconds": 9.37
+ },
+ "279df9f2150f": {
+  "speaker": "石砚",
+  "seconds": 12.4
+ },
+ "be8aa0059a7b": {
+  "speaker": "岳山",
+  "seconds": 8.99
+ },
+ "750f4be16f54": {
+  "speaker": "石砚",
+  "seconds": 3.53
+ },
+ "a7f4a50442e2": {
+  "speaker": "石砚",
+  "seconds": 7.32
+ },
+ "46853329faec": {
+  "speaker": "青婆",
+  "seconds": 12.63
+ },
+ "fb6098026485": {
+  "speaker": "青婆",
+  "seconds": 13.58
+ },
+ "04977f9c8358": {
+  "speaker": "阿汀",
+  "seconds": 6.27
+ },
+ "e072755ef903": {
+  "speaker": "阿汀",
+  "seconds": 10.05
+ },
+ "368235887270": {
+  "speaker": "青婆",
+  "seconds": 8.85
+ },
+ "5bf09a57d961": {
+  "speaker": "阿汀",
+  "seconds": 4.04
+ },
+ "8563fd0078ca": {
+  "speaker": "石砚",
+  "seconds": 8.46
+ },
+ "f3689e088728": {
+  "speaker": "青婆",
+  "seconds": 10.12
+ },
+ "213ef1ea0361": {
+  "speaker": "阿汀",
+  "seconds": 6.13
+ },
+ "98ac7882cf21": {
+  "speaker": "石砚",
+  "seconds": 8.33
+ },
+ "161f8c65fe85": {
+  "speaker": "岳山",
+  "seconds": 3.66
+ },
+ "5cb9852fcbda": {
+  "speaker": "阿汀",
+  "seconds": 9.39
+ },
+ "973513080aeb": {
+  "speaker": "石砚",
+  "seconds": 13.29
+ },
+ "51229bdf0601": {
+  "speaker": "阿汀",
+  "seconds": 10.95
+ },
+ "de93d9a53a8c": {
+  "speaker": "沈渡",
+  "seconds": 12.51
+ },
+ "6a0fe74fd3ba": {
+  "speaker": "岳山",
+  "seconds": 8.43
+ },
+ "f02ae33f329b": {
+  "speaker": "石砚",
+  "seconds": 8.59
+ },
+ "3eb7d4b3b921": {
+  "speaker": "岳山",
+  "seconds": 3.59
+ },
+ "8e901625a68f": {
+  "speaker": "沈渡",
+  "seconds": 11.31
+ },
+ "68301a2e5378": {
+  "speaker": "石砚",
+  "seconds": 10.6
+ },
+ "f21d899b4c17": {
+  "speaker": "石砚",
+  "seconds": 8.58
+ },
+ "4c156ff1b3de": {
+  "speaker": "阿汀",
+  "seconds": 3.43
+ },
+ "416d6bba9145": {
+  "speaker": "阿汀",
+  "seconds": 3.46
+ },
+ "59707ba39ecb": {
+  "speaker": "阿汀",
+  "seconds": 5.11
+ },
+ "0b6d9c8ac043": {
+  "speaker": "阿汀",
+  "seconds": 4.4
+ },
+ "9c52e6463ffc": {
+  "speaker": "青婆",
+  "seconds": 3.42
+ },
+ "5f08d3239886": {
+  "speaker": "阿汀",
+  "seconds": 2.6
+ },
+ "42dbc67c71b2": {
+  "speaker": "沈渡",
+  "seconds": 13.06
+ },
+ "ae19f0e9e5b2": {
+  "speaker": "沈渡",
+  "seconds": 4.5
+ },
+ "23a0dbcdae7f": {
+  "speaker": "沈渡",
+  "seconds": 2.44
+ },
+ "2cb8c0e93e6c": {
+  "speaker": "沈渡",
+  "seconds": 4.17
+ },
+ "e610fbb93251": {
+  "speaker": "沈渡",
+  "seconds": 6.0
+ },
+ "dca15a448fdb": {
+  "speaker": "沈渡",
+  "seconds": 5.61
+ },
+ "1c26c37b94c3": {
+  "speaker": "陆沉",
+  "seconds": 5.41
+ },
+ "6e5c5ea4f7e6": {
+  "speaker": "陆沉",
+  "seconds": 4.15
+ },
+ "30057195c58e": {
+  "speaker": "陆沉",
+  "seconds": 3.6
+ },
+ "a97b6f2effa4": {
+  "speaker": "沈渡",
+  "seconds": 6.43
+ },
+ "f1e67bc45bc1": {
+  "speaker": "青婆",
+  "seconds": 12.42
+ },
+ "e698ba7fc359": {
+  "speaker": "阿汀",
+  "seconds": 8.1
+ },
+ "cc7e012d1ed8": {
+  "speaker": "阿汀",
+  "seconds": 5.86
+ },
+ "ad0d2032b5f6": {
+  "speaker": "阿汀",
+  "seconds": 5.81
+ },
+ "ee37e2100d8a": {
+  "speaker": "阿汀",
+  "seconds": 5.43
+ },
+ "a727e3589c5b": {
+  "speaker": "阿汀",
+  "seconds": 4.99
+ },
+ "46c474350e38": {
+  "speaker": "阿汀",
+  "seconds": 5.62
+ },
+ "f767bd24d4e8": {
+  "speaker": "窑工",
+  "seconds": 3.47
+ },
+ "28b62ddba43d": {
+  "speaker": "窑工",
+  "seconds": 3.02
+ },
+ "f5a5db15f0ef": {
+  "speaker": "窑工",
+  "seconds": 2.73
+ },
+ "d95a75aad3c0": {
+  "speaker": "窑工",
+  "seconds": 5.2
+ },
+ "80dbe5c0c74e": {
+  "speaker": "窑工",
+  "seconds": 3.15
+ },
+ "34c19e294a8b": {
+  "speaker": "阿汀",
+  "seconds": 9.94
+ },
+ "c3979fdf560f": {
+  "speaker": "石砚",
+  "seconds": 9.0
+ },
+ "57f34fb6b057": {
+  "speaker": "阿汀",
+  "seconds": 11.03
+ },
+ "36ed59c71696": {
+  "speaker": "沈渡",
+  "seconds": 8.32
+ },
+ "e1a804cfe367": {
+  "speaker": "青婆",
+  "seconds": 10.61
+ },
+ "1e960775338b": {
+  "speaker": "岳山",
+  "seconds": 8.12
+ },
+ "10aefad5e434": {
+  "speaker": "石砚",
+  "seconds": 4.68
+ },
+ "3c515ed2a01b": {
+  "speaker": "青婆",
+  "seconds": 16.18
+ },
+ "591d85c09e1d": {
+  "speaker": "阿汀",
+  "seconds": 9.66
+ },
+ "d17bc9ce0581": {
+  "speaker": "岳山",
+  "seconds": 10.13
+ },
+ "438368d8dcec": {
+  "speaker": "岳山",
+  "seconds": 4.26
+ },
+ "218a9262404e": {
+  "speaker": "岳山",
+  "seconds": 4.55
+ },
+ "f8807c80c335": {
+  "speaker": "青婆",
+  "seconds": 13.3
+ },
+ "2728f4a861f7": {
+  "speaker": "青婆",
+  "seconds": 12.15
+ },
+ "0bd2afc79fa4": {
+  "speaker": "青婆",
+  "seconds": 9.71
+ },
+ "18c0f6912a75": {
+  "speaker": "石砚",
+  "seconds": 7.71
+ },
+ "2e43e8ddff8f": {
+  "speaker": "沈渡",
+  "seconds": 3.55
+ },
+ "5069811d70af": {
+  "speaker": "沈渡",
+  "seconds": 12.14
+ },
+ "f9228afc75b1": {
+  "speaker": "石砚",
+  "seconds": 10.83
+ },
+ "97435e1eb439": {
+  "speaker": "岳山",
+  "seconds": 11.77
+ },
+ "0b8421b26a00": {
+  "speaker": "陆沉",
+  "seconds": 10.1
+ },
+ "c987c03f65d0": {
+  "speaker": "阿汀",
+  "seconds": 3.74
+ },
+ "275ca6f7ae0a": {
+  "speaker": "阿汀",
+  "seconds": 7.16
+ },
+ "ef4bbfc9b680": {
+  "speaker": "岳山",
+  "seconds": 4.41
+ },
+ "4ad7ed791fd1": {
+  "speaker": "石砚",
+  "seconds": 7.81
+ },
+ "06442440b63d": {
+  "speaker": "青婆",
+  "seconds": 6.44
+ },
+ "37334c7677f8": {
+  "speaker": "陆沉",
+  "seconds": 3.17
+ },
+ "4a82bf473b00": {
+  "speaker": "沈渡",
+  "seconds": 10.36
+ },
+ "b148f7fc512d": {
+  "speaker": "青婆",
+  "seconds": 8.58
+ },
+ "4e29cf4b4759": {
+  "speaker": "石砚",
+  "seconds": 7.17
+ },
+ "d2d6d8b1d668": {
+  "speaker": "沈渡",
+  "seconds": 6.64
+ },
+ "f028f3cf808e": {
+  "speaker": "岛上的瓦弩手",
+  "seconds": 8.08
+ },
+ "4cdce12fc9f2": {
+  "speaker": "岛上的瓦弩手",
+  "seconds": 7.01
+ },
+ "a37c95ec1005": {
+  "speaker": "岛上的瓦弩手",
+  "seconds": 10.68
+ },
+ "359795d441b4": {
+  "speaker": "岛上的瓦弩手",
+  "seconds": 10.67
+ },
+ "89d7de8bf60a": {
+  "speaker": "岛上的人",
+  "seconds": 6.93
+ },
+ "e521530438bc": {
+  "speaker": "岛上的人",
+  "seconds": 5.92
+ },
+ "2138b5a6825b": {
+  "speaker": "岛上的人",
+  "seconds": 10.73
+ },
+ "0c7ce8bc70df": {
+  "speaker": "岛上的人",
+  "seconds": 10.02
+ },
+ "2540340ecd99": {
+  "speaker": "阿汀",
+  "seconds": 4.36
+ },
+ "3aaa82906c0f": {
+  "speaker": "陆沉",
+  "seconds": 7.77
+ },
+ "db4181658d70": {
+  "speaker": "沈渡",
+  "seconds": 8.71
+ },
+ "14d31836001b": {
+  "speaker": "陆沉",
+  "seconds": 2.33
+ },
+ "ce97018ab5ac": {
+  "speaker": "石砚",
+  "seconds": 15.26
+ },
+ "674d3b3a12fb": {
+  "speaker": "青婆",
+  "seconds": 11.16
+ },
+ "7f09a703f091": {
+  "speaker": "阿汀",
+  "seconds": 3.72
+ },
+ "9d40aec437b4": {
+  "speaker": "汐庭长老",
+  "seconds": 7.55
+ },
+ "02dd3f5ba470": {
+  "speaker": "沈渡",
+  "seconds": 6.94
+ },
+ "3afeaa03cc1a": {
+  "speaker": "岳山",
+  "seconds": 5.44
+ },
+ "4b053ceac0ff": {
+  "speaker": "岳山",
+  "seconds": 9.75
+ },
+ "168fe6a029d3": {
+  "speaker": "沈渡",
+  "seconds": 9.66
+ },
+ "78e4c00e1fc5": {
+  "speaker": "陆沉",
+  "seconds": 3.39
+ },
+ "5a7dac21d2b1": {
+  "speaker": "烬山长老",
+  "seconds": 10.18
+ },
+ "d725d0f4444a": {
+  "speaker": "青婆",
+  "seconds": 5.4
+ },
+ "bb5e53cfbf12": {
+  "speaker": "青婆",
+  "seconds": 5.33
+ },
+ "9ab173d128b2": {
+  "speaker": "沈渡",
+  "seconds": 7.43
+ }
+}

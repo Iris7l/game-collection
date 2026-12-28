@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><RootNamespace>Rts.Balance</RootNamespace><AssemblyName>Rts.Balance</AssemblyName><Nullable>disable</Nullable><LangVersion>12</LangVersion><Optimize>true</Optimize><OutputType>Exe</OutputType><InvariantGlobalization>true</InvariantGlobalization><SatelliteResourceLanguages>en</SatelliteResourceLanguages><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+<ItemGroup><Compile Include="Data/*.cs;Battle/*.cs;Economy/*.cs;Match/*.cs;Program.cs" /></ItemGroup>
+<ItemGroup><ProjectReference Include="../Core/Rts.Core.csproj" /></ItemGroup></Project>

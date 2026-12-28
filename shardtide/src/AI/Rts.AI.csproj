@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Rts.AI</RootNamespace>
+    <AssemblyName>Rts.AI</AssemblyName>
+    <Nullable>disable</Nullable>
+    <LangVersion>12</LangVersion>
+    <Optimize>true</Optimize>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <None Include="data/*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="ai" />
+    <ProjectReference Include="../Core/Rts.Core.csproj" />
+  </ItemGroup>
+</Project>

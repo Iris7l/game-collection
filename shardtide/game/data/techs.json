@@ -1,0 +1,996 @@
+[
+ {
+  "id": "xt_age2a",
+  "name": "蓄水池",
+  "faction": "xt",
+  "kind": "age",
+  "tier": 2,
+  "at": "xt_age2a",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "gather.shallowGather",
+    "op": "set",
+    "value": 0.6
+   },
+   {
+    "target": "rule",
+    "path": "gather.uplandTrip",
+    "op": "add",
+    "value": 1
+   }
+  ],
+  "desc": "换二火。泥坑被浅水淹没时，工人仍能继续采，台地上的泥坑每趟也采得更多。",
+  "why": "经济路线：每轮潮水多出约十八秒的采泥时间，但多待的这段时间工人最容易被抓。"
+ },
+ {
+  "id": "xt_age2b",
+  "name": "听潮阁",
+  "faction": "xt",
+  "kind": "age",
+  "tier": 2,
+  "at": "xt_age2b",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "tide.shallowSpeed",
+    "op": "set",
+    "value": 1.0
+   },
+   {
+    "target": "rule",
+    "path": "factions.xt.ebbWindow",
+    "op": "add",
+    "value": 30
+   }
+  ],
+  "desc": "换二火。部队走浅水不再变慢，退潮后加速和恢复的时间也更长。",
+  "why": "军事路线：把“退潮后三十秒”的进攻窗口延长到六十秒，浅水变成汐庭的路。"
+ },
+ {
+  "id": "xt_age3a",
+  "name": "千釉斋",
+  "faction": "xt",
+  "kind": "age",
+  "tier": 3,
+  "at": "xt_age3a",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "shards.toGlaze",
+    "op": "set",
+    "value": 0.6
+   },
+   {
+    "target": "rule",
+    "path": "combat.goldGlazePctOfCost",
+    "op": "mul",
+    "value": 0.5
+   }
+  ],
+  "desc": "换三火。捡回来的碎片能换到更多釉料，修补重伤的部队也更省釉料。",
+  "why": "经济路线：鼓励留在战场上捡碎片、把裂过的兵修好，奖励打了胜仗又守得住滩涂的人。"
+ },
+ {
+  "id": "xt_age3b",
+  "name": "镇海坊",
+  "faction": "xt",
+  "kind": "age",
+  "tier": 3,
+  "at": "xt_age3b",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "abilities.surge.cooldown",
+    "op": "set",
+    "value": 9
+   },
+   {
+    "target": "rule",
+    "path": "factions.xt.waterRegenPct",
+    "op": "set",
+    "value": 0.008
+   }
+  ],
+  "desc": "换三火。海瓮推浪更频繁，能下水的部队停在水里会慢慢恢复。",
+  "why": "军事路线：两栖部队可以退进水里休整，对手必须赶在涨潮前收尾。"
+ },
+ {
+  "id": "xt_long_neck",
+  "name": "接颈长枪",
+  "faction": "xt",
+  "kind": "tech",
+  "tier": 1,
+  "at": "xt_lab",
+  "cost": {
+   "clay": 100,
+   "glaze": 25
+  },
+  "time": 35,
+  "requires": [],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "xt_spear"
+    ],
+    "path": "weapons.0.range",
+    "op": "add",
+    "value": 0.7
+   }
+  ],
+  "desc": "长颈卫的枪更长，站在第二排也能刺到敌人。",
+  "why": "人多时近战只有前排出手；射程由 1.4 增到 2.1 后两排同时输出，隘口处收益最大。"
+ },
+ {
+  "id": "xt_crackle",
+  "name": "开片珠",
+  "faction": "xt",
+  "kind": "tech",
+  "tier": 1,
+  "at": "xt_lab",
+  "cost": {
+   "clay": 100,
+   "glaze": 50
+  },
+  "time": 40,
+  "requires": [],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "xt_sling"
+    ],
+    "path": "weapons.0.bonus.thin",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "desc": "投珠手打薄胎部队更疼。",
+  "why": "断点：击碎抛炭手由六发减到五发，击碎投珠手由五发减到四发。"
+ },
+ {
+  "id": "xt_plunge",
+  "name": "掠水",
+  "faction": "xt",
+  "kind": "tech",
+  "tier": 2,
+  "at": "xt_lab",
+  "cost": {
+   "clay": 120,
+   "glaze": 60
+  },
+  "time": 45,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "xt_heron"
+    ],
+    "grant": "plunge"
+   }
+  ],
+  "desc": "鹭骑跑起来以后，第一下攻击会特别重。",
+  "why": "奖励打一下就走、绕一圈再来的用法，站着对砍没有收益。"
+ },
+ {
+  "id": "xt_twin_spout",
+  "name": "双流嘴",
+  "faction": "xt",
+  "kind": "tech",
+  "tier": 2,
+  "at": "xt_lab",
+  "cost": {
+   "clay": 120,
+   "glaze": 90
+  },
+  "time": 50,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "abilities.mend.maxTargets",
+    "op": "set",
+    "value": 2
+   }
+  ],
+  "desc": "执壶可以同时修补两个同伴。",
+  "why": "从照看一个重器变成照看一条战线，也更值得对手先去除掉。"
+ },
+ {
+  "id": "xt_quick_bloom",
+  "name": "疾绽",
+  "faction": "xt",
+  "kind": "tech",
+  "tier": 2,
+  "at": "xt_lab",
+  "cost": {
+   "clay": 140,
+   "glaze": 90
+  },
+  "time": 50,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "abilities.deploy.setup",
+    "op": "set",
+    "value": 0.7
+   },
+   {
+    "target": "rule",
+    "path": "abilities.deploy.pack",
+    "op": "set",
+    "value": 0.4
+   }
+  ],
+  "desc": "莲座架设和收起都快得多。",
+  "why": "架设由一点五秒缩到零点七秒，莲座可以跟着战线一步一步往前挪。"
+ },
+ {
+  "id": "xt_deep_belly",
+  "name": "深腹",
+  "faction": "xt",
+  "kind": "tech",
+  "tier": 3,
+  "at": "xt_lab",
+  "cost": {
+   "clay": 200,
+   "glaze": 140
+  },
+  "time": 60,
+  "requires": [
+   "age3"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "xt_gourd"
+    ],
+    "path": "weapons.0.range",
+    "op": "add",
+    "value": 1.5
+   }
+  ],
+  "desc": "浮葫的射程更远。",
+  "why": "射程由 7 增到 8.5，越过瓦弩手的射程，后期不至于被瓦弩手压住。"
+ },
+ {
+  "id": "xt_reglaze",
+  "name": "覆釉",
+  "faction": "xt",
+  "kind": "tech",
+  "tier": 3,
+  "at": "xt_lab",
+  "cost": {
+   "clay": 260,
+   "glaze": 180
+  },
+  "time": 70,
+  "requires": [
+   "age3"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "tags": [
+     "thin"
+    ],
+    "path": "armor",
+    "op": "add",
+    "value": 1
+   }
+  ],
+  "desc": "所有薄胎部队都更耐打。",
+  "why": "薄胎护胎由零到一：抛炭手的余火照旧，低伤快打的单位明显吃亏。"
+ },
+ {
+  "id": "js_age2a",
+  "name": "炭场",
+  "faction": "js",
+  "kind": "age",
+  "tier": 2,
+  "at": "js_age2a",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "combat.heatSeconds",
+    "op": "set",
+    "value": 110
+   },
+   {
+    "target": "rule",
+    "path": "kiln.batchFactor",
+    "op": "set",
+    "value": 0.48
+   }
+  ],
+  "desc": "换二火。部队身上的余温能保持更久，同一窑里多造几个兵也更快。",
+  "why": "经济路线：余温由六十秒延到一百一十秒，足够从家里走到对手门口仍是热的。"
+ },
+ {
+  "id": "js_age2b",
+  "name": "铁匠炉",
+  "faction": "js",
+  "kind": "age",
+  "tier": 2,
+  "at": "js_age2b",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "js_jar"
+    ],
+    "path": "armor",
+    "op": "add",
+    "value": 1
+   },
+   {
+    "target": "unit",
+    "ids": [
+     "js_jar"
+    ],
+    "path": "speed",
+    "op": "add",
+    "value": 0.2
+   }
+  ],
+  "desc": "换二火。盾罐更结实，走得也更快。",
+  "why": "军事路线：盾罐护胎由一到二，投珠手打它几乎只剩保底伤害，对手必须换上长枪或莲座。"
+ },
+ {
+  "id": "js_age3a",
+  "name": "窑神祠",
+  "faction": "js",
+  "kind": "age",
+  "tier": 3,
+  "at": "js_age3a",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "kiln.maxBatch",
+    "op": "set",
+    "value": 8
+   },
+   {
+    "target": "rule",
+    "path": "combat.heatDamage",
+    "op": "add",
+    "value": 0.05
+   }
+  ],
+  "desc": "换三火。一窑最多可以同时造八个兵，带着余温时打得更疼。",
+  "why": "经济路线：一次性补满一支部队；代价是整窑都押在一座建筑里，被拆就全毁。"
+ },
+ {
+  "id": "js_age3b",
+  "name": "攻城作",
+  "faction": "js",
+  "kind": "age",
+  "tier": 3,
+  "at": "js_age3b",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "js_dragon"
+    ],
+    "path": "weapons.0.range",
+    "op": "add",
+    "value": 2
+   },
+   {
+    "target": "unit",
+    "ids": [
+     "js_dragon"
+    ],
+    "path": "weapons.0.minRange",
+    "op": "set",
+    "value": 3
+   }
+  ],
+  "desc": "换三火。龙窑炮打得更远，近处的死角也变小。",
+  "why": "军事路线：射程十五，超过所有塔与莲座，用来结束守得很死的对局。"
+ },
+ {
+  "id": "js_wet_clay",
+  "name": "湿泥衣",
+  "faction": "js",
+  "kind": "tech",
+  "tier": 1,
+  "at": "js_lab",
+  "cost": {
+   "clay": 100,
+   "glaze": 25
+  },
+  "time": 35,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "factions.js.shallowQuenchesHeat",
+    "op": "set",
+    "value": false
+   }
+  ],
+  "desc": "部队走过浅水时，身上的余温不会熄灭。",
+  "why": "解除烬山最大的软肋，滩涂进攻从此可行。"
+ },
+ {
+  "id": "js_fire_oil",
+  "name": "松脂炭",
+  "faction": "js",
+  "kind": "tech",
+  "tier": 1,
+  "at": "js_lab",
+  "cost": {
+   "clay": 100,
+   "glaze": 50
+  },
+  "time": 40,
+  "requires": [],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "js_ember"
+    ],
+    "path": "weapons.0.burn",
+    "op": "set",
+    "value": [
+     3,
+     5
+    ]
+   }
+  ],
+  "desc": "抛炭手点着的火烧得更久，也更疼。",
+  "why": "每次点燃的总伤由六点增到十五点；燃烧不叠加，因此奖励分散点火，不奖励集火。"
+ },
+ {
+  "id": "js_heavy_bolt",
+  "name": "重矢",
+  "faction": "js",
+  "kind": "tech",
+  "tier": 2,
+  "at": "js_lab",
+  "cost": {
+   "clay": 130,
+   "glaze": 80
+  },
+  "time": 50,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "js_tile"
+    ],
+    "path": "weapons.0.bonus.thick",
+    "op": "add",
+    "value": 5
+   }
+  ],
+  "desc": "瓦弩手打厚胎部队更疼。",
+  "why": "断点：击碎浮葫由七发减到六发，击碎莲座由五发减到四发。"
+ },
+ {
+  "id": "js_horn",
+  "name": "砺角",
+  "faction": "js",
+  "kind": "tech",
+  "tier": 2,
+  "at": "js_lab",
+  "cost": {
+   "clay": 140,
+   "glaze": 70
+  },
+  "time": 50,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "abilities.charge.cooldown",
+    "op": "set",
+    "value": 7
+   },
+   {
+    "target": "rule",
+    "path": "abilities.charge.minDist",
+    "op": "set",
+    "value": 2.0
+   }
+  ],
+  "desc": "陶犀冲撞的间隔更短，离得近也能冲起来。",
+  "why": "冲撞间隔由十二秒减到七秒，陶犀由一次性的撞门锤变成反复拉开再冲的骑兵。"
+ },
+ {
+  "id": "js_ram_earth",
+  "name": "版筑",
+  "faction": "js",
+  "kind": "tech",
+  "tier": 2,
+  "at": "js_lab",
+  "cost": {
+   "clay": 120,
+   "glaze": 40
+  },
+  "time": 45,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "building",
+    "ids": [
+     "js_wall"
+    ],
+    "path": "hp",
+    "op": "add",
+    "value": 280
+   },
+   {
+    "target": "building",
+    "ids": [
+     "js_wall"
+    ],
+    "path": "buildTime",
+    "op": "set",
+    "value": 2
+   },
+   {
+    "target": "building",
+    "ids": [
+     "js_gate"
+    ],
+    "path": "hp",
+    "op": "add",
+    "value": 400
+   }
+  ],
+  "desc": "墙修得更快，墙和窑门也更结实。",
+  "why": "墙的用途由拖延片刻变成分割战场，对手需要莲座或海瓮才拆得动。"
+ },
+ {
+  "id": "js_rollers",
+  "name": "滚木",
+  "faction": "js",
+  "kind": "tech",
+  "tier": 3,
+  "at": "js_lab",
+  "cost": {
+   "clay": 180,
+   "glaze": 120
+  },
+  "time": 55,
+  "requires": [
+   "age3"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "js_dragon"
+    ],
+    "path": "speed",
+    "op": "add",
+    "value": 0.7
+   },
+   {
+    "target": "unit",
+    "ids": [
+     "js_dragon"
+    ],
+    "path": "turn",
+    "op": "mul",
+    "value": 1.6
+   }
+  ],
+  "desc": "龙窑炮走得更快，转向也更灵活。",
+  "why": "龙窑炮追得上盾罐的步子，也有机会在被绕后之前撤走。"
+ },
+ {
+  "id": "js_thick_slip",
+  "name": "厚浆",
+  "faction": "js",
+  "kind": "tech",
+  "tier": 3,
+  "at": "js_lab",
+  "cost": {
+   "clay": 280,
+   "glaze": 200
+  },
+  "time": 70,
+  "requires": [
+   "age3"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "tags": [
+     "thick"
+    ],
+    "path": "armor",
+    "op": "add",
+    "value": 1
+   }
+  ],
+  "desc": "所有厚胎部队都更耐打。",
+  "why": "厚胎护胎加一：专门削弱投珠手与长颈卫这类单发不高的部队，逼对手转向莲座与浮葫。"
+ },
+ {
+  "id": "ny_age2a",
+  "name": "养水塘",
+  "faction": "ny",
+  "kind": "age",
+  "tier": 2,
+  "at": "ny_age2a",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "factions.ny.underGather",
+    "op": "set",
+    "value": 0.9
+   }
+  ],
+  "desc": "涨潮以后，拾泥人在水下采泥几乎和平时一样快。",
+  "why": "经济路线"
+ },
+ {
+  "id": "ny_age2b",
+  "name": "暗渠",
+  "faction": "ny",
+  "kind": "age",
+  "tier": 2,
+  "at": "ny_age2b",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "factions.ny.lurkMove",
+    "op": "set",
+    "value": true
+   },
+   {
+    "target": "rule",
+    "path": "factions.ny.swimSpeed",
+    "op": "add",
+    "value": 0.1
+   }
+  ],
+  "desc": "部队在深水里移动时也不会露出身形，游得也更快。",
+  "why": "军事路线"
+ },
+ {
+  "id": "ny_age3a",
+  "name": "淤田",
+  "faction": "ny",
+  "kind": "age",
+  "tier": 3,
+  "at": "ny_age3a",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "factions.ny.refund",
+    "op": "set",
+    "value": 0.35
+   }
+  ],
+  "desc": "阵亡的部队会化回泥里，陶土能收回一部分。",
+  "why": "经济路线"
+ },
+ {
+  "id": "ny_age3b",
+  "name": "沉渊口",
+  "faction": "ny",
+  "kind": "age",
+  "tier": 3,
+  "at": "ny_age3b",
+  "cost": {
+   "clay": 0,
+   "glaze": 0
+  },
+  "time": 0,
+  "requires": [],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "factions.ny.dampRegen",
+    "op": "set",
+    "value": 0.012
+   },
+   {
+    "target": "rule",
+    "path": "factions.ny.dampSeconds",
+    "op": "add",
+    "value": 20
+   }
+  ],
+  "desc": "身上湿着的时候伤口合得更快，离开水以后也能湿得更久。",
+  "why": "军事路线"
+ },
+ {
+  "id": "ny_shell",
+  "name": "贝甲",
+  "faction": "ny",
+  "kind": "tech",
+  "tier": 1,
+  "at": "ny_lab",
+  "cost": {
+   "clay": 100,
+   "glaze": 25
+  },
+  "time": 35,
+  "requires": [],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "ny_clod"
+    ],
+    "path": "armor",
+    "op": "add",
+    "value": 1
+   }
+  ],
+  "desc": "泥丁披上蚌壳，更耐打。",
+  "why": ""
+ },
+ {
+  "id": "ny_sticky",
+  "name": "胶泥",
+  "faction": "ny",
+  "kind": "tech",
+  "tier": 1,
+  "at": "ny_lab",
+  "cost": {
+   "clay": 100,
+   "glaze": 50
+  },
+  "time": 40,
+  "requires": [],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "ny_reed"
+    ],
+    "path": "weapons.0.slow",
+    "op": "set",
+    "value": 2.5
+   },
+   {
+    "target": "rule",
+    "path": "factions.ny.slowMult",
+    "op": "set",
+    "value": 0.6
+   }
+  ],
+  "desc": "吹管手的泥丸更黏，敌人被打中后走得更慢，也慢得更久。",
+  "why": ""
+ },
+ {
+  "id": "ny_ambush",
+  "name": "伏击",
+  "faction": "ny",
+  "kind": "tech",
+  "tier": 2,
+  "at": "ny_lab",
+  "cost": {
+   "clay": 120,
+   "glaze": 60
+  },
+  "time": 45,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "factions.ny.ambushDamage",
+    "op": "set",
+    "value": 32
+   }
+  ],
+  "desc": "滩鳗从水下扑出来的第一口更重。",
+  "why": ""
+ },
+ {
+  "id": "ny_claw",
+  "name": "磨螯",
+  "faction": "ny",
+  "kind": "tech",
+  "tier": 2,
+  "at": "ny_lab",
+  "cost": {
+   "clay": 140,
+   "glaze": 70
+  },
+  "time": 50,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "ny_crab"
+    ],
+    "path": "weapons.0.bonus.thick",
+    "op": "add",
+    "value": 6
+   },
+   {
+    "target": "unit",
+    "ids": [
+     "ny_crab"
+    ],
+    "path": "weapons.0.bonus.building",
+    "op": "add",
+    "value": 18
+   }
+  ],
+  "desc": "泥蟹的大螯更利，夹厚胎和拆房子都更快。",
+  "why": ""
+ },
+ {
+  "id": "ny_damp",
+  "name": "保湿",
+  "faction": "ny",
+  "kind": "tech",
+  "tier": 2,
+  "at": "ny_lab",
+  "cost": {
+   "clay": 100,
+   "glaze": 60
+  },
+  "time": 45,
+  "requires": [
+   "age2"
+  ],
+  "effects": [
+   {
+    "target": "rule",
+    "path": "factions.ny.dampSeconds",
+    "op": "add",
+    "value": 40
+   }
+  ],
+  "desc": "部队离开水以后，身上能湿得更久。",
+  "why": ""
+ },
+ {
+  "id": "ny_bloat",
+  "name": "鼓囊",
+  "faction": "ny",
+  "kind": "tech",
+  "tier": 3,
+  "at": "ny_lab",
+  "cost": {
+   "clay": 180,
+   "glaze": 120
+  },
+  "time": 55,
+  "requires": [
+   "age3"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "ny_toad"
+    ],
+    "path": "weapons.0.range",
+    "op": "add",
+    "value": 2
+   }
+  ],
+  "desc": "泥蟾的喉囊鼓得更大，泥弹吐得更远。",
+  "why": ""
+ },
+ {
+  "id": "ny_remould",
+  "name": "再捏",
+  "faction": "ny",
+  "kind": "tech",
+  "tier": 3,
+  "at": "ny_lab",
+  "cost": {
+   "clay": 260,
+   "glaze": 160
+  },
+  "time": 65,
+  "requires": [
+   "age3"
+  ],
+  "effects": [
+   {
+    "target": "unit",
+    "ids": [
+     "ny_mound"
+    ],
+    "path": "split.1",
+    "op": "set",
+    "value": 7
+   }
+  ],
+  "desc": "泥丘倒下以后，能散成更多的泥丁。",
+  "why": ""
+ }
+]

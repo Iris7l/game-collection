@@ -1,0 +1,10 @@
+[
+  { "Id": "clay_first", "Name": "先采泥，后造兵", "Workers": 24, "Until": 270, "Steps": [
+    { "Do": "Supply", "At": 15 }, { "Do": "Depot", "At": 17 }, { "Do": "Barracks", "At": 19 }, { "Do": "Supply", "At": 24, "N": 2 }, { "Do": "Barracks", "At": 28, "N": 2 }, { "Do": "Supply", "At": 32, "N": 3 }, { "Do": "Age2", "At": 34 } ] },
+  { "Id": "two_barracks", "Name": "双窑起手", "Workers": 19, "Until": 240, "Steps": [
+    { "Do": "Barracks", "At": 14 }, { "Do": "Supply", "At": 16 }, { "Do": "Barracks", "At": 19, "N": 2 }, { "Do": "Depot", "At": 23 }, { "Do": "Supply", "At": 24, "N": 2 }, { "Do": "Supply", "At": 32, "N": 3 }, { "Do": "Age2", "At": 36 } ] },
+  { "Id": "shore_rush", "Name": "第一次退潮便抢滩", "Workers": 17, "Until": 210, "Shore": true, "Steps": [
+    { "Do": "Barracks", "At": 12 }, { "Do": "Supply", "At": 15 }, { "Do": "Barracks", "At": 18, "N": 2 }, { "Do": "Supply", "At": 24, "N": 2 }, { "Do": "Depot", "At": 26 }, { "Do": "Supply", "At": 31, "N": 3 }, { "Do": "Age2", "At": 36 } ] },
+  { "Id": "early_age", "Name": "提早换火", "Workers": 21, "Until": 260, "Steps": [
+    { "Do": "Barracks", "At": 14 }, { "Do": "Supply", "At": 16 }, { "Do": "Depot", "At": 18 }, { "Do": "Supply", "At": 23, "N": 2 }, { "Do": "Age2", "At": 24 }, { "Do": "Works", "At": 27 }, { "Do": "Supply", "At": 32, "N": 3 } ] }
+]
