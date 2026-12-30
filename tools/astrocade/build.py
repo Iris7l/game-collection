@@ -9,9 +9,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 GAMES = {
-    'blast-out': 'BLAST OUT!', 'boom-party': 'BOOM PARTY!', 'gold-rush-party': 'GOLD RUSH PARTY!',
-    'merge-my-monster': 'MERGE MY MONSTER!', 'one-last-thing': 'ONE LAST THING!',
-    'restore-everything': 'RESTORE EVERYTHING!',
+    'blast-out': 'BLAST OUT!', 'gold-rush-party': 'GOLD RUSH PARTY!',
 }
 WRAP = '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

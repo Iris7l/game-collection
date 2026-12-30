@@ -22,18 +22,11 @@
 | 超重行李 (Excess Baggage) | 3D 背包构筑，类似 Backpack Battles 和背包英雄 | [网页在线玩](https://iris7l.github.io/game-collection/excess-baggage/) | [excess-baggage](excess-baggage/) |
 | 锅气 (Wok Hei) | 卡牌构筑，类似小丑牌 | [网页在线玩](https://iris7l.github.io/game-collection/wok-hei/) | [wok-hei](wok-hei/) |
 | 崖上人家 (Cliffside Town) | 3D 建造经营，制作中 | [网页在线玩](https://iris7l.github.io/game-collection/cliffside-town/) | [cliffside-town](cliffside-town/) |
-| 一笔封妖 (One Stroke) | 幸存者类，画圈封印 | [网页在线玩](https://iris7l.github.io/game-collection/one-stroke/) | [one-stroke](one-stroke/) |
 | 碎潮 (Shardtide) 1.3.1 | 3D 即时战略，类似星际争霸加帝国时代 | [下载 Mac 版](https://iris7l.github.io/game-collection/shardtide/) | [shardtide](shardtide/) |
 | 岚道 (Landao) 1.0.1 | 3D 写实赛车，类似极限竞速：地平线 | [下载 Mac 版](https://iris7l.github.io/game-collection/landao/) | [landao](landao/) |
 | 梯潮港夜班当铺 (NOCTURNE) 1.3.0 | 夜班当铺经营 | [下载 Mac 版](https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip) | [nocturne](nocturne/) |
 | 枯海 (Dry Sea) 0.1.2 | 开放世界小队沙盒，类似 Kenshi，制作中 | [下载 Mac 版](https://github.com/Iris7l/game-collection/tree/main/dry-sea#下载) | [dry-sea](dry-sea/) |
-| 网吧模拟器 (Internet Cafe Sim) | 3D 第一人称经营 | [网页在线玩](https://iris7l.github.io/game-collection/internet-cafe-sim/) | [internet-cafe-sim](internet-cafe-sim/) |
-| 跑酷冲刺 (Runner Game) | 跑酷 | [网页在线玩](https://iris7l.github.io/game-collection/runner-game/) | [runner-game](runner-game/) |
 | BLAST OUT! | 平台击飞对战 | [网页在线玩](https://iris7l.github.io/game-collection/blast-out/) | [blast-out](blast-out/) |
-| BOOM PARTY! | 炸弹对战 | [网页在线玩](https://iris7l.github.io/game-collection/boom-party/) | [boom-party](boom-party/) |
 | GOLD RUSH PARTY! | 黄金矿工 | [网页在线玩](https://iris7l.github.io/game-collection/gold-rush-party/) | [gold-rush-party](gold-rush-party/) |
-| MERGE MY MONSTER! | 物理合成 | [网页在线玩](https://iris7l.github.io/game-collection/merge-my-monster/) | [merge-my-monster](merge-my-monster/) |
-| ONE LAST THING! | 收纳拼放 | [网页在线玩](https://iris7l.github.io/game-collection/one-last-thing/) | [one-last-thing](one-last-thing/) |
-| RESTORE EVERYTHING! | 修复清洁 | [网页在线玩](https://iris7l.github.io/game-collection/restore-everything/) | [restore-everything](restore-everything/) |
 
 游戏目录网页：https://iris7l.github.io/game-collection/
