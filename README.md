@@ -21,7 +21,7 @@
 | 巷口小馆 (Alley Bistro) | 3D 餐厅经营，类似胡闹厨房加 PlateUp! | [网页在线玩](https://iris7l.github.io/game-collection/alley-bistro/) | [alley-bistro](alley-bistro/) |
 | 超重行李 (Excess Baggage) | 3D 背包构筑，类似 Backpack Battles 和背包英雄 | [网页在线玩](https://iris7l.github.io/game-collection/excess-baggage/) | [excess-baggage](excess-baggage/) |
 | 锅气 (Wok Hei) | 卡牌构筑，类似小丑牌 | [网页在线玩](https://iris7l.github.io/game-collection/wok-hei/) | [wok-hei](wok-hei/) |
-| 崖上人家 (Cliffside Town) | 3D 建造经营，制作中 | [网页在线玩](https://iris7l.github.io/game-collection/cliffside-town/) | [cliffside-town](cliffside-town/) |
+| 崖上人家 (Cliffside Town) | 3D 建造经营 | [网页在线玩](https://iris7l.github.io/game-collection/cliffside-town/) | [cliffside-town](cliffside-town/) |
 | 碎潮 (Shardtide) 1.3.1 | 3D 即时战略，类似星际争霸加帝国时代 | [下载 Mac 版](https://iris7l.github.io/game-collection/shardtide/) | [shardtide](shardtide/) |
 | 岚道 (Landao) 1.0.1 | 3D 写实赛车，类似极限竞速：地平线 | [下载 Mac 版](https://iris7l.github.io/game-collection/landao/) | [landao](landao/) |
 | 梯潮港夜班当铺 (NOCTURNE) 1.3.0 | 夜班当铺经营 | [下载 Mac 版](https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip) | [nocturne](nocturne/) |
