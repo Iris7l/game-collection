@@ -1,0 +1,48 @@
+size 34 21
+rect A corridor 0 8 6 5
+rect B kitchen 6 6 15 9
+rect C storage 6 0 8 6
+rect D kitchen 14 0 10 6
+rect E bar 21 6 13 9
+rect F storage 6 15 9 6
+rect G corridor 15 15 10 6
+rect H office 25 15 9 6
+rect I bath 24 0 10 6
+wide A B .5 2
+door B C .5
+wide B D .4 2
+door C D .5
+wide B E .5 2
+glass B E .1 .3
+door B F .3
+door B G .8
+door E G .3
+door G H .5
+door E H .5
+door E I .5
+door D I .5
+dry F G .3 .7
+car W 10
+start A 3 0
+at !cleaver A 5 3
+at m B 5 3 *
+at m B 8 6 *
+at b B 11 4 <
+at h B 13 7 <
+at g C 4 2 *
+at m C 5 4 %
+at s D 5 3 *
+at m D 8 2 v
+at v E 6 5 *
+at g E 10 3 <
+at r E 9 7 *
+at c E 5 2 <
+at d F 5 3 ^
+at m F 3 2 *
+at g G 4 3 *
+at s H 5 3 <
+at h H 3 4 ^
+at m I 5 3 *
+at !pan D 1 1
+at !shotgun F 7 4
+at !lmg H 7 1

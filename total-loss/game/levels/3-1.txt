@@ -1,0 +1,41 @@
+size 34 20
+rect A mallhall 0 7 34 6
+rect B store 0 0 10 7
+rect C store 10 0 9 7
+rect D toy 19 0 9 7
+rect E bath 28 0 6 7
+rect F store 0 13 12 7
+rect G food 12 13 13 7
+rect H storage 25 13 9 7
+wide A B .5 3
+wide A C .5 2
+glass A C .05 .35
+glass A D .1 .4
+door A D .7
+door A E .5
+glass A F .1 .4
+wide A F .7 2
+wide A G .5 4
+door G H .5
+door A H .6
+dry B C .3 .7
+dry F G .3 .6
+dry C D .3 .7
+car W 10
+start A 4 1
+at !bat A 6 2
+at k A 13 2
+at g A 17 3 <
+at m A 21 1 %
+at g B 5 3 v
+at m C 4 2 v
+at s C 6 4 *
+at h D 4 3 *
+at g E 3 3 v
+at m F 5 3 *
+at g F 9 4 %
+at r G 6 4 *
+at m G 10 2 <
+at d H 4 3 <
+at g H 6 5 <
+tip A 5 2 3 敲钹的猴子一看见你就会把整层楼叫来，先对付它。

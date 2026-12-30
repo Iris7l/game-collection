@@ -1,0 +1,40 @@
+size 34 20
+rect A lot 0 0 24 20
+rect B store 24 4 10 12
+rect C office 24 0 10 4
+rect D garage 24 16 10 4
+glass A B .1 .4
+wide A B .55 2
+glass A B .7 .95
+door B C .3
+door B D .6
+door A D .5
+car W 10
+start A 4 10
+at !iron A 5 7
+at +carred A 8 3
+at +caryellow A 11 3
+at +carblue A 14 3
+at +carpink A 17 3
+at +carblue A 8 16
+at +carred A 11 16
+at +caryellow A 14 16
+at +carpink A 17 16
+at +statue A 12 10
+at g A 9 9 *
+at m A 13 7 %
+at s A 16 9 <
+at d A 19 6 %
+at d A 19 13 %
+at h A 20 10 <
+at j A 10 13
+at j A 14 6
+at j A 21 3
+at g B 3 5 <
+at r B 6 8 *
+at m B 5 2 %
+at g C 5 1 v
+at m D 6 2 <
+at g D 3 1 ^
+at !pistol A 6 14
+tip A 6 9 3 弹簧盒子会炸。把人引过去，比自己动手省事。

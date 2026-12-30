@@ -1,0 +1,20 @@
+size 36 20
+rect A office 0 0 9 9
+rect B library 0 9 9 11
+rect C board 9 4 14 12
+rect D office 23 0 13 8
+rect E library 23 8 13 12
+door A B .5
+door A C .7
+door B C .4
+glass C D .2 .5
+door C E .6
+door D E .5
+start A 2 3
+pop B s_ l* m
+pop C b* r* v< g< q
+pop D h* t f
+pop E u< z* r* w%
+loot A dart
+loot B tommy
+loot D burst

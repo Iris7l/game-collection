@@ -1,0 +1,44 @@
+size 36 22
+rect A server 0 0 10 8
+rect B corridor 0 8 10 6
+rect C server 0 14 10 8
+rect D marble 10 3 13 16
+rect E exec 23 0 13 8
+rect F board 23 8 13 7
+rect G vip 23 15 13 7
+wide B D .5 2
+door A B .5
+door B C .5
+dry A D .3 .8
+dry C D .2 .6
+door D E .5
+glass D F .1 .9
+door D G .5
+door E F .3
+door F G .7
+car W 11
+start B 4 1
+at !axe B 6 4
+at +statue D 6 7
+at n D 11 2 <
+at n D 11 13 <
+at b D 4 5 <
+at b D 4 10 <
+at c D 9 8 <
+at r D 7 2 *
+at s D 7 13 *
+at m A 5 3 *
+at m A 7 5 v
+at g C 5 3 *
+at h C 7 2 ^
+at v E 5 3 *
+at r E 9 4 *
+at c F 6 3 <
+at b F 9 3 <
+at s F 4 5 *
+at v G 5 3 *
+at m G 9 2 %
+at m G 3 5 %
+at r G 10 5 <
+at !lmg A 2 2
+at !flare C 2 5

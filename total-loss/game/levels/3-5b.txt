@@ -1,0 +1,20 @@
+size 34 19
+rect A kitchen 0 0 10 8
+rect B freezer 0 8 10 11
+rect C kitchen 10 0 14 10
+rect D freezer 10 10 14 9
+rect E storage 24 4 10 11
+door A B .5
+wide A C .5 2
+door B D .5
+door C D .4
+door C E .7
+door D E .3
+start A 2 2
+pop B c< m
+pop C m* m* f< w%
+pop D g* s< m%
+pop E h* r< t
+loot A cleaver
+loot B fish fish
+loot D harpoon

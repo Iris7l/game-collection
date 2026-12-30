@@ -1,0 +1,47 @@
+size 33 20
+rect A mallhall 0 7 8 6
+rect B store 8 5 17 10
+rect C dressing 8 0 4 5
+rect D dressing 12 0 4 5
+rect E dressing 16 0 4 5
+rect F dressing 20 0 5 5
+rect G storage 8 15 9 5
+rect H office 17 15 8 5
+rect I store 25 3 8 14
+wide A B .5 2
+glass A B .05 .3
+door B C .5
+door B D .5
+door B E .5
+door B F .5
+dry C D .3 .8
+dry D E .3 .8
+dry E F .3 .8
+door B G .5
+door B H .5
+door G H .5
+wide B I .4 2
+glass B I .7 .95
+door F I .5
+car W 10
+start A 4 1
+at !axe A 5 5
+at g B 9 3 <
+at m B 5 7 *
+at s B 13 6 *
+at m C 2 2 v
+at h D 2 2 v
+at m E 1 2 v
+at g E 3 3 v
+at v F 2 2 v
+at g G 3 2 *
+at m G 6 3 ^
+at r H 4 2 *
+at g H 6 3 <
+at n I 6 2 <
+at m I 3 8 *
+at g I 5 11 ^
+at c I 4 6 <
+at !flare H 2 1
+at !sawn C 1 1
+tip A 6 5 3 试衣间的隔板比旅馆的还薄。

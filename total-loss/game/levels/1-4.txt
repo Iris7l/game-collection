@@ -1,0 +1,35 @@
+size 33 19
+rect A storage 0 6 7 8
+rect B corridor 7 8 19 4
+rect C crash 7 0 9 8
+rect D garage 16 0 10 8
+rect E crash 7 12 10 7
+rect F storage 17 12 9 7
+rect G lab 26 4 7 11
+wide A B .5 2
+door B C .3
+door B D .6
+door B E .4
+door B F .5
+door B G .5
+glass C D .2 .6
+dry E F .3 .7
+glass B E .7 .95
+door D G .8
+car W 10
+start A 3 2
+at !flare A 5 6
+at +redbarrel C 4 3
+at +redbarrel C 5 3
+at +redbarrel E 5 3
+at +redbarrel E 3 4
+at g B 8 1 >
+at m C 2 2 v
+at g D 3 3 *
+at h D 7 5 ^
+at m E 2 3 ^
+at g E 7 4 *
+at s F 5 3 *
+at g G 3 3 v
+at !nail D 8 1
+tip A 5 5 3 红色的桶一打就炸。看准谁站在旁边再开枪。

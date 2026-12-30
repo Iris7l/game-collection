@@ -1,0 +1,25 @@
+size 34 20
+rect A lot 0 6 9 9
+rect B rust 9 0 12 9
+rect C corridor 9 9 16 4
+rect D scrap 9 13 16 7
+rect E rust 21 0 13 9
+rect F storage 25 9 9 11
+wide A C .5 2
+door A B .2
+glass B C .3 .6
+door B E .5
+door C D .4
+door C E .7
+door C F .5
+door D F .9
+car W 10
+start A 3 2
+pop B g* m
+pop C r<
+pop D s* z d%
+pop E l* h< q_
+pop F u< t m
+loot A pipe
+loot B shotgun
+loot D chainsaw

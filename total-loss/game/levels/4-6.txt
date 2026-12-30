@@ -1,0 +1,24 @@
+size 26 19
+boss applause
+rect A studio 0 0 26 19 bare
+car W 9
+start A 4 9
+entry A 17 9
+entry A 22 3
+entry A 22 15
+entry A 10 3
+entry A 10 15
+at +tvcam A 7 5
+at +tvcam A 7 13
+at +speaker A 25 9
+at +spotstand A 13 1
+at +spotstand A 13 17
+at +pillar A 14 6
+at +pillar A 14 12
+at +hostdesk A 20 9 r
+at !smg A 5 6
+at !rifle A 5 12
+at !pistol A 12 9
+at !shotgun A 18 4
+at !revolver A 18 14
+tip A 4 9 3 弹幕总会留一道缝。撞他也管用。

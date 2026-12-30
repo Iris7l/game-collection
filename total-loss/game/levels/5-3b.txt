@@ -1,0 +1,25 @@
+size 34 19
+rect A storage 0 6 7 8
+rect B freezer 7 0 12 8
+rect C kitchen 7 8 12 11
+rect D corridor 19 6 4 8
+rect E laundry 23 0 11 9
+rect F storage 23 9 11 10
+door A B .9
+door A C .3
+door B C .5
+door B D .9
+door C D .3
+door D E .2
+door D F .8
+dry E F .3 .7
+start A 1 4
+pop B f_ m* c<
+pop C m* m w% s<
+pop D g^
+pop E l* h t
+pop F r* b< z x x
+loot A exting
+loot B harpoon
+loot C chainsaw
+loot E burst

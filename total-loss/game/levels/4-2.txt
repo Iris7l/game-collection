@@ -1,0 +1,39 @@
+size 34 21
+rect A hall 0 8 6 6
+rect B studio 6 2 20 17
+rect C control 26 0 8 8
+rect D dressing 26 8 8 6
+rect E backstage 26 14 8 7
+wide A B .5 2
+door B C .6
+glass B C .1 .45
+door B D .5
+door B E .4
+dry D E .3 .6
+dry C D .4 .7
+car W 11
+start A 3 1
+at !axe A 4 4
+at +hostdesk B 12 8
+at +seats B 5 3 h
+at +seats B 5 5 h
+at +seats B 5 11 h
+at +seats B 5 13 h
+at +tvcam B 9 6
+at +tvcam B 9 11
+at +speaker B 14 0
+at +speaker B 14 16
+at g B 12 6 <
+at s B 14 10 <
+at k B 11 9
+at m B 7 2 %
+at m B 7 14 %
+at r B 17 5 *
+at n B 18 13 <
+at b B 16 8 <
+at g C 4 3 v
+at s C 6 5 *
+at v D 4 3 <
+at m E 3 3 *
+at h E 5 4 <
+at !flare B 2 1

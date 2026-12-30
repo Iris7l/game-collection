@@ -1,0 +1,20 @@
+size 32 19
+rect A corridor 0 7 7 5
+rect B office 7 0 10 9
+rect C arcade 7 9 10 10
+rect D toy 17 3 9 13
+rect E exec 26 5 6 9
+door A B .8
+door A C .3
+glass B D .2 .8
+door B D .9
+wide C D .4 2
+door D E .5
+start A 1 2
+pop B s* r^
+pop C k m* w%
+pop D v* n< b< d%
+pop E h< g v
+loot A bball
+loot B dual
+loot C hammer

@@ -1,0 +1,28 @@
+size 34 18
+rect A dressing 0 6 7 7
+rect B store 7 0 12 9
+rect C store 7 9 12 9
+rect D corridor 19 5 5 8
+rect E dressing 24 0 10 6
+rect F laundry 24 6 10 6
+rect G storage 24 12 10 6
+door A B .7
+door A C .3
+wide B C .5 2
+door B D .8
+glass C D .2 .6
+door D E .1
+door D F .5
+door D G .9
+dry E F .3 .7
+dry F G .3 .7
+start A 1 3
+pop B l* m* g
+pop C s* v< d%
+pop D b<
+pop E r_ m
+pop F h< z
+pop G g^ t m
+loot A knife
+loot C baton
+loot E carbine

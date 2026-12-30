@@ -1,0 +1,40 @@
+size 52 14
+tut 1
+rect A crash 0 3 7 8
+rect B lab 7 3 8 8
+rect C lab 15 3 8 8
+rect D office 23 3 9 8
+rect E hall 32 3 8 8
+rect F storage 40 0 12 7
+rect G corridor 40 7 12 6
+wide A B .5 2
+door B C .5
+dry C D .4 .7
+door D E .5
+door E G .6
+glass E F .1 .4
+door F G .5
+start A 1 3
+at o B 3 2 <
+at o B 4 6 <
+at !bat C 2 2
+at o C 5 1 <
+at o C 5 5 <
+at o D 1 3 <
+at o D 6 1 <
+at !pistol D 3 6
+at o D 7 6 <
+at g E 5 6 v
+at g F 3 3 >
+at g F 9 4 <
+at !iron G 2 1
+at !smg F 7 1
+exit G 10 3
+tip A 3 3 3.4 按 W A S D 走路，用鼠标瞄准，往右边走。
+tip B 3 4 3.4 走近木偶，按左键把他打倒，趁他躺在地上再按一次左键补上一脚，不然他还会爬起来。
+tip C 2 4 3.6 按右键捡起球棒。手里拿着东西的时候再按右键就会扔出去，也能把人砸倒。
+tip C 6 4 2.2 有黄黑条纹的薄墙可以撞穿，面对着它按空格冲过去。
+tip D 4 4 4.0 捡起手枪以后用左键开火。枪声很响，隔壁的人听见以后会过来找你。
+tip E 2 3 3.4 从这里开始，对手会还手了。这个人背对着你，走过去用近战解决他，不会惊动别人。
+tip G 2 2 3.0 先不要进屋。隔着玻璃看清楚里面有谁，想好先打哪一个再进去。
+tip G 6 2 3.0 对着门按空格，门板会把门后的人撞散。来不及躲子弹的时候，按住 Shift 可以放慢时间。

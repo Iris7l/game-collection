@@ -1,0 +1,44 @@
+size 36 21
+rect A corridor 0 8 6 6
+rect B server 6 0 10 9
+rect C server 6 12 10 9
+rect D corridor 6 9 23 3
+rect E storage 16 0 13 9
+rect F office 16 12 13 9
+rect G vault 29 5 7 11
+wide A D .5 2
+door B D .5
+door C D .5
+door D E .3
+door D F .7
+dry B E .3 .7
+dry C F .3 .7
+door D G .5
+glass F G .2 .7
+door E G .6
+car W 10
+start A 3 1
+at !iron A 5 5
+at g D 10 1 <
+at s D 19 1 <
+at m B 4 3 *
+at m B 6 6 v
+at r B 7 2 *
+at h C 4 4 *
+at m C 7 6 *
+at g C 5 2 ^
+at v E 6 4 *
+at b E 4 6 <
+at m E 9 2 %
+at s E 10 6 *
+at k E 6 2
+at g F 4 4 *
+at r F 8 5 <
+at h F 10 2 *
+at c F 6 6 <
+at n G 5 1 <
+at c G 3 5 <
+at b G 4 8 <
+at !lmg C 1 7
+at !sawn E 11 1
+at !tshirt F 1 1

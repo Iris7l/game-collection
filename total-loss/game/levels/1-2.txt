@@ -1,0 +1,31 @@
+size 31 18
+rect A garage 0 5 7 8
+rect B hall 7 7 17 4
+rect C lab 7 0 8 7
+rect D office 15 0 9 7
+rect E server 7 11 7 7
+rect F lab 14 11 10 7
+rect G office 24 2 7 14
+door A B .5
+door B C .2
+door B D .7
+door C D .6
+glass B D .05 .55
+glass B F .15 .75
+door B E .5
+dry E F .3 .7
+door F G .4
+door D G .4
+wide B G .5 2
+dry C . .3 .5
+car W 9
+start A 3 2
+at !iron A 5 2
+at g B 10 1 >
+at m C 2 3 %
+at h D 5 3 ^
+at m E 3 4 ^
+at g F 3 2 ^
+at g G 3 3 <
+at s G 4 9 *
+at !nail C 5 1

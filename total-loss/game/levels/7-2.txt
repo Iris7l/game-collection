@@ -1,0 +1,20 @@
+size 34 19
+rect A lab 0 5 8 9
+rect B crash 8 0 14 10
+rect C lab 8 10 14 9
+rect D control 22 0 12 8
+rect E crash 22 8 12 11
+door A B .7
+door A C .3
+glass B D .2 .7
+door B C .5
+wide C E .4 2
+door D E .5
+start A 2 4
+pop B m* m% u<
+pop C r* z s
+pop D q< l
+pop E c< t h* m*
+loot A wrench
+loot B guitar
+loot D rail

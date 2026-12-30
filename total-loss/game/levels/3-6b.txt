@@ -1,0 +1,24 @@
+size 26 19
+boss mascot
+rect A mallhall 0 0 26 19 bare
+start A 3 9
+entry A 18 9
+entry A 22 3
+entry A 22 15
+entry A 12 2
+entry A 12 16
+at +pillar A 8 5
+at +pillar A 8 13
+at +pillar A 17 5
+at +pillar A 17 13
+at +mallbench A 13 1
+at +mallbench A 13 17
+at +hotdog A 24 9 r
+at +palm A 2 2
+at +palm A 2 16
+at !shotgun A 6 9
+at !tommy A 11 4
+at !gl A 11 14
+at !pistol A 20 2
+at !rifle A 20 16
+tip A 3 9 3 它跳起来以后地上会出现落点，马上离开那里。落地喘气的时候最好打。

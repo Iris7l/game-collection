@@ -1,0 +1,41 @@
+size 36 22
+rect A lobby 0 8 6 6
+rect B casino 6 3 21 16
+rect C bar 6 0 21 3
+rect D vip 27 0 9 9
+rect E vault 27 9 9 5
+rect F bar 27 14 9 8
+rect G corridor 6 19 21 3
+wide A B .5 2
+wide B C .3 2
+wide B C .8 2
+wide B D .4 2
+door D E .5
+door B F .5
+door E F .4
+door B G .2
+door B G .8
+door G F .5
+dry B E .3 .7
+car W 11
+start A 3 1
+at !tshirt A 4 4
+at +statue B 10 7
+at c B 6 7 <
+at g B 4 2 >
+at s B 14 3 *
+at b B 9 11 <
+at r B 17 8 *
+at m B 13 12 %
+at m B 5 12 %
+at n C 18 1 <
+at m C 9 1 *
+at v D 4 4 *
+at h D 6 6 <
+at c E 4 2 <
+at s F 4 3 *
+at g F 6 5 *
+at d G 9 1 *
+at g G 16 1 <
+at !axe B 2 13
+at !flare C 2 1

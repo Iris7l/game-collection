@@ -1,0 +1,20 @@
+size 30 17
+rect A kitchen 0 0 9 8
+rect B laundry 0 8 9 9
+rect C diner 9 3 13 10
+rect D storage 22 0 8 8
+rect E bath 22 8 8 9
+door A B .5
+wide A C .7 2
+door B C .4
+door C D .5
+door C E .8
+dry D E .3 .6
+start A 2 2
+pop B m* m
+pop C g* s< w% h
+pop D g^ d%
+pop E g< m
+loot A pan
+loot B tray
+loot C tommy

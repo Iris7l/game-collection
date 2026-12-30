@@ -1,0 +1,46 @@
+size 34 16
+rect A lot 0 10 34 6
+rect B motelroom 0 3 6 7
+rect C motelroom 6 3 6 7
+rect D motelroom 12 3 6 7
+rect E motelroom 18 3 6 7
+rect F lobby 24 0 10 10
+rect G bath 0 0 6 3
+rect H bath 6 0 6 3
+rect I bath 12 0 12 3
+door A B .5
+door A C .5
+door A D .5
+door A E .5
+wide A F .5 2
+dry B C .4 .7
+dry C D .3 .6
+dry D E .4 .7
+dry E F .55 .8
+door B G .5
+door C H .5
+door D I .2
+door E I .8
+glass A B .1 .3
+glass A D .1 .3
+glass A E .7 .9
+glass A F .75 1
+car W 13
+start A 5 2
+at !golf A 7 1
+at m B 2 2 v
+at g C 3 2 v
+at m C 4 5 %
+at h D 2 2 >
+at g E 3 3 *
+at g E 4 1 v
+at s F 5 3 *
+at g F 7 6 <
+at m F 2 7 <
+at d A 17 2 <
+at d A 26 3 <
+at g I 6 1 *
+at +carpink A 14 3 r
+at +carblue A 22 3 r
+at !revolver G 3 1
+tip A 5 2 3 房间之间只隔着一层石膏板，从隔壁撞进去，他们都盯着门呢。

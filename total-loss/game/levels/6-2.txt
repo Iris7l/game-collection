@@ -1,0 +1,46 @@
+size 36 21
+rect A office 0 6 9 9
+rect B office 9 0 11 8
+rect C office 9 8 11 6
+rect D office 9 14 11 7
+rect E corridor 20 0 4 21
+rect F exec 24 0 12 7
+rect G board 24 7 12 7
+rect H exec 24 14 12 7
+door A C .5
+dry A B .2 .8
+dry A D .2 .8
+door B C .3
+door C D .7
+door B E .4
+wide C E .5 2
+door D E .6
+door E F .4
+wide E G .5 2
+door E H .6
+dry F G .3 .6
+dry G H .4 .7
+glass C D .1 .5
+glass E F .6 .9
+car W 10
+start A 4 2
+at !iron A 6 7
+at g B 4 3 *
+at s B 8 4 *
+at m B 6 6 %
+at b C 5 2 <
+at g C 8 4 <
+at m C 3 3 %
+at r D 6 3 *
+at m D 3 4 ^
+at n E 1 1 v
+at n E 2 19 ^
+at k E 2 10
+at v F 5 3 *
+at h F 8 4 <
+at c G 6 3 <
+at r G 9 2 *
+at s H 5 3 *
+at g H 9 4 *
+at d H 7 5 %
+at !tshirt B 1 1

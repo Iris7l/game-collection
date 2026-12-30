@@ -1,0 +1,20 @@
+size 34 19
+rect A vault 0 5 8 9
+rect B vault 8 0 12 9
+rect C vault 8 9 12 10
+rect D server 20 0 14 7
+rect E vault 20 7 14 12
+door A B .8
+door A C .3
+door B D .4
+dry B C .3 .6
+door C E .5
+door D E .5
+start A 2 4
+pop B q< r* b
+pop C s* c< m
+pop D l_ z*
+pop E q^ u< f* h* g r
+loot A machete
+loot B lmg
+loot D gl

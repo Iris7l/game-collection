@@ -1,0 +1,42 @@
+size 32 20
+rect A backstage 0 0 9 7
+rect B control 9 0 10 9
+rect C server 19 0 13 6
+rect D corridor 0 7 9 6
+rect E control 9 9 10 11
+rect F office 19 6 13 7
+rect G studio 19 13 13 7
+rect H storage 0 13 9 7
+door A D .5
+door A B .5
+dry B C .2 .6
+glass B E .2 .8
+door D E .3
+door D H .5
+door E H .7
+wide E F .3 2
+door B F .3
+door C F .5
+glass F G .1 .5
+door F G .75
+dry E G .4 .8
+car N 4
+start A 6 3
+at !nail A 7 5
+at g B 5 4 *
+at b B 7 2 <
+at r C 6 2 *
+at n C 11 3 <
+at m D 4 3 ^
+at m D 6 4 *
+at s E 5 3 *
+at g E 3 8 *
+at v F 6 3 *
+at g F 10 5 <
+at c G 6 3 <
+at m G 9 2 %
+at h H 4 4 *
+at d H 6 2 ^
+at j E 7 6
+at !shotgun H 2 2
+tip G 2 2 6 大个查克皮厚，撞他没有用。多打几枪，或者点一把火。

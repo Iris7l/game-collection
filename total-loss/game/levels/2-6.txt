@@ -1,0 +1,24 @@
+size 26 18
+boss skip
+rect A lot 0 0 26 18 bare
+car W 9
+start A 4 9
+entry A 19 9
+entry A 24 1
+entry A 24 16
+entry A 12 1
+at +caryellow A 9 3
+at +carpink A 16 14
+at +carblue A 16 3 r
+at +carred A 9 14 r
+at +crate A 13 8
+at +crate A 13 10
+at +dumpster A 22 0
+at +palm A 1 1
+at +palm A 1 16
+at !revolver A 5 6
+at !shotgun A 5 12
+at !pistol A 12 5
+at !rifle A 12 13
+at !smg A 20 5
+tip A 4 9 3 他一轮打六枪。数着，枪声一停就是装弹的空档。

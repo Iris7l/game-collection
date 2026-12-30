@@ -1,0 +1,28 @@
+size 34 20
+rect A mallhall 0 7 8 7
+rect B store 8 0 11 8
+rect C store 8 12 11 8
+rect D mallhall 8 8 18 4
+rect E food 19 0 15 8
+rect F gym 19 12 15 8
+rect G lobby 26 8 8 4
+wide A D .5 2
+glass B D .1 .4
+door B D .7
+glass C D .1 .4
+door C D .7
+door B E .5
+door C F .5
+glass D F .2 .5
+wide D G .5 2
+door G E .5
+door G F .5
+start A 2 3
+pop B k g* s
+pop C m* w%
+pop D r<
+pop E h* b< m% g
+pop F u< l* m
+loot A racket
+loot B crossbow
+loot E autoshot

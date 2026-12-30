@@ -1,0 +1,45 @@
+size 28 20
+rect A mallhall 4 4 20 12 bare
+rect B store 0 0 8 4
+rect C toy 8 0 12 4
+rect D store 20 0 8 4
+rect E food 0 16 14 4
+rect F arcade 14 16 14 4
+rect G storage 24 4 4 12
+rect H bath 0 4 4 12 bare
+wide A B .5 2
+glass A C .1 .4
+wide A C .6 2
+wide A D .5 2
+wide A E .4 2
+glass A F .1 .35
+wide A F .6 2
+door A G .3
+dry A G .55 .8
+door A H .5
+start A 9 6
+exit H 1 6
+at +pillar A 5 3
+at +pillar A 14 3
+at +pillar A 5 8
+at +pillar A 14 8
+at +mallbench A 9 3 h
+at +mallbench A 9 9 h
+at !shotgun A 9 5
+at !bat A 11 6
+at !pistol A 7 6
+at !smg A 12 8
+at !axe A 3 6
+entry B 2 1
+entry C 6 1
+entry D 5 1
+entry E 3 2
+entry F 10 2
+entry G 2 9
+wave m3 g1
+wave g3 d2
+wave m3 h1 s1
+wave d3 g2 b1
+wave c1 m3 g2
+wave r2 h2 m3
+tip A 9 6 3 商场打烊了，门全锁着。守在这里，等他们来完为止。

@@ -1,0 +1,24 @@
+size 36 20
+rect A corridor 0 8 6 5
+rect B food 6 0 14 9
+rect C kitchen 6 9 14 11
+rect D mallhall 20 4 10 12
+rect E storage 20 16 16 4
+rect F bath 30 4 6 12
+door A B .8
+door A C .3
+glass B D .1 .5
+wide B D .8 2
+door C D .4
+door C E .5
+door D E .5
+door D F .5
+start A 1 2
+pop B u< w% g*
+pop C c* m m*
+pop D b* s< r^ k
+pop E h< f
+pop F l* g
+loot A trophy
+loot B flame
+loot F autoshot

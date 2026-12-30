@@ -1,0 +1,40 @@
+size 35 17
+rect A lot 0 4 6 10
+rect B corridor 6 6 7 6
+rect C bath 13 5 6 8
+rect D corridor 19 6 7 6
+rect E garage 26 2 9 13
+rect F office 6 0 11 5
+rect G storage 17 0 9 5
+rect H bath 6 13 10 4
+rect I storage 16 13 10 4
+wide A B .5 2
+wide B C .5 2
+wide C D .5 2
+wide D E .5 2
+door F G .5
+door H I .5
+glass C D .05 .2
+door I E .5
+door G E .5
+car W 9
+start A 3 2
+at !sign A 4 8
+at +pallet B 3 3
+at m B 4 2 <
+at g C 3 5 <
+at m C 4 2 *
+at h D 4 2 <
+at d D 3 4 <
+at g F 4 2 *
+at s F 8 3 *
+at m G 4 2 %
+at g G 6 3 *
+at m H 4 2 *
+at g H 7 1 *
+at r I 5 2 *
+at g E 3 3 *
+at h E 5 8 <
+at m E 6 5 %
+at !revolver F 9 1
+at !smg I 8 2

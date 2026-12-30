@@ -1,0 +1,18 @@
+size 32 18
+rect A corridor 0 0 32 4
+rect B control 0 4 10 14
+rect C server 10 4 11 14
+rect D studio 21 4 11 14
+door A B .3
+door A C .5
+door A D .7
+door B C .4
+glass C D .2 .7
+start A 1 1
+pop A g< s<
+pop B r* m* q>
+pop C l* z m
+pop D u< h* v b^
+loot B flash
+loot C lmg
+loot D baton

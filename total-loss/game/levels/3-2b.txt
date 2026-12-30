@@ -1,0 +1,23 @@
+size 32 18
+rect A toy 0 0 10 9
+rect B toy 0 9 10 9
+rect C toy 10 0 12 18
+rect D storage 22 0 10 8
+rect E toy 22 8 10 10
+door A B .5
+wide A C .5 2
+door B C .6
+door C D .5
+glass C E .2 .6
+door D E .6
+start A 2 3
+at j C 6 4
+at j C 4 12
+at j E 5 5
+pop B m* d%
+pop C n< m* d% x
+pop D v<
+pop E n^ g* s
+loot A boomer
+loot B bottle bottle
+loot D confetti

@@ -1,0 +1,21 @@
+size 34 20
+rect A lobby 0 0 9 9
+rect B casino 0 9 14 11
+rect C casino 9 0 14 9
+rect D bar 14 9 9 11
+rect E vip 23 3 11 14
+door A B .5
+wide A C .5 2
+glass B D .3 .7
+door B D .1
+door C D .5
+door C E .7
+door D E .4
+start A 2 3
+pop B g* u< m* t
+pop C s* l* w% r<
+pop D z h
+pop E c< b< v s
+loot A bottle bottle
+loot C autoshot
+loot D trophy

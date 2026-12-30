@@ -1,0 +1,38 @@
+size 34 19
+rect A lot 0 0 9 19
+rect B lobby 9 4 12 11
+rect C bar 9 0 12 4
+rect D vip 9 15 12 4
+rect E casino 21 0 13 10
+rect F corridor 21 10 13 3
+rect G storage 21 13 13 6
+glass A B .05 .35
+wide A B .5 2
+glass A B .7 .95
+door B C .4
+door B D .6
+wide B E .3 2
+door B F .5
+door E F .6
+door F G .4
+dry D G .2 .7
+car W 9
+start A 4 6
+at !golf A 5 9
+at +carpink A 5 3
+at +caryellow A 5 15
+at b B 3 5 <
+at g B 7 3 *
+at g B 8 8 *
+at v B 10 5 <
+at m C 6 1 *
+at s C 9 2 <
+at h D 6 1 <
+at c E 6 5 <
+at r E 9 2 *
+at m E 3 7 %
+at k E 11 7
+at g F 9 1 <
+at d G 6 3 ^
+at d G 8 3 ^
+at !revolver C 2 1

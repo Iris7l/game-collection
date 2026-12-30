@@ -1,0 +1,22 @@
+size 34 19
+rect A store 0 6 8 8
+rect B storage 8 0 12 7
+rect C lot 8 7 14 12
+rect D office 20 0 14 7
+rect E garage 22 7 12 12
+door A C .5
+door A B .1
+door B D .5
+wide B C .5 2
+glass C E .1 .3
+door C E .6
+door D E .3
+dry D C .2 .8
+start A 2 3
+pop B s* m
+pop C g* g% t< d%
+pop D r< b< m
+pop E h* x x s^
+loot A alarm
+loot B deagle
+loot E gl

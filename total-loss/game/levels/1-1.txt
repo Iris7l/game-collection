@@ -1,0 +1,36 @@
+size 30 17
+rect A crash 0 3 9 10
+rect B lab 9 0 8 7
+rect C hall 9 7 8 6
+rect D office 17 0 8 8
+rect E lobby 17 8 13 7
+rect F storage 25 1 5 7
+dry A C .3 .7
+door A B .6
+glass B C .2 .8
+door C E .5
+door B D .5
+dry D E .1 .3
+door D F .5
+door F E .5
+glass E . .2 .3
+car W 8
+start A 3 2
+at +barrier A 7 8
+at +tripod A 6 1
+at +spare A 1 0
+at +console B 4 0 h
+at !bat A 5 5
+at m C 4 2 >
+at g D 4 3 *
+at g E 2 4 >
+at m E 6 1 <
+at g F 2 2 v
+at m E 10 5 %
+at !pistol B 5 3
+tip A 3 2 2.2 先捡起地上的球棒，看清楚屋里有谁以后再动手，这里没有时间限制。
+tip A 7 5 2.4 有黄黑条纹的薄墙可以撞穿，面对着它按空格冲过去。
+tip C 2 2 2.6 左键挥打。敌人被撞倒以后还会爬起来，趁他躺在地上的时候再按一次左键补上一脚。
+tip C 6 3 2.0 隔壁有人拿着枪。先隔着玻璃看清楚他站在哪里，再决定从哪边进去。
+tip E 2 2 3.0 大厅里人比较多。可以先开一枪，再退回门边，等他们一个一个走过来。
+tip F 2 4 2.6 枪里没有子弹的时候，按右键把枪扔出去，砸倒敌人以后再上去补一脚。

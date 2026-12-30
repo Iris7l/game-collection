@@ -1,0 +1,21 @@
+size 34 20
+rect A corridor 0 0 34 4
+rect B exec 0 4 11 16
+rect C board 11 4 12 16
+rect D exec 23 4 11 16
+door A B .3
+door A C .5
+door A D .7
+glass B C .2 .4
+door B C .7
+glass C D .2 .4
+door C D .7
+start A 1 1
+pop A n< b<
+pop B l* r^ m* x
+pop C c^ h* s* u^ z
+pop D q^ f* r* v t
+loot A carbine
+loot B confetti
+loot C minigun
+loot D trophy

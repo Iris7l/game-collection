@@ -1,0 +1,23 @@
+size 34 20
+rect A rust 0 0 9 10
+rect B scrap 0 10 14 10
+rect C storage 9 0 12 10
+rect D rust 14 10 10 10
+rect E scrap 21 0 13 10
+rect F garage 24 10 10 10
+door A B .4
+door A C .5
+door B D .5
+dry C D .2 .8
+door C E .5
+door D F .5
+door E F .5
+start A 2 3
+pop B q> m* m% z
+pop C r* l*
+pop D f_ b
+pop E u< s* v< t
+pop F c^ h* r x x
+loot A machete
+loot C minigun
+loot E autoshot

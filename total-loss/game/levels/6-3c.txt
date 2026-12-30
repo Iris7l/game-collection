@@ -1,0 +1,29 @@
+size 34 20
+rect A corridor 0 8 34 4
+rect B server 0 0 12 8
+rect C vault 12 0 10 8
+rect D server 22 0 12 8
+rect E office 0 12 12 8
+rect F vault 12 12 10 8
+rect G library 22 12 12 8
+door A B .5
+door A D .5
+dry A C .3 .7
+door B C .5
+door C D .5
+door A E .5
+dry A F .3 .7
+door A G .5
+glass E F .2 .7
+door F G .5
+start A 1 1
+pop A q<
+pop B r* s
+pop C h f
+pop D l* b_ m
+pop E v* t z
+pop F c<
+pop G u< r* w% g
+loot B rail
+loot E autoshot
+loot G hammer

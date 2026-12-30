@@ -1,0 +1,20 @@
+size 34 18
+rect A office 0 5 8 8
+rect B lab 8 0 12 9
+rect C lab 8 9 12 9
+rect D control 20 0 14 6
+rect E crash 20 6 14 12
+door A B .7
+door A C .3
+door B D .4
+glass B E .7 .95
+wide C E .5 2
+door D E .5
+start A 2 3
+pop B r* l* m
+pop C q< z s* f
+pop D h_ r_ b
+pop E u< u^ c* t w% l
+loot A baton
+loot B rail
+loot D autoshot

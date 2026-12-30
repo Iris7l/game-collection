@@ -1,0 +1,31 @@
+size 34 17
+rect A corridor 0 6 30 4
+rect B motelroom 2 0 7 6
+rect C motelroom 9 0 7 6
+rect D motelroom 16 0 7 6
+rect E motelroom 23 0 7 6
+rect F motelroom 5 10 8 7
+rect G pool 13 10 12 7
+rect H bath 30 4 4 9
+door A B .5
+door A C .5
+door A D .5
+door A E .5
+door A F .5
+glass A G .1 .4
+wide A G .7 2
+door A H .5
+dry B C .3 .7
+dry C D .3 .7
+dry D E .3 .7
+dry F G .3 .6
+start A 1 1
+pop B g_ g
+pop C m% s
+pop D h
+pop E g* d%
+pop F w%
+pop G r< m* m
+pop H g<
+loot F machete
+loot D sawn

@@ -1,0 +1,45 @@
+size 34 21
+rect A corridor 0 8 6 6
+rect B food 6 5 18 11
+rect C kitchen 6 0 9 5
+rect D kitchen 15 0 9 5
+rect E storage 6 16 8 5
+rect F kitchen 14 16 10 5
+rect G arcade 24 0 10 9
+rect H mallhall 24 9 10 12
+wide A B .5 2
+wide B C .5 2
+glass B C .1 .35
+wide B D .5 2
+glass B D .6 .9
+door C D .5
+door B E .5
+wide B F .5 2
+door E F .5
+door B G .3
+wide B H .6 3
+door G H .5
+car W 11
+start A 3 1
+at !pan A 4 4
+at m B 6 3 *
+at g B 9 7 <
+at b B 13 5 <
+at m B 4 8 %
+at m C 4 2 *
+at m C 6 3 v
+at h D 5 2 *
+at s D 7 3 v
+at g E 4 2 *
+at m F 3 2 *
+at g F 7 3 ^
+at k G 5 3
+at g G 7 5 <
+at r G 3 6 *
+at n H 8 9 <
+at c H 4 4 <
+at g H 6 7 *
+at !cleaver C 7 1
+at !lmg F 9 3
+at !smg D 1 1
+tip A 5 3 3 平底锅能把子弹挡回去，要正对着枪口挥。

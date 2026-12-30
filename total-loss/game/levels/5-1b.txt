@@ -1,0 +1,25 @@
+size 50 24
+drive 1
+rect A garage 0 0 20 10
+rect B garage 0 10 20 14
+rect C garage 20 7 30 10
+wide A B .3 8
+wide B C .5 6
+start A 14 4
+exit C 26 5
+at +pillar A 6 5
+at +pillar B 6 5
+at +pillar B 13 9
+at +pillar C 8 5
+at +pillar C 18 5
+at +carred B 4 10 r
+at +carblue C 13 1 r
+at +redbarrel C 22 8
+at +redbarrel B 17 2
+pop A g* s* m
+pop B r< g* g% t m% l
+pop C h< s< b< f< g* x x x
+entry B 9 8
+entry C 4 4
+wave t2 r1 g2
+wave l1 s2 b1 m2

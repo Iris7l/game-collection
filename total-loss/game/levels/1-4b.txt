@@ -1,0 +1,22 @@
+size 32 18
+rect A garage 0 0 9 8
+rect B crash 0 8 9 10
+rect C garage 9 4 13 10
+rect D storage 22 0 10 7
+rect E lab 22 7 10 11
+wide A B .4 2
+door A C .6
+door B C .5
+door C D .7
+glass C E .2 .6
+door D E .5
+start A 2 2
+at +redbarrel C 3 2
+at +redbarrel C 9 7
+at +redbarrel C 6 4
+pop B g* m^
+pop C g< g> s* m
+pop D h<
+pop E r* m% x
+loot A exting
+loot B flare

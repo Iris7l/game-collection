@@ -1,0 +1,21 @@
+size 36 21
+rect A board 0 0 11 10
+rect B marble 0 10 11 11
+rect C exec 11 0 13 9
+rect D board 11 9 13 12
+rect E exec 24 3 12 15
+door A B .5
+door A C .5
+glass B D .2 .5
+door B D .7
+door C D .5
+door C E .6
+door D E .5
+start A 2 3
+pop B s* c^ m
+pop C r_ l* f
+pop D b* v< h* q^ g
+pop E u< r* z t s
+loot A saber
+loot B dual
+loot C gl

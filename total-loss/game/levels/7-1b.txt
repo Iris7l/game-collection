@@ -1,0 +1,20 @@
+size 34 19
+rect A rust 0 0 10 9
+rect B storage 0 9 10 10
+rect C rust 10 3 13 13
+rect D office 23 0 11 8
+rect E rust 23 8 11 11
+door A B .5
+door A C .6
+door B C .4
+door C D .3
+wide C E .6 2
+door D E .5
+start A 2 3
+pop B x x m*
+pop C q< s* l* z g
+pop D r_ b
+pop E f* c< h
+loot A alarm
+loot B tommy
+loot D deagle
