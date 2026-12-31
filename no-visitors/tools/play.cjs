@@ -1,0 +1,4 @@
+// node tools/play.cjs 输出目录 场景 [宽 高]
+const {chromium}=require('playwright'); (async()=>{ const [,,dir,scene,w='1440',h='810']=process.argv; const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); const p=await b.newPage({viewport:{width:+w,height:+h},hasTouch:+w<1000}); p.on('console',m=>{const t=m.text(); if(!/GPU stall|缺少模型|404|AudioContext/.test(t))console.log(scene,m.type(),t.slice(0,400))}); p.on('pageerror',e=>console.log(scene,'ERR',e.message,e.stack?.slice(0,400)));
+ const shot=n=>p.screenshot({path:`${dir}/${scene}_${n}.png`}); await p.goto('http://localhost:8123/index.html?noq'); await p.waitForFunction('window.__g',null,{timeout:40000}); const ev=f=>p.evaluate(f); const wait=ms=>p.waitForTimeout(ms);
+ await require('./scenes.cjs')[scene]({p,ev,wait,shot}); await b.close(); })().catch(e=>{console.log(process.argv[3],'FAIL',e.message.slice(0,300));process.exit(1)});

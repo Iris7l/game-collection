@@ -1,0 +1,2 @@
+import {ENEMIES,TOWER_IDS} from '../js/data.js';
+export function spawnTest(s,v,ui){ s.cash=1e6; const L=s.paths[0].len; let d=4; for(const k in ENEMIES){ s.spawn(k,0,5,d,0); d+=(L-8)/16; } s.hero.x=s.hero.tx=0; let i=0; for(const k of TOWER_IDS){ let best=null; for(let n=0;n<4000&&!best;n++){ const x=-13+((n*7.31+i*3.7)%26),z=-6.5+((n*3.17+i*2.1)%13); if(s.canPlace(k,x,z)) best=[x,z]; } if(best){const t=s.build(k,...best); if(i%3===1){s.upgrade(t,0);s.upgrade(t,0);s.upgrade(t,0);}} i++; } }

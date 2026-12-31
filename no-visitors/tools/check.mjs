@@ -1,0 +1,6 @@
+// 存档往返与规则自检
+import {Sim} from '../js/sim.js'; import {MAPS} from '../js/maps.js'; import {TOWERS,TOWER_IDS} from '../js/data.js'; import assert from 'assert';
+for(const m of MAPS){ const s=new Sim(m,'normal',['cash1'],5); s.cash=1e6; let n=0; for(let i=0;i<4000&&n<9;i++){const k=TOWER_IDS[n];const t=s.build(k,Math.random()*28-14,Math.random()*14-7);if(t){s.upgrade(t,0);s.upgrade(t,0);s.upgrade(t,0);s.upgrade(t,1);s.upgrade(t,1);assert(!s.upgrade(t,1),'第二路线不得过二级');assert(!s.upgrade(t,2),'第三路线应锁');n++;}} assert.equal(n,9,m.id); s.callWave(); for(let i=0;i<30*120&&s.active;i++){s.step();for(const e of s.enemies)assert(isFinite(e.x+e.z+e.hp),e.k);} assert(!s.active); const a=JSON.parse(JSON.stringify(s.snap())),r=Sim.load(m,a); const b=r.snap(); for(const k of ['wave','cash','lives','towers','g','rumors','allowed','mode'])assert.deepEqual(JSON.parse(JSON.stringify(b[k])),a[k],k); assert(r.canCall()); r.callWave(); for(let i=0;i<900;i++)r.step();
+ for(const w of [1,5,13,25,m.waves,m.waves+10]) assert(s.waveAt(w).length); }
+for(const k of TOWER_IDS) for(let i=0;i<3;i++){ const s=new Sim(MAPS[1],'normal',[],3); s.cash=1e7; let t=null; for(let j=0;j<9999&&!t;j++) t=s.build(k,Math.random()*20-10,Math.random()*12-6); while(s.upgrade(t,i)); assert.equal(t.up[i],4); s.wave=20; s.callWave(); for(let q=0;q<30*40;q++) s.step(); }
+console.log('规则自检通过');
