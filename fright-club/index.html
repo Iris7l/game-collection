@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>惊叫俱乐部 FRIGHT CLUB</title>
+<meta name="claude:search" content="惊叫俱乐部是一款可以在浏览器里玩的 3D 自走棋与布阵游戏。玩家在美式汽车影院里招募 B 级片怪兽，凑羁绊、三合一升星、排站位，与七位经理人对决。支持电脑与手机，有多种难度、每日片单、怪兽图鉴和成就。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Creepster&family=Noto+Sans+SC:wght@400;700;900&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-phase="load">
+<canvas id="c"></canvas><canvas id="o"></canvas>
+<div id="load"><h1>惊叫俱乐部</h1><p id="lp">正在挂起银幕</p><span><i id="lb"></i></span></div>
+<div id="hud">
+<div id="strip"><div id="track"></div><button id="gear" data-act="opts" aria-label="设置"></button><div id="players"></div></div>
+<aside id="left"><div id="traits"></div><div id="items"></div></aside>
+<button id="recb" data-act="rec">战报</button><aside id="rec"></aside>
+<div id="fctl"></div>
+<div id="hint" role="status"></div>
+<div id="dock"><div id="eco"></div><div id="shop"></div><div id="sellz"></div></div>
+</div>
+<aside id="info"></aside>
+<div id="banner"></div><div id="mort"></div>
+<button id="back" class="btn go" data-act="back">继续挑选</button>
+<div id="menu"></div>
+<div id="modal" role="dialog"></div>
+<div id="ghost"></div><div id="achs"></div><div id="toast" role="status"></div>
+<script>addEventListener('error',function(e){var p=document.getElementById('lp');if(p&&!window.FC)p.textContent='载入出错，请刷新页面重试。'},true)</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

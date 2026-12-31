@@ -15,9 +15,11 @@
 | 打烊之后 (After Closing) | 二次元卡牌爬塔 | [网页在线玩](https://iris7l.github.io/game-collection/after-closing/) | [after-closing](after-closing/) |
 | 深海拾遗馆 (Deep Sea Museum) | 增量游戏 | [网页在线玩](https://iris7l.github.io/game-collection/deep-sea-museum/) | [deep-sea-museum](deep-sea-museum/) |
 | 拉一把 (One More Pull) | 3D 老虎机自走棋，类似 Slotbound | [网页在线玩](https://iris7l.github.io/game-collection/one-more-pull/) | [one-more-pull](one-more-pull/) |
+| 惊叫俱乐部 (Fright Club) | 3D 自走棋与布阵，类似云顶之弈和酒馆战棋 | [网页在线玩](https://iris7l.github.io/game-collection/fright-club/) | [fright-club](fright-club/) |
 | 桌上小镇 (Tabletop Town) | 3D 叠卡经营，类似 Stacklands | [网页在线玩](https://iris7l.github.io/game-collection/tabletop-town/) | [tabletop-town](tabletop-town/) |
 | ROCK ALL NIGHT 1.0.3 | 横版动作肉鸽，类似霓虹深渊 | [网页在线玩](https://iris7l.github.io/game-collection/rock-all-night/) | [rock-all-night](rock-all-night/) |
 | 窃火 (Fire Thief) | 3D 俯视角动作肉鸽，类似哈迪斯加挺进地牢 | [网页在线玩](https://iris7l.github.io/game-collection/fire-thief/) | [fire-thief](fire-thief/) |
+| 太阳违停 (Sun Violation) | 弹幕飞行射击，类似雷电加东方 Project | [网页在线玩](https://iris7l.github.io/game-collection/sun-violation/) | [sun-violation](sun-violation/) |
 | 巷口小馆 (Alley Bistro) | 3D 餐厅经营，类似胡闹厨房加 PlateUp! | [网页在线玩](https://iris7l.github.io/game-collection/alley-bistro/) | [alley-bistro](alley-bistro/) |
 | 超重行李 (Excess Baggage) | 3D 背包构筑，类似 Backpack Battles 和背包英雄 | [网页在线玩](https://iris7l.github.io/game-collection/excess-baggage/) | [excess-baggage](excess-baggage/) |
 | 锅气 (Wok Hei) | 卡牌构筑，类似小丑牌 | [网页在线玩](https://iris7l.github.io/game-collection/wok-hei/) | [wok-hei](wok-hei/) |
