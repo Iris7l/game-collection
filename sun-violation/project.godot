@@ -1,0 +1,66 @@
+config_version=5
+
+[application]
+config/name="Sun Violation"
+; 沿用旧存档目录，改名后存档不丢
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Playing Possum"
+config/custom_user_dir_name.web="godot/app_userdata/Playing Possum"
+config/name_localized={"zh_CN":"太阳违停"}
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.09, 0.06, 0.13, 1)
+boot_splash/show_image=false
+config/icon="res://assets/art/icon.png"
+
+[autoload]
+G="*res://scripts/g.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[audio]
+general/default_playback_type.web=1
+
+[importer_defaults]
+scene={
+"meshes/generate_lods": false,
+"meshes/create_shadow_meshes": false,
+"meshes/light_baking": 0,
+"animation/import": false
+}
+texture={
+"compress/mode": 1,
+"compress/lossy_quality": 0.82,
+"mipmaps/generate": true
+}
+
+[rendering]
+textures/vram_compression/import_etc2_astc=false
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=1
+environment/defaults/default_clear_color=Color(0.09, 0.06, 0.13, 1)
+textures/canvas_textures/default_texture_filter=3
+
+[shader_globals]
+g_light={
+"type": "vec3",
+"value": Vector3(-0.45, 0.78, 0.42)
+}
+g_sun={
+"type": "color",
+"value": Color(1, 0.96, 0.88, 1)
+}
+g_shade={
+"type": "color",
+"value": Color(0.45, 0.38, 0.6, 1)
+}
+g_fog={
+"type": "color",
+"value": Color(0.45, 0.25, 0.3, 1)
+}

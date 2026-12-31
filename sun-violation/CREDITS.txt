@@ -1,0 +1,107 @@
+《太阳违停》 SUN VIOLATION
+
+【3D 模型：Poly Pizza，经 Blender 统一配色、面数与描边数据】
+apt：“Apartment building” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/01lqee-dZAr（已修改）
+astA：“Asteroid” by J-Toastie，CC-BY 3.0，https://poly.pizza/m/YS1jpm3mNr（已修改）
+astB：“Asteroid 2” by J-Toastie，CC-BY 3.0，https://poly.pizza/m/yuCzypJ0w4（已修改）
+astC：“Asteroid” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/enaIlQWET9a（已修改）
+barrel：“Traffic Cone” by Quaternius，CC0 1.0，https://poly.pizza/m/VGvQupNGtK（已修改）
+barrier：“Traffic Barrier” by Quaternius，CC0 1.0，https://poly.pizza/m/cM3aJPU9NS（已修改）
+billboard：“Billboard” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/2Kl87jaGQEB（已修改）
+bldA：“Distant Building 03” by Jarlan Perez，CC-BY 3.0，https://poly.pizza/m/7zyZfQrt3ZP（已修改）
+bldB：“Large Building” by Kenney，CC0 1.0，https://poly.pizza/m/yKo7F36Qk2（已修改）
+bldC：“Large Building” by Kenney，CC0 1.0，https://poly.pizza/m/ppwtREejXg（已修改）
+bldD：“Large Building” by Kenney，CC0 1.0，https://poly.pizza/m/sxXonOmtct（已修改）
+bldE：“Building” by Kay Lousberg，CC0 1.0，https://poly.pizza/m/qOhhGLftam（已修改）
+blimp：“Blimp” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/45-KKnBcxvE（已修改）
+bus：“Schoolbus” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/8xacyNqdJ3t（已修改）
+cactusA：“Green Cactus” by Daniel Melchior，CC-BY 3.0，https://poly.pizza/m/2Kng1KnfMEc（已修改）
+cactusB：“Cactus” by Quaternius，CC0 1.0，https://poly.pizza/m/HsEJgRLQWX（已修改）
+camera：“Security Camera” by J-Toastie，CC-BY 3.0，https://poly.pizza/m/a6J7IDufQP（已修改）
+cloudA：“Cloud” by jeremy，CC-BY 3.0，https://poly.pizza/m/8CXbPO6p0n2（已修改）
+cloudB：“Cloud” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/44cGXp6_8WD（已修改）
+cloudC：“Cloud” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/aQl2tRgDupm（已修改）
+cone：“Traffic Cone” by Quaternius，CC0 1.0，https://poly.pizza/m/lAx8JytxGD（已修改）
+contA：“Shipping Container” by Davidlamic000，CC0 1.0，https://poly.pizza/m/83Cai5aKxa（已修改）
+convertible：“Convertible” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/dggOiBLYyuR（已修改）
+crane：“Crane” by J-Toastie，CC-BY 3.0，https://poly.pizza/m/gCcpjaxFdv（已修改）
+cybertruck：“Truck” by sugamo，CC-BY 3.0，https://poly.pizza/m/fbDxapxkwY9（已修改）
+delorean：“Car” by Quaternius，CC-BY 3.0，https://poly.pizza/m/HQ0hvRM2XR（已修改）
+depot：“Cargo Depot” by Kay Lousberg，CC0 1.0，https://poly.pizza/m/cRtW9KaGs0（已修改）
+diner：“Diner” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/dlVBCMiaGw2（已修改）
+dozer：“Bulldozer” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/eY1N7Rz9Drr（已修改）
+drone：“Richie” by joney_lol，CC-BY 3.0，https://poly.pizza/m/BwaLw2Olre（已修改）
+dump：“Dump truck” by jeremy，CC-BY 3.0，https://poly.pizza/m/1BpGYg14QGD（已修改）
+dumpster：“Dumpster” by Jarlan Perez，CC-BY 3.0，https://poly.pizza/m/8s2mfCSvF6t（已修改）
+heli：“Helicopter” by jeremy，CC-BY 3.0，https://poly.pizza/m/eb7b31pjGtQ（已修改）
+hotel：“Hotel” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/3ZMq1s7B76q（已修改）
+iss：“International Space Station” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/d3Fq5H6ne8E（已修改）
+lamp：“Street lamp” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/8hhAxfVhxyf（已修改）
+lighthouse：“Lighthouse” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/0t2ZYRBsqX-（已修改）
+magnet：“Magnet” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/dD2RIIea6WR（已修改）
+meter：“Parking Meter” by Zsky，CC-BY 3.0，https://poly.pizza/m/SIePMtqLF8（已修改）
+missile：“Missile” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/dPVCvXP-S58（已修改）
+moon：“Moon” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/9OPocAqXM0u（已修改）
+pickup：“Pickup Truck” by Quaternius，CC0 1.0，https://poly.pizza/m/qn4grQgHm8（已修改）
+police：“Police Car” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/edxXN7Fah1m（已修改）
+rockA：“Rock Large” by Quaternius，CC0 1.0，https://poly.pizza/m/54jZKTAt5p（已修改）
+rockB：“Rock” by Quaternius，CC0 1.0，https://poly.pizza/m/34W5ymEePk（已修改）
+sat：“Satellite” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/fmYHY1leH_P（已修改）
+signal：“Traffic light” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/2Qvt9hRsiMZ（已修改）
+stopsign：“Stop Sign Shield” by CreativeTrio，CC0 1.0，https://poly.pizza/m/W4QrPNv8XK（已修改）
+taxi：“Taxi” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/2Me_E4PMM5J（已修改）
+tireB：“Tire” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/504DFE6EMeN（已修改）
+tires：“Tires” by Quaternius，CC0 1.0，https://poly.pizza/m/mmq7GmG1AK（已修改）
+tower：“Skyscraper” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/dIsZyy2FUY-（已修改）
+towerB：“Skyscraper” by Jarlan Perez，CC-BY 3.0，https://poly.pizza/m/7WF09z31G_v（已修改）
+trash：“Trashcan Small” by Quaternius，CC0 1.0，https://poly.pizza/m/i7HDuYDLkx（已修改）
+van：“Van” by Poly by Google，CC-BY 3.0，https://poly.pizza/m/akcsFuPMt3b（已修改）
+wagon：“Stationwagon” by Kay Lousberg，CC0 1.0，https://poly.pizza/m/vTTTjDoxhV（已修改）
+wreck：“Broken Car” by Quaternius，CC0 1.0，https://poly.pizza/m/Y67erogmR9（已修改）
+
+【3D 模型：本项目用 Blender 自制】
+三架主角飞机、十四种敌机、五个头目及其部件。
+
+【音效：Freesound，均为 CC0】
+airhorn：“Airhorn” by jacksonacademyashmore，https://freesound.org/people/jacksonacademyashmore/sounds/414208/
+alarm：“aircraftalarm.wav” by guitarguy1985，https://freesound.org/people/guitarguy1985/sounds/57806/
+bell：“Cash Register Fake.wav” by CapsLok，https://freesound.org/people/CapsLok/sounds/184438/
+boom_l：“LaserRocket.wav” by EcoDTR，https://freesound.org/people/EcoDTR/sounds/36846/
+boom_m：“Metallic_Smash.wav” by mickyman5000，https://freesound.org/people/mickyman5000/sounds/340566/
+boom_s：“Retro Small Bomb Explosion” by modusmogulus，https://freesound.org/people/modusmogulus/sounds/792520/
+boom_xl：“Far_Off_Boom_Without_Amplify.wav” by CaCtUs2003，https://freesound.org/people/CaCtUs2003/sounds/147583/
+buzzer：“Wrong Buzzer” by KevinVG207，https://freesound.org/people/KevinVG207/sounds/331912/
+cash：“Mechanical1.wav” by BMacZero，https://freesound.org/people/BMacZero/sounds/94120/
+cash2：“cash register chching” by disman，https://freesound.org/people/disman/sounds/728224/
+chain_r：“Chain.ogg” by egomassive，https://freesound.org/people/egomassive/sounds/536737/
+chomp：“Bite (Apple)” by wadaltmon，https://freesound.org/people/wadaltmon/sounds/275015/
+clang：“hit - metallic 01.wav” by Anthousai，https://freesound.org/people/Anthousai/sounds/406562/
+coin：“Retro, Coin 01.wav” by LilMati，https://freesound.org/people/LilMati/sounds/402067/
+crowd：“CRWDReac_Crowd Gasping In Surprise, Quick 05_ShaneVincent_GSC24_XY-AKG214-96k.wav” by ShangusBurger，https://freesound.org/people/ShangusBurger/sounds/763871/
+ding：“ding.wav” by Daphne_in_Wonderland，https://freesound.org/people/Daphne_in_Wonderland/sounds/127149/
+engine：“Car Ignition Key - Engine Starting Running 3.wav” by RutgerMuller，https://freesound.org/people/RutgerMuller/sounds/50896/
+glass：“Glass Break” by unfa，https://freesound.org/people/unfa/sounds/221528/
+hiss：“Steam/hiss” by wubitog，https://freesound.org/people/wubitog/sounds/234782/
+horn：“Car horn beep beep two beeps honk honk” by AmishRob，https://freesound.org/people/AmishRob/sounds/423990/
+metal：“snd_metal_smash.wav” by gristi，https://freesound.org/people/gristi/sounds/562198/
+paper：“Paper Rip 4” by omgitsjo，https://freesound.org/people/omgitsjo/sounds/710163/
+shutter：“5DMkII shutter sound.wav” by ulose2piranha，https://freesound.org/people/ulose2piranha/sounds/231286/
+siren：“Short Siren.wav” by snapssound，https://freesound.org/people/snapssound/sounds/536383/
+stamp：“Thump.mp3” by mpuffenbarger，https://freesound.org/people/mpuffenbarger/sounds/683031/
+thunder：“Thunder (Kraków, Poland, 20.05.2013)” by vonz，https://freesound.org/people/vonz/sounds/188767/
+tick：“SFX Ambiance: Clock Tick” by trullilulli，https://freesound.org/people/trullilulli/sounds/422642/
+vinyl：“record_scratch.wav” by ludvique，https://freesound.org/people/ludvique/sounds/71853/
+whoosh：“Whoosh Fast Pass-By” by Qvantor，https://freesound.org/people/Qvantor/sounds/877978/
+zap：“ELECTRIC_ZAP_001.wav” by JoelAudio，https://freesound.org/people/JoelAudio/sounds/136542/
+
+【音效：本项目用代码合成】
+射击、擦弹、装死、醒来、中弹、击毁、连击音阶、冲击波、对白语音与界面提示音。
+
+【音乐与二维美术：由 Astrocade 的 AI 工具生成】
+八首乐曲；角色立绘、标题画、漫画、配件图标、荒漠/云海/星空/太阳地表贴图。城市街区贴图由代码绘制。
+
+【字体，SIL Open Font License 1.1】
+得意黑 Smiley Sans（atelierAnchor）；Noto Sans SC（Google / Adobe）；Bangers（Vernon Adams）。
+
+【引擎】
+Godot Engine 4.6.3，MIT License，© Godot Engine contributors，godotengine.org/license
