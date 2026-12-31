@@ -248,7 +248,7 @@ func street() -> void:
 			a.yaw = 0.5
 			a.rotation.y = 0.5
 			a.st = Actor.S.WORK
-			a.work_anim = "Idle_Loop"
+			a.work_anim = ["站甲", "站乙", "站丙"][i % 3]
 			a.brain.wait = 99.0
 			i += 1
 	at(Region.SQUARE + Vector3(0, 0, 7), 8.0, 0.5, 0.0)

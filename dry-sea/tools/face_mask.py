@@ -1,4 +1,4 @@
-"""五官贴图：把脸上每个像素还原到三维位置，再按位置画眉、唇、发际、胡茬、眼线、皱纹。face_mask.py 输出目录"""
+"""五官贴图：把脸上每个像素还原到三维位置，再按位置画眉、唇、发际、胡茬、眼线、皱纹。face_mask.py 输出目录 MakeHuman附件目录"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, bpy, mh, rig
@@ -42,4 +42,18 @@ for sex, tag in (('male', 'm'), ('female', 'f')):
     for k, M in (('a', A),):   # 眼窝、皱纹、血色现在由真人皮肤贴图提供
         M = np.nan_to_num(M); M = np.stack([gaussian_filter(M[..., i], .8) for i in range(4)], 2); q8 = (np.clip(M, 0, 1) * 255).astype('u1'); im = Image.merge('RGBA', [Image.fromarray(q8[..., i]).crop([int(q * N) for q in BOX]).resize((1024, 2048), Image.LANCZOS) for i in range(4)])   # 分通道缩小，不然透明处颜色会被清掉
         im.save(f'{sys.argv[1]}/face_{tag}{k}.png', optimize=True)
+    # 十二种眉毛：把素材里的眉毛片投到脸的展开图上
+    from mathutils import Vector; from mathutils.bvhtree import BVHTree
+    reg = front & (dz > -.004) & (dz < .046) & (ax < .066); reg[:, :int(BOX[0] * N)] = False; Y, X = np.nonzero(reg); bx = [X.min() / N, Y.min() / N, (X.max() + 1) / N, (Y.max() + 1) / N]; rows = []
+    for i in range(1, 13):
+        q = mh.Proxy(h, f'{sys.argv[2]}/eyebrows/eyebrow{i:03}/eyebrow{i:03}.mhclo'); im = np.asarray(Image.open(f'{sys.argv[2]}/eyebrows/eyebrow{i:03}/eyebrow{i:03}.png').convert('RGBA'), 'f')[..., 3] / 255; T = [t for f in q.f for t in ((f[0], f[1], f[2]), (f[0], f[2], f[-1]))[:len(f) - 2]]; TU = [t for u in q.uv for t in ((u[0], u[1], u[2]), (u[0], u[2], u[-1]))[:len(u) - 2]]; bv = BVHTree.FromPolygons([tuple(a) for a in q.v], T); M = np.zeros((N, N), 'f')
+        for a, b in zip(Y[::1], X[::1]):
+            if (a | b) & 1: continue   # 隔行取样，最后反正要缩小
+            o = Vector(P[a, b]); c, _, k, d = bv.find_nearest(o)
+            if d > .009: continue
+            A0, B0, C0 = (q.v[t] for t in T[k]); m = np.linalg.lstsq(np.stack([B0 - A0, C0 - A0], 1), np.array(c) - A0, rcond=None)[0]; u = np.array(TU[k][0]) * (1 - m.sum()) + np.array(TU[k][1]) * m[0] + np.array(TU[k][2]) * m[1]; far = (o - c).length
+            if far > .0068: continue
+            M[a:a + 2, b:b + 2] = im[int((1 - u[1]) * 511.9) % 512, int(u[0] * 511.9) % 512]
+        rows.append(Image.fromarray((M * 255).astype('u1')).crop([round(t * N) for t in bx]).resize((256, 512), Image.LANCZOS))
+    W = Image.new('L', (256, 512 * 12)); [W.paste(t, (0, 512 * i)) for i, t in enumerate(rows)]; W.save(f'{sys.argv[1]}/brow_{tag}.png', optimize=True); print('眉框', tag, [round(t, 5) for t in bx])
     print(sex, int(ok.sum()), ey, r0, os.path.getsize(f'{sys.argv[1]}/face_{tag}a.png'))

@@ -6,14 +6,24 @@
 
 ## 下载
 
-- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.2-macOS-AppleSilicon.tar.xz)
-- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.2-macOS-Intel.tar.xz)
+- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.3-macOS-AppleSilicon.tar.xz)
+- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.3-macOS-Intel.tar.xz)
 
 双击压缩包解开，得到「枯海」。这个版本没有经过 Apple 公证，第一次打开会被拦下。到「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」。
 
 第一次进游戏要准备画面，会比之后慢。存档在 `~/Library/Application Support/Godot/app_userdata/枯海/`。
 
 ![横舟的集市](shots/集市.jpg)
+
+## 0.1.3 改了什么
+
+- 五官重新做过：脸型、鼻、眼、嘴、下颌分开搭配，不同族裔的相貌一眼可辨，每张脸也都端正自然。眉形、瞳色和唇色因人而异，人会眨眼，用力和吃痛时会皱眉。
+- 头发和胡须换成一缕一缕的发丝，兜帽和头巾也重新做了。
+- 站姿和走姿放松下来，不再岔着腿、攥着拳头；衣服有了褶皱。
+- 队员头像不再被草帽挡住，睡下的人会摘掉帽子。
+- 集市的摊位摆上了陶罐、盐砖、吃食和布匹，火堆换成了石块和烧黑的木柴。
+
+![人物近照](shots/人物.jpg)
 
 ## 0.1.2 改了什么
 

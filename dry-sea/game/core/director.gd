@@ -151,7 +151,7 @@ func routine(a: Actor) -> void:
 					a.brain._treat(o)
 					return
 		if a.flat(s[0].pos) > 0.6 or a.st != Actor.S.WORK:
-			a.brain.act = {"k": "守摊", "at": s[0].pos, "rot": s[0].rot, "anim": "TreeChopping_Loop" if x.role == "铁匠" and h > 7 and h < 18 else ("Idle_Talking_Loop" if G.rng.randf() < 0.3 else "Idle_Loop"), "tool": "重锤" if x.role == "铁匠" and h > 7 and h < 18 else "", "t": 0.0, "need": 40.0, "near": 0.5}
+			a.brain.act = {"k": "守摊", "at": s[0].pos, "rot": s[0].rot, "anim": "TreeChopping_Loop" if x.role == "铁匠" and h > 7 and h < 18 else ("Idle_Talking_Loop" if G.rng.randf() < 0.3 else ["站甲", "站乙", "站丙"][x.id % 3]), "tool": "重锤" if x.role == "铁匠" and h > 7 and h < 18 else "", "t": 0.0, "need": 40.0, "near": 0.5}
 		return
 	if x.role == "待雇" or (h > 18.0 and h < 22.5 and x.id % 2 == 0):
 		var s: Array = w.spots("底舱旅店", "seat").filter(func(t): return t.user == null)
@@ -186,7 +186,7 @@ func routine(a: Actor) -> void:
 		var t: Dictionary = pool[G.rng.randi() % pool.size()]
 		a.brain.spot = t
 		t.user = a
-		a.brain.act = {"k": x.work, "at": t.pos, "rot": t.rot, "anim": "Interact" if x.work in ["做饭", "打水"] else ["Idle_Talking_Loop", "Idle_FoldArms_Loop", "Idle_Loop"][x.id % 3], "t": 0.0, "need": G.rng.randf_range(15, 45), "near": 0.8}
+		a.brain.act = {"k": x.work, "at": t.pos, "rot": t.rot, "anim": "Interact" if x.work in ["做饭", "打水"] else ["Idle_Talking_Loop", "Idle_FoldArms_Loop", "站乙"][x.id % 3], "t": 0.0, "need": G.rng.randf_range(15, 45), "near": 0.8}
 	else: a.go(Nav.snap(World.on_ground(Region.SQUARE + Vector3(G.rng.randf_range(-45, 60), 0, G.rng.randf_range(-6, 50)))))
 
 # —— 队伍与势力 ——

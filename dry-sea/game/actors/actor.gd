@@ -301,6 +301,7 @@ func _swing() -> void:
 		var wind := clampf(I * 0.20, 0.24, 0.62)
 		swing_rate = clampf(swing_hit / wind, 0.55, 1.35) if p.weapon != "弩" else 1.0
 		look.play(a, swing_rate, 0.09, 0.0)
+		if look is Look: look.wince = maxf(look.wince, 0.55)
 	cool = I * G.rng.randf_range(0.85, 1.15)
 	G.root.sound("挥" if p.weapon != "弩" else "弩", position, 0.0, clampf(1.25 - Rules.B["武器"][p.weapon]["重量"] * 0.05, 0.6, 1.3))
 
@@ -335,6 +336,7 @@ func hit(o: Actor) -> void:
 		o.freeze = stop * 1.2
 		o.push += dir * clampf(heavy * 0.045 + w * 0.1, 0.4, 4.5) / (4.0 if o.radius > 1.0 else 1.0)
 		G.root.wound(self, o, r)
+		if o.look is Look: o.look.wince = 1.0
 		if o.up() and o.radius < 1.0:
 			if heavy > 38.0: o.reel("Hit_Knockback", 0.8, 0.0)
 			elif heavy > 13.0 or o.swing < 0.0: o.reel("Hit_Head" if r.part == "头" else "Hit_Chest", 0.28, 0.0)
@@ -448,7 +450,7 @@ func _animate(dt: float) -> void:
 				a = "Crouch_Fwd_Loop"
 				s = speed_now / 1.3
 			elif speed_now < 2.9:
-				a = "Walk_Loop"
+				a = "走"
 				s = speed_now / 1.75
 			elif speed_now < 4.2:
 				a = "Jog_Fwd_Loop"
@@ -464,7 +466,7 @@ func _animate(dt: float) -> void:
 			s = 0.0
 		elif foe: a = "Sword_Idle"
 		elif sneak: a = "Crouch_Idle_Loop"
-		else: a = "Idle_FoldArms_Loop" if p.id % 7 == 3 else ("Idle_No_Loop" if false else "Idle_Loop")
+		else: a = "Idle_FoldArms_Loop" if p.id % 7 == 3 else ["站甲", "站乙", "站丙"][p.id % 3]
 		if a != "": look.play(a, s)
 	if look is Look:
 		look.bed = work_anim == "Death01" and st in [S.REST, S.WORK]

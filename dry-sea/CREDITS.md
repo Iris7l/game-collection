@@ -3,10 +3,11 @@
 本作的场景、船骸、房屋、器物、衣物、野兽模型和贴图处理脚本为自制（见 `tools/`）。以下是外来素材。
 
 ## 模型与动作
-- 人体基础网格与形变：MakeHuman / MPFB，CC0。衣物、发型、义肢在此基础上自制。
+- 人体基础网格与形变：MakeHuman / MPFB，CC0。衣物、义肢在此基础上自制。
 - 基础动作：Quaternius，Universal Animation Library 1 与 2，CC0，https://quaternius.com
 
 ## 贴图
+- 头发、眉毛、睫毛、虹膜：MakeHuman system assets，CC0，来源同下。改过形状与颜色；胡须、发髻自制。
 - 人物皮肤：MakeHuman system assets，CC0，https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html 。裁切、调色后使用。
 - 岩石、沙土、锈铁、木板、布料等扫描贴图的底料：Poly Haven，CC0，https://polyhaven.com 。经过重新调色、混合与重绘。
 

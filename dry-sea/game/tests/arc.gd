@@ -21,7 +21,7 @@ func tele(x: Actor, q: Vector3) -> void:
 	x.position = Nav.snap(World.on_ground(q))
 	x.halt()
 func _ready() -> void:
-	Main.boot = {"seed": 7, "start": 1}
+	Main.boot = {"seed": int(OS.get_environment("SEED")) if OS.has_environment("SEED") else 7, "start": 1}
 	m = Main.new()
 	add_child(m)
 	m.set_process(false)
@@ -315,10 +315,10 @@ func old() -> void:   ## 0.1.0 的旧存档：读得进来，人人有新长相�
 	var bare := 0
 	for x in d.people:
 		var l: Dictionary = (d.people[x] if d.people is Dictionary else x).look
-		if not l.has("face2") and not l.is_empty(): bare += 1
+		if not l.has("f") and not l.is_empty(): bare += 1
 	ok(bare > 0, "确实是旧档，%d 人没有新脸" % bare)
 	m.unpack(d)
-	ok(G.people.values().filter(func(p): return G.act(p.id) and not p.race in ["背船蟹", "盐虱"] and not (p.look.has("face2") and p.look.beard is String)).is_empty(), "%d 人都补上了新长相" % G.people.size())
+	ok(G.people.values().filter(func(p): return G.act(p.id) and not p.race in ["背船蟹", "盐虱"] and not (p.look.has("f") and p.look.beard is String)).is_empty(), "%d 人都补上了新长相" % G.people.size())
 	var t := G.day
 	await run(60)
 	ok(G.day > t and not G.us().is_empty(), "读档后世界继续运转，我方 %d 人" % G.us().size())

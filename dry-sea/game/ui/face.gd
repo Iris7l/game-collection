@@ -37,15 +37,17 @@ func _process(_d: float) -> void:
 func _shoot(p: Person) -> void:
 	busy = true
 	var l := Look.new()
+	l.mug = true
 	vp.add_child(l)
 	l.setup(p)
-	l.play("Idle_Loop", 1.0, 0.0, 0.2)
+	l.play("站甲", 1.0, 0.0, 0.2)
 	l.tick(0.01)
-	l.rotation.y = 0.42
+	l.rotation.y = -0.34
 	await get_tree().process_frame
 	var h := l.sk.get_bone_global_pose(l.bones["Head"] if l.bones.has("Head") else l.bones["head"]).origin * l.tall
-	cam.position = Vector3(0, h.y + 0.10, 1.02)
-	cam.look_at(Vector3(0.0, h.y + 0.06, 0))
+	h = l.basis * h
+	cam.position = Vector3(h.x, h.y + 0.02, h.z + 0.95)
+	cam.look_at(Vector3(h.x, h.y + 0.055, h.z))
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw

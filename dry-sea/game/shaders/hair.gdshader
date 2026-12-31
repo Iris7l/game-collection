@@ -1,6 +1,17 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley;
-uniform vec3 hair = vec3(0.06, 0.05, 0.045); uniform float grey = 0.0;
-float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
-void fragment() { float s = vn(UV * vec2(700.0, 26.0)) * 0.6 + vn(UV * vec2(240.0, 12.0)) * 0.4; if (COLOR.b > 0.5 && s < COLOR.b * 0.62) discard; vec3 c = mix(hair, vec3(0.24, 0.23, 0.21), grey * smoothstep(0.35, 0.65, s)); ALBEDO = c * (0.45 + 1.1 * s) * mix(0.5, 1.0, COLOR.g); ROUGHNESS = 0.55 + 0.25 * s; SPECULAR = 0.4; }
+render_mode cull_disabled, diffuse_burley, alpha_to_coverage;
+// 发片：真实发丝贴图只取明暗，颜色按人给。COLOR.g 是离颈根的高度，戴帽子时收掉头顶
+uniform sampler2DArray tex : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float layer = 0.0; uniform vec3 hair = vec3(0.06, 0.05, 0.045); uniform float grey = 0.0; uniform float cap = 9.0; uniform float soft = 0.0; uniform float seed = 0.0; uniform float dust = 0.0;
+varying float up;
+void vertex() { up = COLOR.g; }
+void fragment() {
+	if (up > cap) discard;
+	vec4 t = texture(tex, vec3(UV, layer)); float s = t.r;
+	vec2 q = UV * vec2(420.0, 24.0) + seed; vec2 i = floor(q); float n = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5);
+	vec3 k = mix(mix(hair, vec3(dot(hair, vec3(0.33))), grey * 0.85), vec3(0.30, 0.29, 0.27), clamp(grey * (0.55 + 0.9 * n), 0.0, 1.0) * grey);
+	vec3 c = k * (0.30 + 1.45 * s); c = mix(c, vec3(0.42, 0.36, 0.27), dust * 0.22 * smoothstep(0.35, 0.8, s));
+	float rim = pow(1.0 - abs(dot(NORMAL, VIEW)), 3.0);
+	ALBEDO = c * mix(0.62, 1.0, smoothstep(0.0, 0.5, up)); ROUGHNESS = 0.52 + 0.2 * (1.0 - s); SPECULAR = 0.34; RIM = 0.15 * rim; BACKLIGHT = k * 0.25;
+	ALPHA = t.a; ALPHA_SCISSOR_THRESHOLD = mix(0.42, 0.25, soft); ALPHA_ANTIALIASING_EDGE = 0.3; ALPHA_TEXTURE_COORDINATE = UV * 1024.0;
+}

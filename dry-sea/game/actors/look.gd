@@ -9,12 +9,17 @@ const SKIN_AVG := {
 	"SKIN_f": [Vector3(0.761, 0.485, 0.342), Vector3(0.761, 0.456, 0.301), Vector3(0.687, 0.407, 0.266), Vector3(0.738, 0.445, 0.292), Vector3(0.680, 0.402, 0.275), Vector3(0.672, 0.328, 0.181), Vector3(0.136, 0.044, 0.021), Vector3(0.136, 0.040, 0.019), Vector3(0.122, 0.021, 0.007)],
 	"BODY_f": [Vector3(0.687, 0.429, 0.292), Vector3(0.716, 0.474, 0.337), Vector3(0.150, 0.047, 0.023)],
 }
+const BROW_BOX := {"m": Vector4(0.78052, 0.4082, 0.06128, 0.21729), "f": Vector4(0.78906, 0.43042, 0.05347, 0.17261)}   ## 眉毛图集在展开图上的 x y 宽 高，由 tools/face_mask.py 给出
 const SKINS: Array[Color] = [Color(0.61, 0.45, 0.34), Color(0.56, 0.405, 0.30), Color(0.65, 0.495, 0.385), Color(0.48, 0.33, 0.24), Color(0.54, 0.385, 0.285), Color(0.37, 0.25, 0.185)]
-const FACES := 14
-const HAIR_M: Array[String] = ["短发", "寸头", "", "束发", "披发", "蓬发", "背头", "顶发", "马尾", "单辫"]
-const HAIR_MW: Array[float] = [3.0, 2.4, 1.6, 1.8, 0.9, 1.4, 1.8, 1.1, 1.2, 0.6]
-const HAIR_F: Array[String] = ["披发", "束发", "马尾", "单辫", "双辫", "蓬发", "短发", "背头", "寸头"]
-const HAIR_FW: Array[float] = [2.6, 2.2, 2.4, 2.2, 1.8, 1.3, 1.4, 0.8, 0.5]
+const HAIR_M: Array[String] = ["短发1", "短发2", "短发3", "短发4", "寸头", "", "束发", "马尾", "披发", "齐发2"]
+const HAIR_MW: Array[float] = [2.2, 2.2, 1.0, 2.4, 2.4, 1.4, 1.6, 0.8, 0.6, 0.3]
+const HAIR_F: Array[String] = ["披发", "束发", "马尾", "齐发2", "短发1", "短发2", "短发3", "短发4", "寸头"]
+const HAIR_FW: Array[float] = [2.2, 2.6, 2.8, 0.9, 0.8, 0.8, 0.4, 1.2, 0.4]
+const HAIR_L := {"短发1": 0, "短发2": 1, "短发3": 2, "短发4": 3, "齐发2": 4, "披发": 5, "马尾": 6, "束发": 6, "短须": 7, "长须": 7, "山羊胡": 7, "睫毛": 8}
+const BROW_M: Array[float] = [1, 1, 1, 1.4, 0.5, 0, 0.4, 1.4, 1.6, 0.8, 0.8, 1.8]
+const BROW_F: Array[float] = [1.4, 1.2, 0.8, 1, 0.6, 0.8, 0.5, 1.2, 0.2, 1, 0.8, 0.4]
+const PARTS_F := {"形": 6, "鼻": 8, "眼": 6, "嘴": 5, "颌": 5, "眉": 3}   ## 五官各有几种做法
+const HATS := {"草帽": 0.47, "宽檐盔": 0.46, "铁皮盔": 0.42, "头巾": 0.47}   ## 帽檐以上的头发收掉
 static var parts := {}   ## 男/女 -> {件名: [Mesh, Skin, 材质名]}
 static var skel := {}
 static var anims: AnimationLibrary
@@ -35,10 +40,17 @@ var phase := 0.0
 var limp := 0.0
 var tall := 1.0
 var skin_mat: ShaderMaterial
+var face := {}   ## 脸型键 -> 份量
 var hold_t := 0.0
 var posed := {}   ## 叠加伤势姿态之前，各骨头原来的朝向
 var sunk := false
 var lain := false
+var mood := {"闭": 0.0, "皱": 0.0, "咧": 0.0}   ## 闭眼、皱眉、咧嘴，慢慢变过去
+var wince := 0.0   ## 刚挨打或正使劲，几分之一秒内退掉
+var blink := randf() * 4.0
+const DOFF := ["草帽", "宽檐盔", "铁皮盔"]   ## 睡下、拍证件照时摘掉的
+var mug := false   ## 正在拍证件照
+var doffed := false
 var bed := false   ## 躺在床上：四肢放平，只有呼吸
 var sunk_at := Vector3.ZERO
 
@@ -57,16 +69,39 @@ static func roll(p: Person, r: RandomNumberGenerator) -> void:
 	l.merge({"skin": r.randi() % SKINS.size(), "age": pow(r.randf(), 1.4), "hc": r.randf(), "seed": r.randf() * 50.0})
 	var man := p.sex == "男"
 	# 老存档里的人没有新脸，也在这里补上
-	if not l.has("face2"):
-		var f := r.randi() % FACES; l.face = f; l.face2 = (f + 1 + r.randi() % (FACES - 1)) % FACES; l.mix = r.randf_range(0.0, 0.42)
+	if not l.has("f"):
 		l.hair = (HAIR_M if man else HAIR_F)[r.rand_weighted(HAIR_MW if man else HAIR_FW)]
 		l.beard = ["", "短须", "长须", "山羊胡"][r.rand_weighted([5.0, 2.0, 1.2 + l.age, 1.0])] if man else ""
 		l.stub = (r.randf() if l.beard == "" else r.randf_range(0.6, 1.0)) if man else 0.0
-		l.brow = r.randf_range(0.6, 1.0); l.freck = maxf(0.0, r.randf_range(-1.0, 0.9)); l.ruddy = r.randf()
+		l.brow = r.randf_range(0.7, 1.0); l.freck = maxf(0.0, r.randf_range(-1.0, 0.9)); l.ruddy = r.randf()
 		var b := r.rand_weighted([3.0, 2.4, 2.4, 1.6])   # 匀称、壮、瘦、胖
 		l["壮"] = r.randf_range(0.55, 1.0) if b == 1 else r.randf_range(0.0, 0.3); l["瘦"] = r.randf_range(0.6, 1.0) if b == 2 else 0.0; l["胖"] = r.randf_range(0.4, 0.95) if b == 3 else 0.0
 		l.tall = clampf(r.randfn(1.0, 0.045), 0.90, 1.10)
+		features(p, r)
 	if not l.has("dress"): l.dress = dress(p, r)
+
+## 五官：底子跟着肤色走，脸型、鼻、眼、嘴、下颌、眉骨各挑一样，再添一点别的
+static func features(p: Person, r: RandomNumberGenerator) -> void:
+	var l := p.look; var man := p.sex == "男"; var f := {}
+	var dark := tone_of(l).get_luminance()
+	var black := clampf(remap(dark, 0.40, 0.28, 0.0, 1.0), 0.0, 1.0) * r.randf_range(0.8, 1.0)
+	var asian := r.randf() if r.randf() < 0.3 else float(r.randf() < 0.5)
+	f["底黑"] = black; f["底黄"] = maxf(0.0, 1.0 - black) * asian; f["底白"] = maxf(0.0, 1.0 - black) * (1.0 - asian)
+	var amp := 1.0 if man else 0.85
+	for k in PARTS_F:
+		var a := r.randi() % int(PARTS_F[k])
+		f[k + str(a)] = r.randf_range(0.6, 1.0) * amp
+		if r.randf() < 0.4: f[k + str((a + 1 + r.randi() % (int(PARTS_F[k]) - 1)) % int(PARTS_F[k]))] = r.randf_range(0.15, 0.4) * amp
+	if l["胖"] > 0.0 or r.randf() < 0.08: f["形8"] = r.randf_range(0.5, 1.0)
+	elif l["瘦"] > 0.0 or r.randf() < 0.2: f["形9"] = r.randf_range(0.5, 1.0)
+	f["耳"] = maxf(0.0, r.randf_range(-0.8, 0.8))
+	l.f = f; l.bs = r.rand_weighted(BROW_M if man else BROW_F)
+	l.iris = r.rand_weighted([5.0, 3.0, 0.8, 0.6, 0.5]) if black < 0.3 and asian < 0.6 else r.rand_weighted([6.0, 1.6, 0.2])
+	l.lip = r.randf()
+
+static func tone_of(l: Dictionary) -> Color:
+	var sd: float = l.get("seed", 0.0)
+	return SKINS[int(l.get("skin", 0))].lerp(SKINS[int(sd * 7.0) % SKINS.size()], fmod(sd, 1.0) * 0.45)
 
 ## 按势力、职务和护甲搭一身衣服：[[件名, 颜色名, 附加]]
 static func dress(p: Person, r: RandomNumberGenerator) -> Array:
@@ -125,26 +160,35 @@ func _piece(n: String, c := "", ex := "") -> void:
 	var d: Array = parts[p.sex][n]; var m := MeshInstance3D.new(); m.mesh = d[0]; m.skin = d[1]; sk.add_child(m); m.skeleton = NodePath("..")
 	for k in ["壮", "瘦", "胖"]:
 		var i := m.find_blend_shape_by_name(k); if i >= 0: m.set_blend_shape_value(i, p.look.get(k, 0.0))
-	var l := p.look; var mix_: float = l.get("mix", 0.0)
-	for k in [["脸%d" % int(l.get("face", 0)), 1.0 - mix_], ["脸%d" % int(l.get("face2", 1)), mix_], ["老", smoothstep(0.35, 1.0, l.get("age", 0.0)) * 0.9], ["渊", 1.0 if p.race == "渊民" else 0.0]]:
-		var i := m.find_blend_shape_by_name(k[0]); if i >= 0: m.set_blend_shape_value(i, k[1])
+	for k in face:
+		var i := m.find_blend_shape_by_name(k); if i >= 0: m.set_blend_shape_value(i, face[k])
+	if d[2] == "skin" and skin_mat != null and pieces.has("头"): m.material_override = skin_mat; pieces[n] = m; return   # 头和身体共用一份皮肤
 	m.material_override = _mat(d[2], c, ex, n); pieces[n] = m
+	if n == "睫毛": m.visibility_range_end = 14.0; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if n in ["眼睛", "短须", "山羊胡", "皮带", "绳带", "背带", "缠臂", "礁角"]: m.visibility_range_end = 45.0; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _mat(kind: String, c: String, ex: String, n := "") -> ShaderMaterial:
 	var m := ShaderMaterial.new(); var l := p.look; var sd: float = l.get("seed", 0.0); var hc: float = l.get("hc", 0.2); var grey: float = smoothstep(0.65, 1.0, l.get("age", 0.0))
-	var hair := Color(0.10, 0.085, 0.08).lerp(Color(0.27, 0.18, 0.12), clampf((hc - 0.35) * 2.5, 0.0, 1.0)).lerp(Color(0.45, 0.31, 0.18) if fmod(sd, 2.0) < 1.0 else Color(0.40, 0.19, 0.10), clampf((hc - 0.8) * 5.0, 0.0, 1.0))
+	var hair := Color(0.145, 0.125, 0.115).lerp(Color(0.27, 0.18, 0.12), clampf((hc - 0.35) * 2.5, 0.0, 1.0)).lerp(Color(0.45, 0.31, 0.18) if fmod(sd, 2.0) < 1.0 else Color(0.40, 0.19, 0.10), clampf((hc - 0.8) * 5.0, 0.0, 1.0))
 	match kind:
 		"skin":
-			m.shader = load("res://shaders/skin.gdshader"); m.set_shader_parameter("tone", _v(SKINS[int(l.get("skin", 0))].lerp(SKINS[int(sd * 7.0) % SKINS.size()], fmod(sd, 1.0) * 0.45))); m.set_shader_parameter("hair", _v(hair.lerp(Color(0.4, 0.38, 0.35), grey * 0.6))); m.set_shader_parameter("beard", l.get("stub", 0.0)); m.set_shader_parameter("age", l.get("age", 0.2)); m.set_shader_parameter("seed", sd)
-			m.set_shader_parameter("shaved", 1.0 if l.get("hair", "") == "" else 0.0); m.set_shader_parameter("reef", 1.0 if p.race == "礁裔" else 0.0); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0); skin_mat = m
-			var t := "f" if p.sex == "女" else "m"; m.set_shader_parameter("fa", load("res://tex/face_%sa.png" % t)); m.set_shader_parameter("brows", l.get("brow", 0.8)); m.set_shader_parameter("freck", l.get("freck", 0.0)); m.set_shader_parameter("ruddy", l.get("ruddy", 0.4))
+			m.shader = load("res://shaders/skin.gdshader"); m.set_shader_parameter("tone", _v(tone_of(l))); m.set_shader_parameter("hair", _v(hair.lerp(Color(0.4, 0.38, 0.35), grey * 0.6))); m.set_shader_parameter("beard", maxf(l.get("stub", 0.0), 1.15 if str(l.get("beard", "")) != "" else 0.0)); m.set_shader_parameter("age", l.get("age", 0.2)); m.set_shader_parameter("seed", sd)
+			m.set_shader_parameter("shaved", 1.0 if l.get("hair", "") == "" else 0.0); m.set_shader_parameter("cards", 0.0 if l.get("hair", "") in ["", "寸头"] else 1.0); m.set_shader_parameter("reef", 1.0 if p.race == "礁裔" else 0.0); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0); skin_mat = m
+			var t := "f" if p.sex == "女" else "m"; m.set_shader_parameter("fa", load("res://tex/face_%sa.png" % t)); m.set_shader_parameter("brows", l.get("brow", 0.8)); m.set_shader_parameter("freck", l.get("freck", 0.0) * 0.6 * clampf(remap(tone_of(l).get_luminance(), 0.42, 0.6, 0.0, 1.0), 0.0, 1.0)); m.set_shader_parameter("ruddy", l.get("ruddy", 0.4))
+			m.set_shader_parameter("browt", load("res://tex/brow_%s.png" % t)); m.set_shader_parameter("browb", BROW_BOX[t]); m.set_shader_parameter("browl", float(l.get("bs", 0)))
+			m.set_shader_parameter("lipc", Vector3(1.0, 0.92, 0.92).lerp(Vector3(0.92, 0.66, 0.66), l.get("lip", 0.4)))
 			_skin_tex(m, t, m.get_shader_parameter("tone"), l.get("age", 0.2), sd)
-		"eye": m.shader = load("res://shaders/eye.gdshader"); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0)
-		"hair": m.shader = load("res://shaders/hair.gdshader"); m.set_shader_parameter("hair", _v(hair)); m.set_shader_parameter("grey", grey)
+		"eye": m.shader = load("res://shaders/eye.gdshader"); m.set_shader_parameter("deep", 1.0 if p.race == "渊民" else 0.0); m.set_shader_parameter("tex", load("res://tex/eye.webp")); m.set_shader_parameter("layer", float(l.get("iris", 0))); m.set_shader_parameter("red", 0.2 + 0.6 * fmod(sd * 3.0, 1.0))
+		"hair":
+			m.shader = load("res://shaders/hair.gdshader"); m.set_shader_parameter("hair", _v(hair)); m.set_shader_parameter("grey", grey); m.set_shader_parameter("seed", floorf(sd)); m.set_shader_parameter("tex", load("res://tex/hair.webp")); m.set_shader_parameter("layer", float(HAIR_L.get(n, 0)))
+			m.set_shader_parameter("dust", 0.0 if n == "睫毛" else fmod(sd * 5.0, 1.0)); m.set_shader_parameter("soft", 1.0 if HAIR_L.get(n, 0) >= 7 else 0.0)
+			if n == "睫毛": m.set_shader_parameter("hair", Vector3(0.02, 0.016, 0.014)); m.set_shader_parameter("grey", 0.0)
+			elif not n in ["短须", "长须", "山羊胡"]:
+				for d in l.get("dress", []):
+					if HATS.has(d[0]) and not (doffed and d[0] in DOFF): m.set_shader_parameter("cap", HATS[d[0]])
 		_:
 			m.shader = load("res://shaders/wear.gdshader"); for k in tex: m.set_shader_parameter(k, tex[k])
-			var col: Color = COLS.get(c, COLS["麻"]); var d := {"cloth": {"layer": 5.0 if "q" in ex else 0.0, "scale": 3.4, "fray": 0.75, "salt": 0.7}, "leather": {"layer": 2.0, "scale": 2.6, "salt": 0.35}, "rope": {"layer": 1.0, "scale": 7.0, "salt": 0.3}, "bandage": {"layer": 0.0, "scale": 6.0, "salt": 0.0}, "metal": {"layer": 3.0, "scale": 1.7, "metal": 0.75, "salt": 0.35, "rust": 0.75 if "r" in ex or c == "r" else 0.3}, "straw": {"layer": 4.0, "scale": 2.0, "salt": 0.3}, "wood": {"layer": 4.0, "scale": 3.0, "salt": 0.2}, "coral": {"layer": 1.0, "scale": 5.0, "salt": 0.3}, "glow": {"layer": 0.0}}
+			var col: Color = COLS.get(c, COLS["麻"]); var d := {"cloth": {"layer": 5.0 if "q" in ex else 0.0, "scale": 3.4, "fray": 0.35 if n in ["头巾", "兜帽"] else 0.75, "salt": 0.7, "folds": 1.0}, "leather": {"layer": 2.0, "scale": 2.6, "salt": 0.35}, "rope": {"layer": 1.0, "scale": 7.0, "salt": 0.3}, "bandage": {"layer": 0.0, "scale": 6.0, "salt": 0.0}, "metal": {"layer": 3.0, "scale": 1.7, "metal": 0.75, "salt": 0.35, "rust": 0.75 if "r" in ex or c == "r" else 0.3}, "straw": {"layer": 4.0, "scale": 2.0, "salt": 0.3}, "wood": {"layer": 4.0, "scale": 3.0, "salt": 0.2}, "coral": {"layer": 1.0, "scale": 5.0, "salt": 0.3}, "glow": {"layer": 0.0}}
 			if kind == "bandage": col = Color(0.70, 0.65, 0.56)
 			elif kind == "metal": col = Color(0.55, 0.55, 0.54) if p.faction != "盐政司" else Color(0.72, 0.71, 0.67)
 			elif kind == "wood": col = Color(0.42, 0.33, 0.24)
@@ -171,22 +215,28 @@ func _skin_tex(m: ShaderMaterial, t: String, tone: Vector3, age: float, sd: floa
 	m.set_shader_parameter("bl", float(b))
 	m.set_shader_parameter("havg", SKIN_AVG["SKIN_" + t][h])
 	m.set_shader_parameter("bavg", SKIN_AVG["BODY_" + t][b])
-	m.set_shader_parameter("keep", 0.42 if dark else 0.15)
+	m.set_shader_parameter("keep", 0.24 if dark else 0.15)
 static func _v(q: Color) -> Vector3: var c := q.srgb_to_linear(); return Vector3(c.r, c.g, c.b)
 
 ## 衣着、义肢或伤势有变时调用
 func refresh() -> void:
 	for n in pieces: pieces[n].queue_free()
-	pieces.clear(); mats.clear(); lain = false; var l := p.look
-	_piece("身体"); _piece("眼睛")
+	pieces.clear(); mats.clear(); lain = false; skin_mat = null; var l := p.look
+	face = l.get("f", {}).duplicate()
+	for k in mood: face["情" + k] = mood[k]
+	face["老"] = smoothstep(0.35, 1.0, l.get("age", 0.0)) * 0.9; face["渊"] = 1.0 if p.race == "渊民" else 0.0
+	_piece("头"); _piece("身体"); _piece("眼睛"); _piece("睫毛")
 	var shrink := PackedFloat32Array(); shrink.resize(16); var names := []
-	for d in l.get("dress", []): names.append(d[0])
+	doffed = mug or bed
+	for d in l.get("dress", []):
+		if not (doffed and d[0] in DOFF): names.append(d[0])
 	var coat: bool = names.any(func(x): return x in ["油布大衣", "短褂", "破袍", "罩袍"])
 	for d in l.get("dress", []):
 		if d[0] in ["甲片", "皮甲", "板甲"] and "罩袍" in names and p.faction != "盐政司": continue
-		_piece(d[0], d[1], d[2])
-	if not ("草帽" in names or "宽檐盔" in names or "铁皮盔" in names or "兜帽" in names or "头巾" in names) and l.get("hair", "") != "": _piece(l.hair)
-	elif l.get("hair", "") in ["马尾", "单辫", "双辫", "披发"] and not "兜帽" in names: _piece(l.hair)   # 长发从帽子底下露出来
+		if d[0] in names: _piece(d[0], d[1], d[2])
+	var top: String = l.get("hair", "")
+	if names.any(func(x): return HATS.has(x)): top = {"齐发2": "披发", "短发1": "短发2", "短发3": "短发2"}.get(top, top)   # 刘海压在帽子里
+	if not "兜帽" in names and top != "": _piece(top)   # 帽檐以上的头发由着色器收掉，鬓角和长发照样露出来
 	if l.get("beard", "") is String and l.get("beard", "") != "": _piece(l.beard)
 	if p.race == "礁裔": _piece("礁角")
 	if l.get("pack", false): _piece("背包", "麻"); _piece("背带", "泥褐")
@@ -254,6 +304,8 @@ func tick(dt: float, moving := false) -> void:
 	for i in posed: sk.set_bone_pose_rotation(i, posed[i])
 	if sunk: sk.set_bone_pose_position(bones["pelvis"], sunk_at)
 	posed.clear(); sunk = false
+	if doffed != (mug or bed): refresh()
+	_face(dt)
 	ap.advance(dt)
 	var flat := bed or p.down or p.dead   # 盐尘按离地高低撒，人躺平时整身都算低处，要收一收
 	if flat != lain:
@@ -272,6 +324,21 @@ func tick(dt: float, moving := false) -> void:
 	if p.hp["腹"] < 40.0: _add("spine_01", Vector3.RIGHT, 0.22)
 	if p.limb("左臂") < 0.25 and not p.lost.has("左臂"): _hang("l")
 	if p.limb("右臂") < 0.25 and not p.lost.has("右臂"): _hang("r")
+
+func _face(dt: float) -> void:
+	if not pieces.has("头"): return
+	blink -= dt; wince = maxf(0.0, wince - dt * 1.6)
+	if blink < -0.13: blink = randf_range(2.0, 6.0)
+	var out_ := p.dead or p.down or bed
+	var hurt := clampf((70.0 - minf(p.hp["头"], minf(p.hp["胸"], p.hp["腹"]))) / 90.0, 0.0, 0.8)
+	var want := {"闭": 1.0 if out_ or blink < 0.0 else 0.0, "皱": 0.0 if out_ else maxf(maxf(hurt, wince), 0.45 if drawn else 0.0), "咧": 0.0 if out_ else maxf(wince, hurt * 0.4)}
+	for k in want:
+		var v := move_toward(mood[k], want[k], dt * (14.0 if k == "闭" else 5.0))
+		if v == mood[k]: continue
+		mood[k] = v
+		for n in ["头", "睫毛", "短须", "长须", "山羊胡"]:
+			if not pieces.has(n): continue
+			var i: int = pieces[n].find_blend_shape_by_name("情" + k); if i >= 0: pieces[n].set_blend_shape_value(i, v)
 
 ## 在骨架空间绕 ax 轴转
 func _add(b: String, ax: Vector3, a: float) -> void:

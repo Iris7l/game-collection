@@ -5,6 +5,8 @@ const DEF := {
 	"hull": {"layer": 0, "layer2": 1, "scale": 0.16, "streak": 1.0, "metal": 0.25, "salt": 0.75}, "painted": {"layer": 0, "layer2": 1, "scale": 0.3, "streak": 0.7, "metal": 0.2, "tint": Color(1.25, 1.22, 1.12)},
 	"plate": {"layer": 5, "layer2": 2, "scale": 0.3, "metal": 0.3}, "rust": {"layer": 2, "scale": 0.35, "metal": 0.2, "salt": 0.45}, "corrugated": {"layer": 3, "scale": 0.45, "metal": 0.25},
 	"plank": {"layer": 4, "scale": 0.45, "salt": 0.7}, "darkwood": {"layer": 6, "scale": 0.5}, "plaster": {"layer": 7, "scale": 0.3, "salt": 0.5}, "rope": {"layer": 4, "scale": 2.0, "tint": Color(1.2, 1.1, 0.9)},
+	"stone": {"layer": 7, "scale": 0.9, "tint": Color(0.62, 0.57, 0.50), "salt": 0.25}, "clay": {"layer": 7, "scale": 0.8, "tint": Color(0.72, 0.43, 0.28), "salt": 0.1}, "hide": {"layer": 7, "scale": 1.4, "tint": Color(0.60, 0.50, 0.38), "salt": 0.0},
+	"char": {"layer": 6, "scale": 1.2, "tint": Color(0.22, 0.20, 0.19), "salt": 0.0}, "ash": {"layer": 7, "scale": 1.5, "tint": Color(0.42, 0.41, 0.40), "salt": 0.0},
 	"dark": {"layer": 6, "scale": 0.5, "tint": Color(0.16, 0.16, 0.17), "salt": 0.1}}
 static func get_mat(n: String) -> Material:
 	if cache.has(n): return cache[n]

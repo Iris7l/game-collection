@@ -44,23 +44,25 @@ for s in 'lr':
         PARENT.update({f'{f}_01_{s}': f'hand_{s}', f'{f}_02_{s}': f'{f}_01_{s}', f'{f}_03_{s}': f'{f}_02_{s}'})
 ORDER = ['pelvis'] + list(PARENT)
 
-# 十四张脸：白、黄、黑三种底子各占多少，再加各自的特征。每个人由一张为主、另一张为辅混成
-FACES = [
-    (.9, .1, .0, dict(head_rectangular=.8, chin_width_incr=.7, chin_prominent_incr=.6, nose_hump_incr=.7, nose_scale_vert_incr=.4, brow_trans_down=.6, e_height2_decr=.5, mouth_scale_horiz_incr=.3)),   # 方颌驼峰鼻
-    (.1, .9, .0, dict(head_round=.9, c_volume_incr=.8, nose_scale_vert_decr=.5, nose_width3_incr=.5, e_eyefold_down=.5, chin_height_decr=.5, mouth_scale_horiz_decr=.2)),   # 圆脸短鼻
-    (.0, .1, .9, dict(head_oval=.7, c_bones_incr=.8, nose_width3_incr=.4, mouth_upperlip_volume_incr=.4, chin_prominent_incr=.4, fore_scale_vert_incr=.15)),   # 高颧厚唇
-    (.8, .0, .2, dict(head_invertedtriangular=.9, chin_width_decr=.8, nose_scale_vert_incr=.9, nose_point_down=.7, nose_scale_depth_incr=.6, c_inner_decr=.8, e_scale_decr=.3)),   # 尖脸长鼻
-    (.3, .7, .0, dict(head_square=.9, chin_width_incr=1., c_bones_incr=.7, nose_compression_compress=.5, brow_trans_down=.4, mouth_scale_horiz_incr=.6, e_corner2_up=.7)),   # 宽颌吊眼
-    (.5, .1, .4, dict(head_triangular=.8, chin_height_incr=.6, c_volume_incr=.5, nose_volume_incr=.8, nose_point_width_incr=.7, mouth_angles_down=.7, e_bag_incr=.8)),   # 下宽蒜头鼻
-    (.9, .0, .1, dict(head_diamond=.9, c_inner_decr=1., c_bones_incr=1., nose_curve_convex=.8, nose_scale_depth_incr=.7, chin_cleft_incr=.7, e_push1_in=.4, brow_trans_forward=.6)),   # 鹰钩鼻凹颊
-    (.2, .3, .5, dict(head_fat_incr=1., chin_jaw_drop_incr=.5, nose_width2_incr=.6, nose_scale_horiz_incr=.5, e_scale_decr=.4, mouth_lowerlip_volume_incr=.6, r_wing_incr=.7)),   # 胖脸招风耳
-    (.4, .6, .0, dict(head_scale_vert_incr=.35, head_scale_horiz_decr=.5, nose_scale_vert_incr=.5, nose_width1_decr=.5, chin_height_incr=.8, brow_angle_up=.6, e_trans_in=.4, mouth_scale_horiz_decr=.4)),   # 长脸窄鼻
-    (.0, .3, .7, dict(head_rectangular=.6, chin_prognathism_incr=.7, nose_base_up=.5, nose_flaring_incr=.8, e_trans_out=.5, fore_nubian_incr=.5, mouth_scale_vert_incr=.4)),   # 突颌宽眼
-    (.7, .3, .0, dict(head_age_decr=.7, chin_triangle=.6, nose_point_up=.8, nose_scale_vert_decr=.4, e_scale_incr=.6, mouth_cupidsbow_incr=.6, c_volume_incr=.3, brow_trans_up=.5)),   # 翘鼻大眼
-    (.5, .5, .0, dict(head_fat_decr=1., c_inner_decr=.9, chin_prominent_decr=.7, nose_greek_incr=.6, mouth_trans_forward=.4, e_eyefold_angle_down=.8, e_corner2_down=.7, r_scale_incr=.6)),   # 缩颌垂眼
-    (.3, .0, .7, dict(head_square=.6, chin_bones_incr=.8, brow_trans_forward=.8, brow_trans_down=.7, nose_width1_incr=.8, nose_trans_out=.2, mouth_lowerlip_height_incr=.4, e_height1_decr=.5)),   # 粗眉骨
-    (.0, 1., .0, dict(head_oval=.8, c_bones_incr=.4, chin_width_decr=.5, nose_scale_depth_decr=.5, e_epicanthus_in=.6, e_corner2_up=.4, mouth_scale_vert_decr=.4, fore_scale_vert_incr=.1)),   # 鹅蛋脸
-]
+# 五官分开做，每个人各挑一样再混。幅度都按正常人的范围给：分得出是谁，但每张脸单看都端正。键名首字是部位。底：白、黄、黑三种底子
+FACES = {
+    '形0': dict(head_rectangular=.5, head_scale_vert_incr=.1), '形1': dict(head_round=.6), '形2': dict(head_oval=.7), '形3': dict(head_invertedtriangular=.5), '形4': dict(head_diamond=.4, c_bones_incr=.4), '形5': dict(head_scale_vert_incr=.2, head_scale_horiz_decr=.25),
+    '形8': dict(head_fat_incr=.6, c_volume_incr=.4), '形9': dict(head_fat_decr=.6, c_bones_incr=.4),
+    '鼻0': dict(nose_hump_incr=.45, nose_scale_depth_incr=.2), '鼻1': dict(nose_scale_vert_decr=.3, nose_point_up=.35), '鼻2': dict(nose_width3_incr=.4, nose_flaring_incr=.3), '鼻3': dict(nose_scale_vert_incr=.4, nose_point_down=.3),
+    '鼻4': dict(nose_curve_convex=.4, nose_scale_depth_incr=.3), '鼻5': dict(nose_volume_incr=.4, nose_point_width_incr=.4), '鼻6': dict(nose_greek_incr=.4, nose_width1_decr=.3, nose_width2_decr=.3), '鼻7': dict(nose_curve_concave=.45),
+    '眼0': dict(e_scale_decr=.25, e_height2_decr=.2), '眼1': dict(e_scale_incr=.35, e_height2_incr=.15), '眼2': dict(e_corner2_up=.45, e_eyefold_down=.2), '眼3': dict(e_corner2_down=.35), '眼4': dict(e_bag_incr=.4, e_height3_decr=.2), '眼5': dict(e_trans_out=.25),
+    '嘴0': dict(mouth_scale_horiz_incr=.4), '嘴1': dict(mouth_scale_horiz_decr=.3, mouth_cupidsbow_incr=.4), '嘴2': dict(mouth_upperlip_volume_incr=.4, mouth_lowerlip_volume_incr=.45), '嘴3': dict(mouth_upperlip_height_decr=.3, mouth_scale_vert_decr=.15), '嘴4': dict(mouth_angles_up=.35),
+    '颌0': dict(chin_width_incr=.4, chin_bones_incr=.45), '颌1': dict(chin_height_decr=.3), '颌2': dict(chin_height_incr=.35), '颌3': dict(chin_cleft_incr=.6, chin_prominent_incr=.3), '颌4': dict(chin_width_decr=.4, chin_triangle=.3),
+    '眉0': dict(brow_trans_up=.35), '眉1': dict(brow_angle_up=.4), '眉2': dict(brow_trans_down=.2), '耳': dict(r_scale_incr=.4, r_wing_incr=.4),
+}
+# 表情：闭眼、皱眉（吃痛、用力）、咧嘴
+MOODS = {
+    '闭': {'eye-left-closure': 1, 'eye-right-closure': 1},
+    '皱': {'eyebrows-left-down': 1, 'eyebrows-right-down': 1, 'eye-left-slit': .45, 'eye-right-slit': .45, 'nose-compression': .4},
+    '咧': {'mouth-retraction': .7, 'mouth-upward-retraction': .5, 'nose-left-elevation': .5, 'nose-right-elevation': .5},
+}
+
+FK = '底形鼻眼嘴颌眉耳情老渊'   # 只动脸的键
 
 class Human:
     """sex: male/female。verts 已在 T 姿势、脚踩 0 高度；keys 为形变名到顶点偏移。"""
@@ -83,9 +85,11 @@ class Human:
                 fs = {'e': ('eyes/l-eye-', 'eyes/r-eye-'), 'c': ('cheek/l-cheek-', 'cheek/r-cheek-'), 'r': ('ears/l-ear-', 'ears/r-ear-')}.get(g)
                 for f in fs or ({'brow': 'eyebrows', 'fore': 'forehead'}.get(g, g) + '/' + {'brow': 'eyebrows', 'fore': 'forehead'}.get(g, g) + '-',): o += target(f + a, n) * x
             return o
-        mean = sum(R.values()) / 3
-        for i, (c, a, f, k) in enumerate(FACES): keys['脸%d' % i] = (R['caucasian'] * c + R['asian'] * a + R['african'] * f) - mean + T(**k)
-        keys['渊'] = T(e_scale_incr=1, e_trans_out=1, head_invertedtriangular=1, head_scale_vert_incr=1)
+        mean = sum(R.values()) / 3; ideal = target(f'macrodetails/proportions/{sex}-young-averagemuscle-averageweight-idealproportions', n) * .7   # 往端正的比例靠，三种底子权重合起来恒为一
+        for q, r in (('白', 'caucasian'), ('黄', 'asian'), ('黑', 'african')): keys['底' + q] = R[r] - mean + ideal
+        for q, k in FACES.items(): keys[q] = T(**k)
+        for q, k in MOODS.items(): keys['情' + q] = sum(target('expression/units/caucasian/' + f, n) * x for f, x in k.items())
+        keys['渊'] = T(e_scale_incr=.4, e_trans_out=.25, head_invertedtriangular=.4, c_bones_incr=.3)
         rig = json.load(open(MP + '/rigs/standard/rig.game_engine.json')); rig = rig.get('bones', rig)
         W = json.load(open(MP + '/rigs/standard/weights.game_engine.json'))['weights']
         W0 = W; groups = {}
@@ -102,8 +106,8 @@ class Human:
         nk = np.zeros(n)
         for vi, y in W0['neck_01']: nk[vi] = y * (1 - y) * 4 * (base[vi, 2] > ez - .14)
         for a in keys:   # 底子之间的身高差会把头整个抬起来，按颈根的位移扣掉
-            if a[0] in '脸老渊': keys[a] = keys[a] - (keys[a] * nk[:, None]).sum(0) / nk.sum()
-            if a[0] in '脸老渊': keys[a] = keys[a] * hm[:, None]
+            if a[0] in FK: keys[a] = keys[a] - (keys[a] * nk[:, None]).sum(0) / nk.sum()
+            if a[0] in FK: keys[a] = keys[a] * hm[:, None]
         g2 = lambda b: 'head' if b == 'Head' else b
         H = {b: pt(rig[g2(b)]['head'], base) for b in ORDER}; Tl = {b: pt(rig[g2(b)]['tail'], base) for b in ORDER}
         # 顶点权重
@@ -141,3 +145,29 @@ class Human:
         for a in self.keys:   # 胖瘦变化后仍要踩地
             self.keys[a][:, 2] -= (self.v + self.keys[a])[body][:, 2].min()
         self.heads = {b: P[b] * k + off for b in ORDER}; self.scale = k; self.groups = groups
+
+class Proxy:
+    """MakeHuman 的附件（头发、睫毛、眉毛）：按 mhclo 里记的三角绑定贴到底模上，体型和脸型变化自动跟着走"""
+    def __init__(self, h, path):
+        L = open(path).read().splitlines(); sc = {}; rows = []; on = False
+        for l in L:
+            p = l.split()
+            if not p or p[0][0] == '#': continue
+            if p[0] in ('x_scale', 'y_scale', 'z_scale'): sc[p[0][0]] = (int(p[1]), int(p[2]), float(p[3]))
+            elif p[0] == 'verts': on = True
+            elif on:
+                try: rows.append([float(x) for x in p])
+                except ValueError: on = not rows   # 有的文件在这里夹了一行材质名
+        I = np.array([[int(r[0]), int(r[1]), int(r[2])] if len(r) > 1 else [int(r[0])] * 3 for r in rows]); B = np.array([r[3:6] if len(r) > 1 else [1, 0, 0] for r in rows]); O = np.array([r[6:9] if len(r) > 1 else [0, 0, 0] for r in rows])
+        self.I, self.B = I, B
+        def fit(v):   # 原坐标 x 右 y 上 z 前，这里 x 右 y 后 z 上
+            s = [abs(v[sc[a][0], i] - v[sc[a][1], i]) / sc[a][2] if a in sc else .1 for a, i in (('x', 0), ('y', 2), ('z', 1))]
+            return np.einsum('vk,vki->vi', B, v[I]) + np.stack([O[:, 0] * s[0], -O[:, 2] * s[2], O[:, 1] * s[1]], 1)
+        self.v = fit(h.v); self.k = {q: np.einsum('vk,vki->vi', B, h.keys[q][I]) for q in h.keys}
+        self.w = np.einsum('vk,vkb->vb', B.clip(0), h.w[I]); self.w /= self.w.sum(1, keepdims=True)
+        vt = []; self.f = []; self.uv = []
+        for l in open(path[:-5] + 'obj'):
+            p = l.split()
+            if not p: continue
+            if p[0] == 'vt': vt.append((float(p[1]), float(p[2])))
+            elif p[0] == 'f': q = [x.split('/') for x in p[1:]]; self.f.append([int(x[0]) - 1 for x in q]); self.uv.append([vt[int(x[1]) - 1] for x in q])

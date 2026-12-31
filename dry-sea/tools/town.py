@@ -74,7 +74,7 @@ class B(Kit):
         s.push(s.at(x, y, .05, rz)); P = lambda px, py: (lambda v: (v.x, v.y))(s.M @ Vector((px, py, 0))); sol = lambda w, d, h, ox=0, oy=0: s.solid(*P(ox, oy), 0, w, d, h, rz)
         if t == 'bed':
             s.box(0, 0, 0, .95, 2, .32, 'plank'); s.box(0, 0, .32, .88, 1.9, .12, 'canvas'); s.box(0, .75, .44, .6, .34, .1, 'canvas_white'); s.box(0, -.3, .43, .9, 1.2, .05, s.r.choice(('canvas_teal', 'canvas', 'canvas_red'))); sol(.95, 2, .5); s.spot('bed', *P(0, 0), rz)
-        elif t == 'counter': s.box(0, 0, 0, 2.4, .6, 1.0, 'plank'); s.box(0, -.05, 1.0, 2.6, .8, .07, 'darkwood'); sol(2.5, .75, 1.1); s.spot('keeper', *P(0, .75), rz); s.spot('customer', *P(0, -.95), rz + math.pi); [s.tube([(q, 0, 1.07), (q, 0, 1.3)], .06, 'glow' if q == .3 else 'rust', n=8, cap=True) for q in (-.8, .3, .9)]
+        elif t == 'counter': s.box(0, 0, 0, 2.4, .6, 1.0, 'plank'); s.box(0, -.05, 1.0, 2.6, .8, .07, 'darkwood'); sol(2.5, .75, 1.1); s.spot('keeper', *P(0, .75), rz); s.spot('customer', *P(0, -.95), rz + math.pi); [s.tube([(q, 0, 1.07), (q, 0, 1.3)], .06, 'glow' if q == .3 else 'rust', n=8, cap=True) for q in (-.8, .3, .9) if not s.name.startswith('摊位')]
         elif t == 'table':
             s.tube([(0, 0, .72), (0, 0, .78)], .62, 'plank', n=14, cap=True); s.tube([(0, 0, 0), (0, 0, .72)], .1, 'rust'); sol(.9, .9, .8)
             for a in (0, 2.1, 4.2): q = (math.cos(a) * 1.0, math.sin(a) * 1.0); s.tube([(*q, 0), (*q, .44)], .2, 'rust', n=10, cap=True); s.spot('seat', *P(*q), rz + a + math.pi / 2)
@@ -121,8 +121,42 @@ for i, (w, d, h, m, rf) in enumerate(((7, 6, 2.8, 'corrugated', 'shed'), (6, 6.5
     if i % 2 == 0: b.awning(-w / 2 + .3, w / 2 - .3, 2, 2.35, m=('canvas', 'canvas_teal')[i // 2])
     b.done()
 # 摊位
+def stone(b, x, y, z, r, m='stone'):   # 不规则石块
+    g = random.Random(b.r.random()); sq = [g.uniform(.75, 1.25) for _ in range(3)]; n, k = 7, 5; tw = g.uniform(0, 6); P = [[None] * n for _ in range(k + 1)]; J = [[g.uniform(.82, 1.14) for _ in range(n)] for _ in range(k + 1)]; col = (g.random(), 1, g.random())
+    for i in range(k + 1):
+        for j in range(n): t = math.pi * i / k; a = math.tau * j / n + tw + i * .3; q = J[i][0 if i in (0, k) else j] * r; P[i][j] = (x + math.sin(t) * math.cos(a) * q * sq[0], y + math.sin(t) * math.sin(a) * q * sq[1], z + max(-.35 * r, math.cos(t) * q * sq[2] * .8))
+    for i in range(k):
+        for j in range(n): j2 = (j + 1) % n; b.poly((P[i + 1][j], P[i + 1][j2], P[i][j2], P[i][j]), [(j * r, -i * r), (j * r + r, -i * r), (j * r + r, -i * r + r), (j * r, -i * r + r)], m, col)
+def turned(b, x, y, z, prof, m, n=12, cap=True):   # 旋出来的罐、盆、筐：[(半径, 高)]
+    col = (b.r.uniform(.2, .6), 1, b.r.random())
+    for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+        for j in range(n): a, c = math.tau * j / n, math.tau * (j + 1) / n; w = max(r0, r1) * math.tau / n; b.poly([(x + math.cos(t) * q, y + math.sin(t) * q, z + h) for t, q, h in ((a, r0, z0), (c, r0, z0), (c, r1, z1), (a, r1, z1))], [(j * w, z0), (j * w + w, z0), (j * w + w, z1), (j * w, z1)], m, col)
+def jar(b, x, y, z, h=.3, m='clay'): k = h / .3; turned(b, x, y, z, [(.05 * k, 0), (.095 * k, .06 * k), (.11 * k, .14 * k), (.085 * k, .23 * k), (.05 * k, .265 * k), (.062 * k, .30 * k), (.048 * k, .295 * k), (.04 * k, .20 * k)], m)
+def basket(b, x, y, z, r=.2, fill='plant'):
+    turned(b, x, y, z, [(r * .7, 0), (r, .13), (r * 1.06, .14), (r * .98, .13), (r * .9, .09)], 'rope'); q = b.r
+    for i in range(16): a = q.uniform(0, 6.3); d = q.random() ** .5 * r * .72; stone(b, x + math.cos(a) * d, y + math.sin(a) * d, z + .11 + .05 * (1 - d / r), .045 if fill != 'plant' else .055, fill)
+def fish(b, x, y, z, L=.34, hang=True):   # 晾干的鱼，头朝上挂着
+    P = [(.004, 0), (.030, .05), (.044, .12), (.030, .22), (.010, .28), (.045, .34)]; col = (.5, 1, b.r.random()); w = b.r.uniform(0, 3); c, s_ = math.cos(w), math.sin(w)
+    for (r0, t0), (r1, t1) in zip(P, P[1:]):
+        for sg in (1, -1): A = [(x + c * r0, y + s_ * r0, z - t0), (x + c * r1, y + s_ * r1, z - t1), (x + sg * -s_ * .012, y + sg * c * .012, z - t1), (x + sg * -s_ * .012, y + sg * c * .012, z - t0)]; b.poly(A, [(0, t0), (0, t1), (r1, t1), (r0, t0)], 'hide', col); b.poly([(2 * x - p[0] + 2 * (sg * -s_ * .012) * (i > 1), 2 * y - p[1] + 2 * (sg * c * .012) * (i > 1), p[2]) for i, p in enumerate(A)][::-1], [(0, t0), (0, t1), (r1, t1), (r0, t0)], 'hide', col)
+    b.beam((x, y, z), (x, y, z + .12), .008, 'rope')
+def goods(b, i, top=1.07):
+    q = b.r
+    if i == 0:   # 陶罐与盐砖
+        for k in range(7): jar(b, -1.25 + k * .23 + q.uniform(-.03, .03), .10 + q.uniform(-.12, .12), top, q.uniform(.20, .40))
+        for z in range(3):
+            for k in range(4 - z): b.box(.62 + k * .21 + z * .1, .08, top + z * .105, .19, .28, .1, 'salt', rz=q.uniform(-.06, .06))
+        jar(b, -1.55, -.75, 0, .75); jar(b, -1.15, -.85, 0, .55); jar(b, 1.45, -.85, 0, .62)
+    elif i == 1:   # 吃食
+        [basket(b, x, .06, top, .20, f) for x, f in ((-1.15, 'plant'), (-.62, 'clay'), (-.1, 'salt'), (.45, 'plant'))]; turned(b, 1.0, .05, top, [(.12, 0), (.2, .07), (.19, .07), (.12, .03), (0, .03)], 'clay')
+        b.beam((-1.95, -1.25, 2.02), (1.95, -1.25, 2.02), .035, 'rope'); [fish(b, -1.6 + k * .25, -1.25, 1.92, .34) for k in range(13) if q.random() < .85]; basket(b, -1.4, -.85, 0, .30, 'clay'); basket(b, 1.35, -.9, 0, .28, 'plant')
+    else:   # 布匹与铁器
+        for k in range(6): b.push(b.at(-1.1 + k * .20, .05, top + .065 + (k % 2) * .02, q.uniform(-.06, .06))); b.tube([(0, -.32, 0), (0, .32, 0)], .075, ('canvas', 'canvas_teal', 'canvas_red', 'canvas_white')[k % 4], n=10, cap=True); b.pop()
+        for k in range(3): b.push(b.at(-1.0 + k * .20, .05, top + .20)); b.tube([(0, -.30, 0), (0, .30, 0)], .07, ('canvas_red', 'canvas', 'canvas_teal')[k], n=10, cap=True); b.pop()
+        for k in range(5): x = .35 + k * .19; b.beam((x, -.2, top + .02), (x + .03, .16, top + .02), .035, 'plank'); b.box(x + .03, .24, top, .11, .16, .035, 'rust', rz=q.uniform(-.2, .2))
+        [b.drape((-1.75 + k * .9, -1.3, 2.1), (-1.15 + k * .9, -1.3, 2.1), q.uniform(.55, .8), ('canvas_teal', 'canvas_white', 'canvas_red', 'canvas')[k], n=6, k=5, rag=.15) for k in (0, 3)]; basket(b, 1.4, -.85, 0, .28, 'rust')
 for i, m in enumerate(('canvas', 'canvas_teal', 'canvas_red')):
-    b = B(f'摊位{i}', 30 + i); b.d = 2.4; b.push(b.at(0, .2)); b.fu('counter', 0, 0); b.pop()
+    b = B(f'摊位{i}', 30 + i); b.d = 2.4; b.push(b.at(0, .2)); b.fu('counter', 0, 0); [b.r.random() for _ in range(9)]; keep = b.r.getstate(); goods(b, i); b.r.setstate(keep); b.pop()
     for x in (-1.9, 1.9): [(b.beam((x, y, 0), (x + b.r.uniform(-.1, .1), y, 2.3 + (y > 0) * .4), .09, 'plank'), b.solid(x, y, 0, .15, .15, 2)) for y in (-1.3, 1.5)]
     b.cloth((-2.1, -1.6, 2.3), (2.1, -1.6, 2.3), (2.1, 1.7, 2.75), (-2.1, 1.7, 2.75), m, sag=.4); b.fu('sack', -1.4, 1.4); b.fu('crate', 1.3, 1.5); b.done()
 # 围墙、门、塔、零碎
@@ -155,7 +189,11 @@ def sled(b):
 prop('雪橇', 54, sled)
 def lampost(b): b.beam((0, 0, 0), (.1, 0, 3.4), .11, 'rust'); b.beam((.1, 0, 3.3), (.1, -.9, 3.5), .07, 'rust'); b.d = 0; b.push(b.at(.1, -.4)); b.lamp(0, 3.4, 0); b.pop(); b.spots = [['lamp', .1, -.9, 3.2]]; b.solid(0, 0, 0, .25, .25, 3)
 prop('灯柱', 55, lampost)
-def fire(b): [b.box(math.cos(a) * .55, math.sin(a) * .55, 0, .3, .22, .2, 'plaster', rz=a) for a in [i * .7 for i in range(9)]]; [b.beam((math.cos(a) * .4, math.sin(a) * .4, .05), (0, 0, .35), .08, 'darkwood') for a in (0, 1.3, 2.5, 3.8, 5)]; b.box(0, 0, .03, .5, .5, .06, 'glow'); b.spots = [['fire', 0, 0, .3]]; b.solid(0, 0, 0, .9, .9, .3)
+def fire(b):
+    for i in range(11): a = i * math.tau / 11 + b.r.uniform(-.1, .1); stone(b, math.cos(a) * .56, math.sin(a) * .56, .06, b.r.uniform(.11, .17))
+    turned(b, 0, 0, .0, [(.50, .0), (.36, .045), (.16, .07), (0, .075)], 'ash'); [stone(b, b.r.uniform(-.22, .22), b.r.uniform(-.22, .22), .07, .035, 'char') for _ in range(12)]
+    for a in (0, 1.1, 2.3, 3.6, 4.9): b.tube([(math.cos(a) * .46, math.sin(a) * .46, .06), (math.cos(a) * .22, math.sin(a) * .22, .24), (-math.cos(a) * .05, -math.sin(a) * .05, .42)], .045, 'char', n=7, cap=True, r1=.028)
+    [b.box(b.r.uniform(-.1, .1), b.r.uniform(-.1, .1), .07, .13, .05, .035, 'glow', rz=b.r.uniform(0, 3)) for _ in range(5)]; [b.tube([(.85, y, .05), (1.55, y + .06, .05)], .05, 'plank', n=7, cap=True) for y in (-.12, 0, .12)]; b.spots = [['fire', 0, 0, .3]]; b.solid(0, 0, 0, .9, .9, .3)
 prop('营火', 56, fire)
 def tent(b): b.cloth((-2.2, -2, .1), (2.2, -2, .1), (2.2, 0, 2.3), (-2.2, 0, 2.3), 'canvas', sag=.18); b.cloth((2.2, 2, .1), (-2.2, 2, .1), (-2.2, 0, 2.3), (2.2, 0, 2.3), 'canvas', sag=.18); [b.beam((x, 0, 0), (x, 0, 2.45), .1, 'plank') for x in (-2.2, 2.2)]; b.push(b.at(-.5, .3, 0, 1.57)); b.fu('bed', 0, 0); b.pop(); b.solid(0, -1.7, 0, 4.4, .5, 1); b.solid(0, 1.7, 0, 4.4, .5, 1)
 prop('帐篷', 57, tent)

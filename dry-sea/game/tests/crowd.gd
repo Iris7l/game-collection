@@ -1,5 +1,5 @@
 extends Node3D
-## 十四个随机平民排两排。参数：输出.jpg 男|女 [face]
+## 十四个随机平民排两排。参数：输出.jpg 男|女 [face [第几个]]
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	var r := RandomNumberGenerator.new()
@@ -28,7 +28,7 @@ func _ready() -> void:
 		add_child(l)
 		l.setup(p)
 		l.position = Vector3((i % 7 - 3) * (0.30 if face else 0.95), (0.0 if i < 7 else (0.36 if face else 2.1)), 0.0 if i < 7 else -0.4)
-		l.play("Idle_Loop", 1.0, 0.0)
+		l.play(["站甲", "站乙", "站丙"][i % 3], 1.0, 0.0)
 		l.rotation.y = 0.25
 		l.tick(0.3)
 	var c := Camera3D.new()
@@ -36,6 +36,12 @@ func _ready() -> void:
 	add_child(c)
 	c.position = Vector3(0, 1.85, 10.5)
 	c.look_at(Vector3(0, 1.74 if face else 1.95, 0))
+	if a.size() > 3:   # 近看第几个人的脸
+		var i := int(a[3])
+		var at := Vector3((i % 7 - 3) * 0.30, 1.60 if i < 7 else 1.96, 0.0 if i < 7 else -0.4)
+		c.fov = 13.0
+		c.position = at + Vector3(0.0, 0.03, 2.4)
+		c.look_at(at)
 	for i in 3: await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(a[0], 0.93)
 	get_tree().quit()
