@@ -7,9 +7,9 @@ class Actor:
 	var st := "idle"; var tm := 0.0; var down := 0.0; var launch := 0.0; var launch_v := Vector2.ZERO
 	var react := 0.0; var see := false; var last := Vector2.ZERO; var path := []; var beh := "idle"; var home := Vector2.ZERO; var hang := 0.0
 	var turn := 0.0; var wind := 0.0; var burst := 0; var alerted := false; var shield := false; var burn := 0.0; var think := 0; var cue := 0.0
-	var moving := 0.0; var aimt := 0.0; var fuse := -1.0; var pdir := 0; var heard := false; var swing := 0.0; var stuck := 0.0; var boss = null; var noloot := false; var cust := ""; var extra := 0; var dodge := 0; var chill := 0.0; var brs := 0; var spin := 0.0; var fix = null
+	var moving := 0.0; var aimt := 0.0; var fuse := -1.0; var pdir := 0; var heard := false; var swing := 0.0; var stuck := 0.0; var boss = null; var noloot := false; var cust := ""; var extra := 0; var dodge := 0; var chill := 0.0; var brs := 0; var spin := 0.0; var fix = null; var mk := false
 class Bullet:
-	var p := Vector2.ZERO; var pp := Vector2.ZERO; var v := Vector2.ZERO; var team := 0; var w := ""; var pi := 0; var life := 1.6; var bounce := 0; var own := 0; var dm := 1; var hit := []; var id := 0; var trav := 0.0; var fall := 0.0; var split := 0; var big := 0.0; var bang := 0.0; var home := 0; var kt := ""
+	var p := Vector2.ZERO; var pp := Vector2.ZERO; var v := Vector2.ZERO; var team := 0; var w := ""; var pi := 0; var life := 1.6; var bounce := 0; var fx := 0; var near := false; var own := 0; var dm := 1; var hit := []; var id := 0; var trav := 0.0; var fall := 0.0; var split := 0; var big := 0.0; var bang := 0.0; var home := 0; var kt := ""
 class Item:
 	var id := 0; var w := ""; var ammo := 0; var p := Vector2.ZERO; var v := Vector2.ZERO; var fly := 0.0; var ang := 0.0; var team := 0; var spin := 0.0; var gone := false; var lethal := false; var thr := ""; var ret := false; var roll := false; var frag := false; var hits := []; var tmp := false; var back := false
 var L: Level
@@ -29,12 +29,14 @@ var head := "stock"; var mods := {}; var airbag := 0
 var score := 0; var combo := 0; var combo_t := 0.0; var best := 0; var combo_sum := 0; var kills := 0; var total := 0; var how := {}; var used := {}; var tally := {}; var shots := 0; var smash := 0
 var over := false; var clear := false; var clear_t := 0.0; var wave_q := []; var boss = null; var god := false
 var killer := ""; var lobs := []; var volley := []; var wrecks := []; var pets := []; var plates := 0; var ring_n := 0; var dash_ch := 1; var thorn_cd := 0.0; var drone_cd := 0.6; var regen_t := 0.0; var plate_t := 0.0; var panic := 0.0; var sawhit := {}; var zapd := 0; var zapping := false; var car_hp := 0; var foams := 0
+# 2.1 夜班改装用的状态，规则都在 Mods.gd
+var calmk := 1.; var adv := false; var tc := {}; var x := {}; var ents := []; var echo := []; var hist := []; var faking = null; var frz := 0.; var fslow := 0.; var heat := 0.; var gad := ""; var gcd := 0.; var gcdm := 12.; var gch := 0; var gmax := 1; var pocket = null; var spent := 0; var field2 := PackedInt32Array(); var fcell2 := Vector2i(-9, -9)
 var inv := 0.0; var tick_wave := 3.6; var prev := 0; var name_kill := ""
 func _init(level: Level, sd := 1, hd := "stock", m := {}):
 	L = level; head = hd; mods = m; rng.seed = sd
 	for k in Defs.head(hd).get("m", {}): mods[k] = int(mods.get(k, 0)) + int(Defs.head(hd).m[k])
 	V = L.V.duplicate(); H = L.H.duplicate(); W = L.w; Hh = L.h
-	cellp.resize(W * Hh); block.resize(W * Hh); field.resize(W * Hh)
+	cellp.resize(W * Hh); block.resize(W * Hh); field.resize(W * Hh); field2.resize(W * Hh)
 	for i in W * Hh: cellp[i] = []; block[i] = 1 if L.room[i / W][i % W] == "." and not L.meta.has("yard") else 0
 	for i in L.props.size():
 		var q = L.props[i]
@@ -45,8 +47,9 @@ func _init(level: Level, sd := 1, hd := "stock", m := {}):
 				if absf(x + .5 - q.p.x) < q.s.x + .22 and absf(y + .5 - q.p.y) < q.s.y + .22: block[y * W + x] = 1
 	pl = _actor("P", L.start); pl.team = 0; pl.r = Defs.PR; pl.ang = L.start_ang; pl.wid = "fists"
 	if head == "airbag" or has("airbag"): airbag = maxi(1, has("airbag")) + int(head == "airbag" and has("airbag") > 0)
+	tc = Night.tags(mods); for v in tc.values(): if v >= 3: calmk += .07
 	film = film_max(); if has("c_film"): film = 0.
-	plates = 2 * has("plates") if has("plates") < 3 else has("plates"); dash_ch = 1 + has("dash2")
+	plates = 2 * has("plates") if has("plates") < 3 else has("plates"); dash_ch = dmax()
 	if L.meta.has("drive"): pl.t = "R"; pl.r = .8; pl.wid = "fists"; car_hp = 6 + 2 * has("airbag")
 	if head == "ornament": give(pl, ["pistol", "smg", "shotgun", "rifle", "revolver", "nail", "sawn", "flare"][rng.randi() % 8])
 	if L.meta.has("drive"): pl.wid = "fists"
@@ -55,14 +58,25 @@ func _init(level: Level, sd := 1, hd := "stock", m := {}):
 	for it in L.items: drop(it.id, it.p, -1)
 	for i in has("pet"): pets.append({p=pl.pos + Vector2(-.6 - i * .4, .5), pp=pl.pos, v=Vector2.ZERO, cd=1. + i * .7, ang=0.})
 	var fb := has("first_blood"); var cand := actors.filter(func(a): return a.team == 1 and a.t != "j" and not a.t in Defs.BIG)
-	if has("c_elite") or L.meta.has("elite"):
-		for a in cand: if rng.randf() < .3 + .15 * has("c_elite"): a.extra = 1
+	var el := (.3 + .15 * has("c_elite") if has("c_elite") or L.meta.has("elite") else 0.) + minf(.4, .02 * int(mods.get("_deep", 0)))
+	if el > 0.: for a in cand: if rng.randf() < el: a.extra = 1
 	while fb > 0 and cand.size() > 2: fb -= 1; var c: Actor = cand[rng.randi() % cand.size()]; cand.erase(c); actors.erase(c)
 	total = actors.size() - 1; wave_q = L.waves.duplicate(true)
 	if L.meta.has("boss"): boss = Boss.new(self, L.meta.boss); total += 1
+	adv = Mods.on(mods) and not L.meta.has("drive"); if adv: Mods.start(self)
 func has(m) -> int: return mods.get(m, 0)
+func tier(g: String) -> int: var n := int(tc.get(g, 0)); return 2 if n >= 6 else (1 if n >= 3 else 0)
+func dmax() -> int: return 1 + has("dash2") + has("dash3") + has("b_spring")
+func nsaw() -> int: return has("saw") + 3 * has("x_grinder")
+func saw_r() -> float: return 1.35 + .75 * has("x_grinder") + .5 * has("saw_big")
+func saw_pos(i: int, n: int) -> Vector2: return pl.pos + Vector2.from_angle(time * (3.6 + 2. * has("saw_big")) + TAU * i / n) * saw_r()
+func nd() -> int: return has("drone") + 2 * has("x_swarm") + has("x_army") + int(tier("pal") > 1)
+# 有没有敌人正看着你
+func seen() -> bool:
+	for a in actors: if a.team == 1 and a.alive and a.see: return true
+	return false
 func big(a: Actor) -> bool: return a.t in Defs.BIG
-func film_max() -> float: return 0. if has("c_film") else Defs.FILM * (2. if head == "film" else 1.) * (1. + .5 * has("film"))
+func film_max() -> float: return 0. if has("c_film") else Defs.FILM * (2. if head == "film" else 1.) * (1. + .5 * has("film")) * (1.6 if has("b_film") else 1.) * (1.2 if tier("film") > 0 else 1.) * (.7 if has("_a8") else 1.)
 func _actor(t, p) -> Actor:
 	var a := Actor.new(); a.id = nid; nid += 1; a.t = t; a.pos = p; a.pp = p; a.home = p; actors.append(a); return a
 func spawn(t: String, p: Vector2, ang := 0., beh := "idle") -> Actor:
@@ -78,7 +92,9 @@ func mag(w) -> int:
 	if head == "magnet": m = int(ceil(m * 1.5))
 	if head == "muffler": m = int(ceil(m * .67))
 	if has("c_mag"): m = int(ceil(m * .5))
-	return int(ceil(m * (1. + .35 * has("mag"))))
+	if has("b_ghost"): m = int(ceil(m * .75))
+	if has("wild_blood"): m = int(ceil(m * .5))
+	return int(ceil(m * (1. + .35 * has("mag")) * (1.2 if tier("lead") > 0 else 1.)))
 func drop(w: String, p: Vector2, am := -1, v := Vector2.ZERO) -> Item:
 	if not Defs.W.has(w) or w == "fists" or w == "nutrifle" or Defs.W[w].get("hid", false) or (has("c_noguns") and Defs.W[w].k == "gun"): return null
 	var it := Item.new(); it.id = nid; nid += 1; it.w = w; it.p = p; it.v = v; it.ammo = am if am >= 0 else mag(w); it.ang = rng.randf() * TAU; items.append(it); return it
@@ -149,7 +165,7 @@ func brk(e, dir: Vector2, by := 0):
 func open_door(e, dir: Vector2, by := 0, hard := false):
 	set_e(e, Level.NONE); var m := mid(e); var n := Vector2(signf(dir.x), 0) if e[0] == 0 else Vector2(0, signf(dir.y))
 	if n == Vector2.ZERO: n = Vector2(1, 0) if e[0] == 0 else Vector2(0, 1)
-	ev.append(["door", e, n, hard])
+	ev.append(["door", e, n, hard]); if by == 0 and hard and has("boom_door"): lobs.append({p0=m, p1=m, t=0., T=.04, kind="safe", r=1.7})
 	if hard: noise(m, 6., by)
 	if by == 0:
 		for a in actors:
@@ -252,16 +268,21 @@ func tick(mv: Vector2, aim: Vector2, b: int):
 		if has("panic") and film > .4 and panic <= 0.:
 			for q in bullets: if q.team == 1 and q.p.distance_to(pl.pos) < 2.6 and q.v.dot(pl.pos - q.p) > 0.: panic = .5; break
 		panic -= Defs.DT
-		var want := ((b & 8) != 0 or panic > .2) and film > 0.02 and pl.alive and not over
+		var want := ((((b & 8) != 0 or panic > .2) and film > 0.02) or fslow > 0.) and pl.alive and not over; var lo := .3 if tier("film") < 2 else .22
 		if want != slow: slow = want; ev.append(["slow", slow])
-		ts = lerpf(ts, .3 if slow else 1., .16) if absf(ts - (.3 if slow else 1.)) > .01 else (.3 if slow else 1.)
-		if ts < .3: ts = .3
-		if slow: film -= Defs.DT
+		ts = lerpf(ts, lo if slow else 1., .16) if absf(ts - (lo if slow else 1.)) > .01 else (lo if slow else 1.)
+		if ts < lo: ts = lo
+		if fslow > 0.: fslow -= Defs.DT
+		elif slow: film -= Defs.DT
 	var dt := Defs.DT * ts; time += dt
 	if pl.alive: _player(mv, aim, b, press, dt)
-	for a in actors:
-		if a != pl and a.alive: _enemy(a, dt)
-	if boss != null: boss.tick(self, dt)
+	if adv and pl.alive: Mods.tick(self, aim, press, dt)
+	if frz > 0.: frz -= dt
+	else:
+		if ents.is_empty():
+			for a in actors: if a != pl and a.alive: _enemy(a, dt)
+		else: for a in actors: if a != pl and a.alive: Mods.enemy(self, a, dt)
+		if boss != null: boss.tick(self, dt)
 	if pl.alive: _aids(dt)
 	_lobs(dt)
 	_bodies(dt); _bullets(dt); _items(dt); _fires(dt)
@@ -289,10 +310,10 @@ func _bank():
 	if combo > 1: combo_sum += combo * combo * 60; score += combo * combo * 60
 	ev.append(["combo_end", combo]); combo = 0
 func _player(mv: Vector2, aim: Vector2, b: int, press: int, dt: float):
-	var p := pl; var sp := Defs.PSPEED * (1. + .08 * has("speed")) * (.82 if head == "bowling" else 1.) * float(Defs.W[pl.wid].get("slow", 1.))
+	var p := pl; var sp := Defs.PSPEED * (1. + .08 * has("speed")) * (.82 if head == "bowling" else 1.) * float(Defs.W[pl.wid].get("slow", 1.)); if adv: sp *= Mods.speed(self)
 	if L.meta.has("drive"): _drive(mv, aim, b, press, dt); return
 	p.cd -= dt; dash_cd -= dt; stun -= dt; p.swing -= dt
-	if slow: dt *= 1.45      # 慢放时自己稍快一点
+	if slow: dt *= 1.45 + .5 * has("film_rof")      # 慢放时自己稍快一点
 	var to := aim - p.pos
 	if to.length() > .05 and execu <= 0.: p.ang = to.angle()
 	if execu > 0.:
@@ -302,12 +323,13 @@ func _player(mv: Vector2, aim: Vector2, b: int, press: int, dt: float):
 	if dash > 0.:
 		dash -= dt; p.vel = dash_dir * Defs.DASH_V * (1.25 if head == "bumper" else 1.)
 		var o := p.pos; _move(p, dt, true)
-		_dash_hits(o)
-		if head == "hotrod" or has("trail"): if fires.is_empty() or fires.back().p.distance_to(o) > .5: fires.append({p=o, t=2.2, r=.45, team=0, a=.12})
+		if not has("wild_blink"): _dash_hits(o)
+		if adv: Mods.dash_on(self)
+		if head == "hotrod" or has("trail"): if fires.is_empty() or fires.back().p.distance_to(o) > .5: fires.append({p=o, t=2.2 + 6. * has("x_lava"), r=.45 + .3 * has("x_lava"), team=0, a=.12})
 		if has("dash_flect"):
 			for q in bullets: if q.team == 1 and q.p.distance_to(p.pos) < 1.3: q.team = 0; q.v = -q.v * 1.2; q.own = p.id; q.life = 1.5; ev.append(["parry", q.p])
 		if dash <= 0.:
-			p.vel = dash_dir * sp * .6
+			p.vel = dash_dir * sp * .6; if adv: Mods.dash_end(self)
 			if has("dash_shock"):
 				ev.append(["puff", p.pos, dash_dir])
 				for a in actors: if a.team == 1 and a.alive and a.boss == null and not big(a) and a.t != "j" and a.down <= 0. and a.pos.distance_to(p.pos) < 1.7: knock(a, (a.pos - p.pos).normalized() * 11., 2.); a.launch = .35
@@ -316,10 +338,10 @@ func _player(mv: Vector2, aim: Vector2, b: int, press: int, dt: float):
 		var tv := mv.limit_length(1.) * sp * (0. if stun > 0. else 1.)
 		p.vel = p.vel.lerp(tv, 1. - exp(-dt * (22. if tv.length() > .1 else 18.)))
 		_move(p, dt, false)
-		if dash_cd <= 0.: dash_ch = 1 + has("dash2")
+		if dash_cd <= 0.: dash_ch = dmax()
 		if press & 4 and dash_ch > 0 and stun <= 0.:
 			dash_ch -= 1
-			dash_dir = mv.normalized() if mv.length() > .1 else Vector2.from_angle(p.ang); dash = Defs.DASH_T * (1.3 if head == "bumper" else 1.) * (1. + .15 * has("dash_len")); dash_cd = Defs.DASH_CD * (.5 if head == "bumper" else 1.) * pow(.8, has("dash_cd")) * (.55 if Defs.W[p.wid].get("glide", false) else 1.); dash_hit = []; ev.append(["dash", p.pos, dash_dir])
+			dash_dir = mv.normalized() if mv.length() > .1 else Vector2.from_angle(p.ang); dash = Defs.DASH_T * (1.3 if head == "bumper" else 1.) * (1. + .15 * has("dash_len")); dash_cd = Defs.DASH_CD * (.5 if head == "bumper" else 1.) * pow(.8, has("dash_cd")) * (.55 if Defs.W[p.wid].get("glide", false) else 1.); dash_hit = []; ev.append(["dash", p.pos, dash_dir]); if adv: dash_cd *= Mods.dash_cd(self); Mods.dash_go(self)
 	p.moving = p.vel.length()
 	if press & 2: _alt()
 	if p.brs > 0 and p.cd <= 0. and dash <= 0. and Defs.W[p.wid].k == "gun":
@@ -330,7 +352,7 @@ func _player(mv: Vector2, aim: Vector2, b: int, press: int, dt: float):
 	if head == "magnet" and p.wid == "fists" and tick_n % 6 == 0:
 		for it in items:
 			if not it.gone and it.fly <= 0. and Defs.W[it.w].k == "gun" and it.ammo > 0 and it.p.distance_to(p.pos) < 3.2 and los(p.pos, it.p): _take(it); break
-	if (b & 1) and p.cd <= 0. and dash <= 0.: _attack(press & 1 != 0)
+	if (b & 1) and p.cd <= 0. and (dash <= 0. or (has("dash_shot") and Defs.W[p.wid].k == "gun")): _attack(press & 1 != 0)
 func _dash_hits(o: Vector2):
 	for a in actors:
 		if a.team != 1 or not a.alive or a.id in dash_hit: continue
@@ -342,9 +364,13 @@ func _dash_hits(o: Vector2):
 			if a.t == "q": ev.append(["bonk", a.pos]); a.down = 1.6; a.hp -= 1; dash = 0.; pl.vel = -dash_dir * 6.; stop = .05; if a.hp <= 0: kill(a, "crash", dash_dir)
 			if a.t == "q": continue
 			if a.t == "u" and a.st == "dizzy": kill(a, "crash", dash_dir, true); stop = .07; continue
+			if big(a) and has("dash_big"):
+				ev.append(["bonk", a.pos]); a.hp -= 3; a.vel += dash_dir * 6.; stop = .05; if a.hp <= 0: kill(a, "crash", dash_dir, true)
+				continue
 			if big(a): ev.append(["bonk", a.pos]); stun = .45; dash = 0.; pl.vel = -dash_dir * 6.; a.react = .1; a.alerted = true; a.see = true; stop = .06; continue
+			if has("dash_steal") and pl.wid == "fists" and Defs.W.has(a.wid) and Defs.W[a.wid].k == "gun" and not a.wid in ["nutrifle", "tray"] and not has("c_noguns"): give(pl, a.wid, maxi(a.ammo, mag(a.wid) / 2)); a.wid = "fists"; ev.append(["take", pl.wid, a.pos])
 			var dv := (dash_dir * .85 + (a.pos - pl.pos).normalized() * .4).normalized()
-			if head == "bowling" or has("dash_kill") or a.t in ["d", "k", "p", "x"]: kill(a, "crash", dv); stop = .05; if has("x_train"): dash_cd = 0.; dash_ch = 1 + has("dash2")
+			if head == "bowling" or has("dash_kill") or a.t in ["d", "k", "p", "x"]: kill(a, "crash", dv); stop = .05; if has("x_train"): dash_cd = 0.; dash_ch = dmax()
 			if not a.alive: continue
 			if a.shield: a.shield = false; ev.append(["shield", a.pos, dv])
 			knock(a, dv * 15.5, 2.6); a.launch = .5; stop = .045; ev.append(["slam", a.pos, dv]); addc()
@@ -357,7 +383,9 @@ func _move(a: Actor, dt: float, dashing: bool):
 			if dashing and dash_dir.dot(-r[1]) > .45:
 				if r[2] != null and get_e(r[2]) in [Level.GLASS, Level.DRY]: brk(r[2], dash_dir); stop = .03; continue
 				if dash > 0. and dash_dir.dot(-r[1]) > .8:
-					ev.append(["bump", a.pos, r[1]]); dash = 0.; stun = .12; a.vel = r[1] * 4.; noise(a.pos, 6., 0); return
+					ev.append(["bump", a.pos, r[1]]); dash = 0.; stun = .12 if not has("dash_wall") else 0.; a.vel = r[1] * (4. if not has("dash_wall") else 9.); noise(a.pos, 6., 0); if has("dash_wall"): dash_cd = 0.; dash_ch = dmax()
+					if adv: Mods.dash_end(self)
+					return
 func _attack(pressed: bool):
 	var p := pl; var w: Dictionary = Defs.W[p.wid]
 	# 先看脚边有没有倒地的
@@ -366,17 +394,20 @@ func _attack(pressed: bool):
 		if a.team == 1 and a.alive and a.down > 0. and a.launch <= 0. and a.boss == null:
 			var d := a.pos.distance_to(p.pos); if d < bd and (d < .7 or absf(angle_difference((a.pos - p.pos).angle(), p.ang)) < 1.3): bd = d; bt = a
 	if bt != null and pressed:
-		p.cd = .2; p.vel = Vector2.ZERO; p.ang = (bt.pos - p.pos).angle()
+		p.cd = .2 if not has("exec2") else .1; p.vel = Vector2.ZERO; p.ang = (bt.pos - p.pos).angle()
 		if big(bt):
 			p.cd = .3; bt.hp -= 2; ev.append(["hit", bt.id, bt.pos, Vector2.from_angle(p.ang)]); ev.append(["swing", p.id, p.wid, p.pos, p.ang]); if bt.hp <= 0: kill(bt, "finish", Vector2.from_angle(p.ang))
 		elif w.k == "melee" and p.wid != "fists": kill(bt, "finish", Vector2.from_angle(p.ang)); p.swing = .2; ev.append(["swing", p.id, p.wid, p.pos, p.ang])
-		else: execu = .3; exec_t = bt; ev.append(["exec", bt.pos])
+		else: execu = .3 if not has("exec2") else .14; exec_t = bt; ev.append(["exec", bt.pos])
+		return
+	if has("w_none") and p.wid != "fists" and not w.get("lob", false):
+		if pressed: _hurl(true)
 		return
 	if w.get("lob", false):
 		if pressed: p.cd = w.cd; _hurl(p.ammo <= 1)
 		return
 	if w.k == "melee":
-		p.cd = w.cd * pow(.85, has("melee")); p.swing = .2
+		p.cd = w.cd * pow(.85, has("melee")) * (Mods.melee_cd(self) if adv else 1.); p.swing = .2
 		if not w.has("saw") or tick_n % 3 == 0: ev.append(["swing", p.id, p.wid, p.pos, p.ang])
 		if w.no > 0: noise(p.pos, w.no, 0)
 		if has("lunge"): p.vel += Vector2.from_angle(p.ang) * 9.
@@ -388,8 +419,12 @@ func _attack(pressed: bool):
 	if w.has("wind") and p.spin < 1.: return
 	if not (has("thrift") and rng.randf() < .2 * has("thrift")): p.ammo -= 1
 	if w.has("brs"): p.brs = w.brs
-	p.cd = w.cd * pow(.88, has("rof")) * (.055 / w.cd if w.has("brs") else 1.) * (pow(.85, has("auto_up")) if w.get("au", false) else 1.); shots += 1; _shoot(p, w, 0); p.vel -= Vector2.from_angle(p.ang) * w.kb * (.2 if has("brace") else 1.)
-	if head != "muffler" and not has("silent") and w.no > 0: noise(p.pos, w.no, 0)
+	p.cd = w.cd * pow(.88, has("rof")) * (.055 / w.cd if w.has("brs") else 1.) * (pow(.85, has("auto_up")) if w.get("au", false) else 1.) * (Mods.rof(self, w) if adv else 1.); shots += 1; _fire(p, w); p.vel -= Vector2.from_angle(p.ang) * w.kb * (.2 if has("brace") else 1.)
+	if head != "muffler" and not has("silent") and w.no > 0 and not has("q_noise") and not (tier("quiet") > 1 and not seen()): noise(p.pos, w.no, 0)
+const RND := ["pistol", "revolver", "shotgun", "nail", "rail", "crossbow", "gl", "tray", "deagle", "confetti", "harpoon", "flare", "carbine", "sawn"]
+func _fire(p: Actor, w: Dictionary):
+	if has("wild_rand"): var o := p.wid; p.wid = RND[rng.randi() % RND.size()]; _shoot(p, Defs.W[p.wid], 0); p.wid = o
+	else: _shoot(p, w, 0)
 func _shoot(a: Actor, w: Dictionary, team: int):
 	var wid := a.wid; var tip := a.pos + Vector2.from_angle(a.ang) * (a.r + .32)
 	var rr := ray(a.pos, tip, 1); if rr.hit: tip = a.pos + (rr.p - a.pos) * .8
@@ -399,6 +434,7 @@ func _shoot(a: Actor, w: Dictionary, team: int):
 	for i in n:
 		var sp: float = w.sp * (1. if pt else 1.25)
 		if pt and has("focus"): sp *= .5
+		if pt and has("steady") and a.moving < .6: sp = 0.
 		var off := deg_to_rad(rng.randf_range(-sp, sp))
 		if pt and has("multi") and w.n == 1: off += deg_to_rad((i - (n - 1) / 2.) * 7.)
 		_bul(a, w, wid, tip, a.ang + off, team, rng.randf_range(.82, 1.) if w.n > 1 else 1.)
@@ -406,8 +442,11 @@ func _shoot(a: Actor, w: Dictionary, team: int):
 	if has("back"): _bul(a, w, wid, a.pos - Vector2.from_angle(a.ang) * .6, a.ang + PI, 0)
 	if has("ring"):
 		ring_n += 1
-		if ring_n % 8 == 0: for k in 8 + 4 * has("ring"): _bul(a, Defs.W.needle, "needle", a.pos, TAU * k / (8. + 4. * has("ring")), 0)
+		if ring_n % (8 if not has("x_barrage") else 4) == 0:
+			if has("x_orbit"): Mods._disc(self, a.ang + .6, 2.); Mods._disc(self, a.ang - .6, 2.)
+			for k in 8 + 4 * has("ring"): _bul(a, Defs.W.needle, "needle", a.pos, TAU * k / (8. + 4. * has("ring")), 0)
 	if has("last") and a.ammo == 0 and not bullets.is_empty(): bullets.back().bang = 2.
+	if adv: Mods.shot(self, w, wid, tip)
 func _bul(a: Actor, w: Dictionary, wid: String, tip: Vector2, an: float, team: int, k := 1.) -> Bullet:
 	var b := Bullet.new(); b.id = nid; nid += 1; var pt := team == 0
 	b.p = tip; b.pp = tip; b.v = Vector2.from_angle(an) * w.v * ((1. + .2 * has("fastb")) if pt else (.74 * float(mods.get("_bv", 1.)) if not w.has("life") else .9)) * k; b.team = team; b.w = wid; b.kt = a.t; b.pi = w.get("pi", 0) + (has("pierce") if pt else 0); b.own = a.id; b.dm = w.get("dm", 1)
@@ -417,24 +456,30 @@ func _bul(a: Actor, w: Dictionary, wid: String, tip: Vector2, an: float, team: i
 		b.dm += has("heavy"); b.big = .1 * has("bigb"); b.home = has("homing"); b.split = has("split")
 		if has("bshot") and wid != "needle" and rng.randf() < .08 * has("bshot"): b.bang = 1.7
 		if a == pl and has("first_shot") and a.ammo == mag(wid) - 1: b.pi += 5; b.dm += 4; b.big += .15
+		if adv: Mods.bul(self, b, wid)
 	bullets.append(b); return b
 func _melee(a: Actor, w: Dictionary):
-	var reach: float = w.reach + (.2 * has("reach") if a.team == 0 else 0.); var half := deg_to_rad(w.arc * (1. + .3 * has("arc") if a.team == 0 else 1.) / 2.); var hit := false
+	var reach: float = w.reach + (.2 * has("reach") if a.team == 0 else 0.); var half := deg_to_rad(w.arc * (1. + .3 * has("arc") if a.team == 0 else 1.) / 2.); var hit := false; var md := 0
+	if adv and a.team == 0:
+		if has("wild_big"): reach *= 1.6
+		md = 2 * has("heavyarm"); x.sw = int(x.get("sw", 0)) + 1; if has("x_spin") or (has("spin") and x.sw % 3 == 0): half = PI; ev.append(["whirl", a.pos, reach])
+		if has("mpull"): for o in actors: if o.team == 1 and o.alive and o.boss == null and not big(o) and o.t != "j" and o.down <= 0. and o.pos.distance_to(a.pos) > reach and o.pos.distance_to(a.pos) < reach + 2.6 and absf(angle_difference((o.pos - a.pos).angle(), a.ang)) < .6 and los(a.pos, o.pos): ev.append(["pull", o.pos, a.pos]); o.pos = o.pos.move_toward(a.pos, o.pos.distance_to(a.pos) - 1.15); o.react = maxf(o.react, .5); o.wind = 0.
 	for o in actors:
 		if o == a or not o.alive or o.team == a.team: continue
 		var d := o.pos - a.pos
 		if d.length() < reach + o.r and absf(angle_difference(d.angle(), a.ang)) < half + .15 and not ray(a.pos, o.pos, 0).hit:
 			if a.team == 0:
-				if o.down > 0. and a.wid == "fists": continue
+				if o.down > 0. and a.wid == "fists" and not has("w_none"): continue
 				if o.t == "j": o.fuse = .02; continue
-				if o.boss != null: o.boss.hurt(self, o, 3, "melee"); hit = true; continue
+				if o.boss != null: o.boss.hurt(self, o, 3 + md, "melee"); hit = true; continue
 				if big(o):
-					o.hp -= int(w.get("dm", 1 if a.wid != "fists" else 0)) + has("heavy"); ev.append(["bonk", o.pos] if not w.has("saw") else ["hit", o.id, o.pos, d.normalized()]); hit = true
+					o.hp -= int(w.get("dm", 1 if a.wid != "fists" or has("w_none") else 0)) + has("heavy") + md; if has("crit") and absf(angle_difference(d.angle(), o.ang)) < 1.: o.hp = 0
+					ev.append(["bonk", o.pos] if not w.has("saw") else ["hit", o.id, o.pos, d.normalized()]); hit = true
 					if o.hp <= 0: kill(o, "melee", d.normalized(), true); continue
 					if not w.has("saw"): pl.vel = -d.normalized() * 7.; o.vel += d.normalized() * 2.
 					continue
 				if o.shield and absf(angle_difference((-d).angle(), o.ang)) < 1.1: o.shield = false; ev.append(["shield", o.pos, d.normalized()]); knock(o, d.normalized() * 6., 1.2); hit = true; continue
-				if a.wid == "fists": knock(o, d.normalized() * 7., 2.4); ev.append(["punch", o.pos]); addc()
+				if a.wid == "fists" and not has("w_none"): knock(o, d.normalized() * 7., 2.4); ev.append(["punch", o.pos]); addc()
 				elif w.has("fling") and o.down <= 0.: knock(o, d.normalized() * w.fling, 2.6); o.launch = .5; ev.append(["thunk", o.pos, d.normalized()]); addc()
 				else:
 					kill(o, "melee", d.normalized(), w.get("big", false))
@@ -448,16 +493,17 @@ func _melee(a: Actor, w: Dictionary):
 			for o in actors: if o.team == 1 and o.alive and o.boss == null and not big(o) and o.t != "j" and o.down <= 0. and o.pos.distance_to(a.pos) < w.slam + .4: knock(o, (o.pos - a.pos).normalized() * 6., 1.8)
 		if has("wave") and a.wid != "fists": for q in ([-.35, 0., .35] if has("x_blade") else [0.]): _bul(a, Defs.W.wave, "wave", a.pos + Vector2.from_angle(a.ang) * .7, a.ang + q, 0).life = .3 + .12 * has("wave")
 		for b in bullets:
-			if b.team == 1 and (w.get("parry", false) or w.get("guard", false) or has("deflect")) and b.p.distance_to(a.pos) < reach + .5: b.team = 0; b.v = Vector2.from_angle(a.ang) * b.v.length() * 1.3; b.own = a.id; b.life = 1.5; ev.append(["parry", b.p])
+			if b.team == 1 and (w.get("parry", false) or w.get("guard", false) or has("deflect") or has("wild_melee") or has("x_spin")) and b.p.distance_to(a.pos) < reach + .5: b.team = 0; b.v = Vector2.from_angle(a.ang) * b.v.length() * 1.3; b.own = a.id; b.life = 1.5; ev.append(["parry", b.p]); if has("riposte"): b.home = 2; b.pi = 2; b.hit = []
 		if hit: stop = maxf(stop, .05)
 		var t := ray(a.pos, a.pos + Vector2.from_angle(a.ang) * reach, 1)
 		for g in t.glass: brk(g[0], Vector2.from_angle(a.ang))
 func _take(it: Item):
-	it.gone = true
-	if pl.wid != "fists": drop(pl.wid, pl.pos, pl.ammo, Vector2.from_angle(pl.ang + PI) * 2.)
+	it.gone = true; x.draw = 3.
+	if pl.wid != "fists" and pocket == null and has("pocket") + has("b_pocket") > 0: pocket = {w=pl.wid, am=pl.ammo}
+	elif pl.wid != "fists": drop(pl.wid, pl.pos, pl.ammo, Vector2.from_angle(pl.ang + PI) * 2.)
 	pl.wid = it.w; pl.ammo = it.ammo; pl.cd = .06; pl.brs = 0; pl.spin = 0.; used[it.w] = true; ev.append(["take", it.w, it.p])
 func _alt():
-	var best_i: Item = null; var bd := 1.35
+	var best_i: Item = null; var bd := 1.35 if tier("throw") < 1 else 2.3
 	for it in items:
 		if it.gone or it.fly > .0: continue
 		var d := it.p.distance_to(pl.pos)
@@ -472,18 +518,23 @@ func _alt():
 func _hurl(all: bool):
 	var w: Dictionary = Defs.W[pl.wid]; var n := 1 + (has("tmulti") * 2 + 2 * has("x_rain") if all else 0)
 	for i in n:
-		var an := pl.ang + deg_to_rad(11. * ((i + 1) / 2) * (1 if i % 2 else -1)); var it := drop(pl.wid, pl.pos + Vector2.from_angle(an) * .3, pl.ammo if all else 1, Vector2.from_angle(an) * 19.); if it == null: return
-		it.fly = .55; it.team = 0; it.spin = 24.; it.lethal = w.get("lethal", false) or head == "spring" or has("throw") > 0; it.thr = w.get("thr", ""); it.roll = w.get("roll", false) or has("tpierce") > 0; it.frag = w.get("frag", false) and (all == false or w.get("lob", false)); it.tmp = i > 0; it.ret = i == 0 and (w.get("ret", false) or has("tret") > 0)
+		var an := pl.ang + deg_to_rad(11. * ((i + 1) / 2) * (1 if i % 2 else -1)); var it := drop(pl.wid, pl.pos + Vector2.from_angle(an) * .3, pl.ammo if all else 1, Vector2.from_angle(an) * 19. * (1. + .2 * has("tpow")))
+		if it == null: return
+		it.fly = .55 + .1 * has("tpow"); it.team = 0; it.spin = 24.; it.lethal = w.get("lethal", false) or head == "spring" or has("throw") > 0 or has("w_throw") > 0 or tier("throw") > 1; it.thr = w.get("thr", ""); it.roll = w.get("roll", false) or has("tpierce") > 0; it.frag = w.get("frag", false) and (all == false or w.get("lob", false)); it.tmp = i > 0; it.ret = i == 0 and (w.get("ret", false) or has("tret") > 0)
 		if w.get("roll", false) and not w.get("ret", false): it.fly = 1.1; it.v *= .8
+		if has("tfire") and it.thr == "" and not has("tboom"): it.thr = "fire"
 		if has("tboom") and it.thr == "": it.thr = "boom"; it.frag = it.frag or w.k == "gun" and pl.ammo <= 0
 	ev.append(["throw", pl.pos, pl.wid]); thrown += 1
-	if all: pl.wid = "fists"; pl.ammo = 0; pl.cd = .1 if not w.get("lob", false) else .2
+	if all and pocket != null: pl.wid = pocket.w; pl.ammo = pocket.am; pocket = null; x.draw = 3.; pl.cd = .1; ev.append(["take", pl.wid, pl.pos])
+	elif all: pl.wid = "fists"; pl.ammo = 0; pl.cd = .1 if not w.get("lob", false) else .2
 	else: pl.ammo -= 1
 	if has("reload_throw"): pl.cd = 0.
 # 扔出去的东西落地或者打中人以后的效果
 func _impact(it: Item):
 	match it.thr:
-		"boom": boom(it.p, 2.4 if not has("tboom") else 1.9, 0)
+		"boom":
+			boom(it.p, 2.4 if not has("tboom") else 1.9, 0); if has("tfire"): fires.append({p=it.p, t=4., r=1.1, team=0, a=.3})
+			if has("x_meteor"): for i in 3: var q := it.p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(.6, 2.4); lobs.append({p0=q, p1=q, t=0., T=.4 + .16 * i, kind="safe", r=1.7, sky=true})
 		"fire": fires.append({p=it.p, t=5., r=1.35, team=0, a=.3}); ev.append(["fire", it.p]); ev.append(["ignite", it.p]); noise(it.p, 7., 0)
 		"flash":
 			ev.append(["flash", it.p]); noise(it.p, 6., 0)
@@ -500,6 +551,7 @@ var thrown := 0
 # 电弧：跳到附近几个人身上
 func zap(p: Vector2, n: int, r: float):
 	if zapping: return
+	if adv: n += int(tier("zap") > 0) + 2 * has("w_zap") + 2 * has("zmore"); r *= 1. + .25 * has("zrange")
 	zapping = true; var at := p
 	for i in n:
 		var b: Actor = null; var bd := r
@@ -507,7 +559,9 @@ func zap(p: Vector2, n: int, r: float):
 		if b == null: break
 		ev.append(["zap", at, b.pos]); at = b.pos
 		if big(b):
-			b.hp -= 2; ev.append(["hit", b.id, b.pos, Vector2.ZERO]); if b.hp <= 0: kill(b, "zap", Vector2.ZERO); break
+			b.hp -= 2; if has("zstun") or tier("zap") > 1: b.chill = 2.; b.cd = maxf(b.cd, 1.4); b.react = maxf(b.react, 1.)
+			ev.append(["hit", b.id, b.pos, Vector2.ZERO]); if b.hp <= 0: kill(b, "zap", Vector2.ZERO)
+			break
 		else: kill(b, "zap", Vector2.ZERO)
 	zapping = false
 func noise(p: Vector2, r: float, by := 0):
@@ -553,9 +607,12 @@ func kill(a: Actor, by: String, dir: Vector2, big := false):
 		if has("fire_kill") and rng.randf() < .25 * has("fire_kill"): fires.append({p=a.pos, t=3., r=.8, team=0, a=.25})
 		if has("vamp") and combo % maxi(3, 9 - 2 * has("vamp")) == 0 and airbag == 0: airbag = 1; ev.append(["airbag_on"])
 		if has("ammo_kill") and Defs.W[pl.wid].k == "gun": pl.ammo = mini(pl.ammo + has("ammo_kill"), mag(pl.wid))
+	if adv: Mods.killed(self, a, by, dir)
 func hurt_player(dir: Vector2, by := ""):
+	if faking != null: faking.hp -= 1; ev.append(["thud", faking.p]); return
 	if not pl.alive or god or over: return
 	if clear: return
+	if inv > 0. and car_hp <= 0: return
 	if car_hp > 1 and by != "crushed":
 		if inv > 0.: return
 		car_hp -= 1; inv = .9; ev.append(["dent", pl.pos, dir]); stop = .05; return
@@ -569,16 +626,18 @@ func hurt_player(dir: Vector2, by := ""):
 			else: kill(bt, "crash", -dir)
 			return
 	if dash > 0. and by != "shot" and by != "boom": return
+	if adv and Mods.guard(self, dir, by): return
 	if airbag > 0:
 		airbag -= 1; ev.append(["airbag", pl.pos]); stop = .12; for a in actors: if a.team == 1 and a.alive and a.boss == null and not big(a) and a.t != "j" and a.pos.distance_to(pl.pos) < 2.4: knock(a, (a.pos - pl.pos).normalized() * 11., 1.8)
 		if has("revenge"): boom_safe(pl.pos, 3.2)
-		inv = .5 if has("x_vamp") else 0.
+		inv = .5 if has("x_vamp") else 0.; if adv: Mods.popped(self)
 	else:
-		if has("second") > 0 and not mods.get("_used", false): mods["_used"] = true; ev.append(["airbag", pl.pos]); stop = .12; pl.launch = 0.; dash_cd = 0.; return
+		if has("second") > 0 and not mods.get("_used", false): mods["_used"] = true; ev.append(["airbag", pl.pos]); stop = .12; pl.launch = 0.; dash_cd = 0.; inv = .4; if adv: Mods.revived(self)
+		if mods.get("_used", false) and inv > 0.: return
 		pl.alive = false; over = true; ev.append(["die", pl.pos, dir, by]); stop = .16
 func boom_safe(p: Vector2, r: float): var g := god; god = true; boom(p, r, 0); god = g
 func boom(p: Vector2, r: float, by := 0):
-	if by == 0: r *= 1. + .2 * has("boom_up")
+	if by == 0: r *= 1. + .2 * has("boom_up"); if adv: r *= Mods.boom_r(self)
 	ev.append(["boom", p, r]); noise(p, 18., by); stop = maxf(stop, .07)
 	for a in actors.duplicate():
 		if not a.alive: continue
@@ -586,7 +645,7 @@ func boom(p: Vector2, r: float, by := 0):
 		if d < r + a.r and not ray(p, a.pos, 0).hit:
 			var dir: Vector2 = (a.pos - p).normalized()
 			if a == pl:
-				killer = "boom"; if not (by == 0 and has("boom_safe")): hurt_player(dir, "boom")
+				killer = "boom"; if not (by == 0 and has("boom_safe")) and not (adv and Mods.boom_ok(self, by)): hurt_player(dir, "boom")
 			elif a.t == "j": a.fuse = .12 if a.fuse < 0. else a.fuse
 			elif big(a):
 				a.hp -= 5; a.see = true; if a.hp <= 0: kill(a, "boom", dir, true)
@@ -597,12 +656,14 @@ func boom(p: Vector2, r: float, by := 0):
 				var e := [k, x, y]; if k == 0 and (y < 0 or y >= Hh or x < 1 or x >= W): continue
 				if k == 1 and (x < 0 or x >= W or y < 1 or y >= Hh): continue
 				if get_e(e) in [Level.GLASS, Level.DRY, Level.DOOR] and mid(e).distance_to(p) < r: brk(e, mid(e) - p, by)
+	if adv: Mods.boomed(self, p, r, by)
 # ---------- 敌人 ----------
 func _enemy(a: Actor, dt: float):
 	if a.boss != null: return
 	var d: Dictionary = Defs.E[a.t]; a.cd -= dt; a.tm -= dt; a.think -= 1; a.swing -= dt
 	if a.boss != null: return
-	if a.burn > 0.: a.burn -= dt; if a.burn <= 0. and not big(a): kill(a, "fire", Vector2.ZERO); if has("x_gas"): lobs.append({p0=a.pos, p1=a.pos, t=.0, T=.05, kind="pop"})
+	if a.burn > 0.: a.burn -= dt * (2.6 if has("burnfast") else 1.) * (6. if tier("fire") > 1 else 1.); if has("ash"): a.react = maxf(a.react, .3); a.wind = 0.
+	if a.burn != 0. and a.burn <= 0.: a.burn = 0.; if a.burn <= 0. and not big(a): kill(a, "fire", Vector2.ZERO); if has("x_gas"): lobs.append({p0=a.pos, p1=a.pos, t=.0, T=.05, kind="pop"})
 	if not a.alive: return
 	if a.t == "j": _jack(a, dt); return
 	if a.t == "o":
@@ -622,12 +683,12 @@ func _enemy(a: Actor, dt: float):
 	if a.think <= 0:
 		a.think = 5; sees = false
 		if pl.alive and time > 1.5:
-			var to := pl.pos - a.pos; var fov := (1.35 if not a.alerted else 2.6) if a.t != "q" else .75
-			if to.length() < 16. and (absf(angle_difference(to.angle(), a.ang)) < fov or to.length() < 1.4): sees = los(a.pos, pl.pos)
+			var to := pl.pos - a.pos; var fov := (1.35 if not a.alerted else 2.6) if a.t != "q" else .75; if has("q_fov"): fov *= .55
+			if to.length() < 16. and (absf(angle_difference(to.angle(), a.ang)) < fov or to.length() < 1.4): sees = los(a.pos, pl.pos) and not (adv and Mods.hidden(self, a, to.length()))
 		if sees and not a.see: _spot(a, d)
 		a.see = sees
 	if a.see: a.last = pl.pos; a.st = "fight"
-	elif a.st == "fight": a.st = "chase"; a.tm = 3.5; a.aimt = 0.; a.burst = 0
+	elif a.st == "fight": a.st = "chase"; a.tm = 3.5 if not has("q_spot") else 1.1; a.aimt = 0.; a.burst = 0
 	if a.heard and a.st in ["idle", "search"]:
 		a.cue -= dt
 		if a.cue <= 0.: a.heard = false; a.st = "check"; a.path = path_to(a.pos, a.last) if d.run > 0. else []; a.alerted = true; a.tm = 6.; ev.append(["huh", a.id, a.pos])
@@ -686,7 +747,7 @@ func _enemy(a: Actor, dt: float):
 func _spot(a: Actor, d: Dictionary):
 	var r: Array = d.alert if a.alerted else d.react; var k := 1.
 	if head == "glass": k = .5
-	k *= mods.get("_react", 1.) * (1. + (.2 if a.alerted else .22) * has("calm")) * (.8 if has("c_fast") else 1.) * (1.5 if has("x_quiet") else 1.)
+	k *= mods.get("_react", 1.) * (1. + (.2 if a.alerted else .22) * has("calm")) * (.8 if has("c_fast") else 1.) * (1.5 if has("x_quiet") else 1.) * (1.35 if has("b_ghost") else 1.) * (1.15 if tier("quiet") > 0 else 1.) * calmk * (.8 if has("_a3") else 1.)
 	a.react = rng.randf_range(r[0], r[1]) * k; a.aimt = 0.
 	ev.append(["spot", a.id, a.alerted]); a.alerted = true
 func _gunner(a: Actor, d: Dictionary, to: Vector2, dt: float) -> Vector2:
@@ -722,6 +783,9 @@ func _lobs(dt: float):
 		lobs.erase(q)
 		match q.kind:
 			"fire": fires.append({p=q.p1, t=4.2, r=1.15, team=1, a=.18}); ev.append(["frag", q.p1, "molotov"]); ev.append(["ignite", q.p1])
+			"safe":
+				if q.has("on") and q.on.alive: q.p1 = q.on.pos
+				x.sub = q.get("sub", false); boom_safe(q.p1, q.get("r", 1.8)); x.sub = false; if q.get("fire", false): fires.append({p=q.p1, t=4.5, r=1.1, team=0, a=.2})
 			"pop": boom(q.p1, 1.9, 0 if q.get("own", false) else 1)
 			"gift": boom(q.p1, 2.1, 1)
 			"slam": ev.append(["quake", q.p1, q.get("r", 2.6)]); if pl.alive and dash <= 0. and pl.pos.distance_to(q.p1) < q.get("r", 2.6): hurt_player((pl.pos - q.p1).normalized(), "melee")
@@ -827,6 +891,7 @@ func _bodies(dt: float):
 func _bullets(dt: float):
 	var keep: Array[Bullet] = []
 	for b in bullets:
+		if frz > 0. and b.team == 1: keep.append(b); continue
 		b.life -= dt; if b.life <= 0.: continue
 		if b.fall > 0.: b.v *= exp(-dt * 2.2); if b.trav > b.fall: continue
 		if b.home > 0 and b.team == 0:
@@ -837,10 +902,15 @@ func _bullets(dt: float):
 		var o := b.p; var q := o + b.v * dt; var r := ray(o, q, 1); var dead := false; var gw: bool = Defs.W[b.w].has("ghost") and b.team == 0
 		if gw and r.hit: r.hit = false; r.p = q; if q.x < -2. or q.y < -2. or q.x > W + 2. or q.y > Hh + 2.: continue
 		if b.team == 1 and plates > 0 and b.p.distance_to(pl.pos) < 1.05:
-			plates -= 1; ev.append(["clang", b.p, -b.v.normalized()]); if has("x_knight"): b.team = 0; b.v = -b.v; b.own = pl.id; b.life = 1.5; keep.append(b)
+			plates -= 1; ev.append(["clang", b.p, -b.v.normalized()]); if adv: Mods.plate_hit(self, b)
+			if has("x_knight"): b.team = 0; b.v = -b.v; b.own = pl.id; b.life = 1.5; keep.append(b)
 			continue
 		for g in r.glass: brk(g[0], b.v, b.team)
 		var e: Vector2 = r.p
+		if b.team == 1 and not ents.is_empty():
+			var got := false
+			for q2 in ents: if q2.k == "decoy" and Geometry2D.get_closest_point_to_segment(q2.p, o, e).distance_to(q2.p) < .4: q2.hp -= 1; got = true; ev.append(["thud", q2.p]); break
+			if got: continue
 		# 打到人：取路上最近的
 		var hits := []
 		for a in actors:
@@ -858,7 +928,7 @@ func _bullets(dt: float):
 				if Defs.W[pl.wid].has("front") and pl.swing <= 0. and absf(angle_difference((-dir).angle(), pl.ang)) < .95: ev.append(["clang", h[2], -dir]); dead = true; e = h[2]; break
 				killer = b.kt; hurt_player(dir, "shot"); dead = true; e = h[2]; break
 			if a.t == "j": a.fuse = .02; dead = true; e = h[2]; break
-			if a.boss != null: a.boss.hurt(self, a, b.dm, "shot", dir); dead = true; e = h[2]; break
+			if a.boss != null: a.boss.hurt(self, a, b.dm if not adv or b.team == 1 else Mods.hit(self, b, a, dir), "shot", dir); dead = true; e = h[2]; break
 			if a.shield and absf(angle_difference((-dir).angle(), a.ang)) < 1.0 and not Defs.W[b.w].get("blast", false): ev.append(["clang", h[2], -dir]); dead = true; e = h[2]; a.vel += dir * 1.5; break
 			if a.dodge > 0 and a.down <= 0. and b.team == 0 and b.w != "flame" and (a.see or a.alerted): a.dodge -= 1; a.vel = dir.orthogonal() * (13. if (a.id + tick_n) % 2 else -13.); a.react = maxf(a.react, .25); ev.append(["roll", a.pos]); continue
 			if Defs.W[b.w].get("blast", false): boom_push(h[2], dir); dead = true; e = h[2]; break
@@ -870,14 +940,16 @@ func _bullets(dt: float):
 				elif a.down <= 0.: knock(a, dir * dg, 2.2); a.launch = .55 if dg > 20. else .32; ev.append(["thunk", a.pos, dir]); addc()
 				dead = true; e = h[2]; break
 			if big(a):
-				a.hp -= b.dm * (3 if a.t == "u" and a.st == "dizzy" else 1); if a.t != "q": a.vel += dir * .8;
+				a.hp -= (b.dm if not adv or b.team == 1 else Mods.hit(self, b, a, dir)) * (3 if a.t == "u" and a.st == "dizzy" else 1); if a.t != "q": a.vel += dir * .8;
 				ev.append(["hit", a.id, h[2], dir]); if not a.see and a.st != "dizzy" and a.st != "rush" and a.st != "aim": a.last = pl.pos; a.st = "chase"; a.tm = 4.; a.alerted = true
 				if a.t == "u" and a.st in ["aim", "rush"] and b.dm >= 3: a.st = "dizzy"; a.tm = 1.2
 				if a.hp <= 0: kill(a, "shot", dir)
 			elif Defs.W[b.w].get("pin", false): kill(a, "pin", dir)
 			elif Defs.W[b.w].get("fire", false): a.burn = .5; a.alerted = true; ev.append(["ignite", a.id])
-			else: kill(a, "shot" if b.team == 0 else "friend", dir, Defs.W[b.w].n > 4)
-			if b.split > 0 and not a.alive: for sg in [-.5, .5]: var nb := _bul(pl, Defs.W.needle, "needle", a.pos, dir.angle() + sg, 0); nb.split = 0; nb.hit = [a.id]; nb.home = maxi(nb.home, has("x_lead") * 2)
+			else:
+				if b.fx > 0: Mods.hit(self, b, a, dir)
+				if a.alive: kill(a, "shot" if b.team == 0 else "friend", dir, Defs.W[b.w].n > 4)
+			if b.split > 0 and not a.alive: for sg in ([-.5, .5] if not has("shrapnel") else [-.9, -.3, .3, .9]): var nb := _bul(pl, Defs.W.needle, "needle", a.pos, dir.angle() + sg, 0); nb.split = 0; nb.hit = [a.id]; nb.home = maxi(nb.home, has("x_lead") * 2)
 			if b.pi > 0: b.pi -= 1
 			else: dead = true; e = h[2]; break
 		if not dead and r.hit:
@@ -885,8 +957,9 @@ func _bullets(dt: float):
 			if b.bounce > 0:
 				b.bounce -= 1; b.v = b.v.bounce(r.n); b.p = r.p + r.n * .02; b.hit = []; ev.append(["ric", r.p, r.n]); keep.append(b)
 				if has("x_pinball"): b.home = 1; b.v *= 1.12
+				if has("ricoshot") and b.team == 0 and b.w != "disc": b.dm *= 2; b.pi += 2
 				continue
-			dead = true; ev.append(["spark", r.p, r.n, b.team, r.kind])
+			dead = true; ev.append(["spark", r.p, r.n, b.team, r.kind]); if adv and b.team == 0: Mods.miss(self, b)
 			if Defs.W[b.w].get("blast", false): boom_push(r.p, b.v.normalized())
 		if dead:
 			if b.bang > 0.: boom(e - b.v.normalized() * .15, b.bang, b.team); continue
@@ -918,6 +991,7 @@ func _items(dt: float):
 		if it.v == Vector2.ZERO: continue
 		var o := it.p; var q := o + it.v * dt; it.ang += it.spin * dt; var r := ray(o, q, 1); var flew := it.fly > 0.
 		for g in r.glass: brk(g[0], it.v)
+		if flew and adv and it.team == 0: Mods.thrown(self, it, dt)
 		if flew: it.fly -= dt; _ihit(it, o, r.p); if it.gone: continue
 		if r.hit:
 			it.p = r.p + r.n * .1
@@ -936,10 +1010,12 @@ func _ihit(it: Item, o: Vector2, e: Vector2):
 			if a.t == "j": a.fuse = .02
 			elif a.boss != null: a.boss.hurt(self, a, 2, "throw", dir)
 			elif big(a):
-				ev.append(["bonk", a.pos]); if it.lethal: a.hp -= 3; if a.hp <= 0: kill(a, "throw", dir)
+				ev.append(["bonk", a.pos]); if it.lethal: a.hp -= 3 + 2 * int(tier("throw") > 1)
+				if a.hp <= 0: kill(a, "throw", dir)
 			elif it.lethal: kill(a, "throw", dir)
 			elif a.shield: a.shield = false; ev.append(["shield", a.pos, dir]); knock(a, dir * 5., 1.4)
 			else: knock(a, dir * 7., 2.6); ev.append(["thunk", a.pos, dir]); addc(); stop = maxf(stop, .03)
+			if adv: Mods.threw(self, it, a)
 			if it.roll or it.back: continue
 			it.p = a.pos; if it.thr != "" or it.frag or it.tmp: _impact(it)
 			if it.ret and not it.gone and pl.wid == "fists": it.back = true; it.hits = []; it.fly = 0.; return
@@ -952,24 +1028,23 @@ func _aids(dt: float):
 		regen_t += dt * has("regen") * mag(pl.wid) / 22.
 		if regen_t >= 1.: regen_t -= 1.; pl.ammo = mini(pl.ammo + 1, mag(pl.wid))
 	if has("x_knight") and plates < 3: plate_t += dt; if plate_t > 3.: plate_t = 0.; plates += 1
-	var ns := has("saw") + 3 * has("x_grinder")
+	var ns := nsaw()
 	if ns > 0:
-		var rr := 1.35 + .75 * has("x_grinder")
 		for i in ns:
-			var q := pl.pos + Vector2.from_angle(time * 3.6 + TAU * i / ns) * rr
+			var q := saw_pos(i, ns)
 			for a in actors:
-				if a.team != 1 or not a.alive or a.pos.distance_to(q) > a.r + .26 or float(sawhit.get(a.id, -9.)) > time - .45 or not los(pl.pos, a.pos): continue
+				if a.team != 1 or not a.alive or a.pos.distance_to(q) > a.r + .26 + .1 * has("saw_big") or float(sawhit.get(a.id, -9.)) > time - .45 or not los(pl.pos, a.pos): continue
 				sawhit[a.id] = time; ev.append(["spark", q, (a.pos - q).normalized(), 0, "saw"])
 				if a.t == "j": a.fuse = .02
 				elif a.boss != null: a.boss.hurt(self, a, 1, "saw", Vector2.ZERO)
 				elif big(a):
 					a.hp -= 2; ev.append(["hit", a.id, a.pos, Vector2.ZERO]); if a.hp <= 0: kill(a, "saw", (a.pos - pl.pos).normalized())
 				else: kill(a, "saw", (a.pos - pl.pos).normalized())
-	var nd := has("drone") + 2 * has("x_swarm")
+	var nd := nd()
 	if nd > 0:
 		drone_cd -= dt
 		if drone_cd <= 0.:
-			drone_cd = (1.25 if not has("x_swarm") else .75) / nd * pow(.88, has("rof")); var dn := (tick_n / 30) % nd; var dp := drone_pos(dn, nd); var b: Actor = null; var bd := 9.5
+			drone_cd = (1.25 if not has("x_swarm") else .75) / nd * pow(.88, has("rof")) * pow(.75, has("drone_fast")) * (.85 if tier("pal") > 0 else 1.); var dn := (tick_n / 30) % nd; var dp := drone_pos(dn, nd); var b: Actor = null; var bd := 9.5
 			for a in actors: if a.team == 1 and a.alive and a.t != "j" and a.down <= 0. and (a.see or a.alerted or a.pos.distance_to(pl.pos) < 6.) and a.pos.distance_to(dp) < bd and los(dp, a.pos) and los(pl.pos, a.pos): bd = a.pos.distance_to(dp); b = a
 			if b != null: _bul(pl, Defs.W.drone, "drone", dp, (b.pos - dp).angle(), 0); ev.append(["dshot", dp])
 	for q in pets: _pet(q, dt)
@@ -978,12 +1053,13 @@ func _pet(q: Dictionary, dt: float):
 	q.pp = q.p; q.cd -= dt; var b: Actor = null; var bd := 8.
 	if q.cd <= 0.: for a in actors: if a.team == 1 and a.alive and a.t != "j" and a.pos.distance_to(q.p) < bd and los(q.p, a.pos) and (a.alerted or a.pos.distance_to(pl.pos) < 5.): bd = a.pos.distance_to(q.p); b = a
 	var tg: Vector2 = b.pos if b != null else pl.pos; var to: Vector2 = tg - q.p; var want := Vector2.ZERO
-	if b != null: want = to.normalized() * 11.5
+	if b != null: want = to.normalized() * 11.5 * (1. + .2 * has("pet_fast"))
 	elif to.length() > 1.3:
 		want = to.normalized() * minf(11., to.length() * 4.); if to.length() > 2.5 and not walkable(q.p, pl.pos, .25): var pa := path_to(q.p, pl.pos); if not pa.is_empty(): want = (pa[0] - q.p).normalized() * 10.
 	q.v = q.v.lerp(want, 1. - exp(-dt * 9.)); q.p = push_out(q.p + q.v * dt, .26)[0]; if q.v.length() > .4: q.ang = q.v.angle()
 	if b != null and b.pos.distance_to(q.p) < b.r + .42:
-		q.cd = 2.6 if not has("x_pack") else .5; ev.append(["bitepet", q.p])
+		q.cd = (2.6 if not has("x_pack") else .5) * pow(.65, has("pet_fast")) * (.85 if tier("pal") > 0 else 1.) * (.5 if q.has("life") else 1.); ev.append(["bitepet", q.p]); if has("pet_boom"): boom_safe(q.p, 1.7)
+		if not b.alive: return
 		if b.boss != null: b.boss.hurt(self, b, 1, "pet", q.v.normalized())
 		elif big(b):
 			b.hp -= 1; ev.append(["hit", b.id, b.pos, q.v.normalized()]); if b.hp <= 0: kill(b, "pet", q.v.normalized())
@@ -1028,13 +1104,15 @@ func crush(i: int, v: Vector2) -> bool:
 	smash += 1; ev.append(["crush", i, v]); noise(q.p, 12., 0); return true
 func _fires(dt: float):
 	for f in fires:
+		if f.team == 0 and not f.has("z"): f.z = true; f.t *= 1. + .5 * has("napalm"); f.r *= 1. + .2 * has("napalm")
 		f.t -= dt; if f.a > 0.: f.a -= dt; continue
 		for a in actors:
 			if a.alive and a.boss == null and a.burn <= 0. and a.t != "j" and a.pos.distance_to(f.p) < f.r + a.r * .4:
 				if a == pl:
-					if dash <= 0. and not has("fireproof") and not (f.team == 0 and has("ownfire")): killer = "fire"; hurt_player(Vector2.UP, "fire")
+					if dash <= 0. and not has("fireproof") and not (f.team == 0 and (has("ownfire") or (adv and Mods.fire_ok(self)))): killer = "fire"; hurt_player(Vector2.UP, "fire")
 				elif a.t == "f": continue
 				elif big(a):
-					a.hp -= 2; a.burn = .9; ev.append(["ignite", a.id]); if a.hp <= 0: kill(a, "fire", Vector2.ZERO)
-				else: a.burn = .45; ev.append(["ignite", a.id])
+					a.hp -= 2 + 2 * has("burnfast"); a.burn = .9; if has("x_lava"): a.chill = 1.
+					ev.append(["ignite", a.id]); if a.hp <= 0: kill(a, "fire", Vector2.ZERO)
+				else: a.burn = .45; ev.append(["ignite", a.id]); if has("x_lava"): a.chill = 1.
 	fires = fires.filter(func(f): return f.t > 0.)

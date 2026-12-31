@@ -182,27 +182,52 @@ func _help(k: String, mk: Callable) -> Node3D:
 func _extras(dt: float):
 	for k in helpers: helpers[k].visible = false
 	if sim.pl.alive:
-		var pp: Vector2 = sim.pl.pp.lerp(sim.pl.pos, fr); var ns := sim.has("saw") + 3 * sim.has("x_grinder")
-		for i in ns: var n := _help("s%d" % i, func(): var o := Rig.inst("res://models/heads/blade.glb"); return o); n.position = v3(pp + Vector2.from_angle(sim.time * 3.6 + TAU * i / ns) * (1.35 + .75 * sim.has("x_grinder")), .75); n.rotation.y += dt * 22.; n.scale = Vector3(1., 1., 1.)
-		var nd := sim.has("drone") + 2 * sim.has("x_swarm")
+		var pp: Vector2 = sim.pl.pp.lerp(sim.pl.pos, fr); var ns := sim.nsaw()
+		for i in ns: var n := _help("s%d" % i, func(): var o := Rig.inst("res://models/heads/blade.glb"); return o); n.position = v3(pp + sim.saw_pos(i, ns) - sim.pl.pos, .75); n.rotation.y += dt * 22.; n.scale = Vector3.ONE * (1. + .3 * sim.has("saw_big"))
+		var nd := sim.nd()
 		for i in nd: var n := _help("d%d" % i, _mkdrone); n.position = v3(sim.drone_pos(i, nd), 1.75 + .08 * sin(t * 6. + i)); n.rotation.y = -sim.pl.ang - PI / 2; for c in n.get_children(): if c.has_meta("rot"): c.rotation.y += dt * 40.
 		for i in sim.plates: var n := _help("p%d" % i, func(): var o := Node3D.new(); _add(o, Vector3(.62, .8, .07), Vector3(0, .85, 0), Mats.flat(Color("5ff0ff"), .2, .5)); _add(o, Vector3(.5, .1, .09), Vector3(0, .85, 0), Mats.flat(Color("ffcb1f"), .3)); return o); var an := -sim.time * 2.2 + TAU * i / maxi(1, sim.plates); n.position = v3(pp + Vector2.from_angle(an) * .95); n.rotation.y = -an + PI / 2
 	if sim.boss != null and sim.boss.plates > 0:
 		for i in sim.boss.plates: var n := _help("b%d" % i, func(): var o := Node3D.new(); _add(o, Vector3(.62, .8, .07), Vector3(0, .85, 0), Mats.flat(Color("ff3b4e"), .2, .6)); return o); var an: float = sim.time * 2.4 + TAU * i / sim.boss.plates; n.position = v3(sim.boss.a.pos + Vector2.from_angle(an) * 1.); n.rotation.y = -an + PI / 2
 	for i in sim.pets.size():
 		var q: Dictionary = sim.pets[i]; var g: Rig = _help("pet%d" % i, func(): return Rig.new().setup("dog")); g.position = v3((q.pp as Vector2).lerp(q.p, fr)); g.pose("idle", q.v.length(), q.ang, q.ang, dt * sim.ts, "none", false)
+	if sim.adv: _gadgets(dt)
 	while lobn.size() < sim.lobs.size():
 		var o := Node3D.new(); dyn.add_child(o); var ringm := MeshInstance3D.new(); var tm := TorusMesh.new(); tm.inner_radius = .9; tm.outer_radius = 1.; tm.rings = 28; tm.ring_segments = 4; ringm.mesh = tm; ringm.material_override = _un(Color(2.4, .3, .35)); ringm.cast_shadow = 0; o.add_child(ringm)
 		var disc := MeshInstance3D.new(); var cm2 := CylinderMesh.new(); cm2.top_radius = 1.; cm2.bottom_radius = 1.; cm2.height = .01; cm2.radial_segments = 28; disc.mesh = cm2; var dm := _un(Color(1.6, .15, .25, .3)); dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; disc.material_override = dm; disc.cast_shadow = 0; o.add_child(disc)
 		var b := MeshInstance3D.new(); var bx := BoxMesh.new(); bx.size = Vector3(.34, .34, .34); b.mesh = bx; b.material_override = Mats.flat(Color("ff3fa4"), .3, .2); o.add_child(b); var c := _add(b, Vector3(.36, .36, .08), Vector3.ZERO, Mats.flat(Color("ffcb1f"), .3)); c.name = "rib"; lobn.append(o)
 	for i in lobn.size():
 		var o: Node3D = lobn[i]; o.visible = i < sim.lobs.size(); if not o.visible: continue
-		var q: Dictionary = sim.lobs[i]; var k := clampf(q.t / q.T, 0., 1.); var rr: float = {"fire": 1.15, "pop": 1.9, "gift": 2.1, "slam": 2.6}[q.kind]; o.get_child(0).position = v3(q.p1, .06); o.get_child(0).scale = Vector3(rr, 1, rr); o.get_child(1).position = v3(q.p1, .04); o.get_child(1).scale = Vector3(rr * k, 1, rr * k); o.get_child(2).visible = q.kind != "slam" and q.T > .3; o.get_child(2).position = v3((q.p0 as Vector2).lerp(q.p1, k), 1. + sin(k * PI) * 2.6 - k * .8); o.get_child(2).rotation += Vector3(dt * 9., dt * 7., 0)
+		var q: Dictionary = sim.lobs[i]; var k := clampf(q.t / q.T, 0., 1.); var rr: float = {"fire": 1.15, "pop": 1.9, "gift": 2.1, "slam": 2.6}.get(q.kind, float(q.get("r", 1.8))); o.get_child(0).position = v3(q.p1, .06); o.get_child(0).scale = Vector3(rr, 1, rr); o.get_child(1).position = v3(q.p1, .04); o.get_child(1).scale = Vector3(rr * k, 1, rr * k); o.get_child(2).visible = q.kind != "slam" and q.T > .3 and not q.has("on"); o.get_child(0).material_override.albedo_color = Color(2.4, .3, .35) if q.kind != "safe" else Color(2.2, 1.7, .3); o.get_child(1).material_override.albedo_color = Color(1.6, .15, .25, .3) if q.kind != "safe" else Color(1.5, 1.1, .2, .22); o.get_child(2).position = v3((q.p0 as Vector2).lerp(q.p1, k), (1. + sin(k * PI) * 2.6 - k * .8) if not q.has("sky") else 9. * (1. - k) + .3); o.get_child(2).rotation += Vector3(dt * 9., dt * 7., 0)
 	if tapen != null and is_instance_valid(tapen): tapen.rotation.y += dt * 2.4; tapen.position.y = .55 + .1 * sin(t * 3.)
 	if plight: plight.position = v3(sim.pl.pos, 2.4)
 	if pad:
 		for c in pad.get_children(): if c.has_meta("glow"): c.scale = Vector3.ONE * (1. + (.12 * sin(t * 6.) if sim.clear else 0.)); c.visible = sim.clear or c.has_meta("on")
 var pad: Node3D
+# 假人、炮塔、地雷、肥皂泡、唱片
+func _gadgets(dt: float):
+	for e in sim.ents:
+		match e.k:
+			"decoy":
+				var g: Rig = _help("ent%d" % e.id, func(): return _mkdecoy(e.has("sh")))
+				g.position = v3(e.p); g.scale = Vector3.ONE * (1. + .05 * sin(t * 9.) if not e.has("sh") else 1.); g.pose("idle", 0., 0., e.ang + (sin(t * 3.) * .5 if not e.has("sh") else 0.), dt, "none", false)
+			"turret": var g: Rig = _help("ent%d" % e.id, func(): var r: Rig = Rig.new().setup("turret"); r.scale = Vector3.ONE * .78; return r); g.position = v3(e.p); g.pose("idle", 0., e.ang, e.ang, dt, "gun", false)
+			"mine": var n := _help("ent%d" % e.id, func(): var o := Node3D.new(); _disc(o, .26, .1, Vector3(0, .05, 0), Mats.flat(Color("2b2f45"), .5)); _disc(o, .18, .06, Vector3(0, .12, 0), Mats.flat(Color("ffcb1f"), .4)); _disc(o, .07, .08, Vector3(0, .16, 0), _un(Color(3., .3, .4))); return o); n.position = v3(e.p); n.get_child(2).visible = fmod(t, .5) < .28 if e.arm <= 0. else true
+	if Mods.tm(sim, "bub") > 0.:
+		var n := _help("bub", func(): var m := MeshInstance3D.new(); var sp := SphereMesh.new(); sp.radius = 1.4; sp.height = 2.8; sp.radial_segments = 28; sp.rings = 14; m.mesh = sp; var mt := _un(Color(.45, .95, 1.25, .16)); mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mt.rim_enabled = true; m.material_override = mt; m.cast_shadow = 0; var hl := MeshInstance3D.new(); var tm := TorusMesh.new(); tm.inner_radius = 1.36; tm.outer_radius = 1.44; tm.rings = 36; tm.ring_segments = 4; hl.mesh = tm; hl.material_override = _un(Color(1.4, 2.2, 2.6)); hl.cast_shadow = 0; m.add_child(hl); return m)
+		n.position = v3(sim.pl.pp.lerp(sim.pl.pos, fr), .7); n.scale = Vector3(1. + .04 * sin(t * 11.), 1., 1. + .04 * cos(t * 11.))
+	var i := 0
+	for b in sim.bullets:
+		if b.w != "disc": continue
+		var n := _help("lp%d" % i, func(): var o := Node3D.new(); _disc(o, .36, .035, Vector3.ZERO, Mats.flat(Color("17131f"), .25)); _disc(o, .14, .045, Vector3.ZERO, Mats.flat(Color("ff3fa4"), .4, .8)); _add(o, Vector3(.5, .046, .03), Vector3.ZERO, Mats.flat(Color("6b6385"), .3)); return o); n.position = v3(b.pp.lerp(b.p, fr), .8); n.rotation.y += dt * 26.; i += 1
+func _mkdecoy(sh: bool) -> Rig:
+	var r: Rig = Rig.new().setup("dent", sim.head)
+	if sh: r.set_flash(.75)
+	return r
+func _disc(par: Node3D, r: float, h: float, at: Vector3, m: Material):
+	var n := MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = r; c.bottom_radius = r; c.height = h; c.radial_segments = 20; n.mesh = c; n.material_override = m; par.add_child(n); n.position = at
+func _line(a: Vector2, b: Vector2, c: Color, w := .08, l := .16):
+	var n := MeshInstance3D.new(); var x := BoxMesh.new(); x.size = Vector3((b - a).length(), w, w); n.mesh = x; n.material_override = _un(c); n.cast_shadow = 0; dyn.add_child(n); n.position = v3((a + b) / 2., .95); n.rotation.y = -(b - a).angle(); var tw := n.create_tween(); tw.tween_property(n, "scale", Vector3(1, .05, .05), l); tw.tween_callback(n.queue_free)
 func _mkdrone() -> Node3D:
 	var o := Node3D.new(); _add(o, Vector3(.26, .12, .34), Vector3.ZERO, Mats.flat(Color("ffcb1f"), .3)); _add(o, Vector3(.1, .08, .14), Vector3(0, -.06, -.2), Mats.flat(Color("1b1b26"), .3)); _add(o, Vector3(.08, .05, .02), Vector3(0, .02, -.18), Mats.flat(Color("ff3b4e"), .3, 2.))
 	for q in [[-1, -1], [1, -1], [-1, 1], [1, 1]]: var r := _add(o, Vector3(.26, .015, .04), Vector3(q[0] * .2, .09, q[1] * .18), Mats.flat(Color("fbf7ea"), .5)); r.set_meta("rot", 1)
@@ -285,7 +310,11 @@ func _bullets():
 		if b.w == "confetti": c = [Color(3, .5, 1.6), Color(3, 2.2, .4), Color(.4, 2.4, 2.6), Color(.8, 2.6, .5)][b.id % 4]
 		if b.w in ["drone", "needle"]: c = Color(2.6, 2.4, .5)
 		if b.bang > 0.: c = Color(3, 1., .3)
+		if b.fx & 2: c = Color(.6, 2.4, 3.4)
+		if b.fx & 1: c = Color(3.2, 1.1, .25)
+		if b.w == "disc": c = Color(0, 0, 0)
 		var s := 1.5 if b.team == 1 else 1.; if b.w in ["tshirt", "gl"]: s = 3.
+		if b.w == "disc": s = 0.
 		if b.w == "wave": s = 6.
 		if b.w == "tray": s = 2.6
 		if b.w == "flame": s = 2. + 5. * (.36 - b.life)
@@ -445,6 +474,24 @@ func on(e: Array):
 		"roll": pop("WHOOSH!", e[1], Color("5ff0ff"), .85); sfx.call("dash", e[1], .7)
 		"fear": ring(e[1], 7., Color(2.4, .4, .5), .4, .5); pop("BOO!", e[1], Color("ff5fa2"), 1.4); sfx.call("cymbal", e[1])
 		"flash": light(e[1], Color.WHITE, 5.); star(e[1], 0, 3., Color(3, 3, 3), 1.1, .16); ring(e[1], 5., Color(2.6, 2.6, 2.8), .3, .8); pop("FLASH!", e[1], Color.WHITE, 1.4); sfx.call("flash", e[1])
+		"freeze": ring(e[1], 14., Color(1.6, 2.2, 2.8), .5, .5); pop("FREEZE!", e[1], Color("8fe8ff"), 1.5, 2.3); sfx.call("freeze", e[1]); light(e[1], Color("a8e8ff"), 3.)
+		"gadget": ring(e[2], 1.4, Color(2.4, 2., .6), .25); sfx.call({"d_flash": "latch", "d_hook": "hook", "d_whistle": "whistle2", "d_disc": "swing", "d_bubble": "bubble", "d_air": "drop", "d_rewind": "rewind", "d_magnet": "magnet", "d_mine": "latch", "d_turret": "deploy", "d_decoy": "airbag"}.get(e[1], "take"), e[2]); if e[1] == "d_decoy": pop("PFFT!", e[2], Color("ff5fa2"), .9)
+		"gempty": sfx.call("empty", sim.pl.pos)
+		"gready": sfx.call("scan", sim.pl.pos, .7)
+		"deploy": pop("CLICK!", e[1], Color("ffcb1f"), .9); sfx.call("deploy", e[1], .8)
+		"gone2": star(e[1], 0, .7, Color(2, 2, 2), .6, .1); sfx.call("pop", e[1])
+		"pull": _line(e[1], e[2], Color(2.4, .6, 1.2), .05, .2)
+		"hook": _line(e[1], e[2], Color(2.6, 2., .5), .09, .2); star(e[2], 0, .5, Color(3, 2.4, .8), 1., .08); sfx.call("latch", e[2])
+		"blink": _line(e[1], e[2], Color(1.4, .8, 3.), .3, .22); ring(e[1], 1.1, Color(1.6, .8, 3.), .25); ring(e[2], 1.1, Color(1.6, .8, 3.), .25); light(e[2], Color("b48cff"), 1.6); sfx.call("dash", e[2], .9, 1.5)
+		"rewind": pop("REWIND!", sim.pl.pos, Color("b48cff"), 1.4, 2.3)
+		"bubpop": ring(e[1], 2.4, Color(1.4, 2.2, 2.6), .25, .6); pop("POP!", e[1], Color("8fe8ff"), 1.1); sfx.call("bubble", e[1], .9, 1.3)
+		"popdog": star(e[1], 0, .9, Color(3, 1.2, 2.), .8, .1); pop("POP!", e[1], Color("ff5fa2"), .8); sfx.call("pop", e[1])
+		"whirl": ring(e[1], e[2], Color(2.4, 2.2, 1.6), .16, .8)
+		"box": pop("CRUMPLE!", e[1], Color("d9a86a"), 1.2); sfx.call("crumple", e[1]); shake(.5); for i in 10: var v := Vector2.from_angle(rs.randf() * TAU) * 4.; chip(v3(e[1], .9), Vector3(v.x, 4, v.y), Color("c99a5b"), .2)
+		"paid": pop("KA-CHING!", e[1], Color("ffcb1f"), 1.5, 2.2); sfx.call("cash", e[1]); shake(.5); for i in 16: var v := Vector2.from_angle(rs.randf() * TAU) * rs.randf_range(2, 6); chip(v3(e[1], 1.), Vector3(v.x, 5, v.y), Color("ffcb1f"), .13)
+		"mark": pop("X", e[1], Color("ff3b4e"), 1.2, 2.4); sfx.call("stamp", e[1])
+		"close": star(e[1], 0, .5, Color(1.4, 2., 2.6), 1., .05)
+		"snip": ring(e[1], 7., Color(2.2, 2.2, 2.6), .3, .8); pop("CUT!", e[1], Color.WHITE, 1.3); sfx.call("swing", e[1])
 		"dshot": star(e[1], 0, .2, Color(3, 2.6, .8), 1.7, .05); sfx.call("nail", e[1], .6, 1.4)
 		"fixed": ring(e[1], 1.6, Color(.6, 2.6, 1.), .4); pop("FIXED!", e[1], Color("7be04a"), 1.2, 2.2); sfx.call("wrench", e[1])
 		"wrench": chip(v3(e[1], .6), Vector3(rs.randf_range(-3, 3), 4, rs.randf_range(-3, 3)), Color("ffe9a0"), .08, .3); sfx.call("wrench", e[1], .7)

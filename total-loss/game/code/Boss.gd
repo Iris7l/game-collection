@@ -8,7 +8,7 @@ const D := {
 }
 var id := ""; var a: Sim.Actor; var hp := 1.; var mx := 1.; var model := ""; var scale := 1.; var st := "wait"; var t := 0.; var dir := Vector2.RIGHT; var n := 0; var ph := 1; var spin := 0.; var stun := 0.; var supply := 4.; var line := false; var fired := 0; var side := 1.; var dead := false; var inv := 0.; var marks := []; var air := 0.; var reel := 0; var decoys := []
 func _init(s: Sim, i: String):
-	id = i; var d: Dictionary = D[i]; model = d.model if i != "paragon" else "paracar"; scale = d.scale; hp = d.hp; mx = d.hp
+	id = i; var d: Dictionary = D[i]; model = d.model if i != "paragon" else "paracar"; scale = d.scale; hp = d.hp * float(s.mods.get("_bhp", 1.)); mx = hp
 	a = s._actor("B", s.L.entries[0] if not s.L.entries.is_empty() else Vector2(s.L.w / 2., s.L.h / 2.)); a.boss = self; a.r = d.r; a.hp = 99; a.wid = {"fender": "bang", "skip": "revolver", "applause": "fists", "paragon": "smg", "mascot": "fists", "dealer": "fists", "zero": "dual"}[i]; a.ang = (s.pl.pos - a.pos).angle(); t = 1.4; marks = s.L.entries
 func frac() -> float: return clampf(hp / mx, 0., 1.)
 func _go(x: String, tm: float): st = x; t = tm; fired = 0

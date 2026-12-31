@@ -12,24 +12,24 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px
 </style></head><body><main>
 <a href="../">游戏合集</a>
 <h1>全损 TOTAL LOSS</h1>
-<p>俯视角动作射击，玩法类似《迈阿密热线》：一击就倒，马上重来。碰撞测试假人登特开着那辆不肯撞墙的车逃了出来，公司把他们登记为“全损”，派人来销毁。可以打七章 90 层的战役，也可以上楼层随机的夜班。</p>
+<p>俯视角动作射击，玩法类似《迈阿密热线》：一击就倒，马上重来。碰撞测试假人登特开着那辆不肯撞墙的车逃了出来，公司把他们登记为“全损”，派人来销毁。可以打七章 90 层的战役，也可以上楼层随机的夜班，用两百多件改装搭出自己的打法。</p>
 <img src="street.webp" width="1600" height="900" alt="开着罗克珊撞进去">
-<button id="dl">下载 Mac 版（208 MB）</button>
+<button id="dl">下载 Mac 版（265 MB）</button>
 <progress id="bar" max="1" value="0" hidden></progress>
 <p id="msg" role="status">需要 macOS 11 或更新的系统，Apple 芯片和 Intel 的 Mac 都能运行。</p>
 <h2>第一次打开</h2>
 <ol><li>双击下载好的文件解压，把 TOTAL LOSS 拖进“应用程序”，再双击打开。</li>
 <li>游戏没有经过苹果公证，系统会拦一次。请点“完成”，不要移到废纸篓。</li>
 <li>打开“系统设置 → 隐私与安全性”，在页面下方点“仍要打开”。</li></ol>
-<p>已经装过旧版的话，选择“替换”，1.0.0 的进度可以接着用。</p>
+<p>已经装过旧版的话，选择“替换”，旧版的进度可以接着用。</p>
 <h2>常用操作</h2>
 <table><tr><th>做什么</th><th>怎么做</th></tr>
 <tr><td>走路、瞄准</td><td>W A S D、鼠标</td></tr><tr><td>开枪、挥打、补一脚</td><td>左键</td></tr><tr><td>捡起来、扔出去</td><td>右键</td></tr><tr><td>冲撞</td><td>空格</td></tr><tr><td>放慢时间</td><td>Shift</td></tr><tr><td>往远处看</td><td>E 或中键</td></tr><tr><td>马上重来</td><td>R</td></tr></table>
 <h2>截图</h2>
-<div class="g"><img src="garden.webp" width="1600" height="900" loading="lazy" alt="空中花园"><img src="factory.webp" width="1600" height="900" loading="lazy" alt="老厂区"><img src="studio.webp" width="1600" height="900" loading="lazy" alt="电视台道具库"><img src="boss.webp" width="1600" height="900" loading="lazy" alt="赌场里的头目庄家"></div>
+<div class="g"><img src="garden.webp" width="1600" height="900" loading="lazy" alt="空中花园"><img src="factory.webp" width="1600" height="900" loading="lazy" alt="老厂区"><img src="night.webp" width="1600" height="900" loading="lazy" alt="夜班里的锯片和炮塔"><img src="boss.webp" width="1600" height="900" loading="lazy" alt="赌场里的头目庄家"></div>
 <p><a href="https://github.com/Iris7l/game-collection/tree/main/total-loss">源码</a> · <a href="https://github.com/Iris7l/game-collection/blob/main/total-loss/CREDITS.md">素材来源</a></p>
 </main><script>
-const base = "https://raw.githubusercontent.com/Iris7l/game-collection/main/total-loss/", parts = [{"n": "total-loss-2.0.0-mac.zip.part1", "s": 80000000, "h": "acf30c0868f8b9043efbefb81e5e600d155b201076ff20ae2b671d2e39bbb447"}, {"n": "total-loss-2.0.0-mac.zip.part2", "s": 80000000, "h": "13719e0bf5582c5b17de077d75093323e76695da8295d67ee2c4f427fa259e06"}, {"n": "total-loss-2.0.0-mac.zip.part3", "s": 48251418, "h": "1e4062e6129b702e650b64576c807e8d49ce9f1e1b4ddf94ad03debc70b552ea"}];
+const base = "https://raw.githubusercontent.com/Iris7l/game-collection/main/total-loss/", parts = [{"n": "total-loss-2.1.0-mac.zip.part1", "s": 90000000, "h": "b01e0ec9e55748f3a5eec510e717c8f21de202518c9fc86b9f3c548f279d3cf2"}, {"n": "total-loss-2.1.0-mac.zip.part2", "s": 90000000, "h": "1d7812850a7a144281e1bbe3a7372d7aeac01f1870bcd93a27955c08bdc336ed"}, {"n": "total-loss-2.1.0-mac.zip.part3", "s": 84532930, "h": "c3e2c11e70ba6d02f150237c920cfd23cb9fbb486942785af2262e50b177849f"}];
 const total = parts.reduce((a, p) => a + p.s, 0), $ = i => document.getElementById(i);
 async function part(p, tick) {
   for (let t = 0; ; t++) {
@@ -48,7 +48,7 @@ $("dl").onclick = async () => {
   const tick = d => { n += d; $("bar").value = n / total; $("msg").textContent = `正在下载，已完成 ${Math.floor(n / total * 100)}%。请不要关闭这个页面。`; };
   try {
     tick(0); for (const p of parts) out.push(await part(p, tick));
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(out, { type: "application/zip" })); a.download = "total-loss-2.0.0-mac.zip"; document.body.append(a); a.click(); a.remove();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(out, { type: "application/zip" })); a.download = "total-loss-2.1.0-mac.zip"; document.body.append(a); a.click(); a.remove();
     $("msg").textContent = "下载完成，文件已经通过校验，可以在“下载”文件夹里找到。";
   } catch (e) { $("msg").textContent = "下载没有完成，请检查网络后再试一次。"; }
   $("dl").disabled = false;

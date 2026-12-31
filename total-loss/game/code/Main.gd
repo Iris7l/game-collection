@@ -1,7 +1,7 @@
 class_name Main
 extends Node
 var st: Stage; var sim: Sim; var dio: Diorama; var hud: Hud; var snd: Snd; var ov: ColorRect; var menu: Control; var top: CanvasLayer; var esc: Callable; var remake: Callable; var mode := "title"; var lvi := 0; var L: Level; var th := ""
-var tries := 0; var ft := 0; var rec := []; var seed_ := 1; var t := 0.; var press_dash := false; var press_alt := false; var press_fire := false; var tips_seen := {}; var fade: ColorRect; var paused := false; var night = null; var rp := {}; var died := 0.; var back: Callable; var pad := false; var pad_aim := Vector2.RIGHT; var tv := {}; var mpos := Vector2(800, 450); var auto := {}; var story_q := []; var story_done: Callable; var story_t := 0.; var story_lab: Label; var spk: SubViewport; var spk_rig: Node3D; var spk_who := ""; var hold_t := 0.; var talk_t := 0.
+var tries := 0; var ft := 0; var rec := []; var seed_ := 1; var t := 0.; var press_dash := false; var press_alt := false; var press_fire := false; var press_tool := false; var tips_seen := {}; var fade: ColorRect; var paused := false; var night = null; var rp := {}; var died := 0.; var back: Callable; var pad := false; var pad_aim := Vector2.RIGHT; var tv := {}; var mpos := Vector2(800, 450); var auto := {}; var story_q := []; var story_done: Callable; var story_t := 0.; var story_lab: Label; var spk: SubViewport; var spk_rig: Node3D; var spk_who := ""; var hold_t := 0.; var talk_t := 0.
 var fl := 0; var run := {}; var hard := false; var lvpage := 0; var mine = null; var got := []; var hub := false; var hub_spots := []; var quips := 0
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS; Store.load_(); _keys(); get_tree().auto_accept_quit = true
@@ -31,7 +31,7 @@ func _exit_tree():
 	Kit.snd = Callable()
 	for n in [st, dio]: if is_instance_valid(n) and not n.is_inside_tree(): n.free()
 func _keys():
-	var K := {"up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT], "dash": [KEY_SPACE], "slow": [KEY_SHIFT], "look": [KEY_E, KEY_CTRL], "restart": [KEY_R], "pause": [KEY_ESCAPE, KEY_P]}
+	var K := {"up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT], "dash": [KEY_SPACE], "slow": [KEY_SHIFT], "look": [KEY_E, KEY_CTRL], "restart": [KEY_R], "tool": [KEY_F, KEY_Q], "pause": [KEY_ESCAPE, KEY_P]}
 	for k in Store.d.binds: if K.has(k): K[k] = [int(Store.d.binds[k])] + (K[k].slice(1) if K[k].size() > 1 else [])
 	for k in K:
 		if InputMap.has_action(k): InputMap.erase_action(k)
@@ -39,8 +39,8 @@ func _keys():
 	for k in ["fire", "alt"]:
 		if InputMap.has_action(k): InputMap.erase_action(k)
 		InputMap.add_action(k, .3)
-	for q in [["fire", MOUSE_BUTTON_LEFT], ["alt", MOUSE_BUTTON_RIGHT], ["look", MOUSE_BUTTON_MIDDLE]]: var e := InputEventMouseButton.new(); e.button_index = q[1]; InputMap.action_add_event(q[0], e)
-	for q in [["dash", JOY_BUTTON_A], ["alt", JOY_BUTTON_LEFT_SHOULDER], ["alt", JOY_BUTTON_X], ["restart", JOY_BUTTON_Y], ["pause", JOY_BUTTON_START], ["look", JOY_BUTTON_RIGHT_STICK]]: var e := InputEventJoypadButton.new(); e.button_index = q[1]; InputMap.action_add_event(q[0], e)
+	for q in [["fire", MOUSE_BUTTON_LEFT], ["alt", MOUSE_BUTTON_RIGHT], ["look", MOUSE_BUTTON_MIDDLE], ["tool", MOUSE_BUTTON_XBUTTON1], ["tool", MOUSE_BUTTON_XBUTTON2]]: var e := InputEventMouseButton.new(); e.button_index = q[1]; InputMap.action_add_event(q[0], e)
+	for q in [["dash", JOY_BUTTON_A], ["alt", JOY_BUTTON_LEFT_SHOULDER], ["alt", JOY_BUTTON_X], ["restart", JOY_BUTTON_Y], ["pause", JOY_BUTTON_START], ["look", JOY_BUTTON_RIGHT_STICK], ["tool", JOY_BUTTON_RIGHT_SHOULDER], ["tool", JOY_BUTTON_B]]: var e := InputEventJoypadButton.new(); e.button_index = q[1]; InputMap.action_add_event(q[0], e)
 	for q in [["fire", JOY_AXIS_TRIGGER_RIGHT, 1.], ["slow", JOY_AXIS_TRIGGER_LEFT, 1.], ["left", JOY_AXIS_LEFT_X, -1.], ["right", JOY_AXIS_LEFT_X, 1.], ["up", JOY_AXIS_LEFT_Y, -1.], ["down", JOY_AXIS_LEFT_Y, 1.]]: var e := InputEventJoypadMotion.new(); e.axis = q[1]; e.axis_value = q[2]; InputMap.action_add_event(q[0], e)
 # ---------- 切换 ----------
 func scene(d: bool):
@@ -117,9 +117,9 @@ func settings(bk: Callable):
 	tog.call("难度", "diff", ["轻松，敌人反应慢，每层多一个安全气囊", "标准", "硬核，敌人反应很快"]); tog.call("瞄准辅助", "assist", ["关", "轻微，准星靠近敌人时子弹会修正", "明显"]); s.cue = int(s.get("cue", 1)); tog.call("敌人开枪前提示", "cue", ["关", "开，头顶的圈转满就要开枪"]); tog.call("画质", "gfx", ["流畅", "均衡", "精细"]); tog.call("全屏", "full", ["关", "开"]); tog.call("画面闪光", "flash", ["减弱", "正常"]); tog.call("画面边缘错版", "mis", ["关", "开"]); tog.call("大号字幕和准星", "big", ["关", "开"])
 	var c: Kit.Card = put(Kit.Card.new(620, 600, Kit.PAPER, 1.), S().x - 720, 110); put(Kit.label("操作", 34, Kit.RED, Kit.smile), 30, 18, c)
 	var hy := 78.; btn("改键位", S().x - 360, 128, func(): Pages.keys(self, bk), 200, 46, 22)
-	for q in [[" ".join(["up", "left", "down", "right"].map(kn)), "走路"], ["鼠标", "瞄准"], ["左键", "开枪，挥打，补一脚"], ["右键", "捡起来，扔出去"], [kn("dash"), "冲撞"], [kn("slow"), "高速摄影，放慢时间"], [kn("look") + " 或中键", "往远处看"], [kn("restart"), "马上重来"], [kn("pause"), "暂停"]]:
+	for q in [[" ".join(["up", "left", "down", "right"].map(kn)), "走路"], ["鼠标", "瞄准"], ["左键", "开枪，挥打，补一脚"], ["右键", "捡起来，扔出去"], [kn("dash"), "冲撞"], [kn("slow"), "高速摄影，放慢时间"], [kn("look") + " 或中键", "往远处看"], [kn("restart"), "马上重来"], [kn("tool"), "随身道具，只在夜班用"], [kn("pause"), "暂停"]]:
 		put(Kit.label(q[0], 23, Kit.RED), 32, hy, c); put(Kit.label(q[1], 23, Kit.INK), 190, hy, c); hy += 39
-	put(Kit.para("也可以用手柄：左摇杆走路，右摇杆瞄准，右扳机开火，左扳机放慢时间，A 冲撞，X 捡东西和扔东西，Y 重来。", 20, Kit.INK, 560), 32, hy + 14, c)
+	put(Kit.para("也可以用手柄：左摇杆走路，右摇杆瞄准，右扳机开火，左扳机放慢时间，A 冲撞，X 捡东西和扔东西，Y 重来，B 用随身道具。", 20, Kit.INK, 560), 32, hy + 14, c)
 	btn("返回", 70, S().y - 96, bk, 200).grab_focus.call_deferred()
 func kn(a: String) -> String: var e: InputEventKey = InputMap.action_get_events(a)[0]; return OS.get_keycode_string(e.physical_keycode).replace("Space", "空格").replace("Escape", "Esc")
 func credits():
@@ -179,9 +179,11 @@ func _song() -> String:
 	return c.music[(lvi % Campaign.N + fl) % c.music.size()]
 func spawn_():
 	seed_ = (int(Time.get_ticks_usec()) % 99991 if not auto.has("seed") else int(auto.seed)) + tries; var m := {}
-	if night != null: m = night.mods.duplicate(); m._react = maxf(.55, 1. - night.n * .02)
+	if night != null: m = night.mods.duplicate(); m._react = maxf(.55, 1. - night.n * .02); m._coin = int(night.coin); m._deep = maxi(0, night.n - 10); m._bhp = 1. + .12 * maxi(0, night.n / 5 - 1) + .3 * int(int(night.get("asc", 0)) >= 4) + .03 * mini(_modn(), 30)
 	else:
 		m = Campaign.ease(lvi if mine == null else -1, hard, int(Store.d.set.diff))
+	if night != null: for i in [3, 8]: if int(night.get("asc", 0)) >= i: m["_a%d" % i] = 1
+	if night != null and night.get("pocket") is Array: m._pk = night.pocket
 	if night == null and run.get("w", "") != "": m.start_w = run.w; m.start_am = run.am
 	if night == null and mine == null and int(Store.d.set.diff) == 0: m.airbag = 1 + int(ft >= 4) + int(ft >= 8)
 	if night != null: Campaign.easy(m, int(Store.d.set.diff))
@@ -190,9 +192,9 @@ func spawn_():
 	rp = {seed=seed_, head=String(Store.d.head) if night == null else String(night.head), mods=m.duplicate()}; sim = Sim.new(L, seed_, rp.head, m); if auto.has("god") or hub: sim.god = true
 	rec = []; st.reset(sim); hud.sim = sim; st.focus = null
 func begin(first := false):
-	clear_menu(); mode = "play"; hud.visible = true; snd.muffle(false); snd.want_pit = 1.; paused = false; press_dash = false; press_alt = false; press_fire = false; died = 0.; Input.mouse_mode = Input.MOUSE_MODE_HIDDEN; talk_t = 0.
+	clear_menu(); mode = "play"; hud.visible = true; snd.muffle(false); snd.want_pit = 1.; paused = false; press_dash = false; press_alt = false; press_fire = false; press_tool = false; died = 0.; Input.mouse_mode = Input.MOUSE_MODE_HIDDEN; talk_t = 0.
 	var fs := Campaign.floors(lvi); var ti: String = "" if hub else (("夜班  第 %d 层" % night.n) if night != null else (mine.cn if mine != null else Campaign.LV[lvi].cn + ("  %d 层" % (fl + 1) if fs > 1 else "")))
-	hud.start(ti if first else ""); hud.note = "" if hub else ("第 %d 层   本班 %d 分" % [night.n, night.score] if night != null else ("%d / %d 层" % [fl + 1, fs] if fs > 1 and mine == null else "")); hud.base = 0 if night != null else int(run.score)
+	hud.key = kn("tool"); hud.start(ti if first else ""); hud.note = "" if hub else ("第 %d 层   本班 %d 分" % [night.n, night.score] if night != null else ("%d / %d 层" % [fl + 1, fs] if fs > 1 and mine == null else "")); hud.base = 0 if night != null else int(run.score)
 	hud.hold = "全清了，回车上去" if not L.meta.has("pad") and not L.car.is_empty() else ("全清了，上楼梯" if L.meta.get("pad", "") == "stairs" else "全清了，去电梯"); hud.count = not hub
 	if first and not L.car.is_empty(): st.start_intro(); hold_t = .5
 	Store.save()
@@ -207,7 +209,8 @@ func inp() -> Array:
 	if press_alt or Input.is_action_pressed("alt"): b |= 2
 	if press_dash or Input.is_action_pressed("dash"): b |= 4
 	if Input.is_action_pressed("slow"): b |= 8
-	press_alt = false; press_dash = false; press_fire = false; return [mv, am, b]
+	if press_tool or Input.is_action_pressed("tool"): b |= 16
+	press_alt = false; press_dash = false; press_fire = false; press_tool = false; return [mv, am, b]
 func _input(e):
 	if is_instance_valid(menu) and esc.is_valid() and (e.is_action_pressed("pause") or e.is_action_pressed("ui_cancel")): get_viewport().set_input_as_handled(); snd.play("ui_ok"); esc.call(); return
 	if e is InputEventMouseMotion: mpos = e.position; pad = false
@@ -216,6 +219,7 @@ func _input(e):
 		if e.is_action_pressed("dash"): press_dash = true
 		if e.is_action_pressed("alt"): press_alt = true
 		if e.is_action_pressed("fire"): press_fire = true
+		if e.is_action_pressed("tool"): press_tool = true
 		if hub and e.is_action_pressed("alt") and _spot() != null: press_alt = false; get_viewport().set_input_as_handled(); snd.play("ui_ok"); _spot().f.call(); return
 		if e.is_action_pressed("restart") and night == null and not hub: retry()
 		elif e.is_action_pressed("pause"): pause(); get_viewport().set_input_as_handled()
@@ -233,7 +237,7 @@ func pause():
 	if hub: cut(title); return
 	paused = true; hud.visible = false; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; snd.muffle(true); page(); remake = pause; bg(); var s := S(); head_title("暂停", "%s   第 %d 次尝试" % [Campaign.LV[lvi].cn if mine == null else mine.cn, tries + 1] if night == null else "夜班第 %d 层" % night.n); btn("继续", 90, 200, resume, 340).grab_focus.call_deferred(); var list := [["重来这一层", func(): paused = false; retry()], ["从第一层重来", func(): paused = false; start_level(lvi, false)], ["换脑袋再来", func(): heads(pause, func(): paused = false; retry())], ["设置", func(): settings(pause)], ["回车库", func(): cut(go_hub)], ["回到标题", func(): cut(title)]]
 	if mine != null: list = [["重来一次", func(): paused = false; retry()], ["回去改图", func(): paused = false; Editor.open(self, mine)], ["设置", func(): settings(pause)], ["回到标题", func(): cut(title)]]
-	if night != null: list = [["设置", func(): settings(pause)], ["交班，结算", func(): paused = false; night_end()], ["先下线，回头接着上", func(): cut(title)]]
+	if night != null: list = [["看看身上的改装", func(): Pages.build(self, pause)], ["设置", func(): settings(pause)], ["交班，结算", func(): paused = false; night_end()], ["先下线，回头接着上", func(): cut(title)]]
 	for i in list.size(): btn(list[i][0], 84 - i * 6, 274 + i * 74, list[i][1], 340)
 	if night != null: _mod_list(s.x - 520, 200)
 func resume(): paused = false; hud.visible = true; clear_menu(); Input.mouse_mode = Input.MOUSE_MODE_HIDDEN; snd.muffle(sim.clear or sim.over); press_fire = false
@@ -279,7 +283,15 @@ func _process(d):
 		var fr := Engine.get_physics_interpolation_fraction(); st.look = lerpf(st.look, 1. if mode == "play" and Input.is_action_pressed("look") else 0., 1. - exp(-d * 12.)); if mode == "play" and not paused and not auto.has("bot"): st.aim = st.mouse_world(mpos) if not pad else sim.pl.pos + pad_aim * 6.
 		if not paused: st.frame(d, fr)
 		hud.m = mpos if not auto.has("bot") else st.cam.unproject_position(Vector3(st.aim.x, 1, st.aim.y)); hud.boss_name = Boss.D[sim.boss.id].cn if sim.boss != null else ""; hud.boss_hp = sim.boss.frac() if sim.boss != null else 0.
-		snd.ear.position = Vector3(sim.pl.pos.x, 5, sim.pl.pos.y); snd.want_pit = .74 if sim.slow and mode != "result" else 1.
+		snd.ear.position = Vector3(sim.pl.pos.x, 5, sim.pl.pos.y); snd.want_pit = .74 if sim.slow and mode != "result" else (.42 if sim.over and mode == "play" else 1.)
+		snd.want_heat = 3.
+		if mode == "play" and not hub and sim.boss == null and sim.wave_q.is_empty():
+			var hot := 0.
+			for a in sim.actors: if a.team == 1 and a.alive: hot = maxf(hot, 2. if a.see else (1. if a.st in ["chase", "check", "search", "fight"] else 0.))
+			if sim.combo > 0: hot = maxf(hot, 2.)
+			if sim.combo >= 5: hot = 3.
+			snd.want_heat = hot
+		snd.engine(sim.pl.vel.length() if mode == "play" and not paused and L.meta.has("drive") and sim.pl.alive else -1.)
 		var m: ShaderMaterial = ov.material; tv.s = lerpf(tv.get("s", 0.), 1. if sim.slow else 0., 1. - exp(-d * 12.)); tv.d = lerpf(tv.get("d", 0.), 1. if sim.over and mode == "play" else 0., 1. - exp(-d * 9.)); m.set_shader_parameter("slow", tv.s); m.set_shader_parameter("dead", tv.d); m.set_shader_parameter("hit", clampf(sim.stop * 12., 0., 1.)); m.set_shader_parameter("vhs", 1. if mode == "replay" else 0.)
 	if mode == "story" and is_instance_valid(story_lab):
 		story_t += d; if story_lab.visible_characters >= 0: story_lab.visible_characters = mini(story_lab.text.length(), int(story_t * 34.)); if int(story_t * 34.) % 3 == 0 and story_lab.visible_characters < story_lab.text.length(): snd.play("tick", null, .5, .8 if spk_who.begins_with("roxanne") else 1.2)
@@ -379,50 +391,69 @@ func night_page():
 	var b: Kit.Btn; var by := 200.
 	if Store.d.get("nrun") != null:
 		b = btn("接着上班", 740, by, night_resume, 420, 84, 34); b.sub = "上次停在第 %d 层，已有 %d 分" % [int(Store.d.nrun.n) + 1, int(Store.d.nrun.score)]; b.fill = Kit.YEL; b.hot = Kit.PINK; by += 104
-	var nb := btn("上班" if b == null else "重新上班", 740 - (by - 200) * .08, by, func(): night_start(randi() % 1000000, ""), 420, 76, 34); by += 96
+	var nb := btn("上班" if b == null else "重新上班", 740 - (by - 200) * .08, by, func(): Pages.gear(self, randi() % 1000000, ""), 420, 76, 34); by += 96
 	if b == null: b = nb; b.fill = Kit.YEL; b.hot = Kit.PINK
-	b.grab_focus.call_deferred(); var dl := btn("今日测试", 740 - (by - 200) * .08, by, func(): night_start(hash(today) % 1000000, today), 420, 84, 30); by += 104
+	b.grab_focus.call_deferred(); var dl := btn("今日测试", 740 - (by - 200) * .08, by, func(): Pages.gear(self, hash(today) % 1000000, today), 420, 84, 30); by += 104
 	dl.sub = "全天都是同一套图。今天最好 %d 分" % int(Store.d.daily.get(today, 0))
-	btn("换脑袋", 740 - (by - 200) * .08, by, func(): heads(night_page), 420); btn("返回", 70, s.y - 96, title, 200)
+	btn("换脑袋", 740 - (by - 200) * .08, by, func(): heads(night_page), 420); var gb := btn("改装手册", 1194, 408, func(): Pages.book(self, night_page), 330, 84, 30); gb.sub = "装过 %d 件，一共 %d 件" % [Store.d.mseen.size(), Night.P.size() + Night.SETS.size() + Night.WILD.size()]; var hb := btn("值班记录", 1186, 512, func(): Pages.logs(self), 330, 84, 30); hb.sub = "每一晚装了什么，都记在这里" if Store.d.nlog.size() > 0 else "还没有记录"; btn("返回", 70, s.y - 96, title, 200)
 	var cb := btn("夜班挑战", 1210, 200, func(): Pages.chals(self), 330, 84, 30); cb.sub = "八份额外条款，完成了 %d 份" % Store.d.chal.size(); var lb := btn("储物柜", 1202, 304, func(): Pages.locker(self), 330, 84, 30); lb.sub = "工资 %d 块" % int(Store.d.wage)
-func night_start(sd: int, day: String, ch := ""):
-	var pk: Dictionary = Store.d.perks; night = {n=0, sd=sd, day=day, ch=ch, mods={}, score=0, head=Store.d.head, kills=0, time=0., b0=int(Store.d.night.best), coin=40 if pk.has("p_coin") else 0, re=3 if pk.has("p_reroll") else 0, gun="", kind="", sets=0}
+func night_start(sd: int, day: String, ch := "", gear := [], asc := 0):
+	var pk: Dictionary = Store.d.perks; night = {n=0, sd=sd, day=day, ch=ch, mods={}, score=0, head=Store.d.head, kills=0, time=0., b0=int(Store.d.night.best), coin=40 if pk.has("p_coin") else 0, re=3 if pk.has("p_reroll") else 0, gun="", kind="", sets=0, asc=asc, pocket=null}
+	for g in gear: if g != "": night.mods[g] = 1
+	if auto.has("mods"): for q in String(auto.mods).split("+"): night.mods[q] = int(night.mods.get(q, 0)) + 1
 	if pk.has("p_gun"): night.mods.start_w = "pistol"
 	for q in Night.CHAL: if q[0] == ch: for k in q[3]: night.mods[k] = q[3][k]
 	Store.d.night.runs += 1; Store.save(); clear_menu()
-	if pk.has("p_one"): scene(true); mode = "pick"; Pages.pick(self, "入职礼包", "先挑一件，再去第一层。", false, func(): cut(night_floor)); return
-	cut(night_floor)
+	var go := func(): cut(night_floor)
+	if night.mods.has("b_std"): var g0 := go; go = func(): Pages.pick(self, "原厂身子的好处", "开工之前先挑一件。", false, g0, 3)
+	if pk.has("p_one"): var g1 := go; go = func(): Pages.pick(self, "入职礼包", "先挑一件，再去第一层。", false, g1)
+	if night.mods.has("b_std") or pk.has("p_one"): scene(true); mode = "pick"
+	go.call()
 func night_resume():
-	var q: Dictionary = Store.d.nrun; night = {n=int(q.n), sd=int(q.sd), day=String(q.day), ch=String(q.get("ch", "")), mods={}, score=int(q.score), head=String(q.head), kills=int(q.kills), time=float(q.time), b0=int(q.b0), coin=int(q.get("coin", 0)), re=int(q.get("re", 0)), gun=String(q.get("gun", "")), kind=String(q.get("kind", "")), sets=int(q.get("sets", 0))}
+	var q: Dictionary = Store.d.nrun; night = {n=int(q.n), sd=int(q.sd), day=String(q.day), ch=String(q.get("ch", "")), mods={}, score=int(q.score), head=String(q.head), kills=int(q.kills), time=float(q.time), b0=int(q.b0), coin=int(q.get("coin", 0)), re=int(q.get("re", 0)), gun=String(q.get("gun", "")), kind=String(q.get("kind", "")), sets=int(q.get("sets", 0)), asc=int(q.get("asc", 0)), pocket=q.get("pocket")}
 	for k in q.mods: night.mods[k] = q.mods[k] if q.mods[k] is String or q.mods[k] is bool else int(q.mods[k])
 	clear_menu(); cut(night_floor)
 const BOSSLV := [5, 11, 17, 23, 29, 35, 41]
+# 这一层是不是头目
+func bossf(n: int) -> bool: return night.ch == "boss" or n % (4 if int(night.get("asc", 0)) >= 10 else 5) == 0
 func night_floor():
 	Store.d.nrun = night.duplicate(true); Store.save(); hub = false; mine = null
 	night.n += 1; tries = 0; tips_seen = {}; run = new_run(); var k: String = night.kind
-	if night.n % 5 == 0 or night.ch == "boss":
-		var o: int = night.n - 1 if night.ch == "boss" else night.n / 5 - 1; var bi: int = BOSSLV[o % 7]; L = Campaign.load_level(bi, Campaign.floors(bi) - 1); L.tips = []; L.tape_p = Vector2.ZERO; L.meta.erase("pad"); th = Campaign.CH[bi / Campaign.N].id; if L.car.is_empty(): L.meta["pad"] = "stairs"
-	else: var g := Gen.floor_(night.n + int(k == "elite") * 2, night.sd + night.n, 1. + .35 * int(night.mods.get("c_more", 0))); L = g[0]; th = g[1]; L.meta["pad"] = "stairs"; L.exit_p = Campaign._far(L, [])
-	if k == "elite": L.meta["elite"] = "1"
+	var asc := int(night.get("asc", 0)); var nm: Dictionary = night.mods
+	if bossf(night.n):
+		var o: int = night.n - 1 if night.ch == "boss" else night.n / (4 if asc >= 10 else 5) - 1; var bi: int = BOSSLV[o % 7]; L = Campaign.load_level(bi, Campaign.floors(bi) - 1); L.tips = []; L.tape_p = Vector2.ZERO; L.meta.erase("pad"); th = Campaign.CH[bi / Campaign.N].id; if L.car.is_empty(): L.meta["pad"] = "stairs"
+	else: var g := Gen.floor_(night.n + int(k == "elite") * 2, night.sd + night.n, 1. + .35 * int(nm.get("c_more", 0)) + .1 * int(asc >= 1) + .2 * int(asc >= 9) + .4 * int(nm.get("wild_crowd", 0))); L = g[0]; th = g[1]; L.meta["pad"] = "stairs"; L.exit_p = Campaign._far(L, [])
+	if asc >= 2: L.items = L.items.slice(0, maxi(1, L.items.size() / 2))
+	if k == "elite" or (asc >= 5 and night.n >= 3): L.meta["elite"] = "1"
 	if k == "dark": L.meta["dark"] = "1"
 	if night.gun != "" and not night.mods.has("start_w"): night.mods.start_w = String(night.gun).substr(2)
+	if not nm.has("start_w"): for q in Night.SCHOOL: if nm.has(q[0]) and q[3] != "fists": nm.start_w = q[3]
+	if nm.has("w_none"): nm.erase("start_w")
 	scene(false); _build(); spawn_(); snd.music(_song()); begin(true)
 func night_next():
-	_agg(); var r := result(); var c := int((22 + mini(night.n, 12) * 2 + (24 if night.kind == "elite" else (14 if night.kind == "dark" else 0)) + (30 if night.n % 5 == 0 else 0)) * (1. + .5 * int(night.mods.get("coin", 0)))); night.score += r.tot; night.coin += c; night.kills += sim.kills; night.time += sim.time; Store.d.night.floors = maxi(int(Store.d.night.floors), night.n); Store.d.night.best = maxi(int(Store.d.night.best), night.score)
+	_agg(); var r := result(); var c := int((22 + mini(night.n, 12) * 2 + (24 if night.kind == "elite" else (14 if night.kind == "dark" else 0)) + (30 if bossf(night.n) else 0)) * (1. + .5 * int(night.mods.get("coin", 0))) * (2. if night.mods.has("wild_star") else 1.) * (.5 if night.mods.has("wild_debt") else 1.)); night.coin = maxi(0, night.coin - sim.spent); c += int(night.coin * .12 * int(night.mods.get("interest", 0))); night.re += int(night.mods.get("more_re", 0)); if night.mods.has("wild_star"): r.tot *= 2
+	night.pocket = [sim.pocket.w, sim.pocket.am] if sim.pocket != null else null; night.score += r.tot; night.coin += c; night.kills += sim.kills; night.time += sim.time; Store.d.night.floors = maxi(int(Store.d.night.floors), night.n); Store.d.night.best = maxi(int(Store.d.night.best), night.score)
 	if sim.pl.wid != "fists" and (Defs.W[sim.pl.wid].k != "gun" or sim.pl.ammo > 0): night.mods.start_w = sim.pl.wid
 	else: night.mods.erase("start_w")
 	if night.mods.get("p_first", false): night.mods.erase("p_first")
 	if sim.mods.get("_used", false): night.mods.erase("second"); night.mods.erase("_used")
+	if night.n >= 15 and night.ch == "" and int(night.get("asc", 0)) >= int(Store.d.asc) and int(Store.d.asc) < 10: Store.d.asc = int(night.asc) + 1; hud.tip = ""; got.append(["", "新的班次", "第 %d 档夜班开放了" % Store.d.asc])
 	if night.ch != "" and night.n >= (7 if night.ch == "boss" else 10) and not Store.d.chal.has(night.ch): Store.d.chal[night.ch] = night.n; hud.tip = ""; snd.play("unlock")
-	Store.save(); mode = "pick"; hud.visible = false; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; got += Meta.check({mods=_modn(), set=night.sets > 0, best=sim.best})
-	Pages.pick(self, "第 %d 层清完了" % night.n, "这一层 %d 分，拿到 %d 枚零件币，手里一共 %d 枚。" % [r.tot, c, night.coin], night.kind == "elite" or night.n % 5 == 0, func(): Pages.route(self))
+	Store.save(); mode = "pick"; hud.visible = false; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; got += Meta.check(_ck())
+	var nx := func(): Pages.route(self)
+	if night.mods.has("wild_crowd"): nx = func(): Pages.pick(self, "人气爆棚", "来的人多，活儿也多，再挑一件。", false, func(): Pages.route(self), 7)
+	Pages.pick(self, "第 %d 层清完了" % night.n, "这一层 %d 分，拿到 %d 枚零件币，手里一共 %d 枚。" % [r.tot, c, night.coin], night.kind == "elite" or bossf(night.n), nx)
+func _ck() -> Dictionary: return {mods=_modn(), set=night.sets > 0, sets=int(night.sets), tags=Night.tags(night.mods).values().filter(func(v): return v >= 6).size(), wild=Night.WILD.filter(func(q): return night.mods.has(q[0])).size(), best=sim.best if sim != null else 0}
 func _modn() -> int:
-	var n := 0; for k in night.mods: if not Night.find(k).is_empty() and Night.find(k)[3] != 9: n += int(night.mods[k])
+	var n := 0
+	for k in night.mods: var q := Night.find(k); if not q.is_empty() and q[4] in [0, 1, 2, 4]: n += int(night.mods[k])
 	return n
-func _mod_list(x: float, y: float): put(Kit.para("身上的改装：" + Night.names(night.mods), 19, Kit.PAPER, 1000 if x < 200 else 440), x, y)
+func _mod_list(x: float, y: float): Pages.strip(self, x, y, S().x - 140. if x < 200 else 440.)
 func night_end():
 	mode = "result"; var wg := int(night.n * 4 + night.score / 9000.); Store.d.wage = int(Store.d.wage) + wg; night.score += sim.score; night.kills += sim.kills; night.time += sim.time; var rec_: bool = night.score > int(night.b0); Store.d.nrun = null; Store.d.night.best = maxi(int(Store.d.night.best), night.score); if night.day != "": Store.d.daily[night.day] = maxi(int(Store.d.daily.get(night.day, 0)), night.score)
-	Store.save(); hud.visible = false; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; page(); snd.music("shop"); bg(); head_title("下班", "领到 %d 块工资，现在一共 %d 块，可以去储物柜买东西。" % [wg, Store.d.wage]); got += Meta.check({mods=_modn(), set=night.sets > 0, best=sim.best}); var c: Kit.Card = put(Kit.Card.new(700, 460, Kit.PAPER, -1.2), 90, 170); put(Kit.label("在第 %d 层散架" % night.n if sim.over else "干到第 %d 层，自己交的班" % night.n, 40, Kit.RED, Kit.smile), 36, 26, c); var y := 110.
+	var lg := {}; for k in night.mods: if not Night.find(k).is_empty() and Night.find(k)[4] != 3: lg[k] = int(night.mods[k])
+	Store.d.nlog.push_front({n=night.n, s=night.score, t=Time.get_date_string_from_system(), m=lg, a=int(night.get("asc", 0)), c=night.ch}); Store.d.nlog = Store.d.nlog.slice(0, 20)
+	Store.save(); hud.visible = false; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; page(); snd.music("shop"); bg(); head_title("下班", "领到 %d 块工资，现在一共 %d 块，可以去储物柜买东西。" % [wg, Store.d.wage]); got += Meta.check(_ck()); var c: Kit.Card = put(Kit.Card.new(700, 460, Kit.PAPER, -1.2), 90, 170); put(Kit.label("在第 %d 层散架" % night.n if sim.over else "干到第 %d 层，自己交的班" % night.n, 40, Kit.RED, Kit.smile), 36, 26, c); var y := 110.
 	for q in [["总分", str(night.score)], ["击倒", str(night.kills)], ["用时", _t(night.time)]]: put(Kit.label(q[0], 28, Kit.INK, Kit.smile), 40, y, c); put(Kit.label(q[1], 40, Kit.INK, Kit.bang if q[0] != "用时" else Kit.smile), 220, y - 6, c); y += 62
 	_mod_list(100, 660); if rec_: put(Kit.label("个人最高分", 30, Kit.PINK, Kit.smile), 480, 110, c)
-	var s := S(); var sd: int = night.sd; var day: String = night.day; var ch: String = night.ch; var b := btn("再上一班", s.x - 520, 200, func(): night_start(randi() % 1000000 if day == "" else sd, day, ch), 400, 72, 34); b.fill = Kit.YEL; b.grab_focus.call_deferred(); btn("储物柜", s.x - 528, 292, func(): Pages.locker(self), 400); btn("换脑袋", s.x - 536, 366, func(): heads(night_page), 400); btn("回到标题", s.x - 544, 440, func(): cut(title), 400); Pages.toast(self)
+	var s := S(); var sd: int = night.sd; var day: String = night.day; var ch: String = night.ch; var b := btn("再上一班", s.x - 520, 200, func(): if ch == "": Pages.gear(self, randi() % 1000000 if day == "" else sd, day) else: night_start(randi() % 1000000, day, ch), 400, 72, 34); b.fill = Kit.YEL; b.grab_focus.call_deferred(); btn("储物柜", s.x - 528, 292, func(): Pages.locker(self), 400); btn("换脑袋", s.x - 536, 366, func(): heads(night_page), 400); btn("回到标题", s.x - 544, 440, func(): cut(title), 400); Pages.toast(self)

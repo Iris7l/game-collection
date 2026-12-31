@@ -1,7 +1,7 @@
 class_name Hud
 extends Control
 # 游戏中的界面，全部自己画
-var sim: Sim; var st: Stage; var t := 0.; var combo_s := 0.; var score_v := 0.; var title := ""; var title_t := 0.; var dead_t := -1.; var tip := ""; var tip_t := 0.; var pts := []; var count := true; var quip := ""; var m := Vector2.ZERO; var hold := ""; var boss_name := ""; var boss_hp := 0.; var note := ""; var base := 0; var big := false
+var sim: Sim; var st: Stage; var t := 0.; var combo_s := 0.; var score_v := 0.; var title := ""; var title_t := 0.; var dead_t := -1.; var tip := ""; var tip_t := 0.; var pts := []; var count := true; var quip := ""; var m := Vector2.ZERO; var hold := ""; var boss_name := ""; var boss_hp := 0.; var note := ""; var base := 0; var big := false; var key := "F"
 const QUIPS := ["报告照旧写合格。", "这一次也不算数。", "零件捡一捡还能用。", "撞击角度不错。", "再来，他们还没清点完零件。", "安全气囊没有意见。", "技术人员正在鼓掌。", "头还在，问题不大。", "下一次记得先看门后面。", "保险公司已经挂了电话。"]
 func _ready(): mouse_filter = 2
 func on(e):
@@ -43,6 +43,12 @@ func _draw():
 	txt(Kit.smile, Vector2(S.x - 36, y - 42), "高速摄影  Shift", 19, Kit.PAPER, 7, 2)
 	if sim.car_hp > 0: txt(Kit.smile, Vector2(S.x - 36, y - 72), "车身 " + "■".repeat(sim.car_hp - 1) + "□", 22, Kit.YEL, 7, 2)
 	elif sim.airbag > 0: txt(Kit.smile, Vector2(S.x - 36, y - 72), "气囊还在" if sim.airbag == 1 else "气囊还有 %d 个" % sim.airbag, 19, Kit.YEL, 7, 2)
+	if sim.gad != "":
+		var c := Vector2(fx - 62, y - 18); draw_circle(c, 44, Kit.INK); draw_circle(c, 38, Kit.YEL if sim.gch > 0 else Color("5b4f86")); var tx := Kit.icon(sim.gad); if tx != null: draw_texture_rect(tx, Rect2(c - Vector2(25, 25), Vector2(50, 50)), false, Kit.INK if sim.gch > 0 else Color("a99fd0"))
+		if sim.gch < sim.gmax: draw_arc(c, 41, -PI / 2, -PI / 2 + TAU * clampf(1. - sim.gcd / maxf(.1, sim.gcdm), 0., 1.), 40, Kit.CYAN, 6., true)
+		if sim.gmax > 1: txt(Kit.bang, c + Vector2(34, 34), str(sim.gch), 30, Kit.PAPER, 9, 1)
+		txt(Kit.smile, c + Vector2(0, -52), key, 19, Kit.PAPER, 7, 1)
+	if sim.pocket != null: txt(Kit.smile, Vector2(40, y - 82), "口袋里：" + Defs.W[sim.pocket.w].cn + ("" if Defs.W[sim.pocket.w].k != "gun" else "，%d 发" % sim.pocket.am), 22, Kit.CYAN, 8)
 	# 飘分
 	for q in pts:
 		var sp := st.cam.unproject_position(Vector3(q.p.x, 1.6, q.p.y)) ; txt(Kit.bang, sp + Vector2(0, -46 - q.t * 46), "+%d" % q.v, 34, Color(Kit.PAPER, clampf((.9 - q.t) * 4., 0., 1.)), 9 if q.t < .75 else 0, 1)
@@ -50,7 +56,7 @@ func _draw():
 	if not sim.clear and left <= 2 and not sim.over and count:
 		for a in sim.actors: if a.alive and a.team == 1 and a.t != "j": _arrow(a.pos, Kit.RED)
 	if sim.clear and count: _arrow(sim.L.exit_p, Kit.YEL)
-	if (sim.head == "radar" or sim.L.meta.has("dark")) and not sim.over and sim.head == "radar":
+	if (sim.head == "radar" or sim.has("q_wall") > 0) and not sim.over:
 		for a in sim.actors: if a.alive and a.team == 1: var q := st.cam.unproject_position(Vector3(a.pos.x, .8, a.pos.y)); draw_arc(q, 26, 0, TAU, 20, Color(Kit.RED, .8), 3., true); draw_line(q, q + Vector2.from_angle(a.ang) * 38, Color(Kit.RED, .8), 3., true)
 	# 敌人快要开枪了：头顶的圈转满就开火
 	if int(Store.d.set.get("cue", 1)) == 1 and not sim.over and not sim.clear:

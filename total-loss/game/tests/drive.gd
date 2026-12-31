@@ -22,6 +22,13 @@ func run():
 		match x[0]:
 			"w": await get_tree().create_timer(float(v)).timeout
 			"s": await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("/tmp/%s%s.png" % [a.get("out", "g"), v])
+			"x": match v:
+				"shop": Pages.shop(g, func(): pass)
+				"build": Pages.build(g, func(): pass)
+				"route": Pages.route(g)
+				"logs": Pages.logs(g)
+				"page": g.night_page()
+				_: g.call(v)
 			"k": key(v, true); await get_tree().create_timer(.05).timeout; key(v, false); await get_tree().process_frame
 			"h": key(v, true)
 			"u": key(v, false)
@@ -36,7 +43,7 @@ func run():
 			"A": await campaign(int(v))
 			"N": await nightrun(int(v))
 			"i": print("draw ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " prim ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " obj ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), " nodes ", Performance.get_monitor(Performance.OBJECT_NODE_COUNT), " cpu ", Performance.get_monitor(Performance.TIME_PROCESS), " ", Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS))
-			"p": print("mode %s paused %s lv %d tries %d fps %d" % [g.mode, g.paused, g.lvi, g.tries, Engine.get_frames_per_second()], " sim " + str([g.sim.kills, g.sim.total, g.sim.over, g.sim.clear, g.sim.pl.pos]) if g.sim else "")
+			"p": print("mode %s paused %s lv %d tries %d fps %d" % [g.mode, g.paused, g.lvi, g.tries, Engine.get_frames_per_second()], " 夜 " + str(g.night.mods if g.night else {}) + " sim " + str([g.sim.gad, g.sim.pl.wid, g.sim.kills, g.sim.total, g.sim.over, g.sim.clear, g.sim.pl.pos]) if g.sim else "")
 	get_tree().quit()
 
 # 机器人用真实的键盘鼠标事件玩：b秒数

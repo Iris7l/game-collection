@@ -78,6 +78,7 @@ const W := {
 	# ---- 只在规则里用 ----
 	"wave": {k="gun", hid=true, mag=1, cd=1, sp=0, n=1, v=26, no=0, sh=0, kb=0, cn="", pi=9, life=.3, dm=2},
 	"drone": {k="gun", hid=true, mag=1, cd=1, sp=2, n=1, v=36, no=0, sh=0, kb=0, cn="", dm=1},
+	"disc": {k="gun", hid=true, mag=1, cd=1, sp=0, n=1, v=17, no=0, sh=0, kb=0, cn="", pi=99, life=3.2, dm=2},
 	"needle": {k="gun", hid=true, mag=1, cd=1, sp=2, n=1, v=20, no=0, sh=0, kb=0, cn="", dm=1},
 }
 # hp 只对大块头有意义；react 第一次看见到开火；alert 已警觉时

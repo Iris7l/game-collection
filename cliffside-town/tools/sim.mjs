@@ -11,7 +11,7 @@ const agg={};for(let s=S0;s<S0+N;s++){let R=(q=>()=>{q=(q*1664525+1013904223)>>>
   if(S.day===last&&R()<.6)continue;last=S.day;if(!good&&R()<.4)continue;if(S.ask)G.answer(S,R()*2|0);G.giveOffer(S);if(S.offer)G.pick(S,S.offer[R()*3|0]);
   const hl=S.hist.at(-1),avail=()=>S.money-(hl?(hl.wage+hl.buy)*(good?.8:.3):150);
   for(const r of S.rooms){const L=S.rcs.filter(k=>G.RC[k].t===r.t&&r.t!=='field'&&r.t!=='craft');if(L.length)r.rc=L.at(r.id%2?-1:(R()*L.length|0));if(r.t==='field')r.rc=r.id%2?'g1':'g0';if(r.t==='craft')r.rc=S.rooms.some(q=>q.t==='bath')&&r.id%2?'c1':'c0'}G.touch(S);
-  let g=0;while(g++<(good?10:4)){let did=0;cand();
+  const nx=G.LK.filter(k=>G.landOpen(S,k)).sort((a,b)=>G.landCost(S,a)-G.landCost(S,b))[0],net=hl?hl.inc+hl.rent-hl.wage-hl.buy:0,hold=good&&nx&&S.land.length>4&&G.landCost(S,nx)<net*4&&avail()<G.landCost(S,nx)*1.25;let g=hold?99:0;while(g++<(good?10:4)){let did=0;cand();
    for(const k of G.LK)if(G.landOpen(S,k)&&avail()>G.landCost(S,k)*1.25&&(CC.length<900||R()<.05)&&S.staff.length>6+S.land.length*5){G.buyLand(S,k);lands.push(k+'@'+S.day);did=1;break}
    const idle=S.staff.filter(w=>!w.r).length,need=S.rooms.reduce((a,r)=>a+G.crewNeed(r)-G.crew(S,r).length,0),fr=G.beds(S)-S.staff.length;
    if(fr<=1&&idle-need<3){const b=sites('home',1+(S.day>10?R()*4|0:0),(cs,f,k)=>f.q-k.c/2000);if(b&&avail()>b[2].c)did=G.build(S,'home',b[1]).ok}

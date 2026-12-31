@@ -1,6 +1,6 @@
 class_name Store
 # 存档：成绩、挑战章、设置、收集。1.0 的存档直接能用，缺的项按默认补上
-static var d := {ver=2, lv={}, lvh={}, night={best=0, floors=0, runs=0}, daily={}, head="stock", seen={}, set={master=.9, music=.7, sfx=.9, shake=1., full=true, diff=1, gfx=2, mis=true, flash=1, cue=1, assist=0, big=false}, deaths=0, kills=0, last=0, nrun=null, tapes={}, ach={}, how={}, weap={}, enem={}, time=0., wage=0, perks={}, chal={}, binds={}, tut=false, zero=false, levels=[], hub=0}
+static var d := {ver=2, lv={}, lvh={}, night={best=0, floors=0, runs=0}, daily={}, head="stock", seen={}, set={master=.9, music=.7, sfx=.9, shake=1., full=true, diff=1, gfx=2, mis=true, flash=1, cue=1, assist=0, big=false}, deaths=0, kills=0, last=0, nrun=null, tapes={}, ach={}, how={}, weap={}, enem={}, time=0., wage=0, perks={}, chal={}, mseen={}, nlog=[], gear=["w_cow", "b_std", "d_decoy"], asc=0, asc_now=0, binds={}, tut=false, zero=false, levels=[], hub=0}
 const PATH := "user://save.json"
 static func load_():
 	if not FileAccess.file_exists(PATH): return

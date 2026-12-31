@@ -24,6 +24,32 @@ class Btn extends Button:
 		draw_string(f, o + Vector2(x, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, c)
 		if sub != "": draw_string(Kit.noto, o + Vector2(x - 2, y + 24), sub, HORIZONTAL_ALIGNMENT_LEFT, size.x - 36, 15, Color(c, .75))
 		if badge != "": var bs := Kit.bang.get_string_size(badge, HORIZONTAL_ALIGNMENT_LEFT, -1, 40); draw_string(Kit.bang, o + Vector2(size.x - 18 - bs.x, size.y / 2. + 15), badge, HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Kit.RED if k < .5 else Kit.INK)
+# 图标方块：一件改装一格
+static var _ic := {}      # 要一直拿着，不然画之前就被释放了
+static func icon(id: String) -> Texture2D:
+	var n: String = "res://icons/%s.png" % Night.meta(id)[1]
+	if not _ic.has(n): _ic[n] = load(n) if ResourceLoader.exists(n) else null
+	return _ic[n]
+static func kcol(id: String) -> Color:
+	var q := Night.find(id); if q.is_empty(): return PAPER
+	if q[4] >= 2 and q[4] < 5: return [PAPER, PAPER, Color("ff9ad0"), Color("b9a8e8"), Color("ff6a5a")][q[4]]
+	var g: Array = Night.meta(id)[0]; return Color(Night.TAG[g[0]][1]) if not g.is_empty() and Night.TAG.has(g[0]) else Color("e9dcff")
+class Tile extends Button:
+	var id := ""; var n := 0; var on := false; var shut := false; var k := 0.; var col := Kit.PAPER; var tex: Texture2D; var gold := false
+	func _init(i := "", s := 84., cnt := 0):
+		id = i; n = cnt; size = Vector2(s, s); custom_minimum_size = size; flat = true; col = Kit.kcol(i); tex = Kit.icon(i); var q := Night.find(i); gold = not q.is_empty() and q[4] == 1
+		for s2 in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]: add_theme_stylebox_override(s2, StyleBoxEmpty.new())
+		mouse_entered.connect(func(): if focus_mode != Control.FOCUS_NONE: grab_focus()); focus_entered.connect(func(): Kit.snd.call("ui_move")); pressed.connect(func(): Kit.snd.call("ui_ok"))
+	func _process(d): var t := 1. if has_focus() else 0.; if absf(k - t) > .004: k = lerpf(k, t, 1. - exp(-d * 22.)); queue_redraw()
+	func _draw():
+		var s := size.x; var g := s * .06 * k; var r := Rect2(Vector2.ZERO, size).grow(g); draw_rect(Rect2(r.position + Vector2(4, 5), r.size), Color(Kit.INK, .6)); draw_rect(r.grow(s * .045), Kit.INK if not on else Kit.YEL); if on: draw_rect(r.grow(s * .01), Kit.INK)
+		draw_rect(r.grow(-s * .02), col.lerp(Color.WHITE, .25 * k) if not shut else Color("5b4f86")); if gold: draw_colored_polygon(PackedVector2Array([r.position, r.position + Vector2(s * .3, 0), r.position + Vector2(0, s * .3)]), Kit.PAPER)
+		if tex != null: draw_texture_rect(tex, r.grow(-s * .13), false, Kit.INK if not shut else Color("8a7fb0"))
+		if n > 1: var f := Kit.bang; var fs := int(s * .34); var w := f.get_string_size(str(n), 0, -1, fs).x; draw_circle(Vector2(s - w / 2. - 2, s - fs * .3), fs * .56, Kit.INK); draw_string(f, Vector2(s - w - 2, s), str(n), 0, -1, fs, Kit.YEL)
+class Pic extends Control:
+	var tex: Texture2D; var col := Kit.PAPER
+	func _init(id := "", s := 84.): tex = Kit.icon(id); col = Kit.kcol(id); size = Vector2(s, s); custom_minimum_size = size; mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw(): var c := size / 2.; draw_circle(c, c.x + 3, Kit.INK); draw_circle(c, c.x - 1, col); if tex != null: draw_texture_rect(tex, Rect2(Vector2.ZERO, size).grow(-size.x * .17), false, Kit.INK)
 class Card extends Control:
 	# 漫画格子：白边黑框加投影，可以带网点底色
 	var fill := Kit.PAPER; var tilt := 0.; var dots := Color(0, 0, 0, 0); var tear := false
