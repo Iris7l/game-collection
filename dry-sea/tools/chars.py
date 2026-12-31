@@ -159,6 +159,7 @@ def emit(name, g, mat, keys=True, lim=.004):
     for q in KN if keys else ():
         if q in FN and np.abs(g.k[q]).max() < lim: continue   # 只差几毫米的件不带脸型，省下一半体积
         k = ob.shape_key_add(name=q); k.value = 0; k.data.foreach_set('co', (g.v + g.k[q]).ravel())
+    for q, t in getattr(g, 'tight', {}).items(): k = ob.shape_key_add(name=q); k.value = 0; k.data.foreach_set('co', t.ravel())   # 外面套着衣甲时收紧
     me.shade_smooth(); ob.parent = arm; m = ob.modifiers.new('A', 'ARMATURE'); m.object = arm; return ob
 # —— 身体 ——
 EY = h.v[sorted(h.groups['helper-l-eye'])].mean(0); top_ = np.max([np.abs(h.keys[q]).max(1) for q in FN], 0) > 1e-5   # 脸型会动到的点归头，接缝落在衣领底下
@@ -178,13 +179,79 @@ Zw, Zs, Zn = J['spine_01'][2] + .03, J['upperarm_l'][2], J['neck_01'][2]; El, Wr
 BV = BVHTree.FromPolygons([tuple(p) for p in h.v], [q for g, q, _ in h.faces if g == 'body'])
 # —— 衣物 ——
 tights = 'helper-tights'
-emit('短衫', cloth(tights, lambda p: p[2] > Zp - .04 and abs(p[0]) < Sx + .16, .011, .011, 1, it=40), 'cloth')
-emit('长衫', cloth(tights, lambda p: p[2] > Zp - .04 and abs(p[0]) < Wr - .03, .011, .012, 2, it=40, loose=lambda p: .012 * max(0, min(1, (abs(p[0]) - Sx - .05) / .3))), 'cloth')
-bag = lambda p: .026 * max(0, 1 - abs((p[2] - (Zk + .02)) / .22)) + .022 * max(0, min(1, (Zk - .02 - p[2]) / .1)) * (p[2] > Za + .09) + .010 * max(0, min(1, (Zp - .06 - p[2]) / .12)) - .003
-emit('裤子', cloth(tights, lambda p: Za + .05 < p[2] < Zp + .10 and abs(p[0]) < .3, .008, .013, 3, loose=bag, it=20), 'cloth')
-emit('短裤', cloth(tights, lambda p: Zk + .03 < p[2] < Zp + .10 and abs(p[0]) < .3, .008, .012, 4, it=20, loose=lambda p: .014), 'cloth')
-def skirt(z0, z1, flare, slit, n=56, m=16, seed=1, rag=.05, gap=0.0, off=.022):
-    rr = random.Random(seed); c = np.array([0, J['pelvis'][1] - .005]); A = []; hem = [rag * rr.random() ** 1.5 * (1 if rr.random() < .6 else .2) for _ in range(n + 1)]; cut = [rag * 2.4 * (rr.random() < .12) for _ in range(n + 1)]; W = []; base = []
+from tailor import Tailor
+TL = Tailor(arm, h, OR, os.environ.get('CLOTH_CACHE'))
+def edges(f): return np.array(sorted({(min(q[i], q[(i + 1) % len(q)]), max(q[i], q[(i + 1) % len(q)])) for q in f for i in range(len(q))}))
+def mean(v, E):
+    s = np.zeros_like(v); c = np.zeros(len(v)); [(np.add.at(s, E[:, a], v[E[:, 1 - a]]), np.add.at(c, E[:, a], 1)) for a in (0, 1)]; return s / np.maximum(c, 1)[:, None]
+def onskin(v, off, far=.06):   # 贴身的位置：最近的皮肤往外一点
+    o = v.copy()
+    for i, x in enumerate(v):
+        q = BV.find_nearest(Vector(x)); d = Vector(x) - q[0]; o[i] = np.array(q[0] + q[1] * off) if q[0] else x
+    return o
+def dress_w(z, x, y=-1):   # 垂在髋下的布：一部分跟骨盆，一部分跟腿
+    w = np.zeros(len(OR)); u = max(0, min(1, (Zp + .05 - z) / .20)); b_ = max(0, min(1, (y - J['pelvis'][1]) / .06)); sd = .5 + .5 * math.tanh(x / (.060 + .06 * b_)); leg = .94 * u * u * (3 - 2 * u) * (1 - .4 * b_ * max(0, min(1, (z - Zp + .26) / .14))); cf = max(0, min(1, (Zk + .10 - z) / .30)) * (.45 + .50 * max(0, min(1, (y - J['pelvis'][1]) / .08))) * leg   # 后片跟着小腿，迈步时腿不会从袍子后面捅出来
+   
+    w[OR.index('pelvis')] = 1 - leg; w[OR.index('thigh_l')] = (leg - cf) * sd; w[OR.index('thigh_r')] = (leg - cf) * (1 - sd); w[OR.index('calf_l')] = cf * sd; w[OR.index('calf_r')] = cf * (1 - sd); return w
+def hang_w(P):   # 胯和大腿根贴着身体走，免得抬腿时裤子穿出来；越往下越按裙摆走
+    P = np.asarray(P); a, _ = follow(P, 30); b = np.array([dress_w(x[2], x[0], x[1]) for x in P]); u = np.clip((Zp - .12 - P[:, 2]) / .22, 0, 1); u = np.maximum(u, np.clip((P[:, 1] - J['pelvis'][1]) / .06, 0, 1) * np.clip((Zp + .06 - P[:, 2]) / .08, 0, 1))[:, None]; return a * (1 - u) + b * u
+def finish(v, f, uv, w, k, bd, sec=None, tight=None, ragged=0):
+    """模拟完的布：按凹凸算遮蔽，卷边给出厚度"""
+    E = edges(f)
+    for _ in range(5): d = mean(v, E) - v; k_ = np.clip(np.linalg.norm(d, axis=1) / .004 - .6, 0, .8); k_[bd] = 0; v = v + d * k_[:, None]   # 熨开挤成一团的死褶
+    n = norms(v, f); lap = ((mean(v, E) - v) * n).sum(1); lap = .5 * lap + .5 * mean(lap[:, None], E)[:, 0]; ao = np.clip(.86 - lap / .0040 * .26, .50, 1); wear = bd * 1.; g = G(v, [list(q) for q in f], list(uv), w, k, wear, ao); ed = {}
+    for q in f:
+        for i in range(len(q)): a, b = q[i], q[(i + 1) % len(q)]; key = (min(a, b), max(a, b)); ed[key] = None if key in ed else (a, b)
+    ids = np.nonzero(bd)[0]; m = {a: len(v) + i for i, a in enumerate(ids)}; inn = (mean(v, E) - v)[ids]; inn /= np.maximum(np.linalg.norm(inn, axis=1, keepdims=True), 1e-6); back = v[ids] - n[ids] * .006 + inn * .012   # 翻进里面的一道边
+    g.v = np.vstack([v, back]); g.w = np.vstack([w, w[ids]]); g.k = {q: np.vstack([k[q], k[q][ids]]) for q in KN}; g.wear = np.r_[wear, np.full(len(ids), .5)]; g.ao = np.r_[ao, np.full(len(ids), .35)]; g.sec = None if sec is None else np.r_[sec, sec[ids]]
+    if tight is not None: t_ = np.vstack([tight, tight[ids] - n[ids] * .004]); m_ = np.clip((g.v[:, 2] - Zw + .035) / .03, 0, 1)[:, None]; g.tight = {'收': g.v + (t_ - g.v) * m_, '收摆': g.v + (t_ - g.v) * (1 - m_)}   # 穿甲只收上身，套外衣连下摆一起收
+    for x in ed.values():
+        if x: a, b = x; g.f.append([b, a, m[a], m[b]]); g.uv.append([(0, 0), (.01, 0), (.01, .01), (0, .01)])
+    return g
+def body_ring(z, off, n=40):   # 绕身一圈，取凸轮廓：带子是绷直的，不陷进后腰
+    row = []; c = J['spine_01'][1]; o = Vector((0, c, z)); D = [Vector((math.sin(a), -math.cos(a), 0)) for a in np.arange(144) / 144 * math.tau]; H = [BV.ray_cast(o + d * .3, -d, .3) for d in D]; Q = np.array([tuple((x[0] if x[0] else o + d * .15) - o)[:2] for x, d in zip(H, D)])
+    for j in range(n):   # 支撑函数的极角半径：每条切线挡住的最近处
+        a = j / n * math.tau; d = np.array([math.sin(a), -math.cos(a)]); r = min((Q @ e).max() / (d @ e) for e in [np.array([math.sin(a + t), -math.cos(a + t)]) for t in np.linspace(-1.3, 1.3, 53)]); row.append(o + Vector((d[0], d[1], 0)) * (r + off))
+    return row
+def cinch(v, lim):   # 腰带勒住的地方，布不能鼓到带子外面去
+    Z = np.linspace(Zw - .05, Zw + .06, 6); T = np.array([[(p - Vector((0, J['spine_01'][1], z))).length for p in body_ring(z, 0, 72)] for z in Z]); o = v.copy(); c = np.array([0, J['spine_01'][1]])
+    for i in np.nonzero((v[:, 2] > Zw - .05) & (v[:, 2] < Zw + .06) & (np.abs(v[:, 0]) < .25))[0]:
+        d = v[i, :2] - c; r = np.linalg.norm(d); a = math.atan2(d[0], -d[1]) % math.tau / math.tau * 72; q = np.interp(v[i, 2], Z, T[:, int(a) % 72] * (1 - a % 1) + T[:, (int(a) + 1) % 72] * (a % 1)) + lim + .5 * max(0, abs(v[i, 2] - Zw - .003) - .030)
+        if r > q: o[i, :2] = c + d * q / r
+    return o
+def sew(test, loose, pins, grow=.07, ext=None, pad=0.0, tight=.008, rag=0, **kw):
+    """裁片取自紧身衣的一块，按 loose 放宽，ext=(下摆高度, 行数, 外张) 往下接一截，pins 给出钉住的地方和离身距离"""
+    v, f, w, k = fromskin(tights, test, 1); v = drape(v, f, 24); n = norms(v, f); bd = border(f, len(v)); hold = np.array([pins(p, b) for p, b in zip(v, bd)]); sec = secs(w); uvb = v.copy()
+    off = np.array([loose(p) for p in v]); off = np.where(hold > 0, hold, off); E = edges(f)
+    for _ in range(3): off = np.where(hold > 0, hold, .5 * off + .5 * mean(off[:, None], E)[:, 0])
+    p = v + n * (off + pad * (pad > .01))[:, None]; pin = (hold > 0) * 1.; t = cinch(v + n * tight, .013)
+    if ext:
+        z1, rows, fl = ext; low = [i for i in np.nonzero(bd)[0] if v[i, 2] < Zw and abs(v[i, 0]) < .30]; at = {i: i for i in low}; be = [(q[i], q[(i + 1) % 4]) for q in f for i in range(4) if q[i] in at and q[(i + 1) % 4] in at]; cn = {}
+        for a, b in be: cn[(min(a, b), max(a, b))] = cn.get((min(a, b), max(a, b)), 0) + 1
+        be = [(a, b) for a, b in be if cn[(min(a, b), max(a, b))] == 1]; c = np.array([0, J['pelvis'][1]]); f = [list(q) for q in f]; prev = at; P = [p]; Tn = [t]; W = [w]; ks = {q: [k[q]] for q in KN}; tot = len(p); lw = np.array(low); rr = random.Random(int(z1 * 1000)); jag = np.array([rag * (.5 + mn.noise(Vector((p[i, 0] * 9, p[i, 1] * 9, 3))) + .5 * rr.random()) for i in low])
+        for m_ in range(1, rows + 1):
+            u = m_ / rows; q = p[lw].copy(); d = q[:, :2] - c; d /= np.linalg.norm(d, axis=1, keepdims=True); q[:, 2] = p[lw, 2] + (z1 + jag * u - p[lw, 2]) * u; rad = np.linalg.norm(q[:, :2] - c, axis=1)
+            for j_, x in enumerate(q):   # 只会越往下越宽，罩住胯和臀，不陷进去
+                o_ = Vector((c[0], c[1], max(x[2], Zp - .10))); dd = Vector((*d[j_], 0)); hit = BV.ray_cast(o_ + dd * .5, -dd, .5); rad[j_] = max(reach[j_] if m_ > 1 else 0, rad[j_], (hit[0] - o_).length + .026 if hit[0] else 0)
+            reach = rad; q[:, :2] = c + d * (rad + fl * u)[:, None]; P.append(q); tt = onskin(q, .014); Tn.append(tt)
+            W.append(hang_w(q)); [ks[a].append(k[a][lw]) for a in KN]; now = {i: tot + j for j, i in enumerate(low)}; f += [[b, a, now[a], now[b]] for a, b in be]; prev_ = prev; f[-len(be):] = [[prev[b], prev[a], now[a], now[b]] for a, b in be]; prev = now; tot += len(low)
+        p = np.vstack(P); t = np.vstack(Tn); w = np.vstack(W); k = {a: np.vstack(ks[a]) for a in KN}; pin = np.r_[pin, np.zeros(len(p) - len(pin))]; sec = np.r_[sec, np.full(len(p) - len(sec), 2)]; bd = border(f, len(p))
+    uv = metric_uv(p, f, w if not ext else np.where((np.arange(len(p)) >= len(uvb))[:, None], np.eye(len(OR))[OR.index('pelvis')], w)); r = cinch(TL.drape(p, f, w, pin, grow=grow, pad=pad, **kw), .024 if pad < .01 else .031); E = edges(f); fr = ~border(f, len(p)); r[fr] = r[fr] * .7 + mean(r, E)[fr] * .3
+    return finish(r, f, uv, w, k, bd, sec, t if tight else None)
+nk = lambda p, up=.0: p[2] < Zn + .012 + up + .55 * (p[1] - J['neck_01'][1])   # 领口：前低后高
+ramp = lambda x, a, b: max(0., min(1., (x - a) / (b - a)))
+collar = lambda p, b: .007 if b and abs(p[0]) < .13 and p[2] > Zs - .04 else 0
+waist = lambda p, o=.012: o if abs(p[2] - Zw) < .016 else 0
+emit('短衫', sew(lambda p: Zw - .035 < p[2] and abs(p[0]) < Sx + .19 and nk(p), lambda p: .016 + .014 * ramp(abs(p[0]), Sx, Sx + .15), lambda p, b: collar(p, b) or waist(p), .055, (Zp - .12, 15, .030), pad=.004, hip=.014), 'cloth')
+emit('长衫', sew(lambda p: Zw - .035 < p[2] and abs(p[0]) < Wr - .025 and nk(p, .022), lambda p: .017 + .010 * ramp(abs(p[0]), Sx, El), lambda p, b: collar(p, b) or waist(p) or (.011 if b and abs(p[0]) > El else 0), .07, (Zp - .15, 17, .035), pad=.004, hip=.014), 'cloth')
+legs = lambda z0: lambda p: z0 < p[2] < Zp + .10 and abs(p[0]) < .3
+def hips(v, t, m):   # 左右分开：哪条腿缠了绷带就勒紧哪条
+    a = np.clip(.5 + v[:, 0] / .03, 0, 1)[:, None]; return {'收左胯': v + (t - v) * m * a, '收右胯': v + (t - v) * m * (1 - a)}
+trs = sew(legs(Za + .05), lambda p: .008 + .023 * ramp(Zp - p[2], .14, .30) + .006 * ramp(Zk - p[2], 0, .15), lambda p, b: .006 if p[2] > Zp - .10 else .010 if p[2] < Za + .085 else 0, .085, tight=.001); t_ = trs.tight['收'] + trs.tight['收摆'] - trs.v; m_ = np.clip((Zk + .05 - trs.v[:, 2]) / .10, 0, 1)[:, None]; trs.tight = {'收腿': trs.v + (t_ - trs.v) * m_, **hips(trs.v, t_, 1 - m_)}   # 打绑腿、穿长靴只收小腿；套长袍再收大腿
+emit('裤子', trs, 'cloth')
+sho = sew(legs(Zk + .02), lambda p: .008 + .024 * ramp(Zp - p[2], .14, .28), lambda p, b: .006 if p[2] > Zp - .10 else 0, .05, tight=.001); sho.tight = hips(sho.v, sho.tight['收'] + sho.tight['收摆'] - sho.v, 1); emit('短裤', sho, 'cloth')
+def skirt(z0, z1, flare, slit, n=84, m=20, seed=1, rag=.05, gap=0.0, off=.022):
+    rr = random.Random(seed); c = np.array([0, J['pelvis'][1] - .005]); A = []; hem = [rag * rr.random() ** 1.5 * (1 if rr.random() < .6 else .2) for _ in range(n + 1)]; cut = [rag * 1.2 * (rr.random() < .06) for _ in range(n + 1)]; hem = [sum(hem[max(0, x - 2):x + 3]) / len(hem[max(0, x - 2):x + 3]) for x in range(n + 1)]; W = []; base = []
     for j in range(n + 1):   # 每个方向在髋部以上的身体外径
         a = gap + (math.tau - 2 * gap) * j / n; d = Vector((math.sin(a), -math.cos(a), 0)); rad = []
         for z in np.linspace(z0, Zp - .10, 7): o = Vector((c[0], c[1], z)); far = o + d * .6; hit = BV.ray_cast(far, -d, .6); rad.append((hit[0].xy - o.xy).length if hit[0] else .12)
@@ -193,19 +260,20 @@ def skirt(z0, z1, flare, slit, n=56, m=16, seed=1, rag=.05, gap=0.0, off=.022):
         u = i / m; row = []
         for j, (a, d, rad) in enumerate(base):
             z = z0 + (z1 - z0) * u + (hem[j] + cut[j]) * u ** 3; q = min(1, (z0 - z) / (z0 - (Zp - .10))) * 6; k = int(min(5, q)); r0 = max(np.interp(q, range(7), rad), max(rad[:k + 1]) * .97) if z > Zp - .10 else max(rad)
-            fo = math.sin(a * 9 + 1.7 * math.sin(a * 2 + seed) + seed) * .5 + math.sin(a * 17 + seed * 2) * .3 + mn.noise(Vector((a * 3, u * 2, seed))) * .5; r = r0 + off + .010 * min(1, u * 5) + flare * u + fo * .034 * u ** .8; row.append((c[0] + d.x * r * 1.02, c[1] + d.y * r, z))
+            fo = math.sin(a * 9 + 1.7 * math.sin(a * 2 + seed) + seed) * .5 + math.sin(a * 17 + seed * 2) * .3 + mn.noise(Vector((a * 3, u * 2, seed))) * .5; r = r0 + off + .010 * min(1, u * 5) + (flare + .05 * max(0, d.y)) * u + fo * .016 * u ** .8; row.append((c[0] + d.x * r * 1.02, c[1] + d.y * r, z))
         A.append(row)
     P = np.array(A); v = P.reshape(-1, 3); ix = {b: OR.index(b) for b in OR}; w = np.zeros((len(v), len(OR)))
-    for t, p in enumerate(v):
-        u = max(0, min(1, (Zp + .02 - p[2]) / .38)); sd = .5 + .5 * math.tanh((p[0]) / .075); leg = .78 * u ** .8; cf = max(0, min(1, (Zk + .10 - p[2]) / .30)) * .45 * leg
-        w[t, ix['pelvis']] = 1 - leg; w[t, ix['thigh_l']] = (leg - cf) * sd; w[t, ix['thigh_r']] = (leg - cf) * (1 - sd); w[t, ix['calf_l']] = cf * sd; w[t, ix['calf_r']] = cf * (1 - sd)
-    wr = np.zeros(P.shape[:2]); wr[-1] = 1; wr[-2] = .5; wr[:, 0] = wr[:, -1] = .7; g = rings(P, close=False, uvr=.2, w=w, wear=wr.ravel()); _, K = follow(np.array([(p[0] * .8, p[1] * .8, max(p[2], Zp - .12)) for p in v])); g.k = K; g.sec = np.full(len(v), 2); g.ao = np.clip(.75 + .5 * np.array([math.sin(b[0] * 9 + 1.7 * math.sin(b[0] * 2 + seed) + seed) for _ in range(m + 1) for b in base]), .45, 1); return g
+    w = hang_w(v)
+    g = rings(P, close=False, uvr=.2, w=w); _, K = follow(np.array([(p[0] * .8, p[1] * .8, max(p[2], Zp - .12)) for p in v])); pin = np.zeros(len(v)); pin[:2 * (n + 1)] = 1
+    x = TL.drape(v, g.f, w, pin, grow=.045, pad=.022, hip=.006, bend=.4, mass=.35); E = edges(g.f); bd = border(g.f, len(v)); x[~bd] = x[~bd] * .7 + mean(x, E)[~bd] * .3; out = finish(x, g.f, g.uv, w, K, bd, np.full(len(v), 2)); out.wear[:n + 1] = 0; return out
 open_front = lambda p: not (p[1] < J['spine_03'][1] and abs(p[0]) < .035 + .03 * max(0, (p[2] - Zs + .22) / .2))
-coat = lambda x: cloth(tights, lambda p: p[2] > Zw - .02 and abs(p[0]) < x and open_front(p), .022, .010, 5, loose=lambda p: .016 * max(0, min(1, (abs(p[0]) - Sx - .03) / .2)))
-emit('油布大衣', coat(Wr - .10) + skirt(Zw + .02, Zk - .10, .15, 0, seed=2, rag=.13, gap=.16), 'cloth')
-emit('短褂', coat(El - .06) + skirt(Zw + .02, Zp - .20, .06, 0, seed=4, rag=.05, gap=.14, m=9), 'cloth')
-emit('罩袍', cloth(tights, lambda p: p[2] > Zw - .02 and abs(p[0]) < Sx - .005, .022, .008, 7, it=40) + skirt(Zw + .02, Zk - .02, .07, 0, seed=7, rag=.02, gap=.012, off=.026), 'cloth')
-emit('破袍', cloth(tights, lambda p: p[2] > Zw - .02 and abs(p[0]) < Wr - .06, .020, .013, 8, it=40, loose=lambda p: .035 * max(0, min(1, (abs(p[0]) - Sx - .1) / .3)) * (1 if p[2] < Zs else .3)) + skirt(Zw + .02, Za + .12, .10, 0, seed=9, rag=.22, gap=.02), 'cloth')
+def coat(x, wide=.010, neck=.0, front=open_front, grow=.05, cuff=0):   # 外套上身：罩在收紧的衬衣外面
+    return sew(lambda p: p[2] > Zw - .035 and abs(p[0]) < x and front(p) and nk(p, neck), lambda p: .014 + wide * ramp(abs(p[0]), Sx, Sx + .2), lambda p, b: collar(p, b) or (.010 if p[2] < Zw - .005 else 0) or waist(p, .012) or (cuff if b and abs(p[0]) > El else 0), grow, pad=.016, tight=0, bend=.4, mass=.35)
+emit('油布大衣', coat(Wr - .08, .014, .02) + skirt(Zw + .01, Zk - .10, .10, 0, seed=2, rag=.05, gap=.16), 'cloth')
+emit('短褂', coat(El - .04, .012) + skirt(Zw + .01, Zp - .20, .05, 0, seed=4, rag=.03, gap=.14, m=10), 'cloth')
+emit('罩袍', coat(Sx + .01, .0, 0, lambda p: True) + skirt(Zw + .01, Zk - .02, .05, 0, seed=7, rag=.02, gap=.012, off=.026), 'cloth')
+emit('破袍', coat(Wr - .06, .030, .02, lambda p: True) + skirt(Zw + .01, Za + .12, .08, 0, seed=9, rag=.09, gap=.02), 'cloth')
+TL.close()
 def boot(top, name, thick=.011):
     """靴：脚面按截面放样成鞋楦，靴筒沿小腿收放，另加鞋底和绑带"""
     g = None; fv = h.v[body_i]
@@ -235,7 +303,7 @@ def limb_ring(bone, t, off, sd, n=18):
     """绕小腿或手臂一圈的外径。腿用高度 t，手臂用 |x|=t"""
     pts = []; armb = 'arm' in bone; ref = J[bone]
     for i in range(n):
-        a = i / n * math.tau; d = Vector((0, math.sin(a), math.cos(a))) if armb else Vector((math.sin(a), -math.cos(a), 0)); o = Vector((sd * t, ref[1], ref[2])) if armb else Vector((ref[0], ref[1] + .012, t)); hit = BV.ray_cast(o + d * (.10 if armb else .12), -d, .12); r = (hit[0] - o).length if hit[0] else .045; r = min(r, .085 if armb else .11); pts.append(o + d * (r + off))
+        a = i / n * math.tau; d = Vector((0, math.sin(a), math.cos(a))) if armb else Vector((math.sin(a), -math.cos(a), 0)); o = Vector((sd * t, ref[1], ref[2])) if armb else Vector((ref[0], ref[1] + .012, t)); hit = BV.ray_cast(o, d, .16) if 'thigh' in bone else BV.ray_cast(o + d * (.10 if armb else .12), -d, .12); r = (hit[0] - o).length if hit[0] else .11 if 'thigh' in bone else .045; r = min(r, .085 if armb else .13 if 'thigh' in bone else .11); pts.append(o + d * (r + off))
     return pts
 def strap(bone, t, off, width, sd):
     armb = 'arm' in bone; R = [[tuple(p) for p in limb_ring(bone, t + s * width / 2, off + b, sd)] for s, b in ((-1, -.004), (-1, .004), (1, .004), (1, -.004))]
@@ -252,16 +320,13 @@ em = lambda n, g, m: emit(n, g, m)
 em('缠臂', wrap('lowerarm_l', El + .03, Wr - .01, .004, 1, 8, 1) + wrap('lowerarm_r', El + .03, Wr - .01, .004, -1, 8, 2), 'leather')
 em('绑腿', wrap('calf_l', Za + .06, Zk - .05, .012, 1, 9, 3) + wrap('calf_r', Za + .06, Zk - .05, .012, -1, 9, 4), 'cloth')
 # 绷带：哪里受伤缠哪里
-for nm, b, a0, a1, sd in (('左臂', 'upperarm_l', Sx + .07, El - .03, 1), ('右臂', 'upperarm_r', Sx + .07, El - .03, -1), ('左腿', 'thigh_l', Zk + .07, Zk + .24, 1), ('右腿', 'thigh_r', Zk + .07, Zk + .24, -1)): em('绷带_' + nm, wrap(b, a0, a1, .034 if 'arm' in b else .040, sd, 5, 7), 'bandage')
+for nm, b, a0, a1, sd in (('左臂', 'upperarm_l', Sx + .07, El - .03, 1), ('右臂', 'upperarm_r', Sx + .07, El - .03, -1), ('左腿', 'thigh_l', Zk + .07, Zk + .24, 1), ('右腿', 'thigh_r', Zk + .07, Zk + .24, -1)): em('绷带_' + nm, wrap(b, a0, a1, (.030 if F else .034) if 'arm' in b else .015, sd, 5, 7), 'bandage')
 def body_wrap(z0, z1, off, turns, tilt=.02, n=36):
-    R = []; c = J['spine_02']
+    R = []
     for i in range(turns * 3 + 1):
-        z = z0 + (z1 - z0) * i / (turns * 3); row = []
-        for j in range(n):
-            a = j / n * math.tau; d = Vector((math.sin(a), -math.cos(a), 0)); o = Vector((0, c[1], z + tilt * math.sin(a + i * .5))); hit = BV.ray_cast(o + d * .3, -d, .3); r = (hit[0] - o).length if hit[0] else .12; row.append(tuple(o + d * (min(r, .19) + off + (.003 if i % 3 == 1 else 0))))
-        R.append(row)
+        z = z0 + (z1 - z0) * i / (turns * 3); R.append([tuple(p + Vector((0, 0, tilt * math.sin(j / n * math.tau + i * .5)))) for j, p in enumerate(body_ring(z, off + (.003 if i % 3 == 1 else 0), n))])
     return rings(R, uvr=.16)
-em('绷带_腹', body_wrap(Zw - .03, Zw + .10, .036, 5), 'bandage'); em('绷带_胸', body_wrap(Zw + .15, Zs - .13, .036, 6, .035), 'bandage')
+em('绷带_腹', body_wrap(Zw - .03, Zw + .10, .036, 5), 'bandage'); em('绷带_胸', body_wrap(Zw + .15, Zs - .14, .036, 6, .035), 'bandage')
 def head_ring(z, off, tilt=0, n=28, lim=.2):
     o0 = Vector((0, J['Head'][1] - .012, z)); row = []
     for j in range(n):
@@ -273,10 +338,6 @@ def belt(z, off, hh, name, mat, twist=False):
     R = []; n = 40
     for dz, o in ((-1, -.004), (-1, .005), (1, .005), (1, -.004)): R.append([(Vector(p) + Vector((0, 0, 0))).to_tuple() for p in body_ring(z + dz * hh / 2, off + o, n)])
     return rings(R, uvr=.16)
-def body_ring(z, off, n=40):
-    row = []; c = J['spine_01'][1]
-    for j in range(n): a = j / n * math.tau; d = Vector((math.sin(a), -math.cos(a), 0)); o = Vector((0, c, z)); hit = BV.ray_cast(o + d * .3, -d, .3); row.append(o + d * ((hit[0] - o).length + off if hit[0] else .15 + off))
-    return row
 buckle = boxg(Vector(body_ring(Zw + .01, .040)[0]), (.055, .012, .05), 'spine_01'); em('皮带', belt(Zw + .01, .034, .045, '', '') + buckle + boxg(Vector(body_ring(Zw - .02, .06)[9]), (.05, .10, .10), 'pelvis') + boxg(Vector(body_ring(Zw - .02, .055)[26]), (.10, .05, .08), 'pelvis'), 'leather')
 def rope(z, off, r, ph):
     c = body_ring(z, off, 48); R = []; n = 6

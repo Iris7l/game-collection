@@ -6,14 +6,22 @@
 
 ## 下载
 
-- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.3-macOS-AppleSilicon.tar.xz)
-- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.3-macOS-Intel.tar.xz)
+- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.4-macOS-AppleSilicon.tar.xz)
+- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.4-macOS-Intel.tar.xz)
 
 双击压缩包解开，得到「枯海」。这个版本没有经过 Apple 公证，第一次打开会被拦下。到「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」。
 
 第一次进游戏要准备画面，会比之后慢。存档在 `~/Library/Application Support/Godot/app_userdata/枯海/`。
 
 ![横舟的集市](shots/集市.jpg)
+
+## 0.1.4 改了什么
+
+- 衣服全部重新裁过。衬衣、裤子、长袍和大衣先裁宽，再穿到人身上让布自然垂落，所以腰带勒住的地方会堆起褶子，袖子和裤腿是松的，下摆随步子摆动。
+- 外衣罩着里衣时，里衣会收拢，不再从外面透出来。
+- 哪条腿缠了绷带，那条裤腿就被勒紧；胸口缠了绷带，上衣也会跟着收紧。
+
+![衣服](shots/衣服.jpg)
 
 ## 0.1.3 改了什么
 

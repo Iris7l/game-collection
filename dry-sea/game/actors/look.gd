@@ -32,6 +32,8 @@ var mats: Array[ShaderMaterial] = []
 var pieces := {}
 var hand: Node3D
 var back: Node3D
+var robe := false   # 穿着带下摆的外衣
+var snug := false   # 上身外面套着衣甲
 var held := ""
 var arm: MeshInstance3D   ## 手里或背上的那件
 var drawn := false
@@ -188,7 +190,7 @@ func _mat(kind: String, c: String, ex: String, n := "") -> ShaderMaterial:
 					if HATS.has(d[0]) and not (doffed and d[0] in DOFF): m.set_shader_parameter("cap", HATS[d[0]])
 		_:
 			m.shader = load("res://shaders/wear.gdshader"); for k in tex: m.set_shader_parameter(k, tex[k])
-			var col: Color = COLS.get(c, COLS["麻"]); var d := {"cloth": {"layer": 5.0 if "q" in ex else 0.0, "scale": 3.4, "fray": 0.35 if n in ["头巾", "兜帽"] else 0.75, "salt": 0.7, "folds": 1.0}, "leather": {"layer": 2.0, "scale": 2.6, "salt": 0.35}, "rope": {"layer": 1.0, "scale": 7.0, "salt": 0.3}, "bandage": {"layer": 0.0, "scale": 6.0, "salt": 0.0}, "metal": {"layer": 3.0, "scale": 1.7, "metal": 0.75, "salt": 0.35, "rust": 0.75 if "r" in ex or c == "r" else 0.3}, "straw": {"layer": 4.0, "scale": 2.0, "salt": 0.3}, "wood": {"layer": 4.0, "scale": 3.0, "salt": 0.2}, "coral": {"layer": 1.0, "scale": 5.0, "salt": 0.3}, "glow": {"layer": 0.0}}
+			var col: Color = COLS.get(c, COLS["麻"]); var d := {"cloth": {"layer": 5.0 if "q" in ex else 0.0, "scale": 3.4, "fray": 0.35 if n in ["头巾", "兜帽"] else 0.75, "salt": 0.7, "folds": 0.45}, "leather": {"layer": 2.0, "scale": 2.6, "salt": 0.35}, "rope": {"layer": 1.0, "scale": 7.0, "salt": 0.3}, "bandage": {"layer": 0.0, "scale": 6.0, "salt": 0.0}, "metal": {"layer": 3.0, "scale": 1.7, "metal": 0.75, "salt": 0.35, "rust": 0.75 if "r" in ex or c == "r" else 0.3}, "straw": {"layer": 4.0, "scale": 2.0, "salt": 0.3}, "wood": {"layer": 4.0, "scale": 3.0, "salt": 0.2}, "coral": {"layer": 1.0, "scale": 5.0, "salt": 0.3}, "glow": {"layer": 0.0}}
 			if kind == "bandage": col = Color(0.70, 0.65, 0.56)
 			elif kind == "metal": col = Color(0.55, 0.55, 0.54) if p.faction != "盐政司" else Color(0.72, 0.71, 0.67)
 			elif kind == "wood": col = Color(0.42, 0.33, 0.24)
@@ -234,6 +236,13 @@ func refresh() -> void:
 	for d in l.get("dress", []):
 		if d[0] in ["甲片", "皮甲", "板甲"] and "罩袍" in names and p.faction != "盐政司": continue
 		if d[0] in names: _piece(d[0], d[1], d[2])
+	var over: bool = coat or names.any(func(x): return x in ["皮甲", "甲片", "板甲", "单肩铁"])   # 外面套着衣甲，里层就收紧，免得穿出来
+	snug = over
+	robe = names.any(func(x): return x in ["油布大衣", "破袍", "罩袍", "短褂"])
+	for q in [["短衫", "收摆", coat], ["长衫", "收摆", coat], ["裤子", "收腿", names.any(func(x): return x in ["绑腿", "胫甲", "长靴", "油布大衣", "破袍", "罩袍"])]]:
+		if q[2] and pieces.has(q[0]):
+			var i: int = pieces[q[0]].find_blend_shape_by_name(q[1])
+			if i >= 0: pieces[q[0]].set_blend_shape_value(i, 1.0)
 	var top: String = l.get("hair", "")
 	if names.any(func(x): return HATS.has(x)): top = {"齐发2": "披发", "短发1": "短发2", "短发3": "短发2"}.get(top, top)   # 刘海压在帽子里
 	if not "兜帽" in names and top != "": _piece(top)   # 帽檐以上的头发由着色器收掉，鬓角和长发照样露出来
@@ -258,6 +267,15 @@ func wounds() -> void:
 	for q in p.lost: lo[FORE[q]] = 1.0
 	for m in mats: m.set_shader_parameter("wound", w); m.set_shader_parameter("lost", lo); m.set_shader_parameter("scar", sc)
 	if skin_mat: skin_mat.set_shader_parameter("pale", clampf((85.0 - p.blood) / 60.0, 0.0, 1.0))
+	for q in ["短衫", "长衫"]:
+		if pieces.has(q):
+			var i: int = pieces[q].find_blend_shape_by_name("收")
+			if i >= 0: pieces[q].set_blend_shape_value(i, 1.0 if snug or p.bandaged.has("胸") else 0.0)
+	for q in ["裤子", "短裤"]:
+		if pieces.has(q):
+			for e in ["左", "右"]:   # 套着长袍，或者这条腿缠了绷带，裤腿就勒紧
+				var i: int = pieces[q].find_blend_shape_by_name("收%s胯" % e)
+				if i >= 0: pieces[q].set_blend_shape_value(i, 1.0 if robe or p.bandaged.has(e + "腿") else 0.0)
 	for q in Rules.PARTS:
 		var n := "绷带_" + q
 		if p.bandaged.has(q) and not p.lost.has(q):

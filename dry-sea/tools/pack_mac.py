@@ -22,12 +22,12 @@ try:
                 w.writestr(i, d)
         s = keep.replace('custom_template/release=""', f'custom_template/release="{t}"')
         open(cfg, 'w').write(s)
-        f = os.path.join(out, 'KuHai-0.1.3-macOS-' + ('AppleSilicon' if arch == 'arm64' else 'Intel') + '.zip')
+        f = os.path.join(out, 'KuHai-0.1.4-macOS-' + ('AppleSilicon' if arch == 'arm64' else 'Intel') + '.zip')
         r = subprocess.run(['godot', '--headless', '--path', game, '--export-release', 'macOS', f], capture_output=True, text=True)
         print('\n'.join(l for l in (r.stdout + r.stderr).split('\n') if 'ERROR' in l)[:800]); 
         # 转成 tar.xz：仓库单个文件上限 100 MB，zip 超了；保留可执行权限
         import tarfile, io; x = f[:-4] + '.tar.xz'
-        with zipfile.ZipFile(f) as z, tarfile.open(x, 'w:xz', preset=6) as w:
+        with zipfile.ZipFile(f) as z, tarfile.open(x, 'w:xz', preset=9) as w:
             for i in z.infolist():
                 d = z.read(i)
                 if 'MacOS/' in i.filename: assert struct.unpack('<I', d[4:8])[0] == CPU[arch], '架构不对'
