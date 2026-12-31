@@ -1,0 +1,18 @@
+size 36 21
+rect A marble 0 7 8 8
+rect B grass 8 0 14 21
+rect C marble 22 0 14 9
+rect D pool 22 9 14 12
+glass A B .1 .4
+wide A B .6 2
+glass B C .1 .5
+door B C .8
+wide B D .5 2
+door C D .5
+start A 2 3
+pop B r* g* w% d% d% t q<
+pop C b< l* h s
+pop D u< f* m* r< z
+loot A crossbow
+loot B boomer
+loot C lmg

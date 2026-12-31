@@ -1,0 +1,17 @@
+size 35 20
+rect A rust 0 6 8 8
+rect B scrap 8 0 13 10
+rect C scrap 8 10 13 10
+rect D rust 21 3 14 14
+door A B .8
+door A C .3
+wide B C .5 2
+door B D .5
+door C D .5
+start A 2 3
+pop B z* z m* r
+pop C z s* u< x x
+pop D c< q^ f* l* h t
+loot A hammer
+loot B harpoon
+loot C burst

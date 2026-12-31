@@ -1,0 +1,37 @@
+size 36 17
+rect A garage 0 5 7 7
+rect B crash 7 6 22 5
+rect C lab 7 0 11 6
+rect D lab 18 0 11 6
+rect E server 7 11 9 6
+rect F office 16 11 13 6
+rect G crash 29 3 7 11
+wide A B .5 3
+glass B C .1 .5
+door B C .8
+glass B D .3 .9
+door B D .1
+door C D .5
+door B E .5
+door B F .3
+glass B F .5 .9
+dry E F .3 .7
+wide B G .5 3
+car W 8
+start A 3 1
+at !iron A 5 5
+at +barrier B 6 1
+at +barrier B 12 3
+at +barrier B 17 1
+at g B 10 3 <
+at r B 20 2 <
+at m C 3 2 *
+at g C 8 3 v
+at g D 4 3 *
+at m E 4 3 ^
+at h E 6 4 *
+at s F 9 3 *
+at g F 4 2 ^
+at g G 4 8 <
+at !shotgun D 9 1
+tip A 5 2 3 这条走廊是用来吹风的，一眼能望到底。别站在正中间。

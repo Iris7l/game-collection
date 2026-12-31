@@ -1,0 +1,21 @@
+size 34 18
+rect A studio 0 0 10 10
+rect B control 0 10 10 8
+rect C studio 10 0 14 11
+rect D server 10 11 14 7
+rect E office 24 0 10 18
+glass A C .1 .4
+door A C .7
+door A B .5
+door B D .5
+door C D .4
+door C E .6
+glass D E .2 .6
+start A 2 3
+pop B s_ m* t
+pop C n< w% w%
+pop D z* f<
+pop E n^ r* u< g
+loot A umbrella
+loot B silenced
+loot D minigun

@@ -1,0 +1,24 @@
+size 36 20
+rect A server 0 6 8 8
+rect B library 8 0 14 10
+rect C server 8 10 14 10
+rect D corridor 22 6 4 8
+rect E vault 26 0 10 10
+rect F library 26 10 10 10
+door A B .8
+door A C .3
+door B C .5
+door B D .8
+door C D .2
+door D E .3
+door D F .7
+dry E F .3 .7
+start A 2 3
+pop B n< l* s* m
+pop C q< r* z f
+pop D b<
+pop E c< h r_
+pop F u^ t v l
+loot A racket
+loot B silenced
+loot E minigun

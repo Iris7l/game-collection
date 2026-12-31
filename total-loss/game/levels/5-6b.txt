@@ -1,0 +1,26 @@
+size 28 20
+boss dealer
+rect A casino 0 0 28 20 bare
+start A 4 10
+entry A 19 10
+entry A 23 4
+entry A 23 16
+entry A 11 3
+entry A 11 17
+at +pillar A 8 6
+at +pillar A 8 14
+at +pillar A 15 7
+at +pillar A 15 13
+at +roulette A 25 9 r
+at +slot A 5 0
+at +slot2 A 6 0
+at +slot A 7 0
+at +slot A 5 19 u
+at +slot2 A 6 19 u
+at +blackjack A 12 9 r
+at !smg A 6 10
+at !rifle A 12 5
+at !shotgun A 12 15
+at !revolver A 20 2
+at !tommy A 20 18
+tip A 4 10 3 他每次出手之前都会先转轮盘，看清楚图案再躲。靠近以后可以直接撞他。

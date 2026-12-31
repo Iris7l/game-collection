@@ -1,0 +1,20 @@
+size 35 20
+rect A film 0 0 10 9
+rect B film 0 9 10 11
+rect C film 10 0 14 11
+rect D office 10 11 14 9
+rect E film 24 4 11 12
+door A B .5
+door A C .5
+door B D .5
+door C D .4
+door C E .6
+door D E .3
+start A 2 3
+pop B n^ s* m
+pop C l* r* q< z
+pop D b* h* v
+pop E u< f* r< t g
+loot A dart
+loot B crossbow
+loot D carbine

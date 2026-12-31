@@ -1,0 +1,45 @@
+size 34 21
+rect A grass 0 7 6 8
+rect B lot 6 4 20 14
+rect C kitchen 26 0 8 7
+rect D diner 26 7 8 8
+rect E storage 26 15 8 6
+rect F corridor 6 0 20 4
+rect G bath 6 18 9 3
+wide A B .5 4
+door B C .6
+wide B D .5 2
+glass B D .1 .35
+door B E .5
+door C D .5
+door D E .5
+glass B F .05 .3
+wide B F .5 2
+glass B F .7 .95
+door F C .5
+door B G .5
+car W 11
+start A 3 2
+at !golf A 5 1
+at +caryellow B 4 3 r
+at +carblue B 9 3 r
+at +carred B 14 3 r
+at +carpink B 6 9 r
+at +caryellow B 12 9 r
+at g B 7 6 <
+at m B 11 6 *
+at d B 15 6 <
+at d B 16 11 %
+at s B 17 7 *
+at g F 5 1 v
+at n F 15 1 <
+at m C 3 4 *
+at m C 5 2 v
+at h D 4 3 *
+at g D 5 6 <
+at g E 4 2 *
+at r E 5 4 <
+at m G 5 1 ^
+at !tshirt G 2 1
+at !rifle F 18 2
+tip A 5 3 3 汽车挡得住子弹。从一辆挪到另一辆，别在空地上停。

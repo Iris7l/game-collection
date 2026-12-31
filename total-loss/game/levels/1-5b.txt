@@ -1,0 +1,24 @@
+size 48 24
+drive 1
+rect A runway 0 7 14 10
+rect B runway 14 0 20 24
+rect C runway 34 5 14 14
+wide A B .5 8
+wide B C .5 7
+start A 3 5
+exit C 11 7
+at +barrier B 5 6
+at +barrier B 12 15
+at +tires B 8 11
+at +tires B 14 5
+at +redbarrel B 3 18
+at +redbarrel B 16 20
+at +barrier C 5 3
+pop A g< m<
+pop B g* g% m* m% g< s* m r<
+pop C g< s< m% x x
+tip A 3 5 6 这一段由罗克珊来开。用方向键控制方向，空格加速，直接把敌人撞倒，等人清完再开到出口。
+entry B 10 2
+entry B 10 21
+wave g3 m2
+wave r1 g2 h1

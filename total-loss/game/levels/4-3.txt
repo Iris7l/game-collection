@@ -1,0 +1,45 @@
+size 34 20
+rect A corridor 0 7 7 6
+rect B storage 7 4 12 12
+rect C backstage 19 4 10 7
+rect D storage 19 11 10 9
+rect E dressing 7 0 12 4
+rect F corridor 7 16 12 4
+rect G office 29 6 5 9
+rect H backstage 19 0 15 4
+wide A B .5 2
+door B C .4
+wide B D .5 2
+door B E .3
+door B F .6
+door C D .5
+door E H .5
+door C H .7
+door D G .4
+door C G .6
+door F D .5
+dry B C .65 .95
+car W 10
+start A 3 1
+at !bat A 5 4
+at m B 6 2 *
+at m B 9 6 *
+at j B 4 5
+at j B 8 9
+at j D 5 4
+at k C 5 3
+at k D 7 6
+at v C 7 4 *
+at g E 6 2 *
+at m E 9 1 v
+at g F 4 1 *
+at s F 9 2 <
+at h D 4 6 *
+at r D 7 2 <
+at b G 2 4 <
+at m H 5 2 *
+at n H 12 1 <
+at p H 8 2 %
+at !tshirt E 10 2
+at !sign D 8 7
+tip A 5 2 3 盒子不要凑近看，盒子会先看你。

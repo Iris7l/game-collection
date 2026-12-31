@@ -1,0 +1,26 @@
+size 34 20
+rect A corridor 0 0 5 20
+rect B office 5 0 11 7
+rect C office 5 7 11 6
+rect D office 5 13 11 7
+rect E library 16 0 10 20
+rect F exec 26 5 8 10
+door A B .3
+door A C .5
+door A D .7
+door B E .5
+dry C E .3 .7
+door D E .5
+door E F .5
+dry B C .2 .5
+dry C D .5 .8
+start A 1 1
+pop A n^
+pop B s* m
+pop C l< h
+pop D r* f^ d% d%
+pop E b< u^ c* z t
+pop F r< v s
+loot A baton
+loot C gl
+loot E carbine

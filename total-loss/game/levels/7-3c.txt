@@ -1,0 +1,22 @@
+size 34 19
+dark 1
+rect A corridor 0 7 6 5
+rect B scrap 6 0 14 9
+rect C scrap 6 9 14 10
+rect D rust 20 0 14 9
+rect E rust 20 9 14 10
+door A B .9
+door A C .2
+door B C .5
+wide B D .5 2
+door C E .5
+door D E .5
+start A 1 2
+pop B l* m* z
+pop C s* q< m%
+pop D r* u< h
+pop E c< f* t r b
+loot A flare
+loot B tommy
+loot C molotov
+tip A 1 2 2.6 这一层停电了，只能看清身边的东西。敌人眼里也冒着光，看见亮点就先躲开。

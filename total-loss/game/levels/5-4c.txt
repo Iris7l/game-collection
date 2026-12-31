@@ -1,0 +1,24 @@
+size 34 20
+rect A bar 0 0 10 10
+rect B vip 10 0 13 8
+rect C vip 0 10 10 10
+rect D marble 10 8 13 12
+rect E vip 23 0 11 11
+rect F bar 23 11 11 9
+door A B .4
+door A C .5
+wide B D .5 2
+door C D .5
+door B E .5
+glass D F .1 .4
+door D F .7
+door E F .5
+start A 2 2
+pop B l* s_ r
+pop C c^ m* t
+pop D b* h< g* q<
+pop E v* f u
+pop F r* w% z
+loot A guitar
+loot C minigun
+loot E crossbow

@@ -1,0 +1,25 @@
+size 32 18
+rect A arcade 0 10 9 8
+rect B bowl 0 0 14 10
+rect C arcade 9 10 12 8
+rect D bar 14 0 9 10
+rect E bowl 21 10 11 8
+rect F storage 23 0 9 10
+door A B .4
+wide A C .5 2
+wide B D .5 2
+door C D .7
+door C E .5
+door D F .4
+door E F .5
+dry D E .2 .8
+start A 2 4
+pop B g* m< m% t
+pop C s< k
+pop D h* b
+pop E l* g< w%
+pop F r< z*
+loot A bball bball
+loot B cue
+loot D minigun
+tip A 2 4 2.6 修理工会把散架的敌人重新拼起来，先把他找出来解决掉。

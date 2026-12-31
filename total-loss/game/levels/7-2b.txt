@@ -1,0 +1,28 @@
+size 34 19
+rect A corridor 0 7 26 5
+rect B lab 0 0 9 7
+rect C control 9 0 9 7
+rect D lab 18 0 8 7
+rect E crash 3 12 11 7
+rect F rust 14 12 12 7
+rect G server 26 3 8 13
+door A B .5
+door A C .5
+door A D .5
+dry B C .3 .7
+dry C D .3 .7
+door A E .5
+door A F .5
+glass E F .2 .7
+door A G .5
+start A 1 2
+pop A q<
+pop B l
+pop C s z
+pop D r*
+pop E f^ m* t
+pop F b* w% c
+pop G u< h* r l
+loot B flash
+loot E gl
+loot F dual

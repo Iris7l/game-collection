@@ -1,0 +1,32 @@
+size 36 20
+rect A corridor 0 8 32 4
+rect B vip 0 0 11 8
+rect C vip 11 0 11 8
+rect D vip 22 0 10 8
+rect E vip 0 12 11 8
+rect F pool 11 12 11 8
+rect G vip 22 12 14 8
+rect H bath 32 4 4 8
+door A B .5
+door A C .5
+door A D .5
+door A E .5
+wide A F .5 2
+door A G .5
+door A H .5
+dry B C .3 .7
+dry C D .3 .7
+dry E F .3 .7
+glass F G .2 .7
+start A 1 1
+pop A n<
+pop B g v
+pop C s* l
+pop D r_ b
+pop E h< m*
+pop F w% w% t
+pop G f* u< s
+pop H g< z
+loot B saber
+loot D rail
+loot E dual

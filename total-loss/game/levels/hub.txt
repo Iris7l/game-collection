@@ -1,0 +1,46 @@
+size 26 17
+rect A garage 0 4 9 9 bare
+rect B lab 9 4 9 9 bare
+rect C office 18 0 8 8 bare
+rect D storage 18 8 8 9 bare
+wide A B .5 4
+wide B C .3 2
+wide B D .7 2
+start A 5 6
+entry A 5 1
+entry C 5 2
+entry D 5 6
+entry C 5 5
+entry D 2 2
+entry A 2 5
+entry D 1 6
+at +roxanne A 2 3 u
+at +workbench A 6 0
+at +tires A 0 8
+at +barrel A 8 8
+at +billboard A 4 0
+at +wardrobe C 6 1 r
+at +spare C 7 3
+at +jukebox C 1 0
+at +sofa C 2 7
+at +console C 6 6
+at +rack C 7 5 r
+at +desk D 3 1
+at +cabinet D 6 0
+at +lamp D 0 0
+at +boxes D 7 7
+at +vending D 7 5 r
+at +chair D 1 8
+at !pistol B 1 1
+at !shotgun B 2 1
+at !smg B 3 1
+at !rail B 4 1
+at !gl B 5 1
+at !bat B 1 7
+at !boomer B 2 7
+at !fish B 3 7
+at !chainsaw B 4 7
+at !umbrella B 5 7
+at o B 7 1 <
+at o B 7 4 <
+at o B 7 7 <

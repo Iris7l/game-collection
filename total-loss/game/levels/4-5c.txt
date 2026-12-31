@@ -1,0 +1,16 @@
+size 32 17
+rect A corridor 0 6 5 5
+rect B control 5 0 13 17
+rect C server 18 0 14 8
+rect D studio 18 8 14 9
+door A B .5
+door B C .3
+door B D .7
+dry C D .2 .5
+start A 1 2
+pop B q< r* s* g m
+pop C l* z< h
+pop D u< t v w% b
+loot A shotgun
+loot B carbine
+loot C racket

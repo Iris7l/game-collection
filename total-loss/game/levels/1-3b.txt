@@ -1,0 +1,21 @@
+size 30 17
+rect A storage 0 8 8 9
+rect B storage 8 0 9 9
+rect C garage 8 9 9 8
+rect D office 17 0 7 7
+rect E storage 17 7 13 10
+door A C .5
+door A B .1
+door B C .6
+door B D .4
+wide C E .5 2
+door D E .3
+dry B E .2 .9
+start A 2 6
+pop B g* d%
+pop C m* g<
+pop D h^
+pop E g* s< d% m
+loot A pipe
+loot B dart
+loot E shotgun

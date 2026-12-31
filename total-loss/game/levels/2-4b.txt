@@ -1,0 +1,20 @@
+size 32 18
+rect A lobby 0 5 7 8
+rect B food 7 0 11 8
+rect C hall 7 8 11 10
+rect D film 18 0 14 9
+rect E control 18 9 14 9
+door A B .8
+wide A C .4 2
+door B D .5
+glass B C .2 .7
+door C E .5
+door D E .5
+start A 1 4
+pop B m* w%
+pop C g* g< b
+pop D s* n<
+pop E r* h t m
+loot A hockey
+loot B fish
+loot D carbine

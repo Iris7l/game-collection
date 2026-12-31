@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><RootNamespace>Rts.Host</RootNamespace><AssemblyName>Rts.Host</AssemblyName><Nullable>disable</Nullable><LangVersion>12</LangVersion><Optimize>true</Optimize><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Sim/Rts.Sim.csproj" /><ProjectReference Include="../AI/Rts.AI.csproj" /><ProjectReference Include="../MapGen/Rts.MapGen.csproj" /><ProjectReference Include="../Pathing/Rts.Pathing.csproj" /><ProjectReference Include="../Steering/Rts.Steering.csproj" /><ProjectReference Include="../Vision/Rts.Vision.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Core/Rts.Core.csproj" /></ItemGroup>
+</Project>

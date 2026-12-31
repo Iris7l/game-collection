@@ -1,0 +1,24 @@
+size 50 24
+drive 1
+rect A lot 0 6 14 12
+rect B lot 14 0 22 24
+rect C lot 36 6 14 12
+wide A B .5 9
+wide B C .5 8
+start A 3 6
+exit C 11 6
+at +carblue B 5 5 r
+at +carred B 12 18 r
+at +caryellow B 16 8 r
+at +carpink B 8 13 r
+at +redbarrel B 3 20
+at +redbarrel C 6 2
+pop A m< g<
+pop B g* g* s% m m% d% d% r< t w%
+pop C s< h< x x g
+tip A 3 6 6 空格可以加速，撞到墙会慢下来。车身的格子空了就会散架，留意右下角。
+entry B 10 2
+entry B 10 21
+entry A 2 6
+wave t2 m3 w1
+wave d2 g2 r1

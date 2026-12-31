@@ -1,0 +1,6 @@
+.godot/
+bin/
+obj/
+export/
+__pycache__/
+*.pyc

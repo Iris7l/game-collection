@@ -1,0 +1,1015 @@
+[
+ {
+  "id": "xt_main",
+  "name": "汐窑",
+  "faction": "xt",
+  "role": "main",
+  "size": [
+   5,
+   5
+  ],
+  "hp": 2000,
+  "armor": 2,
+  "cost": {
+   "clay": 350,
+   "glaze": 0
+  },
+  "buildTime": 60,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 11,
+  "supply": 10,
+  "dropoff": true
+ },
+ {
+  "id": "xt_house",
+  "name": "瓷龛",
+  "faction": "xt",
+  "role": "supply",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 450,
+  "armor": 2,
+  "cost": {
+   "clay": 70,
+   "glaze": 0
+  },
+  "buildTime": 16,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "supply": 10
+ },
+ {
+  "id": "xt_depot",
+  "name": "汲泥亭",
+  "faction": "xt",
+  "role": "depot",
+  "size": [
+   3,
+   3
+  ],
+  "hp": 500,
+  "armor": 2,
+  "cost": {
+   "clay": 80,
+   "glaze": 0
+  },
+  "buildTime": 18,
+  "requires": [],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "dropoff": true
+ },
+ {
+  "id": "xt_barracks",
+  "name": "拉坯坊",
+  "faction": "xt",
+  "role": "production",
+  "size": [
+   4,
+   3
+  ],
+  "hp": 1000,
+  "armor": 2,
+  "cost": {
+   "clay": 130,
+   "glaze": 0
+  },
+  "buildTime": 32,
+  "requires": [],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "xt_works",
+  "name": "釉作坊",
+  "faction": "xt",
+  "role": "production",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1200,
+  "armor": 2,
+  "cost": {
+   "clay": 160,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "age2"
+  ],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "xt_lab",
+  "name": "调釉房",
+  "faction": "xt",
+  "role": "research",
+  "size": [
+   3,
+   3
+  ],
+  "hp": 800,
+  "armor": 2,
+  "cost": {
+   "clay": 120,
+   "glaze": 30
+  },
+  "buildTime": 32,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "xt_tower",
+  "name": "珠塔",
+  "faction": "xt",
+  "role": "defense",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 600,
+  "armor": 2,
+  "cost": {
+   "clay": 110,
+   "glaze": 20
+  },
+  "buildTime": 26,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "weapons": [
+   {
+    "damage": 16,
+    "period": 1.4,
+    "range": 8,
+    "windup": 0.2,
+    "backswing": 0.3,
+    "bonus": {},
+    "projectile": 20
+   }
+  ]
+ },
+ {
+  "id": "xt_age2a",
+  "name": "蓄水池",
+  "faction": "xt",
+  "role": "age2",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1400,
+  "armor": 2,
+  "cost": {
+   "clay": 260,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "economy"
+ },
+ {
+  "id": "xt_age2b",
+  "name": "听潮阁",
+  "faction": "xt",
+  "role": "age2",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1400,
+  "armor": 2,
+  "cost": {
+   "clay": 260,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "military"
+ },
+ {
+  "id": "xt_age3a",
+  "name": "千釉斋",
+  "faction": "xt",
+  "role": "age3",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1800,
+  "armor": 2,
+  "cost": {
+   "clay": 480,
+   "glaze": 220
+  },
+  "buildTime": 60,
+  "requires": [
+   "age2"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "economy"
+ },
+ {
+  "id": "xt_age3b",
+  "name": "镇海坊",
+  "faction": "xt",
+  "role": "age3",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1800,
+  "armor": 2,
+  "cost": {
+   "clay": 480,
+   "glaze": 220
+  },
+  "buildTime": 60,
+  "requires": [
+   "age2"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "military"
+ },
+ {
+  "id": "js_main",
+  "name": "馒头窑",
+  "faction": "js",
+  "role": "main",
+  "size": [
+   5,
+   5
+  ],
+  "hp": 2000,
+  "armor": 2,
+  "cost": {
+   "clay": 350,
+   "glaze": 0
+  },
+  "buildTime": 60,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 11,
+  "supply": 10,
+  "dropoff": true
+ },
+ {
+  "id": "js_house",
+  "name": "柴棚",
+  "faction": "js",
+  "role": "supply",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 450,
+  "armor": 2,
+  "cost": {
+   "clay": 70,
+   "glaze": 0
+  },
+  "buildTime": 16,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "supply": 10
+ },
+ {
+  "id": "js_depot",
+  "name": "泥场",
+  "faction": "js",
+  "role": "depot",
+  "size": [
+   3,
+   3
+  ],
+  "hp": 500,
+  "armor": 2,
+  "cost": {
+   "clay": 80,
+   "glaze": 0
+  },
+  "buildTime": 18,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "dropoff": true
+ },
+ {
+  "id": "js_barracks",
+  "name": "罐窑",
+  "faction": "js",
+  "role": "production",
+  "size": [
+   4,
+   3
+  ],
+  "hp": 1000,
+  "armor": 2,
+  "cost": {
+   "clay": 130,
+   "glaze": 0
+  },
+  "buildTime": 32,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "js_works",
+  "name": "龙窑",
+  "faction": "js",
+  "role": "production",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1200,
+  "armor": 2,
+  "cost": {
+   "clay": 160,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "age2"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "js_lab",
+  "name": "灰釉房",
+  "faction": "js",
+  "role": "research",
+  "size": [
+   3,
+   3
+  ],
+  "hp": 800,
+  "armor": 2,
+  "cost": {
+   "clay": 120,
+   "glaze": 30
+  },
+  "buildTime": 32,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "js_tower",
+  "name": "瞭火台",
+  "faction": "js",
+  "role": "defense",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 600,
+  "armor": 2,
+  "cost": {
+   "clay": 110,
+   "glaze": 20
+  },
+  "buildTime": 26,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "weapons": [
+   {
+    "damage": 16,
+    "period": 1.4,
+    "range": 8,
+    "windup": 0.2,
+    "backswing": 0.3,
+    "bonus": {},
+    "projectile": 20
+   }
+  ]
+ },
+ {
+  "id": "js_age2a",
+  "name": "炭场",
+  "faction": "js",
+  "role": "age2",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1400,
+  "armor": 2,
+  "cost": {
+   "clay": 260,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "economy"
+ },
+ {
+  "id": "js_age2b",
+  "name": "铁匠炉",
+  "faction": "js",
+  "role": "age2",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1400,
+  "armor": 2,
+  "cost": {
+   "clay": 260,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "military"
+ },
+ {
+  "id": "js_age3a",
+  "name": "窑神祠",
+  "faction": "js",
+  "role": "age3",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1800,
+  "armor": 2,
+  "cost": {
+   "clay": 480,
+   "glaze": 220
+  },
+  "buildTime": 60,
+  "requires": [
+   "age2"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "economy"
+ },
+ {
+  "id": "js_age3b",
+  "name": "攻城作",
+  "faction": "js",
+  "role": "age3",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1800,
+  "armor": 2,
+  "cost": {
+   "clay": 480,
+   "glaze": 220
+  },
+  "buildTime": 60,
+  "requires": [
+   "age2"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "military"
+ },
+ {
+  "id": "xt_bell",
+  "name": "潮钟",
+  "faction": "xt",
+  "role": "special",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 500,
+  "armor": 2,
+  "cost": {
+   "clay": 90,
+   "glaze": 40
+  },
+  "buildTime": 24,
+  "requires": [
+   "age2"
+  ],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "abilities": [
+   "reveal"
+  ]
+ },
+ {
+  "id": "js_brazier",
+  "name": "火盆",
+  "faction": "js",
+  "role": "heat",
+  "size": [
+   1,
+   1
+  ],
+  "hp": 180,
+  "armor": 2,
+  "cost": {
+   "clay": 30,
+   "glaze": 0
+  },
+  "buildTime": 6,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "abilities": [
+   "aura_heat"
+  ]
+ },
+ {
+  "id": "js_wall",
+  "name": "夯土墙",
+  "faction": "js",
+  "role": "wall",
+  "size": [
+   1,
+   1
+  ],
+  "hp": 420,
+  "armor": 2,
+  "cost": {
+   "clay": 8,
+   "glaze": 0
+  },
+  "buildTime": 4,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "js_gate",
+  "name": "窑门",
+  "faction": "js",
+  "role": "gate",
+  "size": [
+   3,
+   1
+  ],
+  "hp": 700,
+  "armor": 2,
+  "cost": {
+   "clay": 40,
+   "glaze": 0
+  },
+  "buildTime": 10,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "ny_main",
+  "name": "母塘",
+  "faction": "ny",
+  "role": "main",
+  "size": [
+   5,
+   5
+  ],
+  "hp": 2000,
+  "armor": 2,
+  "cost": {
+   "clay": 350,
+   "glaze": 0
+  },
+  "buildTime": 60,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 11,
+  "supply": 10,
+  "dropoff": true
+ },
+ {
+  "id": "ny_house",
+  "name": "苇棚",
+  "faction": "ny",
+  "role": "supply",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 450,
+  "armor": 2,
+  "cost": {
+   "clay": 70,
+   "glaze": 0
+  },
+  "buildTime": 16,
+  "requires": [],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "supply": 10
+ },
+ {
+  "id": "ny_depot",
+  "name": "泥垛",
+  "faction": "ny",
+  "role": "depot",
+  "size": [
+   3,
+   3
+  ],
+  "hp": 500,
+  "armor": 2,
+  "cost": {
+   "clay": 80,
+   "glaze": 0
+  },
+  "buildTime": 18,
+  "requires": [],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "dropoff": true
+ },
+ {
+  "id": "ny_barracks",
+  "name": "捏坯棚",
+  "faction": "ny",
+  "role": "production",
+  "size": [
+   4,
+   3
+  ],
+  "hp": 1000,
+  "armor": 2,
+  "cost": {
+   "clay": 130,
+   "glaze": 0
+  },
+  "buildTime": 32,
+  "requires": [],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "ny_works",
+  "name": "沤泥池",
+  "faction": "ny",
+  "role": "production",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1200,
+  "armor": 2,
+  "cost": {
+   "clay": 160,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "age2"
+  ],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "ny_lab",
+  "name": "贝灰房",
+  "faction": "ny",
+  "role": "research",
+  "size": [
+   3,
+   3
+  ],
+  "hp": 800,
+  "armor": 2,
+  "cost": {
+   "clay": 120,
+   "glaze": 30
+  },
+  "buildTime": 32,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9
+ },
+ {
+  "id": "ny_tower",
+  "name": "喷泥桩",
+  "faction": "ny",
+  "role": "defense",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 600,
+  "armor": 2,
+  "cost": {
+   "clay": 110,
+   "glaze": 20
+  },
+  "buildTime": 26,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "weapons": [
+   {
+    "damage": 15,
+    "period": 1.5,
+    "range": 8,
+    "windup": 0.2,
+    "backswing": 0.3,
+    "bonus": {},
+    "projectile": 18,
+    "slow": 1
+   }
+  ]
+ },
+ {
+  "id": "ny_age2a",
+  "name": "养水塘",
+  "faction": "ny",
+  "role": "age2",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1400,
+  "armor": 2,
+  "cost": {
+   "clay": 260,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "economy"
+ },
+ {
+  "id": "ny_age2b",
+  "name": "暗渠",
+  "faction": "ny",
+  "role": "age2",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1400,
+  "armor": 2,
+  "cost": {
+   "clay": 260,
+   "glaze": 60
+  },
+  "buildTime": 40,
+  "requires": [
+   "barracks"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "military"
+ },
+ {
+  "id": "ny_age3a",
+  "name": "淤田",
+  "faction": "ny",
+  "role": "age3",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1800,
+  "armor": 2,
+  "cost": {
+   "clay": 480,
+   "glaze": 220
+  },
+  "buildTime": 60,
+  "requires": [
+   "age2"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "economy"
+ },
+ {
+  "id": "ny_age3b",
+  "name": "沉渊口",
+  "faction": "ny",
+  "role": "age3",
+  "size": [
+   4,
+   4
+  ],
+  "hp": 1800,
+  "armor": 2,
+  "cost": {
+   "clay": 480,
+   "glaze": 220
+  },
+  "buildTime": 60,
+  "requires": [
+   "age2"
+  ],
+  "placement": "land",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "path": "military"
+ },
+ {
+  "id": "ny_pool",
+  "name": "水洼",
+  "faction": "ny",
+  "role": "heat",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 260,
+  "armor": 2,
+  "cost": {
+   "clay": 35,
+   "glaze": 0
+  },
+  "buildTime": 8,
+  "requires": [],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "abilities": [
+   "aura_damp"
+  ]
+ },
+ {
+  "id": "ny_burrow",
+  "name": "潜口",
+  "faction": "ny",
+  "role": "special",
+  "size": [
+   2,
+   2
+  ],
+  "hp": 500,
+  "armor": 2,
+  "cost": {
+   "clay": 90,
+   "glaze": 40
+  },
+  "buildTime": 24,
+  "requires": [
+   "age2"
+  ],
+  "placement": "lowland",
+  "tags": [
+   "building"
+  ],
+  "sight": 9,
+  "abilities": [
+   "burrow"
+  ]
+ }
+]

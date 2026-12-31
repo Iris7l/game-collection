@@ -1,0 +1,49 @@
+size 33 20
+rect A corridor 0 7 8 5
+rect B server 0 0 8 7
+rect C office 0 12 8 8
+rect D vault 8 3 9 14
+rect E corridor 17 7 4 6
+rect F vault 21 0 12 8
+rect G vault 21 12 12 8
+rect H vault 21 8 12 4
+rect I storage 8 0 13 3
+rect J storage 8 17 13 3
+door A D .5
+door A B .5
+door A C .5
+door B I .5
+door C J .5
+door D I .6
+door D J .6
+wide D E .5 2
+door E H .5
+dry F H .2 .5
+dry G H .5 .8
+door F H .8
+door G H .2
+door I F .5
+door J G .5
+glass A B .1 .3
+car W 9
+start A 4 3
+at !nail A 6 1
+at n D 7 7 <
+at j D 3 3
+at j D 3 10
+at b D 5 5 <
+at m D 6 11 *
+at g B 4 3 *
+at m B 6 5 v
+at s C 4 3 *
+at h C 5 6 ^
+at r I 9 1 <
+at g J 9 1 <
+at c H 6 2 <
+at v F 6 3 *
+at s F 9 5 *
+at r G 6 4 *
+at m G 9 2 %
+at m G 3 6 %
+at b E 2 3 <
+at !shotgun C 2 2

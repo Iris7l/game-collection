@@ -1,0 +1,20 @@
+size 32 19
+rect A server 0 0 11 8
+rect B server 0 8 11 11
+rect C control 11 4 11 11
+rect D studio 22 0 10 10
+rect E backstage 22 10 10 9
+door A B .5
+door A C .7
+door B C .4
+glass C D .2 .8
+door C E .7
+door D E .5
+start A 2 2
+pop B l* s< q^
+pop C r* b< m k
+pop D f_ v* h
+pop E c< m% x x
+loot A baton
+loot B tommy
+loot D gl

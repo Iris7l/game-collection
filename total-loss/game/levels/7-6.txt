@@ -1,0 +1,26 @@
+size 30 21
+boss zero
+rect A runway 0 0 30 21 bare
+car W 10
+start A 4 10
+entry A 21 10
+entry A 25 4
+entry A 25 16
+entry A 12 3
+entry A 12 17
+at +barrier A 28 10 r
+at +barrier A 28 7 r
+at +barrier A 28 13 r
+at +tires A 9 5
+at +tires A 9 15
+at +wreck A 16 6
+at +wreck A 16 14
+at +tripod A 20 1
+at +tripod A 20 19
+at +redbarrel A 23 10
+at !rifle A 6 10
+at !shotgun A 11 6
+at !tommy A 11 14
+at !gl A 22 2
+at !carbine A 22 18
+tip A 4 10 3 他会躲开正面打来的子弹。等他撞到墙上，或者停下来换枪的时候再打。

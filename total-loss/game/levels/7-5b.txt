@@ -1,0 +1,24 @@
+size 54 24
+drive 1
+rect A runway 0 6 18 12
+rect B runway 18 0 20 24
+rect C crash 38 6 16 12
+wide A B .5 9
+wide B C .5 9
+start A 3 6
+exit C 12 6
+at +barrier B 6 5
+at +barrier B 13 17
+at +tires B 3 14
+at +tires B 15 8
+at +redbarrel B 9 11
+at +redbarrel C 5 2
+at +wreck B 17 3 r
+at +wreck C 9 9 r
+pop A m< m% s<
+pop B r< r* q< l* t% f x x u< g*
+pop C c< h< s* b< r z
+entry B 8 2
+entry B 12 20
+wave r2 x2 f1
+wave u1 t2 s2

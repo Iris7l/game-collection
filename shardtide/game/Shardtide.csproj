@@ -1,0 +1,5 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><RootNamespace>Rts.Game</RootNamespace><Nullable>disable</Nullable><LangVersion>12</LangVersion><AllowUnsafeBlocks>true</AllowUnsafeBlocks><Optimize>true</Optimize><NoWarn>CS0649;CS0169;CS0414</NoWarn></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../src/Host/Rts.Host.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../src/Core/Rts.Core.csproj" /></ItemGroup>
+</Project>

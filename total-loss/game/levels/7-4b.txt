@@ -1,0 +1,20 @@
+size 34 20
+rect A film 0 6 8 8
+rect B vault 8 0 11 9
+rect C film 8 9 11 11
+rect D library 19 0 15 9
+rect E vault 19 9 15 11
+door A B .8
+door A C .3
+door B D .4
+dry B C .2 .5
+door C E .5
+door D E .6
+start A 2 3
+pop B q< r l_
+pop C s* c^ m*
+pop D n< b< z* h
+pop E u< f* v* r* t
+loot A saber
+loot B minigun
+loot D gl

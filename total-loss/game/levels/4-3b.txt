@@ -1,0 +1,26 @@
+size 34 18
+rect A storage 0 5 7 8
+rect B toy 7 0 10 9
+rect C backstage 7 9 10 9
+rect D toy 17 0 17 7
+rect E storage 17 7 9 11
+rect F studio 26 7 8 11
+door A B .8
+door A C .3
+door B D .4
+wide C E .5 2
+door D E .3
+door D F .8
+glass E F .2 .7
+start A 1 4
+at j B 5 4
+at j D 9 3
+at j E 4 6
+pop B d% d% k
+pop C v* g
+pop D n< s* x x
+pop E c^ p%
+pop F r_ l m
+loot A alarm
+loot C hammer
+loot E crossbow

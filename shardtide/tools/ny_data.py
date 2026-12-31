@@ -1,0 +1,50 @@
+# 把泥裔写进 data/*.json（可反复运行：先去掉旧的 ny_ 再追加在末尾，原有序号不变），并同步到 game/data
+import json,shutil
+D='data/'; J=lambda f:json.load(open(D+f))
+U=[x for x in J('units.json') if x['faction']!='ny']; B=[x for x in J('buildings.json') if x['faction']!='ny']; T=[x for x in J('techs.json') if x['faction']!='ny']; R=J('rules.json')
+def u(id,name,tier,tags,move,hp,ar,spd,rad,sight,turn,cost,sup,time,at,weapons,req=None,abil=None,role='army',mass=1.0,**k):
+    U.append(dict(id=id,name=name,faction='ny',tier=tier,role=role,tags=tags,move=move,hp=hp,armor=ar,speed=spd,radius=rad,mass=mass,sight=sight,turn=turn,cost=dict(clay=cost[0],glaze=cost[1]),supply=sup,buildTime=time,builtAt=at,requires=req or [],weapons=weapons,abilities=abil or [],**k))
+def w(dmg,per,rng,wind,back,bonus=None,**k): return dict(damage=dmg,period=per,range=rng,windup=wind,backswing=back,bonus=bonus or {},**k)
+A='Amphibious'
+u('ny_worker','拾泥人',0,['thin'],A,45,0,3.3,.38,9,1080,(50,0),1,17,['ny_main'],[w(4,1.2,.6,.2,.3)],role='worker')
+u('ny_clod','泥丁',1,['thin'],A,96,0,3.5,.40,9,1080,(45,0),1,14,['ny_barracks'],[w(9,1.3,.8,.25,.35)])
+u('ny_reed','吹管手',1,['thin'],A,64,0,3.3,.42,10,1080,(55,10),1,20,['ny_barracks'],[w(8,1.6,6,.35,.4,{'thin':4},projectile=16,slow=1.5)])
+u('ny_eel','滩鳗',2,['thin'],A,150,0,5.4,.60,10,700,(85,25),2,24,['ny_barracks'],[w(14,1.1,.9,.2,.3,{'worker':6,'machine':8})],req=['age2'],abil=['ambush'],mass=1.5)
+u('ny_crab','泥蟹',2,['thick'],A,290,2,3.1,.80,9,420,(130,30),3,32,['ny_works'],[w(21,1.6,1.1,.35,.5,{'thick':10})],req=['age2'],mass=5)
+u('ny_shaper','捏匠',2,['thin'],A,85,0,3.2,.45,9,900,(70,50),2,26,['ny_works'],[],req=['age2'],abil=['mend','aura_damp'],role='support')
+u('ny_toad','泥蟾',2,['machine','thick'],A,170,1,2.3,.90,10,220,(140,90),3,40,['ny_works'],[w(32,3.2,11,.7,.8,{'building':30,'thick':14},minRange=3,projectile=13,splash=[[.6,1],[1.2,.5],[1.9,.25]],aim='ground',slow=2)],req=['age2'],mass=5)
+u('ny_mound','泥丘',3,['grand','thick'],A,640,2,2.0,1.35,10,150,(290,170),6,60,['ny_works'],[w(42,2.4,2.2,.55,.7,{'building':25},cone=[2.8,80])],req=['age3'],mass=13,split=['ny_clod',4])
+def b(id,name,role,size,hp,cost,time,req=None,place='land',**k): B.append(dict(id=id,name=name,faction='ny',role=role,size=size,hp=hp,armor=2,cost=dict(clay=cost[0],glaze=cost[1]),buildTime=time,requires=req or [],placement=place,tags=['building'],sight=k.pop('sight',9),**k))
+L='lowland'
+b('ny_main','母塘','main',[5,5],2000,(350,0),60,supply=10,dropoff=True,sight=11)
+b('ny_house','苇棚','supply',[2,2],450,(70,0),16,supply=10)
+b('ny_depot','泥垛','depot',[3,3],500,(80,0),18,place=L,dropoff=True)
+b('ny_barracks','捏坯棚','production',[4,3],1000,(130,0),32,place=L)
+b('ny_works','沤泥池','production',[4,4],1200,(160,60),40,req=['age2'],place=L)
+b('ny_lab','贝灰房','research',[3,3],800,(120,30),32,req=['barracks'])
+b('ny_tower','喷泥桩','defense',[2,2],600,(110,20),26,req=['barracks'],place=L,weapons=[w(15,1.5,8,.2,.3,projectile=18,slow=1)])
+b('ny_age2a','养水塘','age2',[4,4],1400,(260,60),40,req=['barracks'],path='economy'); b('ny_age2b','暗渠','age2',[4,4],1400,(260,60),40,req=['barracks'],path='military')
+b('ny_age3a','淤田','age3',[4,4],1800,(480,220),60,req=['age2'],path='economy'); b('ny_age3b','沉渊口','age3',[4,4],1800,(480,220),60,req=['age2'],path='military')
+b('ny_pool','水洼','heat',[2,2],260,(35,0),8,place=L,abilities=['aura_damp'])
+b('ny_burrow','潜口','special',[2,2],500,(90,40),24,req=['age2'],place=L,abilities=['burrow'])
+rule=lambda p,op,v:dict(target='rule',path=p,op=op,value=v); unit=lambda ids,p,op,v:dict(target='unit',ids=ids,path=p,op=op,value=v)
+def t(id,name,kind,tier,at,cost,time,eff,desc,why,req=None): T.append(dict(id=id,name=name,faction='ny',kind=kind,tier=tier,at=at,cost=dict(clay=cost[0],glaze=cost[1]),time=time,requires=req or [],effects=eff,desc=desc,why=why))
+t('ny_age2a','养水塘','age',2,'ny_age2a',(0,0),0,[rule('factions.ny.underGather','set',.9)],'涨潮以后，拾泥人在水下采泥几乎和平时一样快。','经济路线')
+t('ny_age2b','暗渠','age',2,'ny_age2b',(0,0),0,[rule('factions.ny.lurkMove','set',True),rule('factions.ny.swimSpeed','add',.1)],'部队在深水里移动时也不会露出身形，游得也更快。','军事路线')
+t('ny_age3a','淤田','age',3,'ny_age3a',(0,0),0,[rule('factions.ny.refund','set',.35)],'阵亡的部队会化回泥里，陶土能收回一部分。','经济路线')
+t('ny_age3b','沉渊口','age',3,'ny_age3b',(0,0),0,[rule('factions.ny.dampRegen','set',.012),rule('factions.ny.dampSeconds','add',20)],'身上湿着的时候伤口合得更快，离开水以后也能湿得更久。','军事路线')
+a2,a3=['age2'],['age3']
+t('ny_shell','贝甲','tech',1,'ny_lab',(100,25),35,[unit(['ny_clod'],'armor','add',1)],'泥丁披上蚌壳，更耐打。','')
+t('ny_sticky','胶泥','tech',1,'ny_lab',(100,50),40,[unit(['ny_reed'],'weapons.0.slow','set',2.5),rule('factions.ny.slowMult','set',.6)],'吹管手的泥丸更黏，敌人被打中后走得更慢，也慢得更久。','')
+t('ny_ambush','伏击','tech',2,'ny_lab',(120,60),45,[rule('factions.ny.ambushDamage','set',32)],'滩鳗从水下扑出来的第一口更重。','',a2)
+t('ny_claw','磨螯','tech',2,'ny_lab',(140,70),50,[unit(['ny_crab'],'weapons.0.bonus.thick','add',6),unit(['ny_crab'],'weapons.0.bonus.building','add',18)],'泥蟹的大螯更利，夹厚胎和拆房子都更快。','',a2)
+t('ny_damp','保湿','tech',2,'ny_lab',(100,60),45,[rule('factions.ny.dampSeconds','add',40)],'部队离开水以后，身上能湿得更久。','',a2)
+t('ny_bloat','鼓囊','tech',3,'ny_lab',(180,120),55,[unit(['ny_toad'],'weapons.0.range','add',2)],'泥蟾的喉囊鼓得更大，泥弹吐得更远。','',a3)
+t('ny_remould','再捏','tech',3,'ny_lab',(260,160),65,[unit(['ny_mound'],'split.1','set',7)],'泥丘倒下以后，能散成更多的泥丁。','',a3)
+R['factions']['ny']=dict(dampSeconds=40,dampRegen=.006,drySpeed=.85,swimSpeed=1.15,lurkDepth=.5,lurkStill=1.0,lurkShown=2.5,lurkSee=4.5,lurkMove=False,fireMult=1.3,slowMult=.7,ambushDamage=18,underGather=.5,refund=0.0,floodMend=.004,dampRadius=7,poolRadius=9,
+  base=[rule('placement.lowlandMin','set',1.1)])
+R['abilities']['burrow']=dict(cooldown=40,reach=6,supply=24)
+import sys
+for f,x in (('units',U),('buildings',B),('techs',T),('rules',R)):
+    json.dump(x,open(D+f+'.json','w'),ensure_ascii=False,indent=1); shutil.copy(D+f+'.json','game/data/'+f+'.json')
+print(len(U),len(B),len(T))

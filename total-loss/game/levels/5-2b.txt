@@ -1,0 +1,20 @@
+size 36 21
+rect A casino 0 7 9 8
+rect B casino 9 0 14 10
+rect C bar 9 10 14 11
+rect D vip 23 0 13 9
+rect E casino 23 9 13 12
+wide A B .8 2
+wide A C .3 2
+door B D .4
+glass B C .2 .7
+door C E .5
+door D E .5
+start A 2 3
+pop B s* s< w% g
+pop C b* h* m m%
+pop D r_ v<
+pop E l* f< r* k g
+loot A cue
+loot B tommy
+loot D deagle

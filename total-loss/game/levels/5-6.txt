@@ -1,0 +1,48 @@
+size 30 21
+rect A casino 5 4 20 13 bare
+rect B bar 0 0 10 4
+rect C vip 10 0 10 4
+rect D bar 20 0 10 4
+rect E lobby 0 17 15 4
+rect F vip 15 17 15 4
+rect G corridor 0 4 5 13 bare
+rect H vault 25 4 5 13
+wide A B .5 2
+glass A C .1 .35
+wide A C .6 2
+wide A D .5 2
+wide A E .5 2
+wide A F .5 2
+door A G .5
+door A H .3
+dry A H .6 .85
+start A 9 6
+exit G 1 6
+at +roulette A 4 3
+at +blackjack A 14 3
+at +blackjack A 4 9
+at +roulette A 14 9
+at +slot A 8 0
+at +slot2 A 9 0
+at +slot A 10 0
+at +statue A 9 6 
+at !lmg A 9 4
+at !bat A 11 7
+at !pistol A 7 7
+at !shotgun A 12 9
+at !sign A 6 5
+at !flare A 13 5
+entry B 4 1
+entry C 5 1
+entry D 5 1
+entry E 5 2
+entry F 9 2
+entry H 2 6
+wave m4 g2
+wave s2 d3
+wave b2 h1 m2
+wave v1 r2 d2
+wave c1 g3 m3
+wave b2 s2 r1 m2
+wave c2 v1 h2 d3
+tip A 9 6 3 整座赌场都在找你。桌子挡不住子弹，柱子可以。

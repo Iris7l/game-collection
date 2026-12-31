@@ -1,0 +1,24 @@
+size 28 20
+boss paragon
+rect A exec 0 0 28 20 bare
+car W 10
+start A 4 10
+entry A 21 10
+entry A 25 2
+entry A 25 17
+entry A 9 2
+entry A 9 17
+at +pillar A 9 6
+at +pillar A 9 13
+at +pillar A 18 6
+at +pillar A 18 13
+at +sculpture A 13 0
+at +sculpture A 13 19
+at +bookshelf A 20 0 h
+at +bookshelf A 20 19 hu
+at +execdesk A 25 10 r
+at !rifle A 5 6
+at !shotgun A 5 14
+at !smg A 13 5
+at !revolver A 13 15
+at !lmg A 13 10

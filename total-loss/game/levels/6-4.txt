@@ -1,0 +1,49 @@
+size 36 22
+rect A exec 0 9 7 6
+rect B grass 7 4 20 14
+rect C marble 7 0 20 4
+rect D bar 7 18 20 4
+rect E vip 27 0 9 8
+rect F lobby 27 8 9 7
+rect G board 27 15 9 7
+wide A B .5 3
+glass B C .05 .4
+wide B C .5 2
+glass B C .6 .95
+glass B D .05 .4
+wide B D .5 2
+glass B D .6 .95
+door C E .5
+wide B F .5 2
+glass B F .1 .3
+door E F .5
+door F G .5
+door D G .5
+car W 12
+start A 4 1
+at !golf A 5 5
+at +statue B 6 4
+at +statue B 13 9
+at +pillar B 10 6
+at d B 9 3 %
+at d B 12 10 %
+at m B 6 9 *
+at g B 15 5 <
+at r B 17 9 *
+at n C 17 1 <
+at s C 8 2 *
+at b C 11 1 v
+at n D 17 2 <
+at m D 6 2 *
+at h D 10 1 ^
+at v E 5 3 *
+at m E 6 5 *
+at c F 5 3 <
+at g F 3 5 *
+at s F 7 2 <
+at h G 5 3 *
+at r G 7 4 <
+at m G 3 5 *
+at !rifle C 2 1
+at !shotgun D 2 2
+tip A 6 3 3 玻璃都能撞碎，花园从哪一边进都行。

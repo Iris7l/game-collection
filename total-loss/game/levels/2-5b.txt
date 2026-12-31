@@ -1,0 +1,23 @@
+size 35 17
+rect A garage 0 0 10 9
+rect B storage 0 9 10 8
+rect C corridor 10 6 15 5
+rect D office 10 0 15 6
+rect E lot 25 0 10 17
+rect F garage 10 11 15 6
+door A B .5
+door A C .9
+door C D .3
+door C F .7
+wide C E .5 2
+door B F .5
+glass D E .2 .7
+start A 2 3
+pop B m* t
+pop C g<
+pop D r* s m
+pop E g* h* d% d% n^
+pop F l< g x
+loot A soda
+loot B umbrella
+loot D burst
