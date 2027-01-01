@@ -210,14 +210,15 @@ func where(n: String) -> Vector3:
 	var k := 0
 	for x in fit(n):
 		var a := G.act(x.id)
-		if a:
-			s += a.position
-			k += 1
+		s += a.position if a else x.pos
+		k += 1
 	return s / k if k else Vector3(9999, 0, 9999)
 func fighters(f: String, at: Vector3, r: float) -> int:
 	var k := 0
 	for a in Actor.near(at, r):
 		if a.up() and a.p.faction == f and a.brain.fighter() and a.st != Actor.S.CAGED: k += 1
+	for x: Person in G.people.values():
+		if x.faction == f and not G.actors.has(x.id) and x.can_act() and x.caged == "" and x.role in ["兵", "头目", "守卫", "匪", "提举", "护卫"] and Far.flat(x.pos, at) < r: k += 1
 	return k
 
 func tick(_dt: float) -> void:
@@ -371,15 +372,15 @@ func _heir(n: String) -> void:
 	for s in ["攻击", "防御", "坚韧"]: x.skill[s] = minf(60.0, x.skill[s] + 9.0)
 	G.chronicle("%s推了%s出来主事，%s" % [n, x.name, "据说此人手段比前任更狠。" if tough else "据说此人更愿意谈生意。"])
 	if not tough: G.facs[n]["友"][G.US] = minf(100.0, G.facs[n]["友"][G.US] + 15.0)
-func on_death(a: Actor, by: Actor) -> void:
-	var x := a.p
+func on_death(x: Person, at: Vector3, by: Actor) -> void:
 	if squads.has(x.squad): squads[x.squad].lost = int(squads[x.squad].lost) + 1
-	if x.leader and G.facs.has(x.faction):
+	if x.leader and G.facs.has(x.faction) and G.facs[x.faction].get("首领", 0) == x.id:
 		G.facs[x.faction]["乱"] = 6.0
-		G.chronicle("%s的%s%s死了%s，手下乱成一团。" % [x.faction, "提举" if x.faction == "盐政司" else "头领", x.name, "，动手的是%s" % by.p.name if by else ""])
-		for o in Actor.near(a.position, 60.0):
+		G.chronicle("%s的%s%s死了%s，手下乱成一团。" % [x.faction, TITLE.get(x.faction, "头领"), x.name, "，动手的是%s" % by.p.name if by else ""])
+		for o in Actor.near(at, 60.0):
 			if o.p.faction == x.faction and o.up() and G.rng.randf() < 0.5: o.brain.fear = 1.5
 	if x.race == "背船蟹" and by and by.mine(): G.chronicle("%s带人放倒了一只背船蟹。" % by.p.name)
+const TITLE := {"盐政司": "提举", "拆船帮": "头领", "沿岸行": "大掌柜", "礁盟": "礁主", "渊下": "灯正", "守潮会": "潮官", "押工社": "社首"}
 
 # —— 攻城与易主 ——
 func _town() -> void:
@@ -389,10 +390,11 @@ func _town() -> void:
 	if G.flags.get("攻城", 0.0) > 0.0:
 		var inside := 0
 		var hold := 0
-		for a: Actor in G.actors.values():
-			if a.up() and a.st != Actor.S.CAGED and Region.in_town(a.position):
-				if a.p.faction == foe and a.brain.fighter(): inside += 1
-				elif a.p.faction == G.town_owner and a.brain.fighter(): hold += 1
+		for x: Person in G.people.values():
+			if x.dead or x.down or x.caged != "" or not x.role in ["兵", "头目", "守卫", "匪", "提举", "护卫"]: continue
+			if Region.in_town(G.act(x.id).position if G.act(x.id) else x.pos):
+				if x.faction == foe: inside += 1
+				elif x.faction == G.town_owner: hold += 1
 		if inside >= 3 and hold <= 1: _fall(foe)
 		elif G.day > G.flags["攻城"]:
 			G.flags["攻城"] = 0.0
@@ -577,3 +579,6 @@ func _flood() -> void:
 		Mover.water_y = y
 		RenderingServer.global_shader_parameter_set("water_y", y)
 		Nav.flood(y)
+
+## 读旧档或换了世界内容以后，把缺的人和势力补上
+func settle() -> void: pass

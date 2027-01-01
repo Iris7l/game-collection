@@ -21,6 +21,9 @@ var flags: Array = []
 var light_on := -1
 var fire_nodes: Array = []
 var ready_done := false
+var wilds: Wilds
+var far: Far
+var stream_t := 0.0
 var cost := {"人": 0.0, "想": 0.0, "路": 0.0}
 
 func _ready() -> void:
@@ -36,6 +39,10 @@ func _ready() -> void:
 	world.hour = 8.0
 	add_child(world)
 	Region.build(world)
+	Wilds.prepare()
+	wilds = Wilds.new()
+	add_child(wilds)
+	far = Far.new()
 	Nav.start(get_world_3d())
 	world_api = Api.new()
 	add_child(world_api)
@@ -48,7 +55,6 @@ func _ready() -> void:
 	add_child(fx)
 	cam = Cam.new()
 	add_child(cam)
-	for e in Region.placed: add_lights(e)
 	if not headless or boot.get("hud", false):
 		hud = Hud.new()
 		add_child(hud)
@@ -58,6 +64,7 @@ func _ready() -> void:
 			new_game(0)
 	elif boot.get("demo", false): new_game(int(boot.get("start", 0)), int(boot.get("seed", 5)))
 	else: new_game(int(boot.get("start", 0)), int(boot.get("seed", 0)))
+	arrive()
 	flags_up()
 	ready_done = true
 	if hud: hud.begin(not boot.has("load"))
@@ -81,12 +88,31 @@ func new_game(k: int, sd := 0) -> void:
 	director.squads.clear()
 	director.populate()
 	Talk.STARTS[k].make.call(self)
-	for x in G.people.values(): spawn(x)
+	far.gather(true)
 	director.today = G.today()
 	director.hour = int(G.day * 24)
 	cam.jump(G.us()[0].pos)
 	G.chronicle(Talk.STARTS[k].open)
 
+## 换到新地方：把眼前的地面、房子和人一次备齐
+func arrive() -> void:
+	for p in G.us():
+		Nav.hurry(p.pos, 1)
+	Region.stream(focus(), cam.dist, true)
+	if not headless: wilds.stream(focus(), true)
+	far.gather(true)
+	cam.fresh = true
+## 平时跟着人慢慢载入
+func _stream(delta: float) -> void:
+	stream_t -= delta
+	if stream_t > 0.0: return
+	stream_t = 0.2
+	Region.stream(focus(), cam.dist)
+	if not headless: wilds.stream(focus())
+	for p in G.us():
+		var a := G.act(p.id)
+		if a: Nav.want(a.position, 2)
+	if n % 40 < 13: Nav.trim()
 func spawn(x: Person) -> Actor:
 	if G.actors.has(x.id): return G.actors[x.id]
 	var a := Actor.new()
@@ -107,6 +133,7 @@ func _process(delta: float) -> void:
 	Actor.frame = n
 	delta = minf(delta, 0.1)
 	fx.tick(delta, 0.0 if G.paused else delta * G.speed)
+	_stream(delta)
 	Nav.pump()
 	if G.paused or over:
 		_looks(delta)
@@ -145,6 +172,7 @@ func advance(dt: float, first := true) -> void:
 	second += dt
 	if second > 0.5:
 		_bodies(second)
+		far.tick(second)
 		second = 0.0
 	var t3 := Time.get_ticks_usec()
 	cost["人"] += t1 - t0
@@ -612,11 +640,13 @@ func tower_shot(from: Vector3, o: Actor) -> void:
 	)
 
 func add_lights(e: Dictionary) -> void:
+	if e.has("lights"): return
+	e.lights = []
 	for s in e.spots:
 		if s.type == "lamp" or s.type == "fire":
 			var l := OmniLight3D.new()
 			l.position = s.pos + (Vector3(0, 0.9, 0) if s.type == "fire" else Vector3.ZERO)
-			l.light_color = Color(1.0, 0.62, 0.30)
+			l.light_color = Color(0.45, 0.95, 0.85) if e.kit in ["灯架", "观潮塔"] or e.kit.begins_with("渊") else Color(1.0, 0.62, 0.30)
 			l.omni_range = 15.0 if s.type == "fire" else 11.0
 			l.light_energy = 7.0 if s.type == "fire" else 4.5
 			l.omni_attenuation = 1.3
@@ -624,12 +654,17 @@ func add_lights(e: Dictionary) -> void:
 			l.distance_fade_begin = 90.0
 			l.distance_fade_length = 30.0
 			l.shadow_enabled = false
-			l.visible = false
+			l.visible = light_on == 1
 			world.add_child(l)
 			lights.append(l)
-			if light_on == 1: l.visible = true
-			if s.type == "fire" and not headless: fx.fire(s.pos)
-		if s.type == "smoke" and not headless: fx.smoke(s.pos)
+			e.lights.append(l)
+			if s.type == "fire" and not headless: e.lights.append(fx.fire(s.pos))
+		if s.type == "smoke" and not headless: e.lights.append(fx.smoke(s.pos))
+func drop_lights(e: Dictionary) -> void:
+	for l in e.get("lights", []):
+		lights.erase(l)
+		if is_instance_valid(l): l.queue_free()
+	e.erase("lights")
 func flags_up() -> void:
 	for f in flags:
 		if is_instance_valid(f): f.queue_free()
@@ -696,9 +731,8 @@ func pack() -> Dictionary:
 	var ppl := []
 	for p in G.people.values():
 		var a := G.act(p.id)
-		if a:
-			p.pos = a.position
-			ppl.append(p.to_dict())
+		if a: p.pos = a.position
+		ppl.append(p.to_dict())
 	return {"v": SAVE_V, "g": g, "people": ppl, "next": Person.next_id, "squads": director.squads, "hour": director.hour, "today": director.today, "sites": world_api.dump(), "nodes": world_api.nodes.map(func(t): return t.left), "targets": world_api.targets, "forge": world_api.forge, "cam": [cam.target, cam.yaw, cam.dist], "rng": G.rng.state, "info": {"day": G.today(), "who": G.us().map(func(p): return p.name), "money": G.money, "time": Time.get_datetime_string_from_system(false, true)}}
 func save_game(k: String) -> bool: return write_save(path_of(k), pack())
 ## 先写临时文件，读回核对，再替换；旧档退为备份
@@ -761,15 +795,11 @@ func unpack(d: Dictionary) -> void:
 	for q in d.people:
 		var p := Person.from_dict(q)
 		G.people[p.id] = p
-		var at := p.pos
-		var a := spawn(p)
-		a.position = at
-		if p.caged != "":
-			var s = cage_at(at)
-			if s: s.user = a
 	Person.next_id = d.next
+	director.settle()
+	for p in G.people.values(): if p.faction == G.US or p.down and p.pos.length() < 900.0 and p.caged == "": far.wake(p)
 	cam.target = d.cam[0]
 	cam.yaw = d.cam[1]
 	cam.dist = d.cam[2]
-	cam.fresh = true
+	arrive()
 	if hud and ready_done: hud.begin(false)

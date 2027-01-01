@@ -12,8 +12,8 @@ func scan() -> void:
 	nodes.clear()
 	npc_beds.clear()
 	for e in Region.placed:
-		if e.kit in ["废铁堆", "海蓬子丛"]:
-			var m := 40 if e.kit == "废铁堆" else 18
+		if e.kit in ["废铁堆", "海蓬子丛", "黑豆矿", "硫堆"]:
+			var m: int = {"废铁堆": 40, "海蓬子丛": 18, "黑豆矿": 60, "硫堆": 30}[e.kit]
 			nodes.append({"kind": e.kit, "pos": e.pos, "left": m, "max": m, "node": e.node})
 func label_at(q: Vector3) -> Dictionary:
 	for e in Region.placed:
@@ -24,10 +24,9 @@ func label_at(q: Vector3) -> Dictionary:
 	return {}
 func spots(kit_label: String, type: String) -> Array:
 	var o := []
-	for e in Region.placed:
-		if e.label == kit_label or e.kit == kit_label:
-			for s in e.spots:
-				if s.type == type: o.append(s)
+	for e in Region.found(kit_label):
+		for s in e.spots:
+			if s.type == type: o.append(s)
 	return o
 func near_base(q: Vector3, r := 70.0) -> bool: return G.base.on and Vector2(q.x - G.base.pos.x, q.z - G.base.pos.z).length() < r
 
@@ -195,7 +194,7 @@ func check(n: String, q: Vector3, rot: float) -> String:
 	if hi - lo > (1.6 if n == "围墙" else 0.9): return "地面不平"
 	if lo < Mover.water_y + 0.2: return "泡在水里"
 	if defs[n].get("低", false) and hi > 2.2: return "地势太高，打不出卤水"
-	for s in Region.solids:
+	for s in Region.solids_near(q, 45.0) + Wilds.solids_at(q):
 		if Vector2(s[0].x - q.x, s[0].z - q.z).length() > r.length() + s[2] + s[3]: continue
 		var l: Vector3 = (s[0] - q).rotated(Vector3.UP, -rot)
 		if absf(l.x) < r.x + s[2] * 0.7 - 0.15 and absf(l.z) < r.y + s[3] * 0.7 - 0.15 and s[2] < 20.0 and not (n == "围墙" and s[3] < 0.4): return "这里已经有东西了"
@@ -209,7 +208,7 @@ func foot(n: String) -> Vector2:
 		r.y = maxf(r.y, absf(b[1]) + b[4] * 0.5)
 	return r if n != "盐池" else Vector2(4.4, 3.2)
 func put(n: String, q: Vector3, rot: float, done := false, data := {}) -> Dictionary:
-	var e := Region.place(World.inst, kit_of(n), q.x, q.z, rad_to_deg(rot))
+	var e := Region.place(World.inst, kit_of(n), q.x, q.z, rad_to_deg(rot), "", INF, true)
 	var b := {"name": n, "pos": e.pos, "rot": rot, "done": done, "hp": 100.0, "node": e.node, "e": e, "prog": 0.0, "paid": done}
 	b.merge(data, true)
 	b.node = e.node
@@ -224,7 +223,7 @@ func put(n: String, q: Vector3, rot: float, done := false, data := {}) -> Dictio
 			if G.actors.values().any(func(o): return o.p.race == "背船蟹" and o.up() and o.p.home.distance_to(e.pos) < 130.0): G.say("这附近有背船蟹的窝。它平时不会过来，但外出采集的人要绕着走。", "危")
 	if b.done: _finish(b, true)
 	else:
-		for s in e.solids: Region.solids.erase(s)
+		for s in e.solids: Region.drop_solid(s)
 		_ghost(e.node, 0.15 + b.prog * 0.85)
 	return b
 func _ghost(n: Node3D, k: float) -> void: n.scale = Vector3(1, clampf(k, 0.12, 1.0), 1)
@@ -244,15 +243,19 @@ func _finish(b: Dictionary, quiet := false) -> void:
 	b.prog = 1.0
 	b.node.scale = Vector3.ONE
 	for s in b.e.solids:
-		if not Region.solids.has(s): Region.solids.append(s)
+		Region.drop_solid(s)
+		Region.add_solid(s)
 	Nav.dirty(b.pos, 6.0)
+	Wilds.kept.clear()
+	G.root.wilds.redo(b.pos)
 	G.root.add_lights(b.e)
 	if not quiet: G.root.sound("建", b.pos)
 func demolish(b: Dictionary, refund := true) -> void:
 	for s in b.e.spots:
 		if s.user and is_instance_valid(s.user): s.user.brain.drop()
-	for s in b.e.solids: Region.solids.erase(s)
-	Region.placed.erase(b.e)
+	for s in b.e.solids: Region.drop_solid(s)
+	Region.forget(b.e)
+	G.root.drop_lights(b.e)
 	b.node.queue_free()
 	sites.erase(b)
 	Nav.dirty(b.pos, 6.0)

@@ -224,7 +224,8 @@ func tick(delta: float, dt: float) -> void:
 	if quiet: return
 	var town := 0.0
 	var c: Vector3 = G.root.focus()
-	town = clampf(1.0 - c.distance_to(Region.SQUARE) / 130.0, 0.0, 1.0) * (0.35 if G.night() else 1.0)
+	var near := Region.nearest(c, func(q): return q.fac != "" and q.r > 60.0)
+	town = clampf(1.0 - Vector2(c.x - near.pos.x, c.z - near.pos.z).length() / 130.0, 0.0, 1.0) * (0.35 if G.night() else 1.0)
 	var hi: float = clampf(G.root.cam.dist / 90.0, 0.0, 1.0)
 	for k in beds:
 		var to := -60.0
@@ -236,7 +237,7 @@ func tick(delta: float, dt: float) -> void:
 			_: to = -20.0 if k == "乐" + cur else -60.0
 		beds[k].volume_db = move_toward(beds[k].volume_db, to, delta * (9.0 if to > beds[k].volume_db else 14.0))
 
-func smoke(at: Vector3) -> void:
+func smoke(at: Vector3) -> Node3D:
 	var g := _burst("尘")
 	g.one_shot = false
 	g.amount = 26
@@ -270,7 +271,9 @@ func smoke(at: Vector3) -> void:
 	g.preprocess = 9.0
 	add_child(g)
 	g.emitting = true
-func fire(at: Vector3) -> void:
+	return g
+
+func fire(at: Vector3) -> Node3D:
 	var g := _burst("火花")
 	g.one_shot = false
 	g.emitting = true
@@ -303,6 +306,8 @@ func fire(at: Vector3) -> void:
 	g.visibility_range_end = 160.0
 	add_child(g)
 	smoke(at + Vector3(0, 1.4, 0))
+	return g
+
 func banner(at: Vector3, f: String, h: float) -> Node3D:
 	var o := Node3D.new()
 	o.position = at

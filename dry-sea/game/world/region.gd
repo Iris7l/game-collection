@@ -24,31 +24,78 @@ const NODES := [["废铁堆", 60, 78], ["废铁堆", -240, 30], ["废铁堆", 88
 static var kit := {}
 static var scenes := {}
 static var placed: Array[Dictionary] = []    ## {kit, label, pos, rot, node, roof, boxes, spots, doors}
-static var solids: Array = []                ## 世界坐标障碍：[中心, 朝向, 半宽, 半深, 顶高]
+static var cells := {}                       ## 障碍按 80 米一格存：[中心, 朝向, 半宽, 半深, 顶高]
+static var by := {}                          ## 名称或件名 -> 摆放项
+static var places := {}                      ## 城镇与地点：名字 -> {name, pos, r, fac}
+static var roads := {}
+static var stacks := []                      ## 野外的大石柱，渲染时按块批量画
+static var far_t := 0.0
+const BIG := {"残船甲": 1100.0, "残船乙": 2400.0, "残船丙": 3800.0, "观潮塔": 3000.0, "礁塔": 1600.0, "龙门吊": 2400.0, "油罐": 1600.0, "肋拱": 1500.0, "沉灯堂": 1100.0, "肋门": 1000.0, "断桅": 1000.0, "瞭望塔": 900.0, "水塔": 900.0, "起重架": 900.0, "灯塔": 2600.0, "大钟": 800.0, "巨锚": 700.0, "桥": 900.0}
+
+static func add_solid(q: Array) -> void: cells.get_or_add(Vector2i(floori(q[0].x / 80.0), floori(q[0].z / 80.0)), []).append(q)
+static func drop_solid(q: Array) -> void:
+	var c := Vector2i(floori(q[0].x / 80.0), floori(q[0].z / 80.0)); if cells.has(c): cells[c].erase(q)
+static func solids_near(p: Vector3, r: float) -> Array:
+	var o := []
+	for i in range(floori((p.x - r) / 80.0), floori((p.x + r) / 80.0) + 1): for j in range(floori((p.z - r) / 80.0), floori((p.z + r) / 80.0) + 1): o.append_array(cells.get(Vector2i(i, j), []))
+	return o
+static func found(k: String) -> Array: return by.get(k, [])
+static func place_at(p: Vector3, m := 25.0) -> Dictionary:
+	for n in places: if Vector2(places[n].pos.x - p.x, places[n].pos.z - p.z).length() < places[n].r + m: return places[n]
+	return {}
+static func nearest(p: Vector3, f: Callable) -> Dictionary:
+	var o := {}; var bd := INF
+	for n in places:
+		var d: float = Vector2(places[n].pos.x - p.x, places[n].pos.z - p.z).length()
+		if d < bd and f.call(places[n]): bd = d; o = places[n]
+	return o
 
 static func piece(file: String, n: String) -> Node3D:
-	if not scenes.has(file): scenes[file] = load("res://models/%s.glb" % file).instantiate()
+	open(file)
 	var src: Node = scenes[file].find_child(n, true, false)
 	if src == null: return null
 	var d: Node3D = src.duplicate(); Mats.apply(d); d.transform = Transform3D(); return d
 
-static func place(w: Node3D, k: String, x: float, z: float, deg: float, label := "", y := INF) -> Dictionary:
-	if kit.is_empty(): kit = JSON.parse_string(FileAccess.get_file_as_string("res://data/town_kit.json"))
-	var o := Node3D.new(); o.position = Vector3(x, World.height(x, z) if y == INF else y, z); o.rotation.y = deg_to_rad(deg); w.add_child(o)
-	var e := {"kit": k, "label": label, "pos": o.position, "rot": o.rotation.y, "node": o, "roof": null, "spots": [], "doors": [], "size": kit[k].size}
-	var b := piece("town", k); if b: o.add_child(b)
-	var r := piece("town", k + "_roof"); if r: o.add_child(r); e.roof = r
-	for s in kit[k].spots:
-		var g := {"type": s[0], "pos": o.to_global(Vector3(s[1], s[3] if s[0] in ["lamp", "smoke", "fire"] else 0.05, -s[2])), "rot": o.rotation.y + (0.0 if s[0] in ["lamp", "smoke", "fire"] else s[3]), "user": null}
-		e.spots.append(g)
-	for d in kit[k].doors: e.doors.append(o.to_global(Vector3(d[0], 0, -d[1])))
+static func place(w: Node3D, k: String, x: float, z: float, deg: float, label := "", y := INF, now := false) -> Dictionary:
+	if kit.is_empty(): kit = JSON.parse_string(FileAccess.get_file_as_string("res://data/town_kit.json")); kit.merge(JSON.parse_string(FileAccess.get_file_as_string("res://data/world_kit.json")))
+	var o := Node3D.new(); o.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(deg)), Vector3(x, World.height(x, z) if y == INF else y, z)); w.add_child(o); var X := o.transform
+	var e := {"kit": k, "label": label, "pos": X.origin, "rot": deg_to_rad(deg), "node": o, "roof": null, "spots": [], "doors": [], "size": kit[k].size, "on": false, "see": BIG.get(k, 700.0 if kit[k].size[0] > 0.0 or k in ["围墙", "城门", "石墙", "石门", "礁墙", "礁门", "木栅"] else 260.0)}
+	for s in kit[k].spots: e.spots.append({"type": s[0], "pos": X * Vector3(s[1], s[3] if s[0] in ["lamp", "smoke", "fire"] else 0.05, -s[2]), "rot": e.rot + (0.0 if s[0] in ["lamp", "smoke", "fire"] else s[3]), "user": null})
+	for d in kit[k].doors: e.doors.append(X * Vector3(d[0], 0, -d[1]))
 	e.solids = []
-	for q in kit[k].boxes: e.solids.append([o.to_global(Vector3(q[0], q[2], -q[1])), o.rotation.y + q[6], q[3] * 0.5, q[4] * 0.5, q[5]])
-	solids.append_array(e.solids)
-	placed.append(e); return e
+	for q in kit[k].boxes: e.solids.append([X * Vector3(q[0], q[2], -q[1]), e.rot + q[6], q[3] * 0.5, q[4] * 0.5, q[5]])
+	for q in e.solids: add_solid(q)
+	placed.append(e); by.get_or_add(k, []).append(e); if label != "" and label != k: by.get_or_add(label, []).append(e)
+	if now: wake(e)
+	return e
+static func forget(e: Dictionary) -> void:
+	placed.erase(e); by[e.kit].erase(e); if e.label != "" and e.label != e.kit: by[e.label].erase(e)
+
+## 走近了才生成模型，走远了收掉
+static func wake(e: Dictionary) -> void:
+	if e.on: return
+	e.on = true; var o: Node3D = e.node; var k: String = e.kit
+	var file := "town" if not scenes.has("world") or not has_piece("world", k) else "world"
+	var b := piece(file, k); if b: o.add_child(b)
+	var r := piece(file, k + "_roof"); if r: o.add_child(r); e.roof = r
+static func sleep(e: Dictionary) -> void:
+	e.on = false; e.roof = null
+	for c in e.node.get_children(): c.queue_free()
+static func has_piece(file: String, n: String) -> bool: return names.has(file + n)
+static var names := {}
+static func open(file: String) -> void:
+	if scenes.has(file): return
+	scenes[file] = load("res://models/%s.glb" % file).instantiate()
+	for c in scenes[file].find_children("*", "", true, false): names[file + c.name] = true
+static func stream(c: Vector3, wide: float, all := false) -> void:
+	var made := 0
+	for e in placed:
+		var d := Vector2(e.pos.x - c.x, e.pos.z - c.z).length(); var see: float = e.see + wide
+		if not e.on and d < see and (made < 6 or all): wake(e); made += 1; if G.root and G.root.get("fx"): G.root.add_lights(e)
+		elif e.on and d > see * 1.25 + 40.0: sleep(e); G.root.drop_lights(e)
 
 static func build(w: World) -> void:
-	placed.clear(); solids.clear()
+	placed.clear(); cells.clear(); by.clear(); places.clear(); stacks.clear(); open("town"); open("world")
 	var s: Node3D = load("res://models/ship.glb").instantiate(); Mats.apply(s); w.add_child(s)
 	var dir := (SHIP_STERN - SHIP_BOW).normalized()
 	s.basis = Basis(dir, Vector3.UP, dir.cross(Vector3.UP)) * Basis(Vector3.RIGHT, 0.075) * Basis(Vector3.BACK, -0.035)
@@ -59,11 +106,11 @@ static func build(w: World) -> void:
 	for t in WELLS:
 		place(w, "卤井", t[1], t[2], t[3], t[0]); var a := deg_to_rad(t[3]); var at := func(x: float, z: float) -> Vector2: return Vector2(t[1], t[2]) + Vector2(x, z).rotated(-a)
 		for q in [["帐篷", 7, -5, 40], ["货堆", -5, 3, 0], ["灯柱", 3, 4, 0], ["桶堆", 5, 2, 0], ["雪橇", -6, -4, 70]]: var v: Vector2 = at.call(q[1], q[2]); place(w, q[0], v.x, v.y, t[3] + q[3])
-	_walls(w); _nature(w); _water(w)
+	_walls(w); _nature(w); _water(w); _wide(w)
 	var d2 := Vector2(dir.x, dir.z); var ang := atan2(-dir.z, dir.x)
 	for i in 62:   # 船身：两舷各一排，中段朝城的一侧敞着
 		var c2 := Vector2(SHIP_BOW.x, SHIP_BOW.z) + d2 * (i * 5.0 + 2.5); var half := 17.0 * minf(1.0, (i * 5.0 + 6.0) / 70.0) ; var open_side := i > 16 and i < 38; var nr := d2.orthogonal() * -1.0 if d2.orthogonal().y < 0 else d2.orthogonal()
-		var lo := -half; var hi := half if not open_side else -half + 3.0; var m := c2 + nr * (lo + hi) * 0.5; solids.append([Vector3(m.x, 0, m.y), ang, 2.6, (hi - lo) * 0.5, 30.0])
+		var lo := -half; var hi := half if not open_side else -half + 3.0; var m := c2 + nr * (lo + hi) * 0.5; add_solid([Vector3(m.x, 0, m.y), ang, 2.6, (hi - lo) * 0.5, 30.0])
 
 static func _walls(w: World) -> void:
 	for g in GATES:
@@ -79,12 +126,17 @@ static func rock_mat(kind: String) -> ShaderMaterial:
 	if Mats.cache.has(kind): return Mats.cache[kind]
 	var m := ShaderMaterial.new(); m.shader = load("res://shaders/rock.gdshader"); m.set_shader_parameter("ga", load("res://tex/ground_a.webp")); m.set_shader_parameter("gn", load("res://tex/ground_n.webp"))
 	if kind == "coral": m.set_shader_parameter("layer", 2.0); m.set_shader_parameter("scale", 1.1); m.set_shader_parameter("tint", Vector3(1.12, 1.06, 0.95)); m.set_shader_parameter("strata", 0.0); m.set_shader_parameter("saltiness", 0.35)
+	if kind == "shellrock": m.set_shader_parameter("layer", 1.0); m.set_shader_parameter("scale", 0.9); m.set_shader_parameter("tint", Vector3(1.45, 1.38, 1.36)); m.set_shader_parameter("strata", 0.0); m.set_shader_parameter("saltiness", 0.1)
+	if kind == "nodrock" or kind == "nodule": m.set_shader_parameter("layer", 3.0); m.set_shader_parameter("scale", 0.8); m.set_shader_parameter("tint", Vector3(0.22, 0.22, 0.25)); m.set_shader_parameter("strata", 0.0); m.set_shader_parameter("saltiness", 0.12)
+	if kind == "sulfur": m.set_shader_parameter("layer", 2.0); m.set_shader_parameter("scale", 0.7); m.set_shader_parameter("tint", Vector3(1.55, 1.32, 0.34)); m.set_shader_parameter("strata", 0.0); m.set_shader_parameter("saltiness", 0.12)
+	if kind == "sulfrock": m.set_shader_parameter("scale", 0.3); m.set_shader_parameter("tint", Vector3(1.35, 1.18, 0.58)); m.set_shader_parameter("saltiness", 0.35)
+	if kind == "ctree": m.set_shader_parameter("layer", 2.0); m.set_shader_parameter("scale", 0.35); m.set_shader_parameter("tint", Vector3(1.18, 0.90, 0.78)); m.set_shader_parameter("strata", 0.0); m.set_shader_parameter("saltiness", 0.45)
 	if kind == "stack": m.set_shader_parameter("scale", 0.05)
 	Mats.cache[kind] = m; return m
 
 static func _multi(w: Node3D, file: String, n: String, xf: Array[Transform3D], mat: String, vis: float) -> void:
 	if xf.is_empty(): return
-	if not scenes.has(file): scenes[file] = load("res://models/%s.glb" % file).instantiate()
+	open(file)
 	var src := scenes[file].find_child(n, true, false) as MeshInstance3D; var cellmap := {}
 	for x in xf: var c := Vector2i((x.origin / 80.0).floor().x, (x.origin / 80.0).floor().z); cellmap.get_or_add(c, []).append(x)
 	for c in cellmap:
@@ -110,7 +162,7 @@ static func _nature(w: World) -> void:
 		if k == "": continue
 		if not buckets.has(k): buckets[k] = [] as Array[Transform3D]
 		buckets[k].append(Transform3D(Basis(Vector3.UP, r.randf() * TAU) * Basis(Vector3.RIGHT, r.randf_range(-0.12, 0.12)) * Basis.from_scale(Vector3(s, s * r.randf_range(0.8, 1.2), s)), Vector3(p.x, y - 0.06, p.z)))
-		if s > 1.25 and not k.begins_with("tuft"): solids.append([Vector3(p.x, y, p.z), 0.0, s * 0.7, s * 0.7, 1.5])
+		if s > 1.25 and not k.begins_with("tuft"): add_solid([Vector3(p.x, y, p.z), 0.0, s * 0.7, s * 0.7, 1.5])
 	for k in buckets: _multi(w, "rocks" if k.begins_with("rock") else "nature", k, buckets[k], "rock" if k.begins_with("rock") else "coral", 90.0 if k.begins_with("tuft") else 210.0)
 	var big := {}
 	var spots := [Vector3(-420, 0, 210), Vector3(-455, 0, 238), Vector3(530, 0, 60), Vector3(560, 0, 95), Vector3(180, 0, -470), Vector3(500, 0, 420), Vector3(-560, 0, -120), Vector3(120, 0, 520), Vector3(225, 0, -505)]
@@ -118,10 +170,25 @@ static func _nature(w: World) -> void:
 	for p in spots:
 		var k := "stack%d" % (r.randi() % 5); var s := r.randf_range(0.7, 1.4) * (1.0 if p.length() < 750 else 1.7)
 		var y: float = World.height(p.x, p.z) if absf(p.x) < 639 and absf(p.z) < 639 else 6.0
+		if p.length() > 749: continue   # 远处的石柱改由大地图统一摆放
 		if not big.has(k): big[k] = [] as Array[Transform3D]
 		big[k].append(Transform3D(Basis(Vector3.UP, r.randf() * TAU) * Basis.from_scale(Vector3(s, s * r.randf_range(0.8, 1.25), s)), Vector3(p.x, y - 1.5, p.z)))
-		if p.length() < 750: solids.append([Vector3(p.x, y, p.z), 0.0, 10.0 * s, 10.0 * s, 30.0])
+		if p.length() < 750: add_solid([Vector3(p.x, y, p.z), 0.0, 10.0 * s, 10.0 * s, 30.0])
 	for k in big: _multi(w, "nature", k, big[k], "stack", 6000.0)
+
+## 城外的城镇、残船、资源点，全部来自 data/world.json
+static func _wide(w: World) -> void:
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world.json")); roads = d.roads
+	places["横舟"] = {"name": "横舟", "pos": SQUARE, "r": 105.0, "fac": "盐政司"}; places["拆船营"] = {"name": "拆船营", "pos": CAMP, "r": 55.0, "fac": "拆船帮"}; places["哑灯塔"] = {"name": "哑灯塔", "pos": RUIN, "r": 45.0, "fac": ""}
+	for n in d.places:
+		var q: Dictionary = d.places[n]; places[n] = {"name": n, "pos": Vector3(q.x, World.height(q.x, q.z), q.z), "r": float(q.r), "fac": q.fac}
+		for t in q.pieces: place(w, t[0], t[1], t[2], t[3], t[4], t[5] if t.size() > 5 else INF)
+	for t in d.wild: place(w, t[0], t[1], t[2], t[3], t[4])
+	var big := {}
+	for t in d.stacks:
+		var y := World.height(t[0], t[1]); var s: float = t[2]; add_solid([Vector3(t[0], y, t[1]), 0.0, 9.0 * s, 9.0 * s, 30.0])
+		big.get_or_add("stack%d" % t[3], [] as Array[Transform3D]).append(Transform3D(Basis(Vector3.UP, deg_to_rad(t[4])) * Basis.from_scale(Vector3(s, s, s)), Vector3(t[0], y - 2.5, t[1])))
+	for k in big: _multi(w, "nature", k, big[k], "stack", 7000.0)
 
 static func in_town(p: Vector3, m := 0.0) -> bool:
 	var q := Vector2(p.x, p.z); var poly := PackedVector2Array(WALL)

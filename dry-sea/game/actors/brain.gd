@@ -80,7 +80,7 @@ func on_death(by: Actor) -> void:
 	elif by and by.mine():
 		G.stats["杀"] += 1
 		if G.facs.has(a.p.faction): G.root.crime(by, a, "杀人")
-	G.root.director.on_death(a, by)
+	G.root.director.on_death(a.p, a.position, by)
 func fighter() -> bool: return a.p.role in ["兵", "头目", "守卫", "匪", "提举", "护卫"] or a.p.race == "背船蟹"
 func flee(from: Actor) -> void:
 	act = {"k": "逃", "t": 9.0}

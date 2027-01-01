@@ -41,8 +41,7 @@ func _process(dt: float) -> void:
 	if follow:
 		if is_instance_valid(follow): target = target.lerp(follow.position, 1.0 - exp(-dt * 5.0))
 		else: follow = null
-	target.x = clampf(target.x, -630, 630)
-	target.z = clampf(target.z, -630, 630)
+	_leash()
 	target.y = lerpf(target.y, maxf(World.height(target.x, target.z), Mover.water_y), 1.0 - exp(-dt * 6.0))
 	dist = lerpf(dist, want, 1.0 - exp(-dt * 8.0))
 	pitch = clampf(lerpf(0.16, 0.98, smoothstep(3.0, 95.0, dist)) + tilt, 0.04, 1.45)
@@ -53,6 +52,23 @@ func _process(dt: float) -> void:
 	amp = maxf(0.0, amp - dt * 0.9)
 	cam.position = q
 	cam.look_at(at + Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * amp * 0.6)
+## 镜头只能看到自己人附近；队伍在中央时，整片中央都能看
+func _leash() -> void:
+	target.x = clampf(target.x, -World.EDGE, World.EDGE)
+	target.z = clampf(target.z, -World.EDGE, World.EDGE)
+	if locked or G.root == null or G.root.far == null: return
+	if G.root.far.heart and maxf(absf(target.x), absf(target.z)) < 640.0: return
+	var best := Vector3.INF
+	var bd := INF
+	for p in G.us():
+		var a := G.act(p.id)
+		if a and a.flat(target) < bd:
+			bd = a.flat(target)
+			best = a.position
+	if bd < INF and bd > 400.0:
+		var d := Vector2(target.x - best.x, target.z - best.z).limit_length(400.0)
+		target.x = best.x + d.x
+		target.z = best.z + d.y
 func input(e: InputEvent) -> bool:
 	if e is InputEventMouseButton:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP and e.pressed:

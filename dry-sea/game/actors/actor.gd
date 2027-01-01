@@ -46,6 +46,7 @@ var speech := ""
 var speech_t := 0.0
 var play_dead := false
 var drop_t := 0.0
+var n_wait := 0
 
 func setup(who: Person) -> void:
 	p = who
@@ -131,6 +132,14 @@ func halt() -> void:
 ## 由 Mover 按每帧预算调用
 func leg() -> void:
 	if via.is_empty(): return
+	if not Nav.ready(position) or not Nav.ready(via[0]):   # 前面那一块还没载入，等一等再走
+		if not far or n_wait < 90:
+			Nav.want(position, 1)
+			Nav.want(via[0], 0)
+			n_wait += 1
+			Mover.want(self)
+			return
+	n_wait = 0
 	var t: Vector3 = via.pop_front()
 	path = Nav.path(position, t)
 	pi = 1 if path.size() > 1 else 0
@@ -204,7 +213,7 @@ func step(dt: float) -> void:
 	position.y = lerpf(position.y, Nav.floor_y(position), 1.0 if far else minf(1.0, dt * 14.0))
 	speed_now = lerpf(speed_now, v if moving else 0.0, minf(1.0, dt * 8.0))
 	if moving and v > 0.0 and st != S.FIGHT: turn(atan2(want.x, want.z), dt)
-	if moving:
+	if moving and n_wait == 0:
 		stuck += dt
 		if stuck > 2.0:
 			var got := last.distance_to(position)

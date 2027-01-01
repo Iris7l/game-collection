@@ -8,6 +8,8 @@ static func want(a: Actor) -> void:
 	if not queue.has(a): queue.append(a)
 static func pump(us := 2500) -> void:
 	var t := Time.get_ticks_usec()
-	while queue and Time.get_ticks_usec() - t < us:
+	var k := queue.size()
+	while queue and k > 0 and Time.get_ticks_usec() - t < us:
+		k -= 1
 		var a: Actor = queue.pop_front()
 		if is_instance_valid(a) and a.moving and a.path.is_empty(): a.leg()
