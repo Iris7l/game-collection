@@ -16,6 +16,7 @@
 | 深海拾遗馆 (Deep Sea Museum) | 增量游戏 | [网页在线玩](https://iris7l.github.io/game-collection/deep-sea-museum/) | [deep-sea-museum](deep-sea-museum/) |
 | 拉一把 (One More Pull) | 3D 老虎机自走棋，类似 Slotbound | [网页在线玩](https://iris7l.github.io/game-collection/one-more-pull/) | [one-more-pull](one-more-pull/) |
 | 惊叫俱乐部 (Fright Club) | 3D 自走棋与布阵，类似云顶之弈和酒馆战棋 | [网页在线玩](https://iris7l.github.io/game-collection/fright-club/) | [fright-club](fright-club/) |
+| 谢绝参观 (No Visitors) | 3D 塔防，类似气球塔防 6 加王国保卫战 | [网页在线玩](https://iris7l.github.io/game-collection/no-visitors/) | [no-visitors](no-visitors/) |
 | 桌上小镇 (Tabletop Town) | 3D 叠卡经营，类似 Stacklands | [网页在线玩](https://iris7l.github.io/game-collection/tabletop-town/) | [tabletop-town](tabletop-town/) |
 | ROCK ALL NIGHT 1.0.3 | 横版动作肉鸽，类似霓虹深渊 | [网页在线玩](https://iris7l.github.io/game-collection/rock-all-night/) | [rock-all-night](rock-all-night/) |
 | 窃火 (Fire Thief) | 3D 俯视角动作肉鸽，类似哈迪斯加挺进地牢 | [网页在线玩](https://iris7l.github.io/game-collection/fire-thief/) | [fire-thief](fire-thief/) |

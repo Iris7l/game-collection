@@ -1,0 +1,4 @@
+import * as D from '../js/data.js'; import {MAPS} from '../js/maps.js'; import * as T from '../js/text.js'; const o=[]; const p=(a,b)=>o.push(`[${a}] ${b}`);
+for(const k in T.RADIO)p('台词/'+T.RADIO[k][1],T.RADIO[k][2]); for(const k in T.LINES)p('台词/'+T.LINES[k][1],T.LINES[k][2]); for(const k in T.LOSE_HEAD)p('报纸',T.LOSE_HEAD[k].join('｜')); for(const k in T.ADVICE)p('失败建议',T.ADVICE[k]); T.COACH.forEach(c=>p('教学',c.t)); MAPS.forEach(m=>p('地图',m.n+'：'+m.d));
+for(const k in D.ENEMIES)p('游客',D.ENEMIES[k].n+'：'+D.ENEMIES[k].d); for(const k in D.TOWERS){const t=D.TOWERS[k];p('怪物',t.n+'：'+t.d);t.paths.forEach(q=>q.t.forEach(u=>p('升级/'+t.n+'/'+q.n,u.n+'：'+u.d)));} for(const l of [D.RUMORS,D.BADGES,D.REACTIONS,Object.values(D.MODES),Object.values(D.DIFFS),Object.values(D.HERO.skills)])l.forEach(r=>p('说明',r.n+'：'+r.d));
+console.log(o.join('\n'));

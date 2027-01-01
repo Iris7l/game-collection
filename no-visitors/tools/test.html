@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><base href="../"><style>body{margin:0;overflow:hidden}canvas{display:block}</style><script type="importmap">{"imports":{"three":"./js/three.module.js"}}</script></head><body><canvas id="c"></canvas><script type="module">
+import {View,loadModels} from './js/view.js'; import {Sim} from './js/sim.js'; import {MAPS} from './js/maps.js'; import {ENEMIES,TOWER_IDS} from './js/data.js'; import {spawnTest} from './tools/spawn.js';
+const p=new URLSearchParams(location.search); await loadModels(); const v=new View(document.getElementById('c'),'high'); const s=new Sim(MAPS[+p.get('m')||0],'normal',[],1); v.load(s); window.v=v;window.s=s; const ui={speed:1};
+if(p.get('mode')==='line') spawnTest(s,v,ui); window.adv=n=>{for(let i=0;i<n;i++){s.step();v.handle(s.ev);s.ev.length=0;} v.frame(n/30,ui);}; window.ui=ui; v.frame(.016,ui); window.ready=1;
+</script></body></html>
