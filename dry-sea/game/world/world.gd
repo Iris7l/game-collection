@@ -24,9 +24,26 @@ func _init() -> void:
 	inst = self
 	if heights.is_empty(): heights = FileAccess.get_file_as_bytes("res://data/height.bin").to_float32_array()
 	if wide.is_empty():
-		var im := Image.new(); im.load_png_from_buffer(FileAccess.get_file_as_bytes("res://data/world_h.bin")); wide = im.get_data()
+		wide = _unfold(FileAccess.get_file_as_bytes("res://data/world_h.bin"))
 		bio = Image.new(); bio.load_png_from_buffer(FileAccess.get_file_as_bytes("res://data/world_bio.bin"))
 
+## 高度图按 64 行一条存成差值，装起来小一半。各条互不相干，分给几个线程一起还原
+static func _unfold(src: PackedByteArray) -> PackedByteArray:
+	var n := src.decode_u32(4); var rows := src.decode_u32(8); var m := ceili(float(n) / rows); var out := []; out.resize(m); var big := 12 + m * 4 + n * n; var from := []
+	for i in m: from.append(big); big += src.decode_u32(12 + i * 4)
+	var job := func(k: int) -> void:
+		var i := 12 + m * 4 + k * rows * n; var esc: int = from[k]; var h := mini(rows, n - k * rows); var o := PackedByteArray(); o.resize(h * n * 2); var last := PackedInt32Array(); last.resize(n); var w := 0
+		for y in h:
+			var run := 0
+			for x in n:
+				var d := src.decode_s8(i); i += 1
+				if d == -128: d = src.decode_s32(esc); esc += 4
+				run += d; var v := last[x] + run; last[x] = v; o.encode_u16(w, v); w += 2
+		out[k] = o
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(job, m, -1, true))
+	var all := PackedByteArray()
+	for o in out: all.append_array(o)
+	return all
 ## 任意位置的地面高度，双线性插值
 static func height(x: float, z: float) -> float:
 	if absf(x) >= 639.0 or absf(z) >= 639.0:

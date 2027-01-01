@@ -41,7 +41,7 @@ const TOWN := {
 	"剖坞": {"见": "十几条船并排搁在沙地上，有的只剩下骨架，锤声隔着很远就能听见。这里是剖坞，拆船帮真正的老家。", "人": 9,
 		"价": {"废铁": 0.45, "铁": 0.65, "木料": 0.5, "食": 1.35, "盐": 1.45, "药": 1.2, "灯胶": 1.35}, "货": ["废铁", "铁锭", "木料", "粗布", "绷带"],
 		"闲": ["先看清楚头顶再走路，上面的人拆下什么，从来不喊第二声。", "你脚下踩的那块铁板，原来是一条船的名字，现在已经没人认得出来了。", "横舟那条船迟早也要拆的，就看谁先动手。"]},
-	"沉灯": {"见": "裂谷边上亮着一片青绿色的灯，灯下的屋子都盖着旧帆布。这里是沉灯，渊民把它叫作家。", "人": 9,
+	"沉灯": {"见": "裂谷边上亮着一片青绿色的灯，灯下的屋子都盖着旧帆布。这里是沉灯，渊民世代住在这里。", "人": 9,
 		"价": {"灯胶": 0.5, "粗布": 1.35, "铁": 1.4, "木料": 1.6, "食": 1.15, "黑豆": 1.5}, "货": ["灯胶", "口粮", "药膏", "绷带"],
 		"闲": ["灯一年四季都亮着。你要是夜里迷了路，朝着绿光走就不会错。", "我们的眼睛怕太阳，白天和你说话要是眯着眼，不是看不起你。", "谷底的水从来没有干过，只是没有人愿意下去看第二次。"]},
 	"高脚寮": {"见": "泥滩上立着许多木桩，屋子都架在半人高的台子上，晾着成排的草束。这里是高脚寮。", "人": 8,
@@ -130,10 +130,17 @@ static func chief_of(f: String) -> bool: return CHIEF.has(f)
 ## 找一块没有房子的空地：从给定的点往外绕着找
 static func clear(at: Vector3, m := 2.5) -> Vector3:
 	var l := Region.placed.filter(func(e): return e.size[0] > 0.0 and Far.flat(e.pos, at) < 70.0)
+	var tall := Region.solids_near(at, 40.0).filter(func(t): return t[4] > 6.0)
 	for i in 60:
 		var q := at + Vector3(sin(i * 2.4), 0, cos(i * 2.4)) * sqrt(i) * 3.4
+		var y := World.height(q.x, q.z)
+		if [Vector3(2, 0, 0), Vector3(-2, 0, 0), Vector3(0, 0, 2), Vector3(0, 0, -2)].any(func(o): return absf(World.height(q.x + o.x, q.z + o.z) - y) > 1.2): continue   # 陡坡上站不住人
+		if tall.any(func(t): return _within(q, t, 1.5)): continue
 		if not l.any(func(e): var v: Vector3 = (q - e.pos).rotated(Vector3.UP, -e.rot); return absf(v.x) < e.size[0] * 0.5 + m and absf(v.z) < e.size[1] * 0.5 + m): return World.on_ground(q)
 	return World.on_ground(at)
+static func _within(q: Vector3, t: Array, m: float) -> bool:
+	var v: Vector3 = (q - t[0]).rotated(Vector3.UP, -t[1])
+	return absf(v.x) < t[2] + m and absf(v.z) < t[3] + m
 static func settle(d: Director) -> void:
 	for f in FACS:
 		if not G.facs.has(f):
@@ -163,6 +170,8 @@ static func settle(d: Director) -> void:
 		var at := pos_of(c[0])
 		var hall: Array = {"叠礁寨": Region.found("礁塔"), "沉灯": Region.found("沉灯堂"), "观潮台": Region.found("观潮塔"), "硫场": Region.found("押工社账房"), "十字埠": Region.found("过路大帐")}[c[0]]
 		if hall: at = hall[0].pos + Vector3(sin(hall[0].rot), 0, cos(hall[0].rot)) * (maxf(hall[0].size[1], 7.0) * 0.5 + 6.5)
+		if c[0] == "观潮台": at = hall[0].pos + Vector3(-11.5, 0, -6)   # 塔前是悬空的一角，人只能站在西侧的山脊上
+		at = clear(at)
 		var x := d.make(f, "头目", c[3], c[4], c[5], at, "", c[1], c[2])
 		x.leader = true
 		x.origin = "首领"
@@ -186,7 +195,7 @@ static func settle(d: Director) -> void:
 				x.skill["锻造"] = 52.0
 				x.skill["力量"] = 38.0
 		for i in int(TOWN[n].get("人", 0)):
-			var x := d.make(pl.fac, "百姓", r.randf_range(4, 12), "徒手", "布", pl.pos + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * pl.r * 0.5)
+			var x := d.make(pl.fac, "百姓", r.randf_range(4, 12), "徒手", "布", clear(pl.pos + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * pl.r * 0.5))
 			x.work = ["闲逛", "做饭", "逛店", "串门"][i % 4]
 			_race(x, pl.fac if RACE.has(pl.fac) else n)
 	for t in [["驮甲兽", 4, [Vector3(1180, 0, 1560), Vector3(1000, 0, 1180), Vector3(1560, 0, 1080)]], ["旱鳅", 4, [Vector3(2250, 0, 1800), Vector3(2720, 0, 1720), Vector3(2250, 0, 2250), Vector3(2980, 0, 2150)]], ["旱鳅", 3, [Vector3(2150, 0, -2600), Vector3(1700, 0, 1500)]],

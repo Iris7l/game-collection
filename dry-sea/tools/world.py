@@ -33,6 +33,14 @@ ROADS = {
     '渊路': [(1350, 1300), (1560, 800), (1600, 300), (1660, -120)], '林路': [(1350, 1300), (1300, 1800), (1500, 2350), (950, 2520), (300, 2600)], '南路': [(-470, 60), (-640, 420), (-700, 760), (-560, 985), (-480, 1300), (-250, 1900), (300, 2600)],
     '岸路': [(300, 2600), (-350, 2540), (-900, 2380), (-1500, 2450), (-1680, 2560), (-1720, 2800), (-1790, 3080), (-1960, 2960)], '港路': [(-1900, 60), (-2250, 480), (-2700, 900), (-3050, 1230), (-2860, 1520), (-2640, 1880)], '崖路': [(-2640, 1880), (-2550, 2250), (-2250, 2600), (-1960, 2960)]}
 ROADS = {k: curve(v, 10) for k, v in ROADS.items()}
+def fold(v, path, R=64):
+    """高度存成差值：每条 64 行，差值放进一个字节，放不下的另存。world.gd 的 _unfold 负责还原"""
+    import struct; A, B, n = [], [], v.shape[0]
+    for s in range(0, n, R):
+        b = v[s:s + R]; d = np.diff(b - np.vstack([np.zeros((1, n), 'i4'), b[:-1]]), axis=1, prepend=0).ravel(); big = abs(d) > 127
+        A.append(np.where(big, -128, d).astype('i1').tobytes()); B.append(d[big].astype('<i4').tobytes())
+    open(path, 'wb').write(struct.pack('<III', 0x31484557, n, R) + b''.join(struct.pack('<I', len(x)) for x in B) + b''.join(A) + b''.join(B))
+
 def bio(x, z):
     """各地貌的权重。边界被大尺度噪声揉过，不露圆形"""
     wx = x + fbm(x, z, 900, 3, 2) * 520; wz = z + fbm(x, z, 900, 3, 5) * 520
@@ -138,7 +146,7 @@ if __name__ == '__main__':
         C = np.clip(tint * .6, 0, 1); C = C * (1 - .3 * damp[..., None]); C = C * (1 - mir[..., None] * .5) + np.array([.75, .82, .88]) * mir[..., None] * .5; C[H < -12.6] = (.08, .16, .2); C = shade(H, st, C); C[road > .5] *= [1.25, 1.0, .75]
         Image.fromarray((C * 255).astype('u1')).save(sys.argv[2]); gz, gx = np.gradient(H, st); print('高', H.min(), H.max(), '陡坡', (np.hypot(gx, gz) > .85).mean()); print({k: round(v, 1) for k, v in zip(PLACES, HEIGHT.values())})
     if sys.argv[1] == '地形':
-        H, _, _, _ = raster(2); u = np.clip((H + ZERO) * Q, 0, 65535).round().astype('<u2'); lo = (u & 255).astype('u1'); hi = (u >> 8).astype('u1'); Image.fromarray(np.dstack([lo, hi]), 'LA').save(DATA / 'world_h.bin', format='PNG', optimize=True); print('高度图', (DATA / 'world_h.bin').stat().st_size >> 10, 'KB')
+        H, _, _, _ = raster(2); u = np.clip((H + ZERO) * Q, 0, 65535).round().astype('<u2'); fold(u.astype('i4'), DATA / 'world_h.bin'); print('高度图', (DATA / 'world_h.bin').stat().st_size >> 10, 'KB')
         np.save('/tmp/claude-0/s/054929613457/scratchpad/w/H.npy', H); H, w, rd, cl = raster(4); tint, sand, coral, damp, road, mir, rip, wl = maps(H, w, rd, cl, 4); I = lambda *c: Image.fromarray((np.clip(np.dstack(c), 0, 1) * 255).astype('u1'))
         I(sand, coral, damp).save(TEX / 'world_a.webp', quality=82, method=6); I(road, mir, rip).save(TEX / 'world_b.webp', quality=86, method=6); I(*[tint[..., i] * .5 for i in range(3)]).resize((1025, 1025), Image.BOX).save(TEX / 'world_t.webp', quality=90, method=6)
         Image.fromarray(wl.argmax(0).astype('u1')[::4, ::4]).save(DATA / 'world_bio.bin', format='PNG', optimize=True); print([(p.name, p.stat().st_size >> 10) for p in (TEX / 'world_a.webp', TEX / 'world_b.webp', TEX / 'world_t.webp', DATA / 'world_bio.bin')])

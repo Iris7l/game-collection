@@ -12,6 +12,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	match what:
 		"都": _all(m)
+		"门": await _doors(m)
 		"走": await _walk(m)
 		"推": _far(m)
 		"档": await _save(m)
@@ -95,3 +96,25 @@ func _taken(m: Main) -> void:
 	ok(x.p.caged != "", "被带走 " + x.p.caged); var f0: float = x.p.skill["力量"]; x.p.captive_days = 4.96; m.cam.target = x.position; m.arrive()
 	for i in 400: m.advance(0.3); G.day += 0.0125; if i % 40 == 0: await get_tree().process_frame
 	ok(x.p.caged == "", "五天后放出来 " + x.p.note); ok(x.p.skill["力量"] > f0, "力量 %.1f -> %.1f" % [f0, x.p.skill["力量"]])
+
+func _doors(m: Main) -> void:   # 各处的店家、床和牢房都走得到
+	Nav.heart(false); var shut := []; var n := 0
+	var av := OS.get_cmdline_user_args(); var i := -1
+	for pn in Region.places:
+		var p: Dictionary = Region.places[pn]
+		if p.pos.length() < 800.0: continue
+		i += 1
+		if i % 3 != int(av[1]): continue
+		for c0 in Nav.used: Nav.used[c0] = -999.0
+		Nav.trim(); var t1 := Time.get_ticks_msec()
+		m.cam.target = p.pos; Nav.hurry(p.pos, 3 if p.r > 90.0 else 2); var c := Nav.snap(World.on_ground(p.pos + Vector3(0, 0, p.r + 25.0)))
+		var k := 0
+		for x in G.people.values():
+			if Far.flat(x.home, p.pos) > p.r + 40.0 or x.faction == "兽": continue
+			n += 1; k += 1
+			var g := Nav.snap(x.home); var q := Nav.path(c, g)
+			if q.is_empty() or q[-1].distance_to(g) > 2.0 or Far.flat(g, x.home) > 3.0: shut.append([pn, x.name, x.work, x.home.round(), snappedf(Far.flat(g, x.home), .1)])
+		print("图 ", pn, " 人 ", k, " 用时 ", Time.get_ticks_msec() - t1)
+		await get_tree().process_frame
+	for l in shut: print("图 走不到 ", l)
+	ok(shut.is_empty(), "%d 个人的位置都走得到" % n)

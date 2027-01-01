@@ -49,9 +49,20 @@ func _process(dt: float) -> void:
 	var at := target + Vector3(0, 1.45, 0)
 	var q := at + off
 	q.y = maxf(q.y, World.height(q.x, q.z) + 0.7)
+	for t in _tall(q):   # 别让镜头钻进高塔里，往人这边收
+		for k in 24:
+			if q.y > t[0].y + t[4] + 1.0 or not Realm._within(q, t, 1.0): break
+			q = at + off * (1.0 - (k + 1) * 0.04)
 	amp = maxf(0.0, amp - dt * 0.9)
 	cam.position = q
 	cam.look_at(at + Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * amp * 0.6)
+var near_at := Vector3.INF
+var near_l := []
+func _tall(q: Vector3) -> Array:
+	if near_at.distance_squared_to(q) > 100.0:
+		near_at = q
+		near_l = Region.solids_near(q, 22.0).filter(func(t): return t[4] > 7.0)
+	return near_l
 ## 镜头只能看到自己人附近；队伍在中央时，整片中央都能看
 func _leash() -> void:
 	target.x = clampf(target.x, -World.EDGE, World.EDGE)

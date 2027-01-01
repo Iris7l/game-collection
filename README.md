@@ -28,7 +28,7 @@
 | 全损 (TOTAL LOSS) 2.1.0 | 3D 俯视角动作射击，类似迈阿密热线 | [下载 Mac 版](https://iris7l.github.io/game-collection/total-loss/) | [total-loss](total-loss/) |
 | 岚道 (Landao) 1.0.1 | 3D 写实赛车，类似极限竞速：地平线 | [下载 Mac 版](https://iris7l.github.io/game-collection/landao/) | [landao](landao/) |
 | 梯潮港夜班当铺 (NOCTURNE) 1.3.0 | 夜班当铺经营 | [下载 Mac 版](https://github.com/Iris7l/game-collection/raw/main/nocturne/NOCTURNE-1.3.0-macOS.zip) | [nocturne](nocturne/) |
-| 枯海 (Dry Sea) 0.1.4 | 开放世界小队沙盒，类似 Kenshi，制作中 | [下载 Mac 版](https://github.com/Iris7l/game-collection/tree/main/dry-sea#下载) | [dry-sea](dry-sea/) |
+| 枯海 (Dry Sea) 0.2.0 | 开放世界小队沙盒，类似 Kenshi，制作中 | [下载 Mac 版](https://github.com/Iris7l/game-collection/tree/main/dry-sea#下载) | [dry-sea](dry-sea/) |
 | BLAST OUT! | 平台击飞对战 | [网页在线玩](https://iris7l.github.io/game-collection/blast-out/) | [blast-out](blast-out/) |
 | GOLD RUSH PARTY! | 黄金矿工 | [网页在线玩](https://iris7l.github.io/game-collection/gold-rush-party/) | [gold-rush-party](gold-rush-party/) |
 

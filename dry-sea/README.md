@@ -1,19 +1,35 @@
 # 枯海
 
-单人开放世界小队沙盒，正在制作。目前是第一块区域：搁浅巨轮里的横舟城、城外一平方公里的盐原与裂谷、拆船帮营地和哑灯塔遗址。
+单人开放世界小队沙盒，正在制作。世界八公里见方，有十二种地貌、二十多处城镇、村落、营地和遗迹。
 
 ![横舟城外的一场混战](shots/战斗.jpg)
 
 ## 下载
 
-- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.4-macOS-AppleSilicon.tar.xz)
-- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.1.4-macOS-Intel.tar.xz)
+- [Apple 芯片的 Mac（M1 及以后）](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.2.0-macOS-AppleSilicon.tar.xz)
+- [Intel 芯片的 Mac](https://github.com/Iris7l/game-collection/raw/main/dry-sea/KuHai-0.2.0-macOS-Intel.tar.xz)
 
 双击压缩包解开，得到「枯海」。这个版本没有经过 Apple 公证，第一次打开会被拦下。到「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」。
 
 第一次进游戏要准备画面，会比之后慢。存档在 `~/Library/Application Support/Godot/app_userdata/枯海/`。
 
 ![横舟的集市](shots/集市.jpg)
+
+## 0.2.0 改了什么
+
+- 世界扩大到八公里见方：盐原之外有沙海、珊瑚林、硫磺地、泥滩、草甸、旧岸和终年不见底的裂谷，商路把各处连在一起。
+- 新增五个势力：礁盟、渊下、守潮会、押工社和流匪。各有各的城、首领、规矩和衣着，触犯押工社的人会被带去硫场做工，期满才放。
+- 各地有自己的店家、大夫、铁匠和客店，物价也不一样。同一种货卖得太多就会跌价，过几天才恢复。店家会指路，也会托人捎东西。
+- 商队、巡队和劫匪在世界里自己走动。没有人看见的地方，他们照样赶路、交手、受伤和死去，消息会传到你这里。
+- 新增两种野兽：驮甲兽性情温顺，常跟着商队驮货；旱鳅住在泥滩，成群扑咬。
+- 地图可以缩放和拖动，到过的地方会记下名字。
+- 旧存档可以接着玩，新的地方和人会自动补上。
+
+![叠礁寨](shots/叠礁寨.jpg)
+
+![十字埠](shots/十字埠.jpg)
+
+![沉灯](shots/沉灯.jpg)
 
 ## 0.1.4 改了什么
 

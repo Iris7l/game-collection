@@ -59,11 +59,14 @@ static func start(world: World3D) -> void:
 		for i in w.cost.size(): graph.connect_points(w.a[i], w.b[i]); graph.cost[Vector2i(w.a[i], w.b[i])] = w.cost[i]
 ## 等后台把地图算完再往下走，免得头几步查不到路。不能临时关掉后台计算，关过一次以后新载入的块就再也并不进来
 static func _sync() -> void:
-	var was := NavigationServer3D.map_get_iteration_id(map); var t := Time.get_ticks_msec()
-	while Time.get_ticks_msec() - t < 4000:
-		NavigationServer3D.map_force_update(map)
-		if NavigationServer3D.map_get_iteration_id(map) != was: return
-		OS.delay_msec(4)
+	var t := Time.get_ticks_msec()
+	for k in 2:   # 第一遍可能是放块之前就开了头的，第二遍才算数
+		var was := NavigationServer3D.map_get_iteration_id(map)
+		nudge = not nudge; NavigationServer3D.map_set_edge_connection_margin(map, 0.601 if nudge else 0.6)
+		while Time.get_ticks_msec() - t < 6000:
+			NavigationServer3D.map_force_update(map)
+			if NavigationServer3D.map_get_iteration_id(map) != was: break
+			OS.delay_msec(4)
 static func _put(c: Vector2i, nm: NavigationMesh) -> void:
 	if not regions.has(c): regions[c] = NavigationServer3D.region_create(); NavigationServer3D.region_set_use_async_iterations(regions[c], false); NavigationServer3D.region_set_map(regions[c], map)
 	NavigationServer3D.region_set_navigation_mesh(regions[c], nm); version += 1; touched = Time.get_ticks_msec()

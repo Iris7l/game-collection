@@ -70,7 +70,7 @@ if __name__ == '__main__':
     damp = np.clip(np.maximum(ss(1.6, .3, H) * .8, ss(-8, -12, H)), 0, 1); road = ss(4.2, 1.2, rd + fbm(X, Z, 9, 2, 1) * 1.1)
     town = ss(1.12, .8, np.hypot((X + 74) / 92, (Z + 12) / 58)); road = np.maximum(road, town * (.45 + .5 * ss(-.2, .4, fbm(X, Z, 16, 3, 2))))
     from PIL import Image
-    H.astype('<f4').tofile(OUT / 'height.bin')
+    (np.round(H * 256) / 256).astype('<f4').tofile(OUT / 'height.bin')   # 取整到四毫米，压缩后小得多
     Image.fromarray((np.stack([sand, coral, rock, damp], -1) * 255).astype('u1')).save(OUT.parent / 'tex/splat.png'); Image.fromarray((road * 255).astype('u1')).save(OUT.parent / 'tex/road.png')
     b = np.linspace(-4096, 4096, 1025); H2 = ground(*np.meshgrid(b, b))[0];
     print('高度', H.min().round(1), H.max().round(1), '城', H[640 + 20, 640 - 70].round(2), '坡度>45度占比', (sl > 1).mean().round(3))
