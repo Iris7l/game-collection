@@ -1,0 +1,1 @@
+export default async p=>{console.log('逻辑步进平均毫秒',await p.evaluate(()=>{go('S2',12,18);const t=performance.now();for(let i=0;i<600;i++)run(1,{r:i%90<45,l:i%90>45});return((performance.now()-t)/600).toFixed(3)}))}

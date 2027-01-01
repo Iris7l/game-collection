@@ -1,0 +1,4 @@
+export default async(p,sh)=>{const E=f=>p.evaluate(f);await E(()=>{go('K1',18,14);__g.W.S.petals=7;__g.W.ui.code(()=>{})});await p.waitForTimeout(300);await sh('x1');
+console.log('存档码往返',await E(async()=>{const c=document.querySelector('.code').value;localStorage.clear();const b=[...document.querySelectorAll('.sel')].find(e=>e.textContent==='读取');b.click();return JSON.parse(localStorage.nfb_save).petals}));
+await E(()=>{go('F1',30,17);__g.W.S.pages=5;__g.W.ui.ending();[...document.querySelectorAll('.sel')].at(-1).click()});await p.waitForTimeout(1300);await sh('x2');
+await E(()=>{__g.close();go('KB',14,14);__g.W.S.flags.boss_king=0;__g.W.S.flags.met_king=1;go('KB',8,14);let t=0;while(!(__g.W.boss&&__g.W.boss.live)&&t++<500)run(1);run(60);__g.W.boss.x=__g.W.p.b.x+110;__g.W.p.inv=9;run(3,{atkP:1});shot()});await sh('x3');await E(()=>{go('R2',30,17);__g.W.S.ab.dj=__g.W.S.ab.rose=1;__g.W.S.ap=99;run(20);run(1,{spellP:1});run(14);shot()});await sh('x4')}

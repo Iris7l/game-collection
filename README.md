@@ -20,6 +20,7 @@
 | 脱稿 (OFF SCRIPT) | 3D 回合制战棋肉鸽，类似 Into the Breach | [网页在线玩](https://iris7l.github.io/game-collection/off-script/) | [off-script](off-script/) |
 | 桌上小镇 (Tabletop Town) | 3D 叠卡经营，类似 Stacklands | [网页在线玩](https://iris7l.github.io/game-collection/tabletop-town/) | [tabletop-town](tabletop-town/) |
 | 末路旅馆 (Last Stop Motel) | 像素剧情角色扮演，类似 Undertale 和 Deltarune | [网页在线玩](https://iris7l.github.io/game-collection/last-stop-motel/) | [last-stop-motel](last-stop-motel/) |
+| 无人谢幕 (NO FINAL BOW) | 横版动作冒险，类似空洞骑士加奥日 | [网页在线玩](https://iris7l.github.io/game-collection/no-final-bow/) | [no-final-bow](no-final-bow/) |
 | ROCK ALL NIGHT 1.0.3 | 横版动作肉鸽，类似霓虹深渊 | [网页在线玩](https://iris7l.github.io/game-collection/rock-all-night/) | [rock-all-night](rock-all-night/) |
 | 概不退款 (NO REFUNDS) | 第一人称肉鸽射击，类似无主之地加枪火重生 | [网页在线玩](https://iris7l.github.io/game-collection/no-refunds/) | [no-refunds](no-refunds/) |
 | 窃火 (Fire Thief) | 3D 俯视角动作肉鸽，类似哈迪斯加挺进地牢 | [网页在线玩](https://iris7l.github.io/game-collection/fire-thief/) | [fire-thief](fire-thief/) |

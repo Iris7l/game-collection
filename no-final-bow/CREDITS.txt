@@ -1,0 +1,5 @@
+无人谢幕 NO FINAL BOW
+美术：由 Astrocade 与 Cloudflare Workers AI (FLUX) 生成，再经切件、修整与骨骼装配。
+音乐与部分音效：由 Astrocade 生成；其余音效由 WebAudio 实时合成。
+字体：Noto Serif SC、Cinzel Decorative，均为 SIL Open Font License 1.1。
+程序：自制 WebGL2 引擎。
