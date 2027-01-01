@@ -1,0 +1,1 @@
+const{open}=require('./shot.js');(async()=>{const{p,close}=await open();console.log(await p.evaluate(()=>{st();WLD.enter('office',690,560,'u');return [[690,560],[690,500],[690,430],[680,630],[700,560]].map(q=>q+':'+WLD.can(...q)).join(' ')}));await close()})()

@@ -1,0 +1,9 @@
+const{open}=require('./shot.js');const S=require('./shot.js').OUT;(async()=>{const{p,close}=await open();await p.evaluate(()=>{Eng.manual=false;window.fc=0;const d=draw;(function f(){fc++;requestAnimationFrame(f)})()});
+const k=async(c,ms=60)=>{await p.keyboard.down(c);await p.waitForTimeout(ms);await p.keyboard.up(c);await p.waitForTimeout(90)};
+await k('KeyZ');await p.waitForTimeout(700);console.log('标题',await p.evaluate(()=>Eng.scene.constructor.name));await k('KeyZ');await p.waitForTimeout(1400);await k('ArrowDown');await k('KeyZ');await p.waitForTimeout(300);await k('KeyZ');
+for(let i=0;i<60;i++){await k('KeyZ',30);if(await p.evaluate(()=>WLD&&!WLD.busy&&!Eng.over.length&&Eng.waits.length===0))break;await p.waitForTimeout(120)}
+console.log('进图',await p.evaluate(()=>S&&S.map+' '+Math.round(S.x)));await k('ArrowRight',900);console.log('走动后x',await p.evaluate(()=>Math.round(S.x)));
+await p.keyboard.down('KeyX');await p.waitForTimeout(400);console.log('装死',await p.evaluate(()=>WLD.dead));await p.keyboard.up('KeyX');
+const a=await p.evaluate(async()=>{const o={};for(const n of['bgm_title','bgm_motel','bgm_drivein','bgm_fair','bgm_dept','bgm_battle','bgm_orson','bgm_lucky','bgm_still','bgm_late']){const b=await Snd.load(n);o[n]=b?b.duration.toFixed(1):'坏'}return o});console.log('音乐',JSON.stringify(a));
+await p.evaluate(()=>{battle('b_lucky')});await p.waitForTimeout(2500);console.log('节拍',await p.evaluate(()=>JSON.stringify(Snd.beat())));const f0=await p.evaluate(()=>fc);await p.waitForTimeout(2000);console.log('fps',((await p.evaluate(()=>fc))-f0)/2);
+await p.reload();await p.waitForFunction('!document.getElementById("load")');await k('KeyZ');await p.waitForTimeout(600);console.log('刷新后菜单',await p.evaluate(()=>Eng.scene.o&&Eng.scene.o.map(x=>x[0]).join()));console.log(p.errs.join('\n')||'无报错');await close()})().catch(e=>{console.log(e.message.slice(0,400));process.exit(1)})
