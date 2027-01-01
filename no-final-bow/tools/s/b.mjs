@@ -1,0 +1,4 @@
+const L=[['K2',22,14],['S2',12,18],['G1',16,17],['C3',10,11]];
+export default async(p,sh)=>{for(const[id,x,y]of L){await p.evaluate(([id,x,y])=>{go(id,x,y);run(40);run(5,{r:1,atkP:1});shot()},[id,x,y]);await sh('2'+id)}
+const B=[['KB',8,14,'king'],['SB',26,17,'captain'],['CB',8,17,'harlequin'],['RB',8,17,'prima'],['LB',26,15,'rigger'],['GB',30,19,'director'],['G3',8,17,'critic']];
+for(const[id,x,y,n]of B){const r=await p.evaluate(([id,x,y,n])=>{const W=__g.W;go(id,x,y);W.S.flags['met_'+n]=1;W.opt.god=1;run(8);let t=0;while(!(W.boss&&W.boss.live)&&t++<400)run(1);const seen=new Set;run(130);shot();return[n,!!W.boss,W.boss&&W.boss.live,W.shots.length]},[id,x,y,n]);console.log(r);await sh('3'+n);await p.evaluate(()=>{const W=__g.W;W.boss.hp=W.boss.max*.4;W.boss.take(1,W.boss.x,W.boss.y-50,'slash',1);run(230);shot()});await sh('4'+n)}}

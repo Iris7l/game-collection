@@ -1,0 +1,1 @@
+export default async p=>{console.log(await p.evaluate(()=>{go('K2',30,14);const {cell,BUILT,T}=__g.world,r=__g.W.room;let o='';for(let y=8;y<r.h;y++){let s=(y+'').padStart(3)+' ';for(let x=28;x<44;x++)s+=cell(r.x+x,r.y+y);o+=s+'\n'}return o+JSON.stringify(BUILT.K2.ob.filter(o=>o.x>28&&o.x<44))}))}
