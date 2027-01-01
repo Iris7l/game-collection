@@ -21,6 +21,7 @@
 | 桌上小镇 (Tabletop Town) | 3D 叠卡经营，类似 Stacklands | [网页在线玩](https://iris7l.github.io/game-collection/tabletop-town/) | [tabletop-town](tabletop-town/) |
 | 末路旅馆 (Last Stop Motel) | 像素剧情角色扮演，类似 Undertale 和 Deltarune | [网页在线玩](https://iris7l.github.io/game-collection/last-stop-motel/) | [last-stop-motel](last-stop-motel/) |
 | ROCK ALL NIGHT 1.0.3 | 横版动作肉鸽，类似霓虹深渊 | [网页在线玩](https://iris7l.github.io/game-collection/rock-all-night/) | [rock-all-night](rock-all-night/) |
+| 概不退款 (NO REFUNDS) | 第一人称肉鸽射击，类似无主之地加枪火重生 | [网页在线玩](https://iris7l.github.io/game-collection/no-refunds/) | [no-refunds](no-refunds/) |
 | 窃火 (Fire Thief) | 3D 俯视角动作肉鸽，类似哈迪斯加挺进地牢 | [网页在线玩](https://iris7l.github.io/game-collection/fire-thief/) | [fire-thief](fire-thief/) |
 | 太阳违停 (Sun Violation) | 弹幕飞行射击，类似雷电加东方 Project | [网页在线玩](https://iris7l.github.io/game-collection/sun-violation/) | [sun-violation](sun-violation/) |
 | 巷口小馆 (Alley Bistro) | 3D 餐厅经营，类似胡闹厨房加 PlateUp! | [网页在线玩](https://iris7l.github.io/game-collection/alley-bistro/) | [alley-bistro](alley-bistro/) |
