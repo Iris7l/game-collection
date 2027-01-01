@@ -1,0 +1,31 @@
+《脱稿》OFF SCRIPT 素材与许可
+
+程序库
+- three.js（MIT），含 GLTFLoader、SkeletonUtils、BufferGeometryUtils
+- 字体来自 Google Fonts（SIL Open Font License）
+
+图片：Astrocade 图像生成；FLUX.2 klein（Cloudflare Workers AI）
+音乐与播报员语音：Astrocade
+角色模型：Hunyuan3D 2.0 由原创设定图生成，Blender 清理、减面与绑定，动作由程序生成
+
+音效：Freesound，全部为 CC0。CC0 不要求署名，仍在此致谢
+- punch：body_hit.wav，作者 insanity54，https://freesound.org/s/276600/
+- slap：Huge Slap in the Face，作者 njjjjjjjjjjjjjjjjjjjjjjjj，https://freesound.org/s/564230/
+- boing：Boing 2，作者 magnuswaker，https://freesound.org/s/540790/
+- table：Smash.ogg，作者 egomassive，https://freesound.org/s/536777/
+- cheer：Crowd Cheer，作者 FoolBoyMedia，https://freesound.org/s/397434/
+- zap：Electricity，作者 FlashTrauma，https://freesound.org/s/398274/
+- whoosh：swosh-08.flac - "stick cutting air"，作者 qubodup，https://freesound.org/s/59995/
+- ice：Freeze sound effect FX，作者 antonsoederberg，https://freesound.org/s/685253/
+- splat：Cartoon Splat，作者 Breviceps，https://freesound.org/s/445117/
+- whistle：Referee whistle sound.wav，作者 Rosa-Orenes256，https://freesound.org/s/538422/
+- static：Sound interference，作者 Breviceps，https://freesound.org/s/445105/
+- roar：Monster Short Roar.wav，作者 ecfike，https://freesound.org/s/132874/
+- boo：boo.wav，作者 dr_skitz，https://freesound.org/s/353925/
+- coin：Cash Register Purchase，作者 Zott820，https://freesound.org/s/209578/
+- paper：Paper Ripping，作者 EminYILDIRIM，https://freesound.org/s/535361/
+- jump：Bounce，作者 Jofae，https://freesound.org/s/383240/
+- fire：Short-Fireball-Woosh.flac，作者 wjl，https://freesound.org/s/267887/
+- click：Plop!，作者 Breviceps，https://freesound.org/s/447910/
+- clang：Clank Car Crash Collision，作者 qubodup，https://freesound.org/s/151624/
+- hit2：Face Punch, Body Impact, 4x，作者 Kinoton，https://freesound.org/s/503277/
