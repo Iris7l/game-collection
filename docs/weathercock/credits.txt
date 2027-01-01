@@ -1,0 +1,35 @@
+《风信鸡》制作名单与素材署名
+
+设计、程序、关卡、文字、音乐编曲、建筑、植被、帆船、绵羊与鲸鱼建模：由 Claude 制作，非商业用途。
+
+引擎：Godot Engine 4.6（MIT）
+字体：Noto Sans SC（SIL OFL 1.1）、得意黑 Smiley Sans（SIL OFL 1.1），均为仅含所用文字的子集
+音色：FluidR3 GM SoundFont（MIT）
+角色参考图：FLUX.2 klein、Z-Image-Turbo 生成
+主角、部分角色与风灵的三维外形：Hunyuan3D-2 生成，在 Blender 中清理、减面、分件
+
+音效（均来自 Freesound，CC0）：
+  Rooster Crow 1 / BenjaminNelan / https://freesound.org/people/BenjaminNelan/sounds/435508/
+  Wind whistle / szegvari / https://freesound.org/people/szegvari/sounds/559478/
+  breeze.wav / keweldog / https://freesound.org/people/keweldog/sounds/181801/
+  Calm Ocean Breeze Simulation / ALLANZ10D / https://freesound.org/people/ALLANZ10D/sounds/235428/
+  Rocky Mountain Outdoors:  wind and birds / petebuchwald / https://freesound.org/people/petebuchwald/sounds/288899/
+  Night Ambience / brunoboselli / https://freesound.org/people/brunoboselli/sounds/459675/
+  Metal Hit Cartoon / Johnnyfarmer / https://freesound.org/people/Johnnyfarmer/sounds/209771/
+  painful_squeek_rust.wav / j1987 / https://freesound.org/people/j1987/sounds/335752/
+  Splash / swordofkings128 / https://freesound.org/people/swordofkings128/sounds/398032/
+  Old Church Bell.wav / dsp9000 / https://freesound.org/people/dsp9000/sounds/76405/
+  Distant Thunder 3 / Fission9 / https://freesound.org/people/Fission9/sounds/581124/
+  Rain Indoor Cabin (loop) / PhilllChabbb / https://freesound.org/people/PhilllChabbb/sounds/232731/
+  Cat purring / cubilon / https://freesound.org/people/cubilon/sounds/130968/
+  horse neigh shortened.wav / shadoWisp / https://freesound.org/people/shadoWisp/sounds/269571/
+  Horse Galloping.wav / Max_Headroom / https://freesound.org/people/Max_Headroom/sounds/175356/
+  whale song / muri_kuri / https://freesound.org/people/muri_kuri/sounds/684188/
+  Owl Hoot / Breviceps / https://freesound.org/people/Breviceps/sounds/465697/
+  cat meow / tuberatanka / https://freesound.org/people/tuberatanka/sounds/110011/
+  Woosh / florianreichelt / https://freesound.org/people/florianreichelt/sounds/683096/
+  Page Turn 01 / LilMati / https://freesound.org/people/LilMati/sounds/397548/
+  iPhone Camera Capture.wav / pooky1 / https://freesound.org/people/pooky1/sounds/431588/
+  running in grass / EvanSki / https://freesound.org/people/EvanSki/sounds/411148/
+  sheep 2.mp3 / esperar / https://freesound.org/people/esperar/sounds/171151/
+  Wooden Wind Chime in Breeze SFX / Soup_UnderScore / https://freesound.org/people/Soup_UnderScore/sounds/708025/
