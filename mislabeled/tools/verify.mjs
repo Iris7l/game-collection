@@ -1,0 +1,2 @@
+import {parse,act,solve} from '../js/engine.js';import fs from 'node:fs';
+let n=0,bad=0;const files=process.argv.slice(2);for(const f of files)for(const l of JSON.parse(fs.readFileSync(f))){n++;let {lv,st}=parse(l.def);let s=st,ok=true;for(const c of l.sol){const r=act(lv,s,'URDLX'.indexOf(c));if(!r.s){ok=false;break;}s=r.s;}const r=l.n<20000?solve(lv,st,60000):null;if(!ok||!s.won||(r&&r.sol?.length!==l.L)){bad++;console.log('不一致',f,JSON.stringify(l.def),l.sol,l.L,r?.sol?.length);}}console.log('复核',n,'关, 不一致',bad);

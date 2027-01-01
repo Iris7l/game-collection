@@ -1,0 +1,2 @@
+[{"f":35.7,"L":21,"n":901,"sol":"RRURDDDLLXRDRRXLLLLUU","t":{"swaps":2,"push":4,"alive":0,"ex":0,"sink":0,"burn":0,"left":0},"def":{"map":["###..#","##...#",".A...#","..A..a","######"],"objs":["0,2,X","1,2,h","3,1,o"],"hero":"2,1,o,2"}},
+{"f":30.0,"L":19,"n":1336,"sol":"RULXLLULDDLDRRXDDLL","t":{"swaps":2,"push":4,"alive":0,"ex":0,"sink":0,"burn":0,"left":0},"def":{"map":["##...#","#.....","#..a..","##.###",".A.###"],"objs":["0,4,X","4,0,h","4,1,h"],"hero":"4,2,o,2"}}]

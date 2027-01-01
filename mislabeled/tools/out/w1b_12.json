@@ -1,0 +1,4 @@
+[{"f":40.2,"L":17,"n":1841,"sol":"LXLDLUUURRLUUXRRR","t":{"swaps":2,"push":5,"alive":0,"ex":0,"sink":0,"burn":0,"left":0},"def":{"map":["#a####","#..AA#","#..a##","#....#","#..###","######"],"objs":["4,1,X","2,3,h","2,2,h"],"hero":"4,3,o,2"}},
+{"f":37.2,"L":25,"n":590,"sol":"LDDRUXULURRRRURDDDXLDDDLL","t":{"swaps":2,"push":6,"alive":0,"ex":0,"sink":0,"burn":0,"left":0},"def":{"map":["####..","#.....","#..#..","#..#.b","####.#","##..B#"],"objs":["2,5,X","2,2,h"],"hero":"2,1,o,2"}},
+{"f":36.2,"L":21,"n":442,"sol":"RUXURULLLULDDDXULLDDD","t":{"swaps":2,"push":5,"alive":0,"ex":0,"sink":0,"burn":0,"left":0},"def":{"map":["######","##..##","......",".#.#..","B#b#.#",".##..#"],"objs":["0,5,X","4,3,h"],"hero":"3,5,o,2"}},
+{"f":29.7,"L":28,"n":753,"sol":"UULULLDLDDRUXUULURRRXDRRDRDD","t":{"swaps":2,"push":5,"alive":0,"ex":0,"sink":0,"burn":0,"left":0},"def":{"map":["...b##","..B..#","..##..","..##.B",".####.","######"],"objs":["5,4,X","1,2,h","0,3,o"],"hero":"4,3,o,2"}}]

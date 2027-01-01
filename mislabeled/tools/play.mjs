@@ -1,0 +1,9 @@
+import {open} from './shot.mjs';import {FLOORS} from '../js/levels.js';import {parse,solve} from '../js/engine.js';
+const fs=process.argv[2].split(',').map(Number);const {p,close}=await open('index.html',{width:320,height:240});let bad=0,n=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});
+await p.waitForFunction('window.__g?.ready',null,{timeout:50000});await p.evaluate("__g.view.setQuality('low');__g.save.all=true;__g.save.q='low';__g.view.render=()=>{};for(let i=0;i<8;i++)__g.save.seen['f'+i]=1");
+for(const f of fs)for(const l of FLOORS[f].levels){const {lv,st}=parse(l.def);const sol=solve(lv,st,120000).sol;await p.evaluate(id=>__g.enter(id),l.id);await p.waitForFunction(t=>document.querySelector('#hT').textContent===t&&__g.st&&!__g.st.won,l.title,{timeout:8000});await p.waitForTimeout(1300);
+ const keys=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','Space'];const t0=Date.now();
+ const r=await p.evaluate(async([sol,keys])=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(const a of sol){const s=__g.st;for(let k=0;k<40;k++){dispatchEvent(new KeyboardEvent('keydown',{code:keys[a],bubbles:true}));dispatchEvent(new KeyboardEvent('keyup',{code:keys[a],bubbles:true}));for(let q=0;q<100&&__g.st===s;q++)await w(10);if(__g.st!==s)break;}}return __g.st.won;},[sol,keys]).catch(e=>e.message);
+ let d=false;try{await p.waitForFunction("!document.querySelector('#dlg').hidden||!document.querySelector('#card').hidden",null,{timeout:6000});d=await p.evaluate("document.querySelector('.stampd')?.textContent||document.querySelector('#card .tx').textContent");}catch(e){}
+ n++;if(r!==true||!d||(!/FIRST/.test(d)&&l.id!=='8_10')){bad++;console.log('失败',l.id,l.title,r,d);}await p.evaluate("document.querySelector('#dlg').hidden=true;document.querySelector('#card').hidden=true");}
+console.log('楼层',fs,'走通',n-bad,'/',n);await close();

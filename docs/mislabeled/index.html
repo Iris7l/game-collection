@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>贴错标签 MISLABELED</title>
+<meta name="claude:search" content="A 3D puzzle game about labels. You are a blank shipping tag in a mid-century office where every property (heavy, floats, ghost, alive, exit) is a sticker you can peel off and swap. Push crates, trade labels, reach the exit empty-handed. Similar in spirit to Baba Is You and Sokoban. Chinese interface, eight floors, random puzzles and a level editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Noto+Sans+SC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/ui.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas><div id="iris"></div>
+<div id="load"><div class="ldtag">?</div><p id="ldt">正在拆箱</p><div class="bar"><i id="ldb"></i></div></div>
+
+<section id="title" class="scr" hidden>
+  <div class="logo"><div class="l1"><span>MIS</span><b>LABELED</b></div><h1>贴错标签</h1></div>
+  <nav><button id="bPlay" class="btn big red">开始</button><button id="bMap" class="btn">选择楼层</button><button id="bNight" class="btn">夜班</button><button id="bEd" class="btn">关卡编辑器</button><button id="bSet" class="btn">设置</button></nav>
+</section>
+
+<section id="map" class="scr" hidden>
+  <header><button class="btn ico" data-go="title" aria-label="返回">←</button><h2>万物标签局</h2><p id="mapStat"></p></header>
+  <div class="tower"><div class="roof"><i></i><span>BUREAU OF LABELS</span></div><div id="floors"></div><div class="ground"></div></div>
+</section>
+
+<section id="night" class="scr" hidden>
+  <header><button class="btn ico" data-go="title" aria-label="返回">←</button><h2>夜班</h2><p>白天没贴好的货，都堆在夜里处理。</p></header>
+  <div class="cards"><div class="card"><h3>今日三件</h3><p>每天换一批，由浅入深。</p><div id="daily"></div></div>
+  <div class="card"><h3>散件</h3><p>随便抽一件，做多少算多少。</p><div class="row"><button class="btn" data-r="0">轻松</button><button class="btn" data-r="1">费神</button><button class="btn" data-r="2">棘手</button></div><p id="nStat"></p></div>
+  <div class="card"><h3>外来货单</h3><p>把别人给你的关卡代码贴在这里。</p><textarea id="codeIn" rows="3" spellcheck="false" aria-label="关卡代码"></textarea><button class="btn" id="codeGo">打开</button><p id="codeMsg"></p></div></div>
+</section>
+
+<section id="ed" class="scr" hidden>
+  <header><button class="btn ico" data-go="title" aria-label="返回">←</button><h2>关卡编辑器</h2><p id="edMsg">先选下面的一样东西，再点格子放上去。</p></header>
+  <div class="edwrap"><div id="edGrid"></div><div class="edside"><div id="edPal"></div><div class="row"><button class="btn" id="edTry">试玩</button><button class="btn" id="edChk">检查能否通关</button><button class="btn" id="edCopy">复制代码</button><button class="btn" id="edClr">清空</button></div><textarea id="edCode" rows="3" readonly aria-label="本关代码"></textarea></div></div>
+</section>
+
+<section id="hud" hidden>
+  <div class="tl"><button class="btn ico" id="hMap" aria-label="返回楼层">≡</button><div><b id="hNo"></b><h2 id="hT"></h2></div></div>
+  <div class="tr"><button class="btn" id="hUndo">撤销<kbd>Z</kbd></button><button class="btn" id="hRe">重来<kbd>R</kbd></button><button class="btn" id="hHint">提示<kbd>H</kbd></button><button class="btn ico" id="hSet" aria-label="设置">⚙</button></div>
+  <div id="hand" class="lab"><canvas width="160" height="160"></canvas><div><small>手里</small><b></b><p></p></div></div>
+  <div id="face" class="lab"><canvas width="160" height="160"></canvas><div><small>面前</small><b></b><p></p></div></div>
+  <button id="swapB" class="btn red">交换<kbd>空格</kbd></button>
+  <div id="chip"></div><div id="toast"></div>
+  <div id="say"><div class="spk"></div><p></p></div>
+</section>
+
+<div id="card" hidden></div>
+<div id="dlg" hidden><div class="box"></div></div>
+<script type="module" src="js/main.js"></script>
+</body></html>

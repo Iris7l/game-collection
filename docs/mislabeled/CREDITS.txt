@@ -1,0 +1,7 @@
+贴错标签 MISLABELED
+
+代码库：three.js r170 与 addons（MIT License, © three.js authors）
+字体：Bowlby One、Noto Sans SC（SIL Open Font License，经 Google Fonts 加载）
+模型：全部由本项目的 Blender 脚本生成
+音乐、音效与广播语音：由 Astrocade 的 AI 生成工具制作，广播音色经 FFmpeg 处理
+关卡：手工教学关 + 自写搜索程序挖掘后人工挑选，全部由求解器验证

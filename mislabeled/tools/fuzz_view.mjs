@@ -1,0 +1,16 @@
+import {open} from './shot.mjs';import {FLOORS} from '../js/levels.js';const [w,N]=process.argv.slice(2).map(Number);
+const {p,close}=await open('index.html',{width:640,height:420});let errs=0;p.on('pageerror',()=>errs++);await p.waitForFunction('window.__g?.ready',null,{timeout:50000});
+await p.evaluate("__g.view.setQuality('low');__g.save.q='low';__g.save.all=true;__g.save.vo=0;__g.view.render=()=>{};for(let i=0;i<8;i++)__g.save.seen['f'+i]=1");
+const ids=FLOORS.flatMap(f=>f.levels.map(l=>l.id)).filter((_,i)=>i%N===w);const out=await p.evaluate(async([ids,w])=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const bad=[];let checks=0,wins=0,R=99+w*7;const rnd=n=>((R=Math.imul(R^R>>>15,2246822519)+0x9E3779B9>>>0)>>>7)%n;const v=__g.view,q=s=>document.querySelector(s);const {eff,L,gateOpen}=await import('/js/engine.js');
+ const K=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','Space'];const key=c=>{dispatchEvent(new KeyboardEvent('keydown',{code:c,bubbles:true}));dispatchEvent(new KeyboardEvent('keyup',{code:c,bubbles:true}));};
+ const defs=__g.FLOORS.flatMap(f=>f.levels.map(l=>({...l,f})));const tEnd=performance.now()+80000;
+ for(const id of ids){ if(performance.now()>tEnd){bad.push('没跑到 '+id);continue;} const l=defs.find(l=>l.id===id);q('#dlg').hidden=true;__g.load(l.def,{...l,say:null,th:l.f.theme,mus:'title',no:id});await W(300);
+  for(let b=0;b<5;b++){ const n=3+rnd(8);for(let k=0;k<n;k++){const r=rnd(24);if(r<5)key(K[4]);else if(r===5)key('KeyZ');else if(r===6&&b>3)key('KeyR');else if(r===7){const c=q('#c');const o={clientX:100+rnd(440),clientY:80+rnd(260),bubbles:true};c.dispatchEvent(new PointerEvent('pointerdown',o));c.dispatchEvent(new PointerEvent('pointerup',o));}else key(K[rnd(4)]);await W(rnd(3)?30:120);if(rnd(14)===0){key(K[4]);await W(150+rnd(120));key(rnd(3)?'KeyZ':'KeyR');await W(60);}}
+   await W(650);let s=__g.st;if(s.won){wins++;await W(900);if(q('#dlg').hidden)bad.push(id+' 过关没弹窗');break;}
+   for(let z=0;z<20&&v.tweens.length;z++){await W(60);}s=__g.st;checks++;const e=(m,x)=>bad.push(id+' '+m+' '+(x??''));
+   for(const t of v.tiles)if(!t.userData.prop&&t.parent&&Math.abs(t.position.y-t.userData.y)>.03&&!Object.values(v.ice).includes(t)){e('地块没归位');break;}if(v.st!==s)e('画面状态落后');const h=v.hero.g;if(Math.hypot(h.position.x-v.px(s.hp),h.position.z-v.pz(s.hp))>.03)e('主角位置不符');if(!h.visible)e('主角不见了');if(v.hero.l!==s.hl)e('主角标签不符');
+   for(const o of v.objs){const P=s.op[o.i];if((P<0)===o.g.visible){e('箱子显隐不符',o.i);continue;}if(P<0)continue;if(Math.hypot(o.g.position.x-v.px(P),o.g.position.z-v.pz(P))>.03)e('箱子位置不符',o.i);if(o.l!==s.ol[o.i])e('箱子标签不符',o.i);if(s.ol[o.i]&&!o.lbl.children.length)e('标签没画出来',o.i);if(Math.abs(o.body.scale.x-1)>.03)e('箱子变形',o.i);if(s.ol[o.i]===0&&o.mt.userData.u.mixv.value>0)e('空白箱颜色不对',o.i);}
+   for(const g of v.gates){const op=gateOpen(__g.lv,s,g.t)||s.hp===g.p||s.op.includes(g.p);if(op!==g.open||Math.abs(g.m.position.y-(op?-.8:0))>.02)e('门的开合不符');}
+   if(b===4){q('#hHint').click();for(let z=0;z<60&&q('#dlg').hidden;z++)await W(50);const B=q('#dlg .row .btn');if(q('#dlg').hidden)e('提示没反应');else{const dead=B.textContent==='退回去';B.click();await W(250);if(!dead){key(K[rnd(4)]);key('KeyZ');}await W(500);}}
+  }}
+ return {bad,checks,wins};},[ids,w]);console.log('组',w,'比对',out.checks,'随机走通',out.wins,'脚本错误',errs,out.bad.length?out.bad.slice(0,25):'无问题');await close();

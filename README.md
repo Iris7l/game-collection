@@ -19,6 +19,7 @@
 | 谢绝参观 (No Visitors) | 3D 塔防，类似气球塔防 6 加王国保卫战 | [网页在线玩](https://iris7l.github.io/game-collection/no-visitors/) | [no-visitors](no-visitors/) |
 | 脱稿 (OFF SCRIPT) | 3D 回合制战棋肉鸽，类似 Into the Breach | [网页在线玩](https://iris7l.github.io/game-collection/off-script/) | [off-script](off-script/) |
 | 桌上小镇 (Tabletop Town) | 3D 叠卡经营，类似 Stacklands | [网页在线玩](https://iris7l.github.io/game-collection/tabletop-town/) | [tabletop-town](tabletop-town/) |
+| 贴错标签 (MISLABELED) | 3D 规则解谜，类似 Baba Is You 加推箱子 | [网页在线玩](https://iris7l.github.io/game-collection/mislabeled/) | [mislabeled](mislabeled/) |
 | 末路旅馆 (Last Stop Motel) | 像素剧情角色扮演，类似 Undertale 和 Deltarune | [网页在线玩](https://iris7l.github.io/game-collection/last-stop-motel/) | [last-stop-motel](last-stop-motel/) |
 | 风信鸡 (Off the Steeple) | 3D 开放世界飞行探索，类似 A Short Hike 加 Journey | [网页在线玩](https://iris7l.github.io/game-collection/weathercock/) | [weathercock](weathercock/) |
 | 无人谢幕 (NO FINAL BOW) | 横版动作冒险，类似空洞骑士加奥日 | [网页在线玩](https://iris7l.github.io/game-collection/no-final-bow/) | [no-final-bow](no-final-bow/) |
