@@ -11,15 +11,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%;outline:none;display:block}
 #t{padding:5vh 6vw;background:linear-gradient(transparent,#0a1922e8)}
 h1{font-size:clamp(40px,8vw,84px);line-height:1.05;margin:0}h1 small{display:block;font-size:.3em;color:#f2b84b;margin-top:.3em}
 #b{height:6px;border-radius:3px;background:#ffffff2e;margin:22px 0 10px;max-width:560px;overflow:hidden}#b i{display:block;height:100%;width:0;background:#f2b84b}
-p{margin:0;max-width:44em}
+p{margin:0;max-width:44em}#m{margin-top:10px}a{color:#f2b84b}
 </style></head><body>
 <canvas id="canvas" tabindex="0">当前浏览器不支持 canvas。</canvas>
-<div id="c"><div id="t"><h1>风信鸡<small>Off the Steeple</small></h1><div id="b"><i></i></div><p id="s">正在载入……</p></div></div>
+<div id="c"><div id="t"><h1>风信鸡<small>Off the Steeple</small></h1><div id="b"><i></i></div><p id="s">正在载入……</p><p id="m"><a href="https://github.com/Iris7l/game-collection/raw/main/weathercock/weathercock-1.0.0-mac.zip">下载 Mac 版（96 MB）</a></p></div></div>
 <script src="index.js"></script>
 <script>
 {
 // wasm and pck are shipped as raw-deflate pieces, because one file may not be larger than 32 MB
-const PARTS={"index.wasm": [["wasm0.bin", 8388608], ["wasm1.bin", 990897]], "index.pck": [["pck0.bin", 8388608], ["pck1.bin", 8388608], ["pck2.bin", 8388608], ["pck3.bin", 8054093]]}, SIZE={"index.wasm": 37695054, "index.pck": 55198264};
+const PARTS={"index.wasm": [["wasm0.bin", 8388608], ["wasm1.bin", 990897]], "index.pck": [["pck0.bin", 8388608], ["pck1.bin", 8388608], ["pck2.bin", 8388608], ["pck3.bin", 8053617]]}, SIZE={"index.wasm": 37695054, "index.pck": 55199144};
 const bar=document.querySelector('#b i'),msg=document.querySelector('#s'),cover=document.querySelector('#c');
 const total=Object.values(PARTS).flat().reduce((a,p)=>a+p[1],0);let got=0;
 const say=t=>msg.textContent=t;

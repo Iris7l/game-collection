@@ -9,7 +9,7 @@ var con: Content
 var run = null
 var post: ColorRect
 var pm: ShaderMaterial
-var save := {"F": {}, "opt": {"q": -1, "m": .75, "s": .9, "sens": 1.0, "inv": false, "keys": {}, "drag": false, "goal": true}, "cards": {}}
+var save := {"F": {}, "opt": {"q": -1, "m": .75, "s": .9, "sens": 1.0, "inv": false, "keys": {}, "drag": false, "goal": true, "fs": true}, "cards": {}}
 var state := "load"      # load title play menu photo
 var cine := false
 var stage := 0.0
@@ -57,6 +57,9 @@ func _ready() -> void:
 	snd = Snd.new()
 	snd.vol = {"m": save.opt.m, "s": save.opt.s}
 	add_child(snd)
+	if desktop():
+		full(save.opt.fs)
+	get_window().size_changed.connect(_res)
 	ui.fade.color.a = 1.0
 	loader = ui.lab("风信鸡", 74, UI.PAPER, ui.title_f, ui.root)
 	loader.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -257,9 +260,23 @@ func quality(q: int) -> void:
 	atmos.sun.directional_shadow_max_distance = [90.0, 160.0, 260.0][q]
 	atmos.sun.directional_shadow_mode = [DirectionalLight3D.SHADOW_ORTHOGONAL, DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS, DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS][q]
 	get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]
-	get_viewport().scaling_3d_scale = [.75, 1.0, 1.0][q]
+	_res()
 	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][q], true)
 	pm.set_shader_parameter("hq", float(q > 0))
+# keeps the 3D picture at a sane pixel count on Retina and 4K screens; text and buttons stay sharp
+func _res() -> void:
+	if world:
+		var h := float(maxi(get_window().size.y, 1))
+		get_viewport().scaling_3d_scale = minf([.75, 1.0, 1.0][world.quality], [810.0, 1200.0, 1440.0][world.quality]/h)
+func desktop() -> bool:
+	return not OS.has_feature("web") and not " ".join(OS.get_cmdline_user_args()).contains("--bot=")
+func full(on: bool) -> void:
+	get_window().mode = Window.MODE_FULLSCREEN if on else Window.MODE_WINDOWED
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and ui and pl and desktop() and playing():
+		pause()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST and pl and state != "title":
+		store()
 func playing() -> bool:
 	return state == "play" and not cine and not ui.busy
 # ---- saving
@@ -973,6 +990,8 @@ func settings() -> void:
 		ui.btn(["流畅","均衡","精细"][i], func() -> void: save.opt.q = i; auto_q = false; quality(i); settings(), row, 22, world.quality == i)
 	for q in [["inv","上下反转"],["drag","按住鼠标才转动视角"],["goal","显示目标提示"]]:
 		ui.btn("%s：%s" % [q[1], "开" if save.opt[q[0]] else "关"], func() -> void: save.opt[q[0]] = not save.opt[q[0]]; pl.invert = save.opt.inv; goal_dirty(); settings(), v, 23)
+	if not OS.has_feature("web"):
+		ui.btn("全屏：%s" % ("开" if save.opt.fs else "关"), func() -> void: save.opt.fs = not save.opt.fs; full(save.opt.fs); settings(), v, 23)
 	ui.btn("更改按键", keys_menu, v, 23)
 	ui.btn("完成", func() -> void: store(); back(), v, 25)
 	ui.focus_first(v)
