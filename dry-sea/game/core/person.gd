@@ -7,6 +7,7 @@ var id := 0
 var name := ""
 var sex := "男"
 var race := "普通人"
+func beast() -> bool: return race in ["背船蟹", "盐虱", "驮甲兽", "旱鳅"]
 var look := {}
 var skill := {}
 var hp := {}

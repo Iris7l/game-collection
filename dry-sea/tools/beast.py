@@ -58,4 +58,65 @@ def seg(i):
         if i == 0: [k.tube([(s * .07, -.09, .06), (s * .16, -.30, .14), (s * .30, -.42, .10)], .010, 'chitin', n=4, r1=.002, col=S) for s in (-1, 1)]; [k.tube([(s * .10, -.08, .07), (s * .12, -.11, .09)], .02, 'eye_black', n=6, cap=True) for s in (-1, 1)]
     return fn
 for i in range(6): go(f'虱{i}', seg(i), i + 2)
+# 驮甲兽：等足类的大个子，一节一节的背甲，八条短腿，背上可以驮货
+def pack(k):
+    n = 9
+    for i in range(n):
+        t = i / (n - 1); y0 = -1.45 + t * 2.9; w = .86 * (1 - abs(t - .46) ** 2.2 * 1.9); h = .80 * (1 - abs(t - .45) ** 2 * 1.7); L = .25
+        def f(u, v):
+            a = (u - .5) * math.pi * 1.12; e = v - .5; r = 1 + .055 * math.cos(e * math.pi) + .05 * (e > .25); p = Vector((math.sin(a) * w * r, y0 + e * L * 2.0, .10 + math.cos(a) * h * r)); return p * (1 + .035 * mn.noise(p * 3.1 + Vector((i * 3, 0, 0))) + .015 * mn.noise(p * 11))
+        nu, nv = 22, 6; P = [[Vector(f(a / nu, b / nv)) for a in range(nu + 1)] for b in range(nv + 1)]
+        for b in range(nv):
+            for a in range(nu): k.poly((P[b][a], P[b][a + 1], P[b + 1][a + 1], P[b + 1][a]), [(a * .1, b * .08 + i), (a * .1 + .1, b * .08 + i), (a * .1 + .1, b * .08 + .08 + i), (a * .1, b * .08 + .08 + i)], 'chitin', (.97, .45 + .55 * min(1, b / 3), .3 + .3 * mn.noise(P[b][a] * 2)))
+        if 0 < i < n - 1: [k.tube([(s * w * .93, y0, -.10), (s * (w + .16), y0 + .07, -.20), (s * (w + .22), y0 + .17, -.24)], .09, 'chitin', n=7, r1=.02, col=S) for s in (-1, 1)]
+    blob(k, lambda u, v: Vector((math.sin(u * math.tau) * .66 * math.sin(v * math.pi) ** .7, -.05 - math.cos(u * math.tau) * 1.45 * math.sin(v * math.pi) ** .7, -.08 - (.20 if v < .5 else .80) * math.cos(v * math.pi))), 'chitin', 20, 10, 1)
+    blob(k, lambda u, v: Vector((math.sin(u * math.tau) * .46 * math.sin(v * math.pi) ** .6, -1.62 - math.cos(u * math.tau) * .34 * math.sin(v * math.pi) ** .6, .12 - .30 * math.cos(v * math.pi))), 'chitin', 18, 10, 1)
+    for s in (-1, 1):
+        blob(k, lambda u, v: Vector((s * .33 + .085 * math.sin(u * math.tau) * math.sin(v * math.pi), -1.83 + .07 * math.cos(u * math.tau) * math.sin(v * math.pi), .24 - .07 * math.cos(v * math.pi))), 'eye_black', 10, 6)
+        k.tube([(s * .18, -1.88, .15), (s * .40, -2.35, .34), (s * .62, -2.95, .18), (s * .70, -3.25, .02)], .035, 'chitin', n=6, r1=.006, col=S); k.tube([(s * .10, -1.90, .02), (s * .16, -2.08, -.10), (s * .08, -2.16, -.24)], .05, 'chitin', n=6, r1=.015, col=S)
+        k.tube([(s * .22, 1.42, .0), (s * .38, 1.85, -.05), (s * .42, 2.15, -.16)], .07, 'chitin', n=6, r1=.015, col=S)
+def load(k):
+    for s in (-1, 1):
+        for j, (y, c) in enumerate(((-.55, 'canvas_red'), (.25, 'plank'), (.75, 'canvas_red'))):
+            z = .30
+            if c == 'plank': k.box(s * 1.02, y, z - .22, .34, .62, .46, 'plank')
+            else: blob(k, lambda u, v: Vector((s * 1.02 + .24 * math.sin(u * math.tau) * math.sin(v * math.pi) ** .5, y + .30 * math.cos(u * math.tau) * math.sin(v * math.pi) ** .5, z - .28 * math.cos(v * math.pi) + .02 * math.sin(u * 19))), c, 14, 8, 1)
+    for y in (-.62, .02, .66): k.tube([(s * .98 * math.sin(a), y, .12 + .98 * math.cos(a)) for s in (1,) for a in [x / 12 * 3.3 - 1.65 for x in range(13)]], .03, 'plank', n=5, col=S)
+    for a in range(3): k.tube([(-.42, -.5 + a * .5, 1.05), (.42, -.5 + a * .5, 1.05)], .15, 'canvas_red' if a % 2 else 'plank', n=9, cap=True, col=S)
+go('驮身', pack); go('驮货', load); go('驮腿一', leg(.42, .11, .08, 1)); go('驮腿二', leg(.62, .075, .02, 2))
+# 旱鳅：会上岸的鱼，前鳍撑地，尾巴甩着往前窜。分四段
+def eel(i):
+    Y = [(-.62, -.16), (-.18, .24), (.22, .62), (.60, 1.12)][i]
+    def prof(y):
+        t = (y + .62) / 1.74; w = .215 * max(0, 1 - t) ** .75 * min(1, .55 + t * 5) + .012; return w, w * (1.02 - .1 * t) + .02
+    def fn(k):
+        def f(u, v):
+            y = Y[0] + (Y[1] - Y[0]) * v; w, h = prof(y); a = u * math.tau; e = 1
+            if i == 0 and v < .18: e = (v / .18) ** .5
+            p = Vector((math.sin(a) * w * e * (1.08 if math.cos(a) < 0 else .92), y, math.cos(a) * h * e)); return p + Vector((math.sin(a), 0, math.cos(a))) * .012 * mn.noise(p * 16)
+        blob(k, f, 'chitin', 20, 9, .6)
+        fin = lambda A, B, C, D, m=8: [k.poly((A.lerp(B, j / m), A.lerp(B, (j + 1) / m), D.lerp(C, (j + 1) / m), D.lerp(C, j / m)), [(0, j / m), (0, (j + 1) / m), (.3, (j + 1) / m), (.3, j / m)], 'canvas_red', (.5, .6 + .4 * (j % 2), .3)) for j in range(m)]
+        if i == 0:
+            for s in (-1, 1):
+                blob(k, lambda u, v: Vector((s * .105 + .068 * math.sin(u * math.tau) * math.sin(v * math.pi), -.44 + .068 * math.cos(u * math.tau) * math.sin(v * math.pi), .205 - .068 * math.cos(v * math.pi))), 'chitin', 12, 8, .3); blob(k, lambda u, v: Vector((s * .148 + .036 * math.sin(u * math.tau) * math.sin(v * math.pi), -.465 + .042 * math.cos(u * math.tau) * math.sin(v * math.pi), .222 - .042 * math.cos(v * math.pi))), 'eye_black', 10, 6, .3)
+                for j in range(5): k.tube([(s * (.03 + j * .03), -.615 + j * .022, -.02), (s * (.03 + j * .03), -.63 + j * .022, -.075)], .011, 'plank', n=4, r1=.001, col=S)
+        if i in (1, 2): fin(Vector((0, Y[0], prof(Y[0])[1] - .01)), Vector((0, Y[1], prof(Y[1])[1] - .01)), Vector((0, Y[1] + .10, prof(Y[1])[1] + (.20 if i == 1 else .05))), Vector((0, Y[0] + .06, prof(Y[0])[1] + (.16 if i == 1 else .18))))
+        if i == 3: fin(Vector((0, .78, .09)), Vector((0, 1.10, .02)), Vector((0, 1.36, .20)), Vector((0, .98, .22))); fin(Vector((0, .78, -.09)), Vector((0, 1.10, -.02)), Vector((0, 1.36, .20)), Vector((0, .98, -.16)))
+    return fn
+for i in range(4): go(f'鳅{i}', eel(i), i + 3)
+def paw(k):
+    k.tube([(0, 0, 0), (0, .02, .16), (0, .05, .30)], .062, 'chitin', n=8, r1=.045, col=S)
+    for j in range(5): a = (j - 2) * .33; k.tube([(0, .05, .29), (math.sin(a) * .16, .05 - .02, .29 + math.cos(a) * .15), (math.sin(a) * .22, .05, .29 + math.cos(a) * .20)], .018, 'chitin', n=5, r1=.006, col=S)
+    for j in range(4): a, b = (j - 2) * .33, (j - 1) * .33; k.poly([(0, .05, .29), (math.sin(a) * .20, .05, .29 + math.cos(a) * .18), (math.sin(b) * .20, .05, .29 + math.cos(b) * .18)], [(0, 0), (.2, 0), (.2, .2)], 'canvas_red', S)
+go('鳅鳍', paw)
+if len(sys.argv) > 2:   # 预览
+    import mathutils; sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.render.resolution_x, sc.render.resolution_y = 1300, 620
+    for o in list(bpy.data.objects):
+        if not o.name.startswith(('驮', '鳅')): o.hide_render = True; continue
+        for m in o.data.materials: m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs[0].default_value = {'chitin': (.35, .27, .2, 1), 'eye_black': (0, 0, 0, 1), 'canvas_red': (.5, .12, .07, 1), 'plank': (.35, .25, .15, 1)}.get(m.name, (.5, .5, .5, 1))
+        if o.name.startswith('鳅'): o.location = (3.2, 0, .25) if o.name != '鳅鳍' else (4.3, 0, .1)
+        elif o.name.startswith('驮腿'): o.location = (-2.4 - .5 * (o.name == '驮腿二'), 0, 0)
+        else: o.location = (0, 0, .7)
+    L = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); L.data.energy = 4; L.rotation_euler = (.7, .3, .5); bpy.context.collection.objects.link(L); W = bpy.data.worlds.new('w'); sc.world = W; W.use_nodes = True; W.node_tree.nodes['Background'].inputs[0].default_value = (.6, .65, .7, 1)
+    c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); bpy.context.collection.objects.link(c); c.location = (3.6, -7.2, 3.6); c.rotation_euler = (mathutils.Vector((.9, 0, .5)) - c.location).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = 45; sc.camera = c; sc.render.filepath = sys.argv[2]; bpy.ops.render.render(write_still=True)
 export(sys.argv[1])

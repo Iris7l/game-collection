@@ -115,6 +115,12 @@ func think(dt: float) -> void:
 	if a.p.race == "背船蟹":
 		_crab()
 		return
+	if a.p.race == "旱鳅":
+		_eel()
+		return
+	if a.p.race == "驮甲兽" and a.p.squad == "":
+		_graze()
+		return
 	if act.get("k", "") == "逃":
 		note("正在逃命")
 		act.t -= dt
@@ -412,7 +418,7 @@ func _other(dt: float) -> void:
 		_swap_foe()
 		if a.foe == null: return
 		var hurt := a.p.health() < 0.34 or a.p.blood < 45.0
-		if (hurt or fear > 1.0) and not a.p.leader and a.p.race != "兽" and G.rng.randf() < dt * (0.25 if fighter() else 1.2) * (1.0 + float(sq.get("lost", 0)) * 0.4):
+		if (hurt or fear > 1.0) and not a.p.leader and not a.p.beast() and G.rng.randf() < dt * (0.25 if fighter() else 1.2) * (1.0 + float(sq.get("lost", 0)) * 0.4):
 			flee(a.foe)
 			a.speak(["撤，快撤！", "打不过，走！", "我不打了！"][G.rng.randi() % 3])
 		return
@@ -437,7 +443,7 @@ func _other(dt: float) -> void:
 		if wait <= 0.0 and not act.get("k", "") in ["处置", "包扎"]:
 			wait = 1.2
 			for o in Actor.near(a.position, 16.0):   # 收拾倒下的对手
-				if o != a and o.p.down and o.alive() and not o.brain.robbed and o.carrier == null and o.p.caged == "" and o.p.race == "普通人" or (o.p.down and o.alive() and o.mine() and not o.brain.robbed and o.carrier == null and o.p.caged == ""):
+				if o != a and o.p.down and o.alive() and not o.brain.robbed and o.carrier == null and o.p.caged == "" and not o.p.beast() or (o.p.down and o.alive() and o.mine() and not o.brain.robbed and o.carrier == null and o.p.caged == ""):
 					if not (a.hates(o) or (o.mine() and (o.p.wanted.get(a.p.faction, 0.0) >= 1.0 or r == "守卫"))): continue
 					var c = o.brain.claimed.get("处")
 					if c and is_instance_valid(c) and c != a and c.up(): continue
@@ -468,6 +474,8 @@ func _deliver() -> void:
 	else: a.put_down()
 func _taunt(f: Actor) -> String:
 	if a.p.faction == "盐政司": return ["放下兵器！", "盐政司办事，闲人让开！", "拿下！"][G.rng.randi() % 3]
+	if a.p.faction == "押工社": return ["跟我们走，少受点罪。", "又有人来按手印了！"][G.rng.randi() % 2]
+	if a.p.faction == "流匪": return ["把东西放下！", "这条路是我们的！", "人不多，围上去！"][G.rng.randi() % 3]
 	if a.p.faction == "拆船帮": return ["东西留下，人可以走。", "把包袱放下！", "就这几个人，上！"][G.rng.randi() % 3] if f.mine() else "又是你们！"
 	return "小心，有人来了！"
 
@@ -482,6 +490,34 @@ func _louse() -> void:
 	if a.moving or wait > 0.0: return
 	wait = G.rng.randf_range(3.0, 10.0)
 	a.go(Nav.snap(World.on_ground(a.p.home + Vector3(G.rng.randf_range(-22, 22), 0, G.rng.randf_range(-22, 22)))))
+## 旱鳅：成群趴在泥里，有人走近就一起扑上来，追远了就回去
+func _eel() -> void:
+	if a.foe:
+		if a.flat(a.p.home) > 110.0 or a.p.health() < 0.35:
+			a.calm()
+			grudge.clear()
+			wait = 10.0
+			a.go(a.p.home, true)
+		return
+	if wait > 0.0: return
+	for o in Actor.near(a.position, 20.0 if G.night() else 15.0):
+		if o.up() and not o.p.beast() and not (o.sneak and a.flat(o.position) > 7.0):
+			for x in Actor.near(a.position, 25.0): if x.p.race == "旱鳅" and x.up() and x.foe == null: x.fight(o)
+			if a.foe == null: a.fight(o)
+			return
+	if a.moving: return
+	wait = G.rng.randf_range(4.0, 12.0)
+	a.go(Nav.snap(World.on_ground(a.p.home + Vector3(G.rng.randf_range(-26, 26), 0, G.rng.randf_range(-26, 26)))))
+## 野地里的驮甲兽：吃草，走走停停，被打了才会还手
+func _graze() -> void:
+	if a.foe:
+		if a.flat(a.p.home) > 160.0 or not a.foe.up():
+			a.calm()
+			grudge.clear()
+		return
+	if wait > 0.0 or a.moving: return
+	wait = G.rng.randf_range(10.0, 30.0)
+	a.go(Nav.snap(World.on_ground(a.p.home + Vector3(G.rng.randf_range(-45, 45), 0, G.rng.randf_range(-45, 45)))))
 func _crab() -> void:
 	if a.foe:
 		if a.flat(a.p.home) > 90.0 or a.foe.run and a.flat(a.foe.position) > 14.0:   # 追远了，或者人已经跑开，就回窝

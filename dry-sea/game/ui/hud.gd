@@ -407,7 +407,7 @@ func _acts(o: Actor) -> Array:
 		return l
 	if o.up():
 		if not o.mine():
-			if o.p.race == "普通人" or o.p.race in ["礁裔", "渊民"]:
+			if not o.p.beast():
 				if not a.hates(o):
 					l.append(["谈谈", one.call({"k": "谈", "t": id})])
 					l.append(["偷东西", one.call({"k": "偷", "t": id})])
@@ -417,9 +417,9 @@ func _acts(o: Actor) -> Array:
 			l.append(["跟着走", all.call({"k": "跟", "t": id})])
 		if o.p.worst_wound() != "" and not a.hates(o): l.append(["包扎", one.call({"k": "救", "t": id})])
 	else:
-		if o.alive() and o.p.worst_wound() != "" and not o.p.race in ["背船蟹", "盐虱"]: l.append(["包扎", one.call({"k": "救", "t": id})])
-		if not o.p.race == "背船蟹" and o.carrier == null: l.append(["扛起来", one.call({"k": "扛", "t": id})])
-		if not o.mine(): l.append(["搜身" if o.p.race == "普通人" or o.p.race in ["礁裔", "渊民"] else "割取", one.call({"k": "搜", "t": id})])
+		if o.alive() and o.p.worst_wound() != "" and not o.p.beast(): l.append(["包扎", one.call({"k": "救", "t": id})])
+		if not o.p.race in ["背船蟹", "驮甲兽"] and o.carrier == null: l.append(["扛起来", one.call({"k": "扛", "t": id})])
+		if not o.mine(): l.append(["搜身" if not o.p.beast() else "割取", one.call({"k": "搜", "t": id})])
 	return l
 func _nearest(o: Actor) -> Actor:
 	var b := sel[0]
@@ -440,7 +440,7 @@ func _target() -> void:
 	h.add_child(BodyFig.new(p, 1.6 * Ui.k()))
 	var c := Ui.col(2)
 	h.add_child(c)
-	if p.race in ["背船蟹", "盐虱"]: c.add_child(Ui.para("背船蟹把半条旧船顶在背上过了几十年，壳硬，力气大，离它的窝太近就会被攻击。" if p.race == "背船蟹" else "盐虱胆小，听见脚步声就跑，肉能吃。", 180, 13, Ui.DIM))
+	if p.beast(): c.add_child(Ui.para({"背船蟹": "背船蟹把半条旧船顶在背上过了几十年，壳硬，力气大，离它的窝太近就会被攻击。", "盐虱": "盐虱胆小，听见脚步声就跑，肉能吃。", "驮甲兽": "驮甲兽性情温顺，能驮很重的东西，商队离不开它。你不打它，它就不会理你。", "旱鳅": "旱鳅平时趴在泥里，成群出来捕食。它们跑得快，但是不会离开泥滩太远。"}[p.race], 180, 13, Ui.DIM))
 	else:
 		c.add_child(Ui.label("%s　%s" % [p.faction, p.role], 14, Ui.DIM))
 		var r := G.rel(G.US, p.faction)
@@ -461,8 +461,8 @@ func _guess(p: Person) -> String:
 	var o := 0.0
 	for x in Actor.near(target.position, 16.0):
 		if x.up() and (x == target or x.brain.fighter() and (x.p.faction == p.faction or p.faction == "平民" and x.p.faction == G.town_owner)):
-			o += x.p.effective() * (3.4 if p.race == "背船蟹" else 1.0)
-	if p.faction == "平民" and Region.in_town(target.position): return "打得过也走不脱，城里有守卫。" if mine > o else "他一喊，守卫就会过来。"
+			o += x.p.effective() * (3.4 if p.race == "背船蟹" else 1.6 if p.race == "驮甲兽" else 1.0)
+	if p.faction == "平民" and Region.place_at(target.position, 10.0).get("fac", "") != "": return "打得过也走不脱，城里有守卫。" if mine > o else "他一喊，守卫就会过来。"
 	var r := mine / maxf(o, 0.5)
 	return "胜算很大。" if r > 1.7 else "应该打得过，免不了挂彩。" if r > 1.1 else "胜负难料。" if r > 0.75 else "多半要吃亏。" if r > 0.42 else "上去就是送死。"
 
@@ -631,7 +631,7 @@ func _right_actor(o: Actor) -> void:
 	_target()
 	var l := _acts(o)
 	if l.is_empty(): return
-	var pref: Array = ["动手"] if o.up() and sel[0].hates(o) or o.p.race in ["背船蟹", "盐虱"] and o.up() else ["包扎", "扛起来", "谈谈", "撬开笼子救人", "打开笼子"] if o.mine() else ["谈谈", "撬开笼子救人", "搜身", "割取", "扛起来"]
+	var pref: Array = ["动手"] if o.up() and sel[0].hates(o) or o.p.beast() and o.up() else ["包扎", "扛起来", "谈谈", "撬开笼子救人", "打开笼子"] if o.mine() else ["谈谈", "撬开笼子救人", "搜身", "割取", "扛起来"]
 	if sel.any(func(a): return a.carrying) and o.up() and not o.mine():
 		pref = ["谈谈"]
 	for k in pref:
@@ -644,11 +644,11 @@ func _right_actor(o: Actor) -> void:
 ## 地上的东西：床、笼子、资源点、自己的建筑
 func thing_at(g: Vector3) -> Dictionary:
 	for e in Region.placed:
-		if e.pos.distance_to(g) < 14.0:
+		if e.on and e.pos.distance_to(g) < 14.0:
 			for s in e.spots:
 				if s.type in ["bed", "cage"] and Vector2(s.pos.x - g.x, s.pos.z - g.z).length() < 1.2: return {"k": s.type, "s": s, "say": "床" if s.type == "bed" else "牢笼"}
 	for n in G.root.world_api.nodes:
-		if Vector2(n.pos.x - g.x, n.pos.z - g.z).length() < 2.4: return {"k": "采", "n": n, "say": "%s　还剩%d" % [n.kind.trim_suffix("丛"), n.left]}
+		if Vector2(n.pos.x - g.x, n.pos.z - g.z).length() < 2.4: return {"k": "采", "n": n, "say": "%s　还剩%d" % [n.kind.trim_suffix("丛").trim_suffix("矿"), n.left]}
 	for b in G.root.world_api.sites:
 		if Vector2(b.pos.x - g.x, b.pos.z - g.z).length() < 3.0: return {"k": "屋", "b": b, "say": b.name if b.done else "%s　搭了%d成" % [b.name, int(b.prog * 10)]}
 	return {}
@@ -713,14 +713,16 @@ func _process(dt: float) -> void:
 	purse.add_theme_color_override("font_color", Ui.RED if food < u.size() else Ui.DIM)
 	var pl := ""
 	var c: Vector3 = G.root.cam.target
+	var here := Region.place_at(c)
 	if Region.in_town(c): pl = "横舟"
+	elif here and here.name != "横舟": pl = here.name + ("　归%s" % here.fac if not here.fac in ["", "平民"] else "")
 	else:
-		for q in [[Region.CAMP, 80.0, "拆船帮营地"], [Region.RUIN, 70.0, "哑灯塔"], [Vector3(157, 0, 132), 60.0, "裂谷"], [Region.SHIP_BOW, 60.0, "横舟船首"]]:
+		for q in [[Vector3(157, 0, 132), 60.0, "裂谷"], [Region.SHIP_BOW, 60.0, "横舟船首"]]:
 			if c.distance_to(q[0]) < q[1]: pl = q[2]
 	for w in Region.WELLS:
 		if Vector2(c.x - w[1], c.z - w[2]).length() < 40.0: pl = "%s　归%s" % [w[0], G.wells[w[0]]]
 	if G.base.on and c.distance_to(G.base.pos) < 60.0: pl = "我们的据点"
-	place_l.text = pl if pl != "" else ("裂谷" if World.height(c.x, c.z) < -6.0 else "盐原")
+	place_l.text = pl if pl != "" else ("裂谷" if World.height(c.x, c.z) < -6.0 else World.biome(c.x, c.z))
 	for p in u:
 		if not cards.has(p.id):
 			_bar()
@@ -771,10 +773,10 @@ func _alerts(u: Array) -> void:
 		if p.total_bleed() > 0.004: l.append([p, "%s在流血%s" % [p.name, "，不包扎撑不过去" if p.will_die() else ""], Ui.RED if p.will_die() else Ui.OCHRE])
 		elif p.down and p.caged == "": l.append([p, "%s昏迷不醒" % p.name, Ui.OCHRE])
 		if p.caged != "" and p.captive_of != "":
-			l.append([p, "%s被关着，还有大约%d天" % [p.name, ceili(maxf(1.5, 1.2 * p.wanted.get(p.captive_of, 1.0) if p.captive_of == "盐政司" else 5.0) - p.captive_days)], Ui.OCHRE])
+			l.append([p, "%s被关着，还有大约%d天" % [p.name, ceili(Realm.term(p.captive_of, p) - p.captive_days)], Ui.OCHRE])
 		if p.hunger > 1.4: l.append([p, "%s饿着肚子" % p.name, Ui.OCHRE])
 		if a.st == Actor.S.CARRIED and a.carrier and not a.carrier.mine(): l.append([p, "%s正被%s扛走" % [p.name, a.carrier.p.faction], Ui.RED])
-	if not G.base.raid.is_empty(): l.append([null, ("拆船帮的人在据点外等着回话" if G.base.raid.get("talk", "") == "等" else "%d个拆船帮的人正往据点来" % G.base.raid.men), Ui.RED])
+	if not G.base.raid.is_empty(): l.append([null, ("%s的人在据点外等着回话" % G.base.raid.get("fac", "拆船帮") if G.base.raid.get("talk", "") == "等" else "%d个%s的人正往据点来" % [G.base.raid.men, G.base.raid.get("fac", "拆船帮")]), Ui.RED])
 	if G.contract:
 		l.append([null, "委托：%s　%s" % [G.contract.name, "%d/%d" % [mini(G.count(G.contract.item), G.contract.n), G.contract.n] if G.contract.kind == "收" else "交给%s" % G.contract.to], Ui.TEAL])
 	while alerts.get_child_count() > mini(l.size(), 7): alerts.get_child(-1).free()
@@ -959,6 +961,7 @@ func close_dialog() -> void:
 func trade(o: Actor, goods: Array) -> void:
 	close_dialog()
 	set_meta("goods", goods)
+	G.market = Region.place_at(o.position, 60.0).get("name", "横舟")
 	set_meta("shop", o.p.name)
 	close()
 	open("买卖")

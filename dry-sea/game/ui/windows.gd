@@ -192,7 +192,7 @@ static func _trade(h: Hud, v: VBoxContainer) -> void:
 	var c := scroll(v, 700, 420)
 	var list := goods.duplicate()
 	for i in G.stock:
-		if not list.has(i) and (G.items[i]["类"] in ["兵", "甲"] and "砍刀" in goods or G.items[i]["类"] == "料" and "盐" in goods): list.append(i)
+		if not list.has(i) and (G.items[i]["类"] in ["兵", "甲"] and "砍刀" in goods or G.items[i]["类"] == "料" and not "砍刀" in goods and not "绷带" in goods.slice(0, 1)): list.append(i)
 	for i in list:
 		var q := Ui.row(8)
 		c.add_child(q)
@@ -206,7 +206,7 @@ static func _trade(h: Hud, v: VBoxContainer) -> void:
 		q.add_child(Ui.label("有%d" % int(G.stock.get(i, 0)), 13, Ui.DIM))
 		var pb := G.price(i, true)
 		var ps := G.price(i, false)
-		if i in goods and not i in ["蟹壳片", "盐"]:
+		if i in goods and not (i in ["蟹壳片", "盐"] and G.market == "横舟"):
 			var b := Ui.button("买　%d" % pb, func():
 				for _n in (10 if Input.is_key_pressed(KEY_SHIFT) else 1):
 					if G.money >= pb:
@@ -220,8 +220,9 @@ static func _trade(h: Hud, v: VBoxContainer) -> void:
 		var s := Ui.button("卖　%d" % ps, func():
 			for _n in (10 if Input.is_key_pressed(KEY_SHIFT) else 1):
 				if int(G.stock.get(i, 0)) > 0:
-					G.money += ps
+					G.money += G.price(i, false)
 					G.add(i, -1)
+					Realm.sold(G.market, i)
 			G.root.fx.ui("钱")
 			h.open("买卖", true)
 		, "", 84)
@@ -230,7 +231,7 @@ static func _trade(h: Hud, v: VBoxContainer) -> void:
 static func _build(h: Hud, v: VBoxContainer) -> void:
 	var api: Api = G.root.world_api
 	if G.base.on: v.add_child(Ui.para("外面的人对这里的惦记程度：%s。房子、存货和烟都会让人多看两眼。" % ["几乎没人知道", "有人开始打听", "已经传开了", "成了一块肥肉"][clampi(int(G.root.director.attention() / 6.0), 0, 3)], 700, 13, Ui.OCHRE))
-	else: v.add_child(Ui.para("在哪里打下第一根桩，哪里就是据点。离横舟和拆船帮的营地要远一些。", 700, 13, Ui.DIM))
+	else: v.add_child(Ui.para("在哪里打下第一根桩，哪里就是据点。要离城镇和别人的营地远一些，地方可以自己挑，出了裂谷也可以。", 700, 13, Ui.DIM))
 	var c := scroll(v, 760, 430)
 	for t in [["住", "起居"], ["产", "营生"], ["存", "存放"], ["易", "买卖"], ["防", "防卫"], ["练", "操练"]]:
 		c.add_child(Ui.label(t[1], 16, Ui.BONE, true))
@@ -274,11 +275,14 @@ static func _log(v: VBoxContainer) -> void:
 	r.append_text("\n[b]近来的事[/b]\n")
 	for l in G.log_lines.slice(-120):
 		r.append_text("[color=#8a867b]第%d天 %02d时[/color]　%s\n" % [int(l[0]) + 1, int(fmod(l[0], 1.0) * 24), l[1]])
-static func _facs(v: VBoxContainer) -> void:
+static func _facs(w: VBoxContainer) -> void:
+	var v := scroll(w, 700, 480)
 	var note := {"盐政司": "守着最大的卤井，用盐票发工钱、收税，自认是旧日海港的合法继承人。想要的是井，还有井边的安稳。", "拆船帮": "认为铁船是无主之物，谁拆下来归谁。横舟在他们眼里是一座还没拆完的矿。", "沿岸行": "走盐道的商队联盟，只要价钱合适，哪一边的旗子都肯挂。", "平民": "住在船壳底下的普通人。谁管城，他们就听谁的。"}
+	note.merge(Realm.NOTE)
 	for f in G.facs:
 		var d: Dictionary = G.facs[f]
 		var r: float = d["友"][G.US]
+		if Realm.FACS.has(f) and f != "流匪" and not Region.places.values().any(func(q): return q.fac == f and G.flags.has("见过_" + q.name)) and absf(r) < 6.0: continue   # 还没打过交道的不列
 		var h := Ui.row(10)
 		v.add_child(h)
 		h.add_child(Ui.label(f, 17, Ui.BONE, true))

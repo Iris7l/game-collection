@@ -12,8 +12,8 @@ func scan() -> void:
 	nodes.clear()
 	npc_beds.clear()
 	for e in Region.placed:
-		if e.kit in ["废铁堆", "海蓬子丛", "黑豆矿", "硫堆"]:
-			var m: int = {"废铁堆": 40, "海蓬子丛": 18, "黑豆矿": 60, "硫堆": 30}[e.kit]
+		if e.kit in ["废铁堆", "海蓬子丛", "黑豆矿", "硫堆", "旧货箱"]:
+			var m: int = {"废铁堆": 40, "海蓬子丛": 18, "黑豆矿": 60, "硫堆": 30, "旧货箱": 3}[e.kit]
 			nodes.append({"kind": e.kit, "pos": e.pos, "left": m, "max": m, "node": e.node})
 func label_at(q: Vector3) -> Dictionary:
 	for e in Region.placed:
@@ -43,9 +43,12 @@ func free_bed(q: Vector3, r: float) -> Variant:
 					bd = d
 					best = s
 	if best: return best
-	for l in ["白布医馆", "底舱旅店"]:
+	for e in Region.placed:
+		if not (e.kit.ends_with("旅店") or e.kit.ends_with("医馆")) or Far.flat(e.pos, q) > r + 20.0: continue
 		if G.money < 12 or G.facs["平民"]["友"]["我们"] < -40.0: continue
-		for s in spots(l, "bed"):
+		var l: String = e.label
+		for s in e.spots:
+			if s.type != "bed": continue
 			if s.user == null:
 				var d: float = s.pos.distance_to(q)
 				if d < bd:
@@ -61,9 +64,8 @@ func cell_for(a: Actor) -> Variant:
 			if s.user == null: return s
 		return null
 	var l: Array = []
-	if a.p.faction == "拆船帮" and G.town_owner != "拆船帮": l = spots("拆船帮的笼子", "cage")
-	elif a.p.faction == G.town_owner: l = spots("盐政司牢房", "cage")
-	elif a.mine():
+	if not a.mine(): return Realm.jail(a.p.faction, a.position)
+	else:
 		for b in sites:
 			if b.name == "牢笼" and b.done: l.append_array(b.e.spots)
 	l = l.filter(func(s): return s.type == "cage" and s.user == null)
@@ -152,20 +154,40 @@ func find_job(a: Actor, n: String) -> Variant:
 	return null
 func foe_ground(q: Vector3) -> bool:
 	for o in Actor.near(q, 32.0): if o.p.race == "背船蟹" and o.up(): return true
-	return G.rel(G.US, "拆船帮") < 0.0 and q.distance_to(Region.CAMP) < 75.0
+	var pl := Region.place_at(q, 15.0)
+	return pl.get("fac", "") in ["拆船帮", "流匪", "押工社"] and G.rel(G.US, pl.fac) < 0.0
+const YIELD := {"废铁堆": ["拆废铁", "废铁", 2, "木料", "TreeChopping_Loop", "镐", 9.0, 2.4], "海蓬子丛": ["采海蓬子", "海蓬子", 3, "纤维", "Farm_Harvest", "", 6.0, 0.8], "黑豆矿": ["敲黑豆", "黑豆", 2, "", "TreeChopping_Loop", "镐", 10.0, 2.2], "硫堆": ["挖硫块", "硫块", 2, "", "TreeChopping_Loop", "镐", 8.0, 2.0], "旧货箱": ["翻旧货箱", "", 0, "", "Interact", "", 7.0, 1.6]}
 func gather(_a: Actor, t: Dictionary) -> Dictionary:
-	var iron: bool = t.kind == "废铁堆"
+	var y: Array = YIELD[t.kind]
 	var ang := G.rng.randf() * TAU
-	var q := Nav.snap(t.pos + Vector3(sin(ang), 0, cos(ang)) * (2.4 if iron else 0.8))
-	return {"k": "采", "say": "拆废铁" if iron else "采海蓬子", "node": t, "pos": q, "near": 1.0, "rot": atan2(t.pos.x - q.x, t.pos.z - q.z), "anim": "TreeChopping_Loop" if iron else "Farm_Harvest", "tool": "镐" if iron else "", "need": 9.0 if iron else 6.0, "done": func(x: Actor) -> void:
+	var q := Nav.snap(t.pos + Vector3(sin(ang), 0, cos(ang)) * y[7])
+	return {"k": "采", "say": y[0], "node": t, "pos": q, "near": 1.0, "rot": atan2(t.pos.x - q.x, t.pos.z - q.z), "anim": y[4], "tool": y[5], "need": y[6], "done": func(x: Actor) -> void:
 		if t.left <= 0: return
 		t.left -= 1
-		G.add("废铁" if iron else "海蓬子", 2 if iron else 3)
-		if G.rng.randf() < 0.45: G.add("木料" if iron else "纤维", 1)
+		if t.kind == "旧货箱": _crate(x)
+		else:
+			G.add(y[1], y[2])
+			if y[3] != "" and G.rng.randf() < 0.45: G.add(y[3], 1)
 		x.p.learn("劳作", Rules.gain(x.p.skill["劳作"], x.p.skill["劳作"] + 5.0, 0.10))
 		x.p.learn("力量", 0.012)
-		t.node.scale = Vector3.ONE * lerpf(0.45, 1.0, float(t.left) / t.max)
+		t.node.scale = Vector3.ONE * lerpf(0.45 if t.kind != "旧货箱" else 1.0, 1.0, float(t.left) / t.max)
 	}
+## 沙里埋着的旧货箱：离横舟越远，里面的东西越好
+func _crate(x: Actor) -> void:
+	var far := clampf(x.position.length() / 3600.0, 0.0, 1.0)
+	var k := G.rng.randf() + far * 0.25
+	var got := ""
+	if k > 1.12: got = ["铁制义肢", "板甲", "弩"][G.rng.randi() % 3]
+	elif k > 0.92: got = ["甲片衣", "长柄", "重锤", "木制义肢"][G.rng.randi() % 4]
+	elif k > 0.74: got = ["皮甲", "砍刀", "短刃"][G.rng.randi() % 3]
+	if got != "":
+		G.add(got, 1)
+		G.say("%s从旧货箱里翻出一件%s。" % [x.p.name, got], "财", x.p.id)
+		return
+	var i: String = ["粗布", "铁锭", "灯胶", "绷带", "药膏", "木料", "毛毡"][G.rng.randi() % 7]
+	var n := G.rng.randi_range(2, 4)
+	G.add(i, n)
+	G.say("%s从旧货箱里翻出%s，还能用。" % [x.p.name, i], "财", x.p.id)
 func store_pos() -> Vector3:
 	for b in sites:
 		if b.done and b.name == "仓棚": return b.e.spots.filter(func(s): return s.type == "store")[0].pos
@@ -180,8 +202,9 @@ func kit_of(n: String) -> String: return defs[n].get("kit", n)
 func check(n: String, q: Vector3, rot: float) -> String:
 	if Region.kit.is_empty(): return ""
 	if Region.in_town(q, 55.0): return "离横舟城太近，盐政司不许私搭"
-	if q.distance_to(Region.CAMP) < 110.0: return "拆船帮的营地就在旁边"
-	if maxf(absf(q.x), absf(q.z)) > 600.0: return "太靠近区域边缘"
+	var pl := Region.place_at(q, 40.0)
+	if pl and pl.name != "横舟": return "离%s太近了" % pl.name
+	if maxf(absf(q.x), absf(q.z)) > World.EDGE - 60.0: return "这里太偏了"
 	if G.base.on and not near_base(q, 75.0): return "离据点太远"
 	var r := foot(n)
 	var lo := 99.0

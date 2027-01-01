@@ -50,16 +50,23 @@ static func start(world: World3D) -> void:
 	regions.clear(); pending.clear(); busy.clear(); used.clear(); wet = -99.0; core = true
 	var pack: Array = load("res://data/nav.res").get_meta("tiles")
 	for i in pack.size(): _put(Vector2i(i % N, i / N), pack[i])
-	NavigationServer3D.map_force_update(map)
+	_sync()
 	var res: Resource = load("res://data/nav.res"); graph = Roads.new(); graph.cost.clear()
 	if res.has_meta("hubs"):
 		var h: PackedVector3Array = res.get_meta("hubs"); for i in h.size(): graph.add_point(i, h[i])
 		graph.clear(); var w: Dictionary = bytes_to_var(FileAccess.get_file_as_bytes("res://data/roads.bin"))
 		for i in w.id.size(): graph.add_point(w.id[i], w.at[i])
 		for i in w.cost.size(): graph.connect_points(w.a[i], w.b[i]); graph.cost[Vector2i(w.a[i], w.b[i])] = w.cost[i]
+## 等后台把地图算完再往下走，免得头几步查不到路。不能临时关掉后台计算，关过一次以后新载入的块就再也并不进来
+static func _sync() -> void:
+	var was := NavigationServer3D.map_get_iteration_id(map); var t := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 4000:
+		NavigationServer3D.map_force_update(map)
+		if NavigationServer3D.map_get_iteration_id(map) != was: return
+		OS.delay_msec(4)
 static func _put(c: Vector2i, nm: NavigationMesh) -> void:
 	if not regions.has(c): regions[c] = NavigationServer3D.region_create(); NavigationServer3D.region_set_use_async_iterations(regions[c], false); NavigationServer3D.region_set_map(regions[c], map)
-	NavigationServer3D.region_set_navigation_mesh(regions[c], nm); version += 1
+	NavigationServer3D.region_set_navigation_mesh(regions[c], nm); version += 1; touched = Time.get_ticks_msec()
 static func stop() -> void:
 	for c in busy: WorkerThreadPool.wait_for_task_completion(busy[c][0])
 	busy.clear()
@@ -69,7 +76,17 @@ static func stop() -> void:
 ## 一处建筑变动后调用
 static func dirty(p: Vector3, r: float) -> void:
 	for x in [-r, r]: for z in [-r, r]: pending[tile(p + Vector3(x, 0, z))] = true
+## 后台正在重算时放进去的块，引擎有时会漏掉，接缝就一直断着。所以放完最后一块再催它重算一遍
+static var touched := 0
+static var poked := 0
+static var nudge := false
+static func settled() -> bool: return pending.is_empty() and busy.is_empty() and poked >= touched and Time.get_ticks_msec() - poked > 700
+static func _poke() -> void:
+	var t := Time.get_ticks_msec()
+	if poked >= touched or t - touched < 350: return
+	poked = t; nudge = not nudge; NavigationServer3D.map_set_edge_connection_margin(map, 0.601 if nudge else 0.6)
 static func pump() -> void:
+	_poke()
 	for c in busy.keys():
 		if WorkerThreadPool.is_task_completed(busy[c][0]): WorkerThreadPool.wait_for_task_completion(busy[c][0]); _put(c, busy[c][1][0]); busy.erase(c); break
 	while pending and busy.size() < 3:
@@ -97,13 +114,13 @@ static func heart(on: bool) -> void:
 	if on == core: return
 	core = on
 	for i in N * N: NavigationServer3D.region_set_map(regions[Vector2i(i % N, i / N)], map if on else RID())
-	version += 1
+	version += 1; touched = Time.get_ticks_msec()
 ## 换到新地方时当场烘好，读档和开局用
 static func hurry(p: Vector3, r: int) -> void:
 	want(p, r); var l := {}
 	for c in pending.keys(): if (c - tile(p)).length() < r * 1.5 + 0.1: l[c] = _task(c); pending.erase(c)
 	for c in l: WorkerThreadPool.wait_for_task_completion(l[c][0]); _put(c, l[c][1][0])
-	if l: NavigationServer3D.map_force_update(map)
+	if l: _sync()
 
 static func snap(p: Vector3) -> Vector3:
 	if not ready(p): return World.on_ground(p)

@@ -72,7 +72,7 @@ if __name__ == '__main__':
     from PIL import Image
     H.astype('<f4').tofile(OUT / 'height.bin')
     Image.fromarray((np.stack([sand, coral, rock, damp], -1) * 255).astype('u1')).save(OUT.parent / 'tex/splat.png'); Image.fromarray((road * 255).astype('u1')).save(OUT.parent / 'tex/road.png')
-    b = np.linspace(-4096, 4096, 1025); H2 = ground(*np.meshgrid(b, b))[0]; H2.astype('<f4').tofile(OUT / 'far.bin')
+    b = np.linspace(-4096, 4096, 1025); H2 = ground(*np.meshgrid(b, b))[0];
     print('高度', H.min().round(1), H.max().round(1), '城', H[640 + 20, 640 - 70].round(2), '坡度>45度占比', (sl > 1).mean().round(3))
     L = np.clip((1 + gx * .7 + gz * .7) / np.sqrt(1 + sl ** 2), 0, 1.6) / 1.6; C = np.stack([L * 255] * 3, -1); C[..., 0] *= 1 - .3 * damp; C[road > .5] *= [1, .75, .5]; C[H < 0] *= [.5, .7, 1]
     Image.fromarray(C.clip(0, 255).astype('u1')).save(sys.argv[1])

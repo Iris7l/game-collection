@@ -87,6 +87,7 @@ func new_game(k: int, sd := 0) -> void:
 	world_api.sites.clear()
 	director.squads.clear()
 	director.populate()
+	director.settle()
 	Talk.STARTS[k].make.call(self)
 	far.gather(true)
 	director.today = G.today()
@@ -173,6 +174,7 @@ func advance(dt: float, first := true) -> void:
 	if second > 0.5:
 		_bodies(second)
 		far.tick(second)
+		Realm.look_around()
 		second = 0.0
 	var t3 := Time.get_ticks_usec()
 	cost["人"] += t1 - t0
@@ -223,10 +225,15 @@ func _mine(a: Actor, days: float, dt: float) -> void:
 		if p.caged.begins_with("我们"): return
 		if a.brain.order.get("k", "") == "撬": _pick_lock(a, dt)
 		else: p.note = "关在%s" % p.caged.get_slice("|", 0)
-		if f == "盐政司" and p.captive_days > maxf(1.5, p.wanted.get(f, 1.0) * 1.2):
+		if f == "押工社" and a.brain.order.get("k", "") != "撬":   # 白天被赶去窑上做工，人受罪，力气却是实实在在长的
+			p.note = "在硫场做工"
+			if not G.night():
+				p.learn("力量", dt * 0.010 * pow(1.0 - p.skill["力量"] / 100.0, 1.5))
+				p.learn("劳作", dt * 0.010 * pow(1.0 - p.skill["劳作"] / 100.0, 1.5))
+				p.learn("坚韧", dt * 0.004 * pow(1.0 - p.skill["坚韧"] / 100.0, 1.5))
+		if p.captive_days > Realm.term(f, p):
 			p.wanted.erase(f)
-			release(p, "刑期满了，看守开门放人")
-		elif f == "拆船帮" and p.captive_days > 5.0: release(p, "拆船帮嫌他吃得多干得少，把人扔出了营地")
+			release(p, Realm.freed(f))
 		return
 	p.hunger += days
 	if p.hunger > 0.8:
@@ -235,7 +242,7 @@ func _mine(a: Actor, days: float, dt: float) -> void:
 	if a.st == Actor.S.REST and p.health() > 0.93 and p.worst_wound() == "" and not p.down and a.brain.order.get("k", "") != "躺":
 		a.brain.drop()
 		a.st = Actor.S.IDLE
-	if a.sneak and a.speed_now > 0.3 and Actor.near(a.position, 18.0).any(func(o): return not o.mine() and o.up() and o.p.race == "普通人"):
+	if a.sneak and a.speed_now > 0.3 and Actor.near(a.position, 18.0).any(func(o): return not o.mine() and o.up() and not o.p.beast()):
 		p.learn("潜行", dt * 0.02 * pow(1.0 - p.skill["潜行"] / 100.0, 1.5))
 	if a.speed_now > 0.5 and G.weight() > G.carry_cap() * 0.75 or a.carrying and a.speed_now > 0.3: p.learn("力量", dt * 0.004 * pow(1.0 - p.skill["力量"] / 100.0, 1.5))
 
@@ -264,7 +271,7 @@ func _pick_lock(a: Actor, dt: float) -> void:
 		release(p, "把锁撬开了")
 		a.sneak = true
 		p.wanted[f] = p.wanted.get(f, 0.0) + 1.0
-		if f == "盐政司": G.add_rel(f, -4.0, "%s越狱了" % p.name)
+		if f in Realm.LAW: G.add_rel(f, -4.0, "%s越狱了" % p.name)
 		tip("越狱")
 
 # —— 牢笼与床 ——
@@ -272,6 +279,7 @@ func cage_at(q: Vector3) -> Variant:
 	var best
 	var bd := 4.0
 	for e in Region.placed:
+		if Far.flat(e.pos, q) > 20.0: continue
 		for s in e.spots:
 			if s.type == "cage" and s.pos.distance_to(q) < bd:
 				bd = s.pos.distance_to(q)
@@ -319,7 +327,10 @@ func _cage(o: Actor, f: String, label: String) -> void:
 	elif o.p.faction == "拆船帮" and f == "盐政司" and o.p.leader: G.chronicle("盐政司抓住了拆船帮的头领%s。" % o.p.name)
 func release(p: Person, why: String) -> void:
 	var a := G.act(p.id)
-	if a == null: return
+	if a == null:   # 关在远处的人，只改名册
+		p.caged = ""
+		p.captive_of = ""
+		return
 	var s = cage_at(a.position)
 	if s: s.user = null
 	p.caged = ""
@@ -328,9 +339,11 @@ func release(p: Person, why: String) -> void:
 	a.brain.act = {}
 	a.st = Actor.S.DOWN if p.down else Actor.S.IDLE
 	var dir := Vector3(sin(s.rot), 0, cos(s.rot)) if s else Vector3.FORWARD
-	for r in [1.6, 2.4, 3.2]:
+	var near := Region.nearest(a.position, func(w): return w.fac != "")
+	var open: Vector3 = Region.SQUARE if near.name == "横舟" else Nav.snap(near.pos)
+	for r in [1.6, 2.4, 3.2, 4.5, 6.0]:
 		var q := Nav.snap(a.position + dir * r)
-		if Nav.reach(q, Region.SQUARE, 3.0):
+		if Nav.reach(q, open, 3.0) or r > 5.0:
 			a.position = q
 			break
 	if p.faction == G.US: G.chronicle("%s：%s。" % [p.name, why])
@@ -348,14 +361,16 @@ func rested(a: Actor, s: Dictionary) -> void:
 	s["med"] = 15.0
 	for e in Region.placed:
 		if not e.spots.has(s): continue
-		if e.label == "白布医馆": s.med = 62.0
+		var inn: bool = e.kit.ends_with("旅店")
+		var clinic: bool = e.kit.ends_with("医馆")
+		if clinic: s.med = 62.0
 		elif e.kit == "医棚": s.med = G.us().map(func(p): return p.skill["医术"]).max() + 15.0
-		if a.mine() and e.label in ["白布医馆", "底舱旅店"]:
-			var c := 45 if e.label == "白布医馆" else 12
+		if a.mine() and (inn or clinic):
+			var c := 45 if clinic else 12
 			var pay := mini(c, G.money)
 			G.money -= pay
 			G.say("付给%s%d张盐票。" % [e.label, pay], "财")
-		if e.label == "白布医馆":
+		if clinic:
 			for q in a.p.hp:
 				if a.p.worst_wound() == q: a.p.bandage(q, 62.0)
 
@@ -366,16 +381,23 @@ func aftermath(a: Actor, o: Actor) -> void:
 	var f := a.p.faction
 	var hunted: bool = o.p.wanted.get(f, 0.0) >= 1.0
 	if o.mine():
-		if f == "盐政司" or f == G.town_owner and a.p.role == "守卫":
+		if f == "押工社" and G.rng.randf() < 0.65:   # 押工社不搜身，要的是人
+			var w = Realm.jail(f, a.position)
+			if w:
+				for q in o.p.bleed.keys(): o.p.bandage(q, 15.0)
+				take_away(o, f, w)
+				return
+		if f in Realm.LAW or f == G.town_owner and a.p.role == "守卫":
 			for q in o.p.bleed.keys(): o.p.bandage(q, 15.0)
 			var c = null
 			a.carrying = o
 			c = world_api.cell_for(a)
 			a.carrying = null
-			if hunted and c:
+			if hunted and c and Far.flat(c.pos, a.position) > 350.0: take_away(o, f, c)
+			elif hunted and c:
 				a.pick_up(o)
 				a.speak("带走。")
-				G.say("%s被盐政司的人扛走了。" % o.p.name, "危", o.p.id)
+				G.say("%s被%s的人扛走了。" % [o.p.name, f], "危", o.p.id)
 			else: a.speak("这人还有气，抬去医馆。") if c == null and not hunted else null
 			return
 		var share := 1.0 / maxf(1.0, G.us().size())
@@ -397,10 +419,11 @@ func aftermath(a: Actor, o: Actor) -> void:
 		a.carrying = o
 		var c2 = world_api.cell_for(a)
 		a.carrying = null
+		if c2 and Far.flat(c2.pos, a.position) > 350.0: c2 = null
 		if c2 and G.rng.randf() < 0.30:
 			for q in o.p.bleed.keys(): o.p.bandage(q, 5.0)
 			a.pick_up(o)
-			G.say("%s被拆船帮的人扛走了。" % o.p.name, "危", o.p.id)
+			G.say("%s被%s的人扛走了。" % [o.p.name, f], "危", o.p.id)
 		return
 	if o.p.weapon in G.items and G.rng.randf() < 0.3:
 		o.p.weapon = "徒手"
@@ -408,10 +431,24 @@ func aftermath(a: Actor, o: Actor) -> void:
 	a.carrying = o
 	var c: Variant = world_api.cell_for(a) if G.rel(f, o.p.faction) <= -40.0 else null
 	a.carrying = null
-	if f == "盐政司" and o.p.faction == "拆船帮" and c and G.rng.randf() < 0.35: a.pick_up(o)
+	if c and Far.flat(c.pos, a.position) > 350.0: c = null
+	if f in Realm.LAW and o.p.faction in ["拆船帮", "流匪", "押工社"] and c and G.rng.randf() < 0.35: a.pick_up(o)
 	elif G.rng.randf() < 0.30 and G.rel(f, o.p.faction) <= -40.0:
 		o.p.dead = true
 		o.die(a)
+## 关押的地方太远，就由对方的车押过去，镜头跟不到路上
+func take_away(o: Actor, f: String, s: Dictionary) -> void:
+	o.brain.drop()
+	o.calm()
+	o.position = s.pos
+	o.p.pos = s.pos
+	Nav.hurry(s.pos, 0)
+	s.user = o
+	o.yaw = s.rot
+	o.halt()
+	var to := Region.place_at(s.pos, 40.0)
+	_cage(o, f, cage_name(s))
+	G.say("%s被%s的人装上车，一路拉到了%s。" % [o.p.name, f, to.get("name", "他们的地方")], "危", o.p.id)
 func loot(a: Actor, o: Actor) -> void:
 	var got: Array[String] = []
 	var p := o.p
@@ -424,6 +461,16 @@ func loot(a: Actor, o: Actor) -> void:
 			G.add("蟹壳片", 6)
 			G.add("盐虱肉", 8)
 			got.append("蟹壳片六块、肉八份")
+	elif p.beast():
+		if not o.brain.robbed:
+			if p.race == "驮甲兽":
+				G.add("兽肉", 10)
+				G.add("毛毡", 1)
+				got.append("兽肉十份、绒毛一卷")
+			else:
+				G.add("兽肉", 2)
+				G.add("旱鳅皮", 1)
+				got.append("兽肉两份、旱鳅皮一张")
 	else:
 		if p.money > 0:
 			G.money += p.money
@@ -452,7 +499,7 @@ func loot(a: Actor, o: Actor) -> void:
 		if G.facs.has(p.faction) and G.rel(G.US, p.faction) > -40.0: crime(a, o, "偷窃")
 	o.brain.robbed = true
 	G.say("%s从%s身上找到%s。" % [a.p.name, p.name, "、".join(got)] if got else "%s身上什么也没有。" % p.name, "财")
-	if p.race in ["盐虱", "背船蟹"] and p.dead:
+	if p.beast() and p.dead:
 		get_tree().create_timer(4.0).timeout.connect(func():
 			if is_instance_valid(o):
 				despawn(p)
@@ -496,16 +543,21 @@ func harm(o: Actor, part: String, cut: float, blunt: float, by := "") -> void:
 # —— 罪与证人 ——
 func _seen(a: Actor, f: String) -> bool:
 	for o in Actor.near(a.position, 24.0):
-		if o != a and o.up() and o.st != Actor.S.CAGED and (o.p.faction == f or f == "盐政司" and o.p.faction == "平民" and Region.in_town(o.position)) and (not G.night() or o.flat(a.position) < 12.0):
+		if o != a and o.up() and o.st != Actor.S.CAGED and (o.p.faction == f or o.p.faction == "平民" and Region.place_at(o.position, 10.0).get("fac", "") == f) and (not G.night() or o.flat(a.position) < 12.0):
 			return true
 	return false
 func crime(by: Actor, v: Actor, what: String) -> void:
 	var f := v.p.faction
-	var law := G.town_owner if f == "平民" and Region.in_town(v.position) else f
+	var law: String = G.town_owner if f == "平民" and Region.in_town(v.position) else (Region.place_at(v.position).get("fac", f) if f == "平民" else f)
 	var key := "罪_%d_%s" % [v.p.id, what]
 	if G.flags.has(key): return
 	if v.foe and v.foe.mine() and what == "伤人" and by.p.wanted.get(f, 0.0) < 1.0 and G.rel(G.US, f) > -40.0 and v.brain.grudge.is_empty(): return
-	if f == "拆船帮" and what != "杀人": return
+	if f in ["流匪", "押工社"] and what == "杀人":
+		G.flags[key] = true
+		G.add_rel(f, -2.5 if not v.p.leader else -30.0, "%s死在我们手里" % v.p.name)
+		for o in (["沿岸行", "平民"] if f == "流匪" else ["礁盟", "渊下"]): G.add_rel(o, 1.5 if not v.p.leader else 20.0, "我们替他们除了一害")
+		return
+	if f in ["拆船帮", "流匪", "押工社"] and what != "杀人": return
 	if f == "拆船帮":
 		G.add_rel(f, Rules.B["势力关系"]["事件"]["杀死首领" if v.p.leader else "杀死成员"] * (0.35 if G.rel(G.US, f) <= -40.0 else 1.0), "%s死在我们手里" % v.p.name)
 		G.add_rel("盐政司", 20.0 if v.p.leader else 1.5, "我们替他们除了一害")
@@ -558,7 +610,7 @@ func new_day() -> void:
 		var a := G.act(p.id)
 		if a and a.st == Actor.S.REST and a.brain.spot:
 			for e in Region.placed:
-				if e.label in ["白布医馆", "底舱旅店"] and e.spots.has(a.brain.spot): rested(a, a.brain.spot)
+				if (e.kit.ends_with("旅店") or e.kit.ends_with("医馆")) and e.spots.has(a.brain.spot): rested(a, a.brain.spot)
 	for p in G.people.values():   # 劝降
 		if p.captive_of == G.US and not p.leader and p.faction != G.US and G.rng.randf() < 0.10 + p.captive_days * 0.02:
 			G.say("关着的%s松了口，说愿意留下来干活。" % p.name, "要事", p.id)
@@ -603,12 +655,20 @@ func wound(a: Actor, o: Actor, r: Dictionary) -> void:
 		cam.shake(q, clampf((r.cut + r.blunt) * 0.0032, 0.05, 0.22))
 		if o.radius < 1.0: sound("痛_" + o.p.sex, q, -3.0, G.rng.randf_range(0.92, 1.08))
 	if (a.mine() or o.mine()) and (r.cut + r.blunt > 20.0 or r.down or r.dead):
-		var s := "%s%s%s的%s" % [a.p.name, {"徒手": "一拳打中", "大螯": "一螯砸中", "口器": "咬中", "弩": "的弩箭射中", "重锤": "的重锤砸中", "长柄": "的长柄扫中"}.get(a.p.weapon, "的%s砍中" % a.p.weapon), o.p.name, r.part]
+		var s := "%s%s%s的%s" % [a.p.name, {"徒手": "一拳打中", "大螯": "一螯砸中", "口器": "咬中", "利齿": "咬中", "冲撞": "一头撞中", "弩": "的弩箭射中", "重锤": "的重锤砸中", "长柄": "的长柄扫中"}.get(a.p.weapon, "的%s砍中" % a.p.weapon), o.p.name, limb_name(o.p, r.part)]
 		if r.dead: s += "，人当场没了气息"
 		elif r.down: s += "，对方倒地不起"
+		elif o.p.beast(): pass
 		elif r.part in ["左腿", "右腿"] and o.p.leg() < 0.5: s += "，对方已经站不稳了"
 		elif r.part in ["左臂", "右臂"] and o.p.limb(r.part) < 0.3: s += "，那条胳膊垂了下去"
 		G.say(s + "。", "战", o.p.id)
+## 野兽没有胳膊和腿，换成它们自己的说法
+static func limb_name(p: Person, q: String) -> String:
+	match p.race:
+		"旱鳅": return {"胸": "背", "左臂": "左鳍", "右臂": "右鳍", "左腿": "尾巴", "右腿": "尾鳍"}.get(q, q)
+		"背船蟹": return {"胸": "背壳", "左臂": "小螯", "右臂": "大螯", "左腿": "左边的腿", "右腿": "右边的腿"}.get(q, q)
+		"驮甲兽", "盐虱": return {"胸": "背甲", "左臂": "前足", "右臂": "前足", "左腿": "后足", "右腿": "后足"}.get(q, q)
+	return q
 func bolt(a: Actor, o: Actor) -> void:
 	var from := a.position + Vector3(sin(a.yaw) * 0.6, 1.4, cos(a.yaw) * 0.6)
 	var to := o.position + Vector3(0, 1.2, 0)
@@ -616,7 +676,7 @@ func bolt(a: Actor, o: Actor) -> void:
 	var v := to - from
 	var who := o
 	for x in Actor.near(from.lerp(to, 0.5), d * 0.5 + 1.0):   # 挡在中间的人有可能挨这一箭
-		if x == a or x == o or not x.up() or x.p.race == "盐虱": continue
+		if x == a or x == o or not x.up() or x.p.race in ["盐虱", "旱鳅"]: continue
 		var t: float = clampf((x.position + Vector3(0, 1.2, 0) - from).dot(v) / v.length_squared(), 0, 1)
 		if t > 0.12 and t < 0.95 and (from + v * t).distance_to(x.position + Vector3(0, 1.2, 0)) < 0.45 and G.rng.randf() < 0.45:
 			who = x
@@ -706,7 +766,7 @@ func _roofs() -> void:
 	var c := cam.target
 	var cut := {}
 	for e in Region.placed:
-		if e.roof == null: continue
+		if not e.on or e.roof == null: continue
 		var hide := false
 		var near: float = e.pos.distance_to(c)
 		if near < 130.0:
@@ -797,9 +857,11 @@ func unpack(d: Dictionary) -> void:
 		G.people[p.id] = p
 	Person.next_id = d.next
 	director.settle()
+	far.exact = true
 	for p in G.people.values(): if p.faction == G.US or p.down and p.pos.length() < 900.0 and p.caged == "": far.wake(p)
 	cam.target = d.cam[0]
 	cam.yaw = d.cam[1]
 	cam.dist = d.cam[2]
 	arrive()
+	far.exact = false
 	if hud and ready_done: hud.begin(false)

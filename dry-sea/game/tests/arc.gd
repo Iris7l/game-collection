@@ -176,7 +176,7 @@ func siege() -> void:
 	G.day = 6.0
 	var lead: Person = G.people[G.facs["盐政司"]["首领"]]
 	for x in G.people.values():
-		if x.faction == "盐政司" and x != lead and G.rng.randf() < 0.85: G.act(x.id).p.hurt("头", 200, 0)
+		if x.faction == "盐政司" and G.act(x.id) and x != lead and G.rng.randf() < 0.85: G.act(x.id).p.hurt("头", 200, 0)
 	G.act(lead.id).p.hurt("头", 300, 0)
 	ok(await run(60, func(): return lead.dead), "提举死了")
 	for n in ["拆船队", "剥皮队", "营地"]:

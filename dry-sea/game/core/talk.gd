@@ -69,13 +69,13 @@ func _demand() -> void:
 	var d: Director = G.root.director
 	var war := func():
 		G.root.hud.close_dialog()
-		d.parley_break("话谈崩了，拆船帮的人拔出了兵器。")
+		d.parley_break("话谈崩了，%s的人拔出了兵器。" % npc.p.faction)
 	var half := func():
 		if not d.parley_half():
 			say("你们这几个人，也配跟我讲价？%d张，一张都不能少。" % n, [["给你。", func(): _paid(n)], ["那就没什么好谈的了。", war]])
 		elif G.money < n / 2: say("一半也拿不出来，那你还谈什么？", [["那就没什么好谈的了。", war]])
 		else: say("看你们人手不少，今天就当交个朋友。一半就一半，下回可没有这个价。", [["拿去吧。（%d张盐票）" % (n / 2), func(): _paid(n / 2)], ["我改主意了，一张也不给。", war]])
-	say("这一带的地，向来是拆船帮说了算。你们在这里盖房子、支炉灶，事先也没有打过招呼。拿%d张盐票出来，我们马上就走，往后几天不会有人来打扰你们。" % n, [["钱给你们，请回吧。（%d张盐票）" % n, func(): _paid(n)], ["我们刚落脚，最多只能给一半。", half], ["我们不欠谁的钱。要动手就来。", war], bye("让我们商量一下。")])
+	say("这一带的地，向来是我们%s说了算。你们在这里盖房子、支炉灶，事先也没有打过招呼。拿%%d张盐票出来，我们马上就走，往后几天不会有人来打扰你们。" % ("" if npc.p.faction == "流匪" else npc.p.faction) % n, [["钱给你们，请回吧。（%d张盐票）" % n, func(): _paid(n)], ["我们刚落脚，最多只能给一半。", half], ["我们不欠谁的钱。要动手就来。", war], bye("让我们商量一下。")])
 func _paid(n: int) -> void:
 	if G.money < n:
 		say("钱不够。你们有什么可以变卖的，赶紧去凑，我等不了多久。", [bye("我去想想办法。")])
@@ -90,6 +90,8 @@ func pick(a: Array) -> String: return a[G.rng.randi() % a.size()]
 func _greet() -> String:
 	var p := npc.p
 	var sour: bool = G.rel(G.US, p.faction) < -10.0
+	if Realm.KEEPER.has(p.work) and p.role != "待雇": return Realm.KEEPER[p.work][3] if not sour else "你们的事我听说过一些。要买什么就说，别的就免了。"
+	if p.leader and Realm.CHIEF.has(p.faction): return CHIEF_SAY[p.faction]
 	match p.role:
 		"掌柜":
 			return "坐吧。底舱这家店开了二十年，见过各种各样的人进来，也见过他们被抬出去。你要喝水、要睡觉，还是要找人？" if not sour else "店里不想惹麻烦，你有话快说。"
@@ -111,6 +113,8 @@ func _greet() -> String:
 			return "敢一个人走到我面前，胆子不小。说吧，来做什么？"
 		"行商":
 			return "我们只走路，不站队。你有盐有布，我都收。"
+	var far := Realm.chatter(p)
+	if far != "": return far
 	if p.faction == "盐政司": return pick(["公务在身，有事去官署说。", "东边不太平，出城的话天黑前回来。", "进城可以，兵器收好，不要在街上拔出来。"])
 	if p.faction == "拆船帮": return "看什么看？没事就走远一点。"
 	return pick(["听说%s现在归%s了，水又要涨价。" % [_well()[0], _well()[1]], "这几天井水有点发苦，我奶奶说过，水发苦就是要回潮。", "你们从外面来？外面的盐壳上最近常见到成群的盐虱。", "我在这船底下住了一辈子，还没见过海是什么样子。", "招工处天天要人，钱不多，胜在当天就给。", "东南边那座灯塔早就不亮了，附近有只背船蟹，大得像间屋子，离它远一点。"])
@@ -133,19 +137,21 @@ func _main(text: String) -> void:
 	var back := func(): _main("还有别的事吗？")
 	match p.role:
 		"掌柜":
-			o.append(["这附近有什么活路？", func(): _ways()])
+			if p.work == "" or p.work == "底舱旅店": o.append(["这附近有什么活路？", func(): _ways()])
+			o.append(["别的地方怎么走？", func(): _where()])
 			o.append(["给我们开几张床。（每人每天十二张盐票）", func():
 				var k := 0
 				for x in G.us():
 					var a := G.act(x.id)
 					if a and a.up() and a.flat(npc.position) < 40.0:
-						var b = G.root.world_api.spots("底舱旅店", "bed").filter(func(s): return s.user == null and not s.has("hold"))
+						var b = G.root.world_api.spots(p.work if p.work != "" else "底舱旅店", "bed").filter(func(s): return s.user == null and not s.has("hold"))
 						if b and k < b.size():
 							a.brain.command({"k": "歇", "t": b[k]})
 							k += 1
 				say("床在里屋，自己过去就行。被褥是上个月洗的。" if k else "床都满了，明天再来问吧。", [bye()])
 			])
-			o.append(["看看你卖的吃食。", func(): G.root.hud.trade(npc, ["口粮", "海蓬子", "盐虱肉"])])
+			o.append(["看看你卖的吃食。", func(): G.root.hud.trade(npc, ["口粮", "海蓬子", "盐虱肉", "兽肉"])])
+			if Realm.KEEPER.has(p.work): o.append(["有没有要捎的东西？", func(): _errand()])
 		"大夫":
 			o.append(["请你给我们的人看伤。（按伤势收费）", func(): _doctor()])
 			o.append(["买些绷带和药。", func(): G.root.hud.trade(npc, ["绷带", "药膏"])])
@@ -154,7 +160,11 @@ func _main(text: String) -> void:
 			o.append(["看看兵器和护甲。", func(): G.root.hud.trade(npc, ["短刃", "砍刀", "长柄", "重锤", "弩", "皮甲", "甲片衣", "板甲", "铁锭", "废铁"])])
 			o.append(["有蟹壳片要卖。", func(): G.root.hud.trade(npc, ["蟹壳片", "废铁", "铁锭"])])
 		"货郎", "行商":
-			o.append(["看看货。", func(): G.root.hud.trade(npc, ["口粮", "绷带", "木料", "废铁", "粗布", "纤维", "海蓬子", "盐", "铁锭"])])
+			var goods: Array = Realm.TOWN.get(Region.place_at(p.pos, 60.0).get("name", ""), {}).get("货", []) if Realm.KEEPER.has(p.work) else []
+			if goods.is_empty(): goods = ["口粮", "绷带", "木料", "废铁", "粗布", "纤维", "海蓬子", "盐", "铁锭"]
+			o.append(["看看货。", func(): G.root.hud.trade(npc, goods)])
+			if p.role == "货郎": o.append(["有没有要捎的东西？", func(): _errand()])
+			if p.role == "货郎" and p.faction != "押工社": o.append(["哪里缺什么货？", func(): say(_market(), [["知道了。", back]])])
 		"工头":
 			o.append(["有没有当天结钱的短工？", func(): _labour()])
 			o.append(["有没有跑腿的活？", func(): _contract()])
@@ -186,23 +196,122 @@ func _main(text: String) -> void:
 			else: o.append(["跟我们走吧。（签约%d张盐票，日薪%d）" % [_sign(p), _wage(p)], func(): _hire()])
 			o.append(["说说你会些什么。", func(): say(_skills(p), [["知道了。", back]])])
 		"头目":
-			if G.rel(G.US, p.faction) > -90.0:
+			if Realm.CHIEF.has(p.faction): _chief(o)
+			elif G.rel(G.US, p.faction) > -90.0:
 				var due := 150 + G.us().size() * 40
 				o.append(["交一笔过路钱，往后互不相扰。（%d张盐票）" % due, func():
 					if G.money >= due:
 						G.money -= due
-						G.add_rel("拆船帮", 30.0, "我们交了过路钱")
+						G.add_rel(p.faction, 30.0, "我们交了过路钱")
 						say("爽快。我会跟底下人说一声，见了你们让条路。", [bye()])
 					else:
 						say("空着手来谈，你当我这里是善堂？", [bye()])
 				])
-	if p.faction == G.town_owner and p.role == "守卫" and who.carrying: _hand_in(o)
+	if (p.faction == G.town_owner or p.faction in Realm.LAW) and p.role == "守卫" and who.carrying: _hand_in(o)
 	if G.contract.get("to", "") == p.name: o.append(["%s，东西送到了。" % p.name, func(): _done()])
 	if p.role == "工头" and G.contract.get("kind", "") == "收" and G.count(G.contract.item) >= G.contract.n: o.append(["你要的%s凑齐了。" % G.contract.item, func(): _done()])
 	if G.flags.has("肯归_%d" % p.id) or (p.captive_of == G.US and p.caged != ""): _captive(o)
 	if p.faction == G.US and p != who.p: o.append(["最近怎么样？", func(): say(_mood(p), [bye("好好歇着。")])])
 	o.append(bye())
 	say(text, o)
+
+const CHIEF_SAY := {
+	"礁盟": "我是何照礁，寨子里的事归我管。你们既然能走到这里，说明路上没有惹出大祸来，坐吧。",
+	"渊下": "我姓沈，替大家看着堂里的灯。外面的人很少愿意在夜里说话，你们要是不嫌暗，就请坐。",
+	"守潮会": "塔上刚记完今天的水位。你们从哪里来，路上的井水苦不苦？",
+	"押工社": "我这里从来不缺客人，缺的是肯干活的人。你是来谈买卖，还是来领人的？",
+	"沿岸行": "苏行远。这条路上的帐篷有一半是我的，另一半欠着我的钱。坐下慢慢说吧。"}
+## 各家主事的人能办的事
+func _chief(o: Array) -> void:
+	var f := npc.p.faction
+	o.append(["这点心意请你收下。（二百张盐票）", func():
+		if G.money < 200:
+			say("心意我领了，钱你们自己留着用吧。", [bye()])
+			return
+		G.money -= 200
+		G.add_rel(f, 12.0, "我们送过一份礼")
+		say("那我就不推辞了。以后你们在这一带走动，报我的名字就可以。", [bye("多谢。")])
+	])
+	if f == "守潮会":
+		o.append(["下一次回潮是什么时候？", func():
+			var d := G.flood.next - G.day as float
+			if G.flood.state != "静": say("水已经上来了，你还站在这里问我？先找个高处，等它退了再说。", [bye()])
+			elif G.rel(G.US, f) < 0.0: say("册子上写着，不过我为什么要告诉你们？", [bye()])
+			else: say("按册子推算，%s。这个日子前后会差一点，你们要是在低处有东西，宁可早搬，不要等。" % ("就在这一两天" if d < 2.0 else "还有三四天" if d < 4.5 else "六天左右" if d < 6.5 else "八九天以后"), [bye("多谢你告诉我们。")])
+		])
+	if f == "押工社":
+		var held := G.us().filter(func(x): return x.captive_of == f and x.caged != "")
+		if held:
+			var fee := held.size() * 150
+			o.append(["把我们的人放出来，钱照付。（%d张盐票）" % fee, func():
+				if G.money < fee: say("契书上写得清清楚楚，差一张都不行。", [bye("我去想办法。")])
+				else:
+					G.money -= fee
+					for x in held: G.root.release(x, "契书赎了回来，押工社放人")
+					say("痛快。契书还给你们，人在笼子那边，自己去领。", [bye()])
+			])
+		o.append(["你们的人是怎么招来的？", func(): say("欠了债还不上的，走投无路自己来的，还有在路上碰巧遇见的。我给他们饭吃，到了日子就放人走，比外面那些要命的强多了。", [["换个说法，就是抓来的。", func(): say("你要这样说，我也不和你争。门在那边，出去的时候别走岔了。", [bye()])], bye()])])
+	if f == "礁盟": o.append(["押工社的人怎么处理？", func(): say("看见一个就抓一个，活着带到寨门口，交给寨丁，每人七十张盐票。他们手里有我们的人，所以我也需要有人可以拿去换。", [bye("我记住了。")])])
+	if f == "渊下": o.append(["你们为什么不搬到上面去？", func(): say("上面太亮，也太吵。我们的祖辈跟着海水一起退下来，退到这里水停了，人也就停了。你们总说海没有了，其实它就在下面，只是你们听不见。", [bye("打扰了。")])])
+	if f == "沿岸行": o.append(["跟着商队走，怎么样？", func(): say("当然可以。商队天亮出发，你让人点中其中一个，跟着他走就行。有护卫在，流匪一般不敢靠近。", [bye("多谢。")])])
+## 店家指路：说过的地方会标在地图上
+func _where() -> void:
+	var me := Region.place_at(npc.position, 60.0).get("name", "") as String
+	var l: Array = Realm.HINT.keys().filter(func(n): return n != me and not G.flags.has("见过_" + n))
+	l.sort_custom(func(a, b): return Far.flat(Realm.pos_of(a), npc.position) < Far.flat(Realm.pos_of(b), npc.position))
+	if l.is_empty():
+		say("你们走过的地方比我还多，应该是我来问你才对。", [bye()])
+		return
+	var o := []
+	for n in l.slice(0, 5):
+		o.append(["%s在哪里？" % n, func():
+			G.flags["听说_" + n] = true
+			say(Realm.HINT[n] + "我给你画在图上。", [["还有别的地方吗？", func(): _where()], bye("多谢。")])
+		])
+	say("附近能歇脚的地方就这么几处，你想去哪里？", o + [bye()])
+func _market() -> String:
+	var me := Region.place_at(npc.position, 60.0).get("name", "横舟") as String
+	var best := []
+	for i in ["盐", "铁锭", "粗布", "灯胶", "毛毡", "贝粉", "硫块", "口粮", "木料"]:
+		if Realm.factor(me, i) > 0.95: continue
+		for n in Realm.TOWN:
+			if n != me and Realm.TOWN[n].has("价") and n != "硫场": best.append([Realm.factor(n, i) / Realm.factor(me, i), i, n])
+	if best.is_empty(): return "我们这里什么都要从外面运，你有货就拿来，我不会让你白跑一趟。"
+	best.sort_custom(func(a, b): return a[0] > b[0])
+	var second: Array = best.filter(func(t): return t[1] != best[0][1])
+	G.flags["听说_" + best[0][2]] = true
+	return "%s在我们这里便宜，运到%s去就值钱了。%s不过一次别带太多，货一多，价钱就要往下掉。" % [best[0][1], best[0][2], "另外%s那边也缺%s，顺路的话可以捎一点。" % [second[0][2], second[0][1]] if second else ""]
+## 给别处的店家捎东西，路越远给得越多
+func _errand() -> void:
+	if G.contract:
+		say("你手上不是还有一件事没办完吗？", [["那件我不做了。", func():
+			G.contract = {}
+			say("也好，不要勉强。", [bye()])
+		], bye()])
+		return
+	var l := []
+	for p: Person in G.people.values():
+		if p.dead or not p.role in ["掌柜", "大夫", "货郎"] or not Realm.KEEPER.has(p.work) or p.faction == "押工社": continue
+		var m := Far.flat(p.home, npc.position)
+		if m > 500.0 and m < 3200.0 and G.rel(G.US, p.faction) > -40.0: l.append([p, m])
+	if l.is_empty():
+		say("眼下没有。", [bye()])
+		return
+	var o := []
+	for i in 2:
+		var t: Array = l[(G.today() * 7 + npc.p.id + i * 5) % l.size()]
+		var to: Person = t[0]
+		var where := Region.place_at(to.home, 60.0).get("name", "") as String
+		var pay := roundi((60.0 + t[1] * 0.11) / 10.0) * 10
+		var what: String = ["一封信", "一包药材", "一匣账本", "一双靴子", "一坛酱"][(to.id + G.today()) % 5]
+		if o.any(func(q): return q[0].contains(to.name)): continue
+		o.append(["把%s带给%s的%s。（%d张盐票）" % [what, where, to.name, pay], func():
+			G.contract = {"kind": "送", "to": to.name, "at": to.home, "pay": pay, "name": "捎%s去%s" % [what, where], "until": G.day + 3.0 + t[1] / 900.0}
+			G.flags["听说_" + where] = true
+			G.say("答应把%s带到%s，交给%s。" % [what, where, to.name], "要事")
+			say("那就拜托你们了。到了以后，钱由%s付给你，我信上都写清楚了。" % to.name, [bye("放心。")])
+		])
+	say("正好有东西要托人带。你们顺路吗？", o + [bye("这次不顺路。")])
 
 func _ways() -> void:
 	say("路有三条，都不好走，可是都走得通。招工处的丁把头天天要人搬货，当天给钱，饿不死。城外到处是船上掉下来的废铁，自己带把力气去拆，石老锚论斤收。再有就是出东门去井边，那里要人也死人，盐政司和拆船帮抢了好几年，谁都缺帮手。你要是想要自己的地方，就往低处走，低处有卤水，能晒盐。只是记得留意井水，水一发苦就赶紧往高处搬。", [["低处在哪里？", func(): say("过了裂谷上的桥，东南那一片最低，盐壳底下全是卤水。西边也有几处洼地，离城近，但是来往的人多，眼睛也多。", [bye("多谢。")])], bye("多谢，我记下了。")])
@@ -314,23 +423,32 @@ func _done() -> void:
 	if c.kind == "收" and not G.take(c.item, c.n): return
 	G.money += c.pay
 	G.contract = {}
-	G.add_rel(G.town_owner, 3.0, "我们办妥了%s" % c.name)
+	G.add_rel(npc.p.faction if npc.p.faction != "平民" else G.town_owner, 3.0, "我们办妥了%s" % c.name)
 	G.add_rel("平民", 2.0)
 	G.say("办完了%s，拿到%d张盐票。" % [c.name, c.pay], "财")
 	say("辛苦了，这是说好的数目，你点一点。", [bye("没错，多谢。")])
 func _hand_in(o: Array) -> void:
 	var c: Actor = who.carrying
-	if c.p.faction != "拆船帮" or c.p.dead: return
-	var pay := 600 if c.p.leader else 60
+	var law := npc.p.faction
+	if not c.p.faction in ["拆船帮", "流匪", "押工社"] or G.rel(law, c.p.faction) > -40.0 or c.p.dead: return
+	var pay := 600 if c.p.leader else {"拆船帮": 60, "流匪": 45, "押工社": 70}[c.p.faction] as int
 	o.append(["把%s交给你们。（悬赏%d张盐票）" % [c.p.name, pay], func():
-		var cell = G.root.world_api.spots("盐政司牢房", "cage").filter(func(s): return s.user == null)
+		var j = Realm.jail(law, npc.position)
+		if Realm.place_far(j, npc.position):   # 本地没有牢房，由守卫押走
+			G.money += pay
+			G.add_rel(law, 4.0 if not c.p.leader else 25.0, "我们送来了%s的人" % c.p.faction)
+			who.put_down()
+			G.root.despawn(c.p)
+			say("人交给我们，会有人押到该去的地方。这是你应得的钱。", [bye()])
+			return
+		var cell := [j] if j else []
 		if cell.is_empty():
 			say("牢房满了，你等两天再送来。", [bye()])
 			return
 		G.money += pay
-		G.add_rel("盐政司", 4.0 if not c.p.leader else 25.0, "我们送来了拆船帮的人")
+		G.add_rel(law, 4.0 if not c.p.leader else 25.0, "我们送来了%s的人" % c.p.faction)
 		G.root.put_in(who, cell[0])
-		c.p.captive_of = "盐政司"
+		c.p.captive_of = law
 		say("人我们收下了，钱你点一点。", [bye()])
 	])
 func _captive(o: Array) -> void:
@@ -355,11 +473,11 @@ func _captive(o: Array) -> void:
 		G.add_rel(f, 12.0, "我们放了%s" % p.name)
 		say("我会照实说的。", [bye("走吧。")])
 	])
-	if p.faction == "拆船帮":
+	if p.faction in ["拆船帮", "流匪", "押工社"]:
 		o.append(["让你们的人拿钱来赎。", func():
 			var v := 90 if not p.leader else 700
 			G.root.release(p, "")
 			G.money += v
-			G.say("拆船帮送来%d张盐票，领走了%s。" % [v, p.name], "财")
+			G.say("%s送来%d张盐票，领走了%s。" % [p.faction, v, p.name], "财")
 			G.root.hud.close_dialog()
 		])

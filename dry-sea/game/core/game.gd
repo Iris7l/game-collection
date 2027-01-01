@@ -109,11 +109,13 @@ func carry_cap() -> float:
 	return maxf(s, 1.0)
 
 ## 价格随存量、战事和城的归属变动
+var market := "横舟"   ## 眼下在哪里做买卖
 func price(i: String, buy: bool) -> int:
 	var v: float = items[i]["价"]
 	var k := 1.0
-	if items[i]["类"] == "食": k *= clampf(1.6 - facs["盐政司"]["存粮"] / 100.0, 0.8, 2.2)
-	if town_owner == "拆船帮": k *= 1.35 if items[i]["类"] in ["食", "药"] else 0.85
+	if market == "横舟" and items[i]["类"] == "食": k *= clampf(1.6 - facs["盐政司"]["存粮"] / 100.0, 0.8, 2.2)
+	if market == "横舟" and town_owner == "拆船帮": k *= 1.35 if items[i]["类"] in ["食", "药"] else 0.85
+	k *= Realm.factor(market, i) * (1.0 if buy else Realm.glut(market, i))
 	return maxi(1, roundi(v * k * (1.15 if buy else 0.55)))
 
 func tick_time(dt: float) -> void: day += dt / Rules.DAY

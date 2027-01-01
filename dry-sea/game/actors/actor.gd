@@ -2,8 +2,8 @@ class_name Actor extends Node3D
 ## 场上的一个活物：走动、出手、挨打、倒下。想做什么由 Brain 决定，伤害由 Rules 计算。
 enum S {IDLE, MOVE, FIGHT, WORK, DOWN, DEAD, CARRIED, CAGED, REST}
 const HITS := {"Punch_Jab": 0.17, "Punch_Cross": 0.2, "Melee_Hook": 0.23, "Sword_Attack": 0.4, "Sword_Regular_A": 0.23, "Sword_Regular_B": 0.27, "Sword_Regular_C": 0.67, "Sword_Heavy_Combo": 0.43, "Sword_Dash": 0.33, "Pistol_Shoot": 0.03}
-const MOVES := {"徒手": ["Punch_Jab", "Punch_Cross", "Melee_Hook"], "扫帚": ["Sword_Regular_A"], "短刃": ["Sword_Regular_A", "Sword_Regular_B"], "砍刀": ["Sword_Regular_A", "Sword_Regular_B", "Sword_Attack"], "长柄": ["Sword_Attack", "Sword_Regular_B"], "重锤": ["Sword_Attack"], "弩": ["Pistol_Shoot"], "大螯": ["砸"], "口器": ["咬"]}
-const REACH := {"徒手": 1.15, "短刃": 1.3, "砍刀": 1.65, "长柄": 2.25, "重锤": 1.75, "弩": 22.0, "大螯": 4.2, "口器": 1.0, "扫帚": 1.4}
+const MOVES := {"徒手": ["Punch_Jab", "Punch_Cross", "Melee_Hook"], "扫帚": ["Sword_Regular_A"], "短刃": ["Sword_Regular_A", "Sword_Regular_B"], "砍刀": ["Sword_Regular_A", "Sword_Regular_B", "Sword_Attack"], "长柄": ["Sword_Attack", "Sword_Regular_B"], "重锤": ["Sword_Attack"], "弩": ["Pistol_Shoot"], "大螯": ["砸"], "口器": ["咬"], "冲撞": ["撞"], "利齿": ["咬"]}
+const REACH := {"徒手": 1.15, "短刃": 1.3, "砍刀": 1.65, "长柄": 2.25, "重锤": 1.75, "弩": 22.0, "大螯": 4.2, "口器": 1.0, "冲撞": 2.6, "利齿": 1.6, "扫帚": 1.4}
 static var grid := {}
 static var frame := 0
 var p: Person
@@ -37,6 +37,7 @@ var work_yaw := 0.0
 var tool := ""
 var stuck := 0.0
 var stuck_n := 0
+var best := INF   ## 这一趟离目的地最近到过多少米
 var last := Vector3.ZERO
 var far := false
 var acc := 0.0
@@ -50,8 +51,8 @@ var n_wait := 0
 
 func setup(who: Person) -> void:
 	p = who
-	radius = 1.5 if p.race == "背船蟹" else 0.35
-	if not p.race in ["背船蟹", "盐虱"]: Look.roll(p, G.rng)
+	radius = {"背船蟹": 1.5, "驮甲兽": 1.1, "旱鳅": 0.5}.get(p.race, 0.35)
+	if not p.beast(): Look.roll(p, G.rng)
 	look = Blank.new()
 	add_child(look)
 	look.setup(p)
@@ -67,7 +68,7 @@ func setup(who: Person) -> void:
 	elif p.down: st = S.DOWN
 func show_look(on: bool) -> void:
 	look.queue_free()
-	look = Blank.new() if not on else (BeastLook.new() if p.race in ["背船蟹", "盐虱"] else Look.new())
+	look = Blank.new() if not on else (BeastLook.new() if p.beast() else Look.new())
 	add_child(look)
 	look.setup(p)
 	if not on: return
@@ -107,8 +108,8 @@ func hates(o: Actor) -> bool:
 	if p.faction == o.p.faction: return false
 	if G.base.raid.get("talk", "") != "" and (mine() and o.p.squad == "讨债队" or o.mine() and p.squad == "讨债队"): return false   # 来讨钱的，话没谈崩之前双方都不动手
 	if brain.grudge.has(o.p.id) or o.brain.grudge.has(p.id): return true
-	if o.mine() and p.faction == G.town_owner and o.p.wanted.get(p.faction, 0.0) >= 1.0: return true
-	if mine() and o.p.faction == G.town_owner and p.wanted.get(o.p.faction, 0.0) >= 1.0: return not p.can_act() == false and brain.order.get("k", "") == "打"
+	if o.mine() and o.p.wanted.get(p.faction, 0.0) >= 1.0: return true
+	if mine() and p.wanted.get(o.p.faction, 0.0) >= 1.0: return not p.can_act() == false and brain.order.get("k", "") == "打"
 	return G.rel(p.faction, o.p.faction) <= -40.0
 
 # —— 走动 ——
@@ -122,6 +123,7 @@ func go(t: Vector3, fast := false) -> void:
 	moving = true
 	stuck = 0.0
 	stuck_n = 0
+	best = INF
 	if st in [S.IDLE, S.WORK, S.REST]: st = S.MOVE
 	Mover.want(self)
 func halt() -> void:
@@ -152,6 +154,8 @@ func pace() -> float:
 	if sneak: v = 1.3
 	if p.race == "背船蟹": v = 4.4 if run else 1.5
 	elif p.race == "盐虱": v = 6.5 if run else 1.1
+	elif p.race == "旱鳅": v = 5.4 if run or foe else 1.0
+	elif p.race == "驮甲兽": v = 3.6 if run or foe else (2.6 if p.squad != "" else 1.0)
 	else:
 		if not p.can_walk(): return 0.55
 		v *= clampf(0.25 + 0.75 * p.leg(), 0.25, 1.06) * (1.0 - Rules.B["护甲"][p.armor]["迟缓"] * 0.6)
@@ -219,8 +223,11 @@ func step(dt: float) -> void:
 			var got := last.distance_to(position)
 			last = position
 			stuck = 0.0
+			if flat(goal) < best - 5.0:   # 一直在往前走，前面卡过的次数就不算了
+				best = flat(goal)
+				stuck_n = 0
 			if got < 0.35 * minf(pace(), 2.0):
-				stuck_n += 1
+				if Nav.settled() or stuck_n < 2: stuck_n += 1   # 地面还在载入时不急着认输
 				Mover.stuck_total += 1
 				if stuck_n >= 4:
 					Mover.gave_up += 1
@@ -233,6 +240,7 @@ func step(dt: float) -> void:
 					path = PackedVector3Array()
 					Mover.want(self)
 func _arrive() -> void:
+	if flat(goal) > 12.0: return   # 路只通到一半，多半是前面那块刚载入。停一停，由上面的卡住判断重新找路
 	moving = false
 	if st == S.MOVE: st = S.IDLE
 func turn(to: float, dt: float) -> void:

@@ -8,6 +8,8 @@ var hour := -1
 var today := 0
 var raid_t := 0.0
 
+## 横舟一带的人。攻守、粮草和补员都只算这一片的
+static func near(x: Person) -> bool: return x.home.length() < 1100.0
 func name_for(sex: String) -> String:
 	for _i in 60:
 		var n: String = SUR[G.rng.randi() % SUR.size()] + (GM if sex == "男" else GF)[G.rng.randi() % (GM.size() if sex == "男" else GF.size())]
@@ -32,6 +34,9 @@ func soldier(fac: String, kind: int, at: Vector3, sq: String, role := "兵") -> 
 	if fac == "盐政司":
 		x = [func(): return make(fac, role, 24, "砍刀", "布", at, sq), func(): return make(fac, role, 33, "长柄", "甲片", at, sq), func(): return make(fac, role, 29, "弩", "皮", at, sq)][kind % 3].call()
 		x.skill["医术"] = 12.0
+	elif Realm.ARMS.has(fac):
+		var t: Array = Realm.ARMS[fac][kind % Realm.ARMS[fac].size()]
+		x = make(fac, role, t[0], t[1], t[2], at, sq)
 	else:
 		x = [func(): return make(fac, role, 16, "短刃", "布", at, sq), func(): return make(fac, role, 25, "重锤", "皮", at, sq), func(): return make(fac, role, 28, "长柄", "皮", at, sq)][kind % 3].call()
 	return x
@@ -126,7 +131,7 @@ func _drifters() -> void:
 				x.skill["耕作"] = 20.0
 			"晒盐", "拆铁":
 				x.skill["劳作"] = 26.0
-		G.root.spawn(x)
+		G.root.far.join(x)
 
 # —— 日常作息 ——
 func routine(a: Actor) -> void:
@@ -137,8 +142,15 @@ func routine(a: Actor) -> void:
 		var q: Dictionary = squads[x.squad]
 		var at: Vector3 = x.home if x.role == "守卫" else q.home + Vector3(sin(x.id * 2.0), 0, cos(x.id * 2.0)) * (3.0 + x.id % 5)
 		if x.leader and G.night() or x.leader and a.flat(x.home) < 3.0 and G.rng.randf() < 0.7: at = x.home
+		if x.beast():
+			if a.flat(q.home) > 12.0: a.go(Nav.snap(World.on_ground(q.home)))
+			return
 		if a.flat(at) > 5.0: a.go(Nav.snap(World.on_ground(at)))
 		elif G.rng.randf() < 0.4 and not x.leader: a.go(Nav.snap(World.on_ground(at + Vector3(G.rng.randf_range(-6, 6), 0, G.rng.randf_range(-6, 6)))))
+		return
+	var pl := Region.place_at(x.home, 60.0)
+	if pl and pl.name != "横舟" and x.faction != "兽":
+		Realm.routine(a, pl)
 		return
 	if Mover.water_y > World.height(a.position.x, a.position.z) - 0.2:
 		a.go(Nav.snap(World.on_ground(Region.SQUARE)), true)
@@ -147,7 +159,7 @@ func routine(a: Actor) -> void:
 		var s: Array = w.spots(x.work, "smith" if x.role == "铁匠" else "keeper")
 		if x.role == "大夫":   # 有倒在城里的伤员就去救
 			for o in Actor.near(a.position, 90.0):
-				if o.alive() and o.p.down and o.p.race == "普通人" and o.p.worst_wound() != "" and o.p.wanted.get(G.town_owner, 0.0) < 1.0 and not a.hates(o):
+				if o.alive() and o.p.down and not o.p.beast() and o.p.worst_wound() != "" and o.p.wanted.get(G.town_owner, 0.0) < 1.0 and not a.hates(o):
 					a.brain._treat(o)
 					return
 		if a.flat(s[0].pos) > 0.6 or a.st != Actor.S.WORK:
@@ -269,6 +281,7 @@ func _hourly() -> void:
 	if G.base.on and G.base.raid.is_empty() and c > 7.0 and c < 21.0: _base_raid()
 	_raid_step()
 	_town()
+	Realm.hourly(self)
 func _patrol() -> void:
 	if not squads.has("巡盐队") or fit("巡盐队").size() < 3: return
 	if G.facs["盐政司"]["乱"] > 0.0 and G.rng.randf() < 0.6: return
@@ -314,9 +327,9 @@ func _daily() -> void:
 		var f: Dictionary = G.facs[n]
 		var own := G.wells.values().count(n)
 		f["乱"] = maxf(0.0, f["乱"] - 1.0)
-		f["存粮"] = clampf(f["存粮"] + own * 7.0 - G.people.values().filter(func(x): return x.faction == n and not x.dead).size() * 0.33, 0.0, 160.0)
+		f["存粮"] = clampf(f["存粮"] + own * 7.0 - G.people.values().filter(func(x): return x.faction == n and not x.dead and near(x)).size() * 0.33, 0.0, 160.0)
 		if f["乱"] <= 0.0: f["人手"] = mini(70, f["人手"] + (2 if f["存粮"] > 30.0 else 0))
-		if G.act(f["首领"]) == null or G.people[f["首领"]].dead:
+		if not G.people.has(f["首领"]) or G.people[f["首领"]].dead:
 			if f["乱"] <= 1.0 and f["人手"] > 6: _heir(n)
 		var v: float = f["友"][G.US]
 		if v < 0.0: f["友"][G.US] = minf(0.0, v + 0.15)
@@ -326,13 +339,18 @@ func _daily() -> void:
 			if x.wanted[k] <= 0.0: x.wanted.erase(k)
 	_refill()
 	_drifters()
+	Realm.hire(self)
+	for n in Realm.FACS:
+		G.facs[n]["乱"] = maxf(0.0, G.facs[n]["乱"] - 1.0)
+		if G.today() % 2: G.facs[n]["人手"] = mini(70, G.facs[n]["人手"] + 1)
 	G.root.new_day()
 	for x in G.people.values():
 		if x.dead and x.faction != G.US and x.pos.distance_to(G.root.focus()) > 90.0: G.root.despawn(x)
 	for t in G.root.world_api.nodes:
+		if t.kind == "旧货箱": continue
 		t.left = mini(t.max, t.left + 3)
 		t.node.scale = Vector3.ONE * lerpf(0.45, 1.0, float(t.left) / t.max)
-	if G.people.values().filter(func(x): return x.race == "盐虱" and not x.dead).size() < 9:
+	if G.people.values().filter(func(x): return x.race == "盐虱" and not x.dead and near(x)).size() < 9:
 		var h := Vector3(180, 0, 300)
 		for k in 3:
 			var x := make("虱", "兽", 5, "口器", "无", h + Vector3(k * 2, 0, k))
@@ -341,7 +359,7 @@ func _daily() -> void:
 			x.look = {}
 			for q in x.hp:
 				x.hp[q] = 40.0
-			G.root.spawn(x)
+			G.root.far.join(x)
 ## 缺了人就从后备里补，补光了就是真没人了
 func _refill() -> void:
 	for n in squads.keys():
@@ -349,6 +367,15 @@ func _refill() -> void:
 		var f: String = q.fac
 		if f == "无主" or not G.facs.has(f) or f == "沿岸行" and members(n).size() >= 3: continue
 		if q.get("raid", false): continue
+		if q.get("out", false):
+			for i in mini(q.size - members(n).size(), 1 if f != "流匪" else 2):
+				if G.facs[f]["人手"] <= 0: break
+				G.facs[f]["人手"] -= 1
+				var x := Realm.recruit(self, f, G.rng.randi() % 3, q.home, n)
+				if q.kind == "行" and not members(n).any(func(y): return y.race == "驮甲兽"): Realm.beast(x, "驮甲兽")
+				elif q.kind == "行" and not members(n).any(func(y): return y.role == "行商"): x.role = "行商"
+				G.root.far.join(x)
+			continue
 		if f == "盐政司" and G.town_owner != "盐政司": continue
 		var from := Region.CAMP if f == "拆船帮" else (Vector3(-128, 0, -46) if f == "盐政司" else Vector3(-600, 0, 44))
 		var need: int = q.size - members(n).size()
@@ -357,9 +384,9 @@ func _refill() -> void:
 			G.facs[f]["人手"] -= 1
 			var x := soldier(f, G.rng.randi() % 3, from, n, "守卫" if n in ["东门", "西门", "牢房", "官署"] else ("兵" if f == "盐政司" else "匪")) if f != "沿岸行" else make(f, "护卫", 28, "长柄", "皮", from, n)
 			x.home = q.home
-			G.root.spawn(x)
+			G.root.far.join(x)
 func _heir(n: String) -> void:
-	var c := G.people.values().filter(func(x): return x.faction == n and not x.dead and G.root.director.squads.has(x.squad) and x.role != "书吏")
+	var c := G.people.values().filter(func(x): return x.faction == n and not x.dead and near(x) and G.root.director.squads.has(x.squad) and x.role != "书吏")
 	if c.is_empty(): return
 	c.sort_custom(func(a, b): return a.power() > b.power())
 	var x: Person = c[0]
@@ -385,7 +412,7 @@ const TITLE := {"盐政司": "提举", "拆船帮": "头领", "沿岸行": "大�
 # —— 攻城与易主 ——
 func _town() -> void:
 	var foe := "拆船帮" if G.town_owner == "盐政司" else "盐政司"
-	var guard := G.people.values().filter(func(x): return x.faction == G.town_owner and not x.dead and not x.down and x.role != "书吏").size()
+	var guard := G.people.values().filter(func(x): return x.faction == G.town_owner and not x.dead and not x.down and near(x) and x.role != "书吏").size()
 	var own := G.wells.values().count(foe)
 	if G.flags.get("攻城", 0.0) > 0.0:
 		var inside := 0
@@ -403,12 +430,12 @@ func _town() -> void:
 				if squads[n].mode == "攻城": home(n)
 		return
 	if G.facs[foe]["乱"] > 0.0: return
-	var f := G.people.values().filter(func(x): return x.faction == foe and x.role in ["兵", "匪"] and not x.dead and not x.down).size()
+	var f := G.people.values().filter(func(x): return x.faction == foe and x.role in ["兵", "匪"] and near(x) and not x.dead and not x.down).size()
 	if (own >= 3 and f > guard * 0.7 or f > guard * 1.8) and f >= 9 and G.day > 5.0:
 		G.flags["攻城"] = G.day + 0.8
 		G.chronicle("%s的人正往横舟来，看样子是要攻城。" % foe)
 		for n in squads:
-			if squads[n].fac == foe and not n in ["官署", "牢房", "东门", "西门"] and fit(n).size() >= 2:
+			if squads[n].fac == foe and not squads[n].get("out", false) and not n in ["官署", "牢房", "东门", "西门"] and fit(n).size() >= 2:
 				send(n, Region.SQUARE, "攻城", "攻打横舟", 0.9)
 				squads[n].run = true
 func _fall(to: String) -> void:
@@ -422,7 +449,7 @@ func _fall(to: String) -> void:
 		if squads[n].mode == "攻城": home(n)
 	var c: Dictionary = {}
 	for x in G.people.values():
-		if x.faction == to and not x.dead and x.role in ["兵", "匪"] and c.size() < 8: c[x.id] = x
+		if x.faction == to and not x.dead and x.role in ["兵", "匪"] and near(x) and c.size() < 8: c[x.id] = x
 	var i := 0
 	for x in c.values():
 		var n: String = ["东门", "西门", "牢房", "官署"][i % 4]
@@ -449,26 +476,34 @@ func _base_raid() -> void:
 	var v := attention()
 	G.base.attention = v
 	var d: Dictionary = Rules.B["据点"]
-	if G.facs["拆船帮"]["乱"] > 0.0 or G.rel(G.US, "拆船帮") > 0.0 or G.day < float(G.base.get("quiet", 0.0)) or v < 3.0: return
+	var src := raider()
+	if src.is_empty(): return
+	var rf: String = src.fac
+	var from: Vector3 = src.pos
+	if G.day < float(G.base.get("quiet", 0.0)) or v < 3.0: return
 	if G.rng.randf() > minf(d["来袭概率上限"], v * d["来袭概率每点注意"]) / 14.0 * 1.6: return
 	var tier := 0 if v < d["勒索线_注意"] else (1 if v < d["勒索线_注意"] * 2.2 else 2)
 	var men := clampi(3 + int(v * d["来袭人数每点注意"]), 3, 16)
-	men = mini(men, G.facs["拆船帮"]["人手"] + fit("拆船队").size())
+	var band := "拆船队" if src.name == "拆船营" else ""
+	men = mini(men, G.facs[rf]["人手"] + fit(band).size() * int(band != ""))
 	if men < 3: return
 	squads.erase("讨债队")
-	squad("讨债队", "拆船帮", Region.CAMP, 0, "袭")
+	squad("讨债队", rf, from, 0, "袭")
 	squads["讨债队"].raid = true
-	for x in fit("拆船队"):
+	for x in fit(band) if band != "" else []:
 		if members("讨债队").size() < men: x.squad = "讨债队"
-	while members("讨债队").size() < men and G.facs["拆船帮"]["人手"] > 0:
-		G.facs["拆船帮"]["人手"] -= 1
-		var x := soldier("拆船帮", members("讨债队").size(), Region.CAMP, "讨债队", "匪")
+	while members("讨债队").size() < men and G.facs[rf]["人手"] > 0:
+		G.facs[rf]["人手"] -= 1
+		var x := soldier(rf, members("讨债队").size(), from, "讨债队", "匪")
 		for s in ["攻击", "防御"]:
 			x.skill[s] = minf(x.skill[s] + v * 0.5, d["来袭技能上限"])
-		G.root.spawn(x)
-	G.base.raid = {"tier": tier, "men": men, "pay": roundi(60 + v * d["勒索每点注意"]), "sent": G.day, "talk": "来" if tier == 0 else ""}
-	send("讨债队", G.base.pos, "袭", "来讨月钱" if tier == 0 else "冲着据点去", 0.8)
-	G.chronicle(["拆船帮派了%d个人往我们这边来，像是来要钱的。", "拆船帮凑了%d个人，正朝据点过来。", "拆船帮倾巢出动，%d个人正往据点压过来。"][tier] % men)
+		G.root.far.join(x)
+	G.base.raid = {"fac": rf, "slack": Far.flat(from, G.base.pos) / 2.2 / Rules.DAY, "tier": tier, "men": men, "pay": roundi(60 + v * d["勒索每点注意"]), "sent": G.day, "talk": "来" if tier == 0 else ""}
+	send("讨债队", G.base.pos, "袭", "来讨月钱" if tier == 0 else "冲着据点去", 0.8 + G.base.raid.slack)
+	G.chronicle(["%s派了%d个人往我们这边来，像是来要钱的。", "%s凑了%d个人，正朝据点过来。", "%s倾巢出动，%d个人正往据点压过来。"][tier] % [rf, men])
+## 谁会来打据点的主意：离得最近的那处敌对营地
+func raider() -> Dictionary:
+	return Region.nearest(G.base.pos, func(q): return q.fac in ["拆船帮", "流匪", "押工社"] and G.rel(G.US, q.fac) <= 0.0 and G.facs[q.fac]["乱"] <= 0.0 and G.facs[q.fac]["人手"] > 3)
 ## 最小的一档先开口要钱：走到跟前停下来谈，付了就走，谈崩、拖太久或者先动手才打
 func _parley() -> void:
 	var r: Dictionary = G.base.raid
@@ -508,7 +543,7 @@ func parley_break(t: String) -> void:
 	send("讨债队", G.base.pos, "袭", "冲着据点去", 0.8)
 func parley_pay(n: int) -> void:
 	G.money -= n
-	G.chronicle("我们给了拆船帮%d张盐票，来讨钱的人当天就走了。" % n)
+	G.chronicle("我们给了%s%d张盐票，来讨钱的人当天就走了。" % [G.base.raid.get("fac", "拆船帮"), n])
 	_raid_close(5.0)
 ## 他们掂量过双方人手以后，肯不肯少要一半
 func parley_half() -> bool:
@@ -527,7 +562,7 @@ func _raid_step() -> void:
 	if left <= int(r.men * 0.35) or not G.base.on:
 		_raid_end(true)
 		return
-	if G.day > r.sent + 0.75: _raid_end(false)
+	if G.day > r.sent + 0.75 + float(r.get("slack", 0.0)): _raid_end(false)
 	elif d < 30.0 and not Actor.near(G.base.pos, 40.0).any(func(a): return a.mine() and a.up()):   # 没人守，抢了就走
 		r.loot = float(r.get("loot", 0.0)) + 0.12
 		for i in G.store.keys():
@@ -538,12 +573,19 @@ func _raid_step() -> void:
 			_raid_end(false)
 func _raid_close(rest: float) -> void:
 	G.base.quiet = G.day + rest
+	var rf: String = G.base.raid.get("fac", "拆船帮")
 	G.base.raid = {}
-	for x in members("讨债队"): x.squad = "拆船队" if members("拆船队").size() < 7 else "营地"
+	for x in members("讨债队"):
+		if rf == "拆船帮" and Far.flat(squads["讨债队"].home, Region.CAMP) < 50.0: x.squad = "拆船队" if members("拆船队").size() < 7 else "营地"
+		else:   # 别处来的人，回去以后并进当地的队伍
+			var own := squads.keys().filter(func(n): return squads[n].fac == rf and squads[n].get("out", false))
+			own.sort_custom(func(a, b): return Far.flat(squads[a].home, squads["讨债队"].home) < Far.flat(squads[b].home, squads["讨债队"].home))
+			x.squad = own[0]
+			x.home = squads[own[0]].home
 	home("讨债队")
 func _raid_end(won: bool) -> void:
 	if won:
-		G.chronicle("来犯的人被打退了。拆船帮短时间里凑不出这么多人。" if G.base.raid.get("fought", false) else "冲我们来的那伙人在半路上折了大半，没有走到据点就散了。")
+		G.chronicle("来犯的人被打退了。%s短时间里凑不出这么多人。" % G.base.raid.get("fac", "拆船帮") if G.base.raid.get("fought", false) else "冲我们来的那伙人在半路上折了大半，没有走到据点就散了。")
 	_raid_close(4.0 if won else 2.5)
 
 # —— 回潮 ——
@@ -581,4 +623,4 @@ func _flood() -> void:
 		Nav.flood(y)
 
 ## 读旧档或换了世界内容以后，把缺的人和势力补上
-func settle() -> void: pass
+func settle() -> void: Realm.settle(self)

@@ -7,6 +7,7 @@ var routes := {}   ## 队伍 -> {goal, pts}
 var clash_t := 0.0
 var step_t := 0.0
 var news := 0.0
+var exact := false   ## 读档时人要回到原处，一步都不挪
 static func off(id: int) -> Vector3: return Vector3(sin(id * 2.4), 0, cos(id * 2.4)) * (1.5 + id % 4 * 0.9)
 static func flat(a: Vector3, b: Vector3) -> float: return Vector2(a.x - b.x, a.z - b.z).length()
 static func central(q: Vector3) -> bool: return maxf(absf(q.x), absf(q.z)) < 640.0
@@ -34,6 +35,10 @@ func gather(now := false) -> void:
 			if heart and central(a.position): continue
 			if a.foe or a.carrying or a.carrier or l.any(func(q): return flat(q, a.position) < SLEEP): continue
 			rest(a)
+## 新来的人：附近有自己人看着就现身，否则留在远处推算
+func join(p: Person) -> void:
+	if heart and central(p.pos) or anchors().any(func(q): return flat(q, p.pos) < WAKE):
+		if Nav.ready(p.pos): wake(p)
 func wake(p: Person) -> void:
 	if G.actors.has(p.id): return
 	var at := p.pos
@@ -42,6 +47,7 @@ func wake(p: Person) -> void:
 		a.position = at
 		var s = G.root.cage_at(at)
 		if s and s.user == null: s.user = a
+	elif exact: a.position = at
 	else:
 		var q := Nav.snap(at)
 		if flat(q, at) > 0.6 and p.can_act(): a.position = q
